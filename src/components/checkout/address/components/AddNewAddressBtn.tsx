@@ -83,7 +83,6 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
                             refetch()
                         }}
                         className="px-4"
-                        hideInternalHeader={!isDesktop}
                         addToCart={addToCart}
                     />
                 </div>

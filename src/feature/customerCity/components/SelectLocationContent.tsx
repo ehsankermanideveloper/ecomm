@@ -1,7 +1,14 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
-import { Input } from '@/components/ui/input'
+import {
+    Combobox,
+    ComboboxContent,
+    ComboboxEmpty,
+    ComboboxInput,
+    ComboboxItem,
+    ComboboxList,
+} from '@/components/ui/combobox'
 import { Label } from '@/components/ui/label'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { cn } from '@/lib/utils'
@@ -79,7 +86,6 @@ const SelectLocationContent: FC<SelectLocationContentProps> = ({
     const showSavedAddresses = Boolean(user && sortedAddresses.length > 0)
 
     const filteredCities = useMemo(() => {
-        setShowSuggestion(true)
         const q = search.trim().toLowerCase()
         if (!q || q?.length == 0) return cities
         return cities.filter((c) => c.name.toLowerCase().includes(q))
@@ -208,44 +214,47 @@ const SelectLocationContent: FC<SelectLocationContentProps> = ({
                 <Label htmlFor="location-search">
                     {t('choose-location-field-label')}
                 </Label>
-                <div className="relative">
-                    <Input
-                        onBlur={() => setShowSuggestion(false)}
-                        onFocus={() => setShowSuggestion(true)}
+                <Combobox
+                    items={filteredCities}
+                    value={search}
+                    onValueChange={onSearchChange}
+                    isLoading={isCitiesLoading}
+                    className="rounded-xl border border-grayscale-300 bg-white text-grayscale-900"
+                >
+                    <ComboboxInput
                         id="location-search"
                         placeholder={t('province-city-placeholder')}
-                        value={search}
-                        onChange={(e) => onSearchChange(e.target.value)}
-                        className="w-full rounded-xl bg-white pe-10"
-                        autoComplete="off"
+                        onFocus={() => setShowSuggestion(true)}
+                        onBlur={() => {
+                            setTimeout(() => setShowSuggestion(false), 120)
+                        }}
+                        className="h-11 bg-white text-sm text-grayscale-900 placeholder:text-grayscale-500"
                     />
-                    {isCitiesLoading && (
-                        <span className="absolute end-3 top-1/2 -translate-y-1/2">
-                            <Loader2 className="h-4 w-4 animate-spin text-grayscale-500" />
-                        </span>
-                    )}
                     {showSuggestion && (
-                        <ul className="absolute end-0 start-0 top-full z-10 mt-1 max-h-48 overflow-auto rounded-xl border border-grayscale-200 bg-white py-2 shadow-lg">
-                            {filteredCities?.map((city) => (
-                                <li key={city.id}>
-                                    <button
-                                        type="button"
+                        <ComboboxContent className="mt-3 rounded-2xl border-0  p-3">
+                            <ComboboxEmpty className="text-sm text-grayscale-500">
+                                {t('province-city-placeholder')}
+                            </ComboboxEmpty>
+                            <ComboboxList className="max-h-48 bg-white">
+                                {(city: CityCacheItem) => (
+                                    <ComboboxItem
+                                        key={city.id}
+                                        value={city.name}
+                                        onSelect={() => onPickCity(city)}
                                         className={cn(
-                                            'flex w-full items-center gap-2 px-4 py-2.5 text-start text-sm text-grayscale-900 hover:bg-grayscale-50',
+                                            'rounded-xl bg-white p-1 text-grayscale-950 data-[selected=true]:bg-white data-[selected=true]:text-grayscale-950',
                                             selection?.type === 'city' &&
                                                 selection.city.id === city.id &&
-                                                'bg-primary-50 text-primary-600'
+                                                'data-[selected=true]:bg-white'
                                         )}
-                                        onClick={() => onPickCity(city)}
                                     >
-                                        <Location className="h-5 w-5 shrink-0" />
                                         {city.name}
-                                    </button>
-                                </li>
-                            ))}
-                        </ul>
+                                    </ComboboxItem>
+                                )}
+                            </ComboboxList>
+                        </ComboboxContent>
                     )}
-                </div>
+                </Combobox>
             </div>
 
             <button

@@ -215,7 +215,7 @@ export default function AddressCart({
                             await refetchCart()
                         }}
                         className="h-full px-4"
-                        hideInternalHeader={!isDesktop}
+                        
                     />
                 )}
             </ResponsiveModal>
