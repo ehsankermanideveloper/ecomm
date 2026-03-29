@@ -15,6 +15,14 @@ By deploying to [Vercel](https://vercel.com), you can check out the example in a
 
 deploy structure:
 
+``` typescript
+// docker setting
+{
+"insecure-registries" : ["https://docker.arvancloud.ir"],
+"registry-mirrors": ["https://docker.arvancloud.ir"]
+}
+```
+
 ## docker build -t nexttest:1.0.0 .
 ## docker run -p 3000:3000 nexttest:1.0.0
 ## docker login repo.baroholdinghub.com

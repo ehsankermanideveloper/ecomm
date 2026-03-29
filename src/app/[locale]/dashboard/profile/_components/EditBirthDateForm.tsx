@@ -12,8 +12,8 @@ import 'react-modern-calendar-datepicker/lib/DatePicker.css'
 
 import { CalendarLocale } from '@/components/form/datePicker/CalendarLocale'
 import FaEnDatePicker from '@/components/form/datePicker/DariDatePicker'
-import { useParams } from 'next/navigation'
 import useResponsive from '@/lib/useResponsive'
+import { useParams } from 'next/navigation'
 
 interface EditBirthDateFormProps {
     handleClose?: () => void
@@ -34,7 +34,7 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
     const [date, setDate] = useState<string>()
     const today = new Date()
     const minAge = today.getFullYear() - 100
-    const maxAge = today.getFullYear() - 13
+    const maxAge = today.getFullYear() - 14
 
     const { handleSubmit } = useForm<IFormInput>({
         shouldFocusError: false,
@@ -57,42 +57,34 @@ const EditBirthDateForm: FC<EditBirthDateFormProps> = ({ handleClose }) => {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="z-20 flex h-fit flex-col gap-6 md:max-w-md max-md:h-full"
+            className="z-20 flex h-fit flex-col gap-6 max-md:h-full md:max-w-md"
         >
-            {isDesktop && (<div>
-                <p className="text-lg font-semibold text-grayscale-950">
-                    {t('birthday-your')}
-                </p>
-                <p className="text-sm font-medium text-grayscale-700">
-                    {t('edit-description')}
-                </p>
-            </div>)}
+            {isDesktop && (
+                <div>
+                    <p className="text-lg font-semibold text-grayscale-950">
+                        {t('birthday-your')}
+                    </p>
+                    <p className="text-sm font-medium text-grayscale-700">
+                        {t('edit-description')}
+                    </p>
+                </div>
+            )}
 
-            {/* <Input
-                label={t('select-date-of-birth')}
-                value={date ? formatDate(date) : ''}
-                disabled
-            /> */}
-           
-           
-            <div className=" w-full grid grid-cols-1 justify-center">
-                {userData?.birthDate && (
-                    <FaEnDatePicker
-                        label={t('select-date-of-birth')}
-                        lang={(locale as keyof CalendarLocale) ?? 'fa-AF'}
-                        onChange={(e) => setDate(e)}
-                        value={date}
-                        maxDate={`${maxAge}-12-31`}
-                        minDate={`${minAge}-01-01`}
-                    />
-                )}
+            <div className="grid w-full grid-cols-1 justify-center">
+                <FaEnDatePicker
+                    label={t('select-date-of-birth')}
+                    lang={(locale as keyof CalendarLocale) ?? 'fa-AF'}
+                    onChange={(e) => setDate(e)}
+                    value={date}
+                    maxDate={`${maxAge}-12-31`}
+                    minDate={`${minAge}-01-01`}
+                />
                 <input
-                style={{ opacity: '0%', width: '100%', height: '0px' }}
-                autoFocus
-            />
+                    style={{ opacity: '0%', width: '100%', height: '0px' }}
+                    autoFocus
+                />
             </div>
 
-           
             <Button
                 disabled={!date}
                 type="submit"

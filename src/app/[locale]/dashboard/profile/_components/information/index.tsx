@@ -1,32 +1,26 @@
 'use client'
-import { InitUserDataType } from '@/_types/user'
-import { Avatar } from '@/components/avatar'
 import EditBirthDateForm from '@/app/[locale]/dashboard/profile/_components/EditBirthDateForm'
-import EditEmail from '@/app/[locale]/dashboard/profile/_components/editEmail'
 import EditFirstLastName from '@/app/[locale]/dashboard/profile/_components/EditFirstLastName'
 import EditPhoneNumber from '@/app/[locale]/dashboard/profile/_components/editPhoneNumber'
 import SellerPortalShowField from '@/app/[locale]/dashboard/profile/_components/SellerPortalShowField'
+import AvatarUpload from '@/components/avatarUpload'
 import ShowDateAndTime from '@/components/ShowDateAndTime'
+import useResponsive from '@/lib/useResponsive'
+import useUserData from '@/queries/user/useUserData'
 import { Calendar1, Danger, Edit, IconProps, Sms, User } from 'iconsax-react'
 import { Phone } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import { useSearchParams } from 'next/navigation'
 import { FC } from 'react'
 import { SectionDivider } from '../SectionDivider'
-import useUserData from '@/queries/user/useUserData'
-import AvatarUpload from '@/components/avatarUpload'
-import useResponsive from '@/lib/useResponsive'
 
 interface IInformation {
     className?: string
 }
 
 export const Information: FC<IInformation> = ({ className }) => {
-    const query = useSearchParams()
-    const status = query.get('status') === 'edit'
     const t = useTranslations()
     const { updateUserData, refetch, user } = useUserData()
-    const {isDesktop} = useResponsive()
+    const { isDesktop } = useResponsive()
 
     const sellerPortal = user?.sellerPortal
     const userData = user?.user
@@ -47,19 +41,21 @@ export const Information: FC<IInformation> = ({ className }) => {
         isSellerPortal: boolean,
         fallbackIcon?: React.ReactNode
     ): React.ReactNode => {
-        if (fallbackIcon) {
-            return fallbackIcon
-        }
+        if (isSellerPortal)
+            return (
+                <div className="-mt-3 flex aspect-square w-12 items-center justify-center rounded-full border-8 border-warning-50 bg-warning-100 text-warning-600">
+                    <Danger size={20} />
+                </div>
+            )
 
-        return isSellerPortal ? (
-            <div className="-mt-3 flex aspect-square w-12 items-center justify-center rounded-full border-8 border-warning-50 bg-warning-100 text-warning-600">
-                <Danger size={20} />
-            </div>
-        ) : (
-            <div className="-mt-3 flex aspect-square w-12 items-center justify-center rounded-full border-8 border-primary-50 bg-primary-100 text-primary-600">
-                <Edit size={20} />
-            </div>
-        )
+        if (fallbackIcon)
+            return (
+                <div className="-mt-3 flex aspect-square w-12 items-center justify-center rounded-full border-8 border-primary-50 bg-primary-100 text-primary-600">
+                    {fallbackIcon}
+                </div>
+            )
+
+        return null
     }
 
     const iconProps: IconProps = {
@@ -69,7 +65,7 @@ export const Information: FC<IInformation> = ({ className }) => {
 
     return (
         <>
-            <div className="space-y-5 max-md:bg-white max-md:rounded-2xl max-md:p-4 max-md:pb-0">
+            <div className="space-y-5 max-md:rounded-2xl max-md:bg-white max-md:p-4 max-md:pb-0">
                 {/* <Avatar
                     src={userData?.avatarUrl as string}
                     alt=""
@@ -91,7 +87,14 @@ export const Information: FC<IInformation> = ({ className }) => {
                         value={userData?.firstName + ' ' + userData?.lastName}
                         editForm={EditFirstLastName}
                         sellerPortal={sellerPortal}
-                        modalName={isDesktop?getModalIcon(!!sellerPortal):t('edit-personal-information')}
+                        modalName={
+                            isDesktop
+                                ? getModalIcon(
+                                      !!sellerPortal,
+                                      <Edit size={20} />
+                                  )
+                                : t('edit-personal-information')
+                        }
                         className='[&_span[datatype="title"]]:w-48'
                     />
                     {/* <ShowField
@@ -107,9 +110,21 @@ export const Information: FC<IInformation> = ({ className }) => {
                         label={t('phone-number')}
                         value={userData?.phone ?? ''}
                         status={userData?.verifiedPhone}
-                        editForm={EditPhoneNumber}
+                        editForm={({ handleClose }) => (
+                            <EditPhoneNumber
+                                handleClose={handleClose}
+                                mode="phone"
+                            />
+                        )}
                         sellerPortal={sellerPortal}
-                        modalName={isDesktop?getModalIcon(!!sellerPortal):t('edit-phone-number')}
+                        modalName={
+                            isDesktop
+                                ? getModalIcon(
+                                      !!sellerPortal,
+                                      <Edit size={20} />
+                                  )
+                                : t('edit-phone-number')
+                        }
                         className='[&_span[datatype="title"]]:w-48'
                     />
                     <SellerPortalShowField
@@ -117,9 +132,21 @@ export const Information: FC<IInformation> = ({ className }) => {
                         label={t('email')}
                         value={userData?.email ?? ''}
                         status={userData?.verifiedEmail}
-                        editForm={EditEmail}
+                        editForm={({ handleClose }) => (
+                            <EditPhoneNumber
+                                handleClose={handleClose}
+                                mode="email"
+                            />
+                        )}
                         sellerPortal={sellerPortal}
-                        modalName={isDesktop?getModalIcon(!!sellerPortal):t('edit-email')}
+                        modalName={
+                            isDesktop
+                                ? getModalIcon(
+                                      !!sellerPortal,
+                                      <Edit size={20} />
+                                  )
+                                : t('edit-email')
+                        }
                         className='[&_span[datatype="title"]]:w-48'
                     />
                     {/* <SellerPortalShowField
@@ -160,7 +187,14 @@ export const Information: FC<IInformation> = ({ className }) => {
                         }
                         editForm={EditBirthDateForm}
                         sellerPortal={sellerPortal}
-                        modalName={isDesktop?getModalIcon(!!sellerPortal):t('edit-date-of-birth')}
+                        modalName={
+                            isDesktop
+                                ? getModalIcon(
+                                      !!sellerPortal,
+                                      <Edit size={20} />
+                                  )
+                                : t('edit-date-of-birth')
+                        }
                         className='[&_span[datatype="title"]]:w-48'
                     />
                     {/* <ShowField
