@@ -1,6 +1,5 @@
 'use client'
 import { Button } from '@/components/ui/button'
-import useFilterQuery from '@/hooks/useFilterQuery'
 import { cn } from '@/lib/utils'
 import { useRouter } from '@/navigation'
 import { useTranslations } from 'next-intl'
@@ -9,14 +8,14 @@ import { useSearchParams } from 'next/navigation'
 import { useEffect, type FC } from 'react'
 import { useInView } from 'react-intersection-observer'
 
-import useProductSearch from '@/queries/search/useProductSearch'
 import SkeletonProductList from '../productList/SkeletonProductList'
-import ProductItem from '../productList/products/ProductItem'
 import ProductGrid from '../productList/products/ProductGrid'
 import { Response } from '@/queries/types'
 import { ResultPLP } from '@/queries/productList/getProductList'
 import { useSelector } from 'react-redux'
 import { selectProductListCartDirection } from '@/redux/productListCartDirection/productListCartDirectionSlice'
+import type { FetchNextPageOptions, InfiniteData } from '@tanstack/react-query'
+import type { ProductListDataType } from '@/queries/search/useProductSearch'
 const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE
 
 export interface ProductsProps {
@@ -25,7 +24,11 @@ export interface ProductsProps {
     className?: string
     initialData?: Response<ResultPLP> | null
     hasInitialProducts?: boolean
-    searchData?: any
+    searchData?: InfiniteData<ProductListDataType> | undefined
+    fetchNextPage: (
+        options?: FetchNextPageOptions,
+    ) => Promise<unknown>
+    isLoading: boolean
 }
 
 const ShowProductsOnSearchPage: FC<ProductsProps> = ({
@@ -35,38 +38,23 @@ const ShowProductsOnSearchPage: FC<ProductsProps> = ({
     initialData,
     hasInitialProducts,
     searchData,
+    fetchNextPage,
+    isLoading,
 }) => {
     const router = useRouter()
     const searchParams = useSearchParams()
     const q = searchParams.get('q') as string
 
-    const url = searchParams.get('url') as string
-    const keyword = searchParams.get('keyword') as string
     const t = useTranslations()
 
     const { ref, inView } = useInView()
     const direction = useSelector(selectProductListCartDirection)
 
-    const { query, sort } = useFilterQuery()
-
-    const {
-        data,
-        fetchNextPage,
-        isLoading,
-    } = useProductSearch({
-        q,
-        query,
-        url,
-        keyword,
-        sort,
-        enabled: !searchData,
-    })
-
-    const activeData = searchData ?? data
+    const activeData = searchData
 
     useEffect(() => {
-        if (inView) fetchNextPage?.()
-    }, [inView])
+        if (inView) fetchNextPage()
+    }, [inView, fetchNextPage])
 
     // Use initialData if available and no client data yet
     const currentData = activeData?.pages?.length

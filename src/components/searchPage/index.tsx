@@ -30,13 +30,15 @@ function isBrandsOnlyPage(searchParams: URLSearchParams, brandsFromQuery: string
 export default function Search({ initialData, hasInitialProducts }: SearchPageProps) {
     const searchParams = useSearchParams()
     const q = searchParams.get('q') as string
+    const url = searchParams.get('url')
+    const keyword = searchParams.get('keyword')
     const { query, sort, filters } = useFilterQuery()
     const t = useTranslations()
-    const { data: searchData } = useProductSearch({
+    const { data: searchData, fetchNextPage, isLoading } = useProductSearch({
         q,
         query,
-        url: null,
-        keyword: undefined,
+        url,
+        keyword,
         sort,
     })
     const hasProducts = (searchData?.pages?.[0]?.result?.products?.length ?? 0) > 0 || !!hasInitialProducts
@@ -100,6 +102,8 @@ export default function Search({ initialData, hasInitialProducts }: SearchPagePr
                         initialData={initialData}
                         hasInitialProducts={hasInitialProducts}
                         searchData={searchData}
+                        fetchNextPage={fetchNextPage}
+                        isLoading={isLoading}
                     />
                 </div>
             </div>
