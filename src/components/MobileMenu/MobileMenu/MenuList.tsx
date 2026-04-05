@@ -9,7 +9,17 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import { selectAuth } from '@/redux/auth/authSlice'
-import { Add, LanguageSquare, Map } from 'iconsax-react'
+import {
+    Add,
+    CallCalling,
+    LanguageSquare,
+    LogoutCurve,
+    Map,
+    MessageQuestion,
+    Personalcard,
+    Profile2User,
+    TaskSquare,
+} from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { shallowEqual, useSelector } from 'react-redux'
@@ -121,20 +131,32 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
 
             <MenuSectionLayout>
                 <MenuTitleLayout>{company.title}</MenuTitleLayout>
-                {company.items?.map((item: { name: string; link: string }) => (
-                    <li key={item.name}>
-                        <MenuItemLayout>
-                            <Link
-                                /* @ts-expect-error */
-                                href={item.link}
-                            >
-                                {item.name}
-                            </Link>
-                        </MenuItemLayout>
-                    </li>
-                ))}
                 <MenuItemLayout>
-                    <a target="_blank" href={'https://4sough.com/l/helpdesk/'}>
+                    <Link
+                        href={'/about-us'}
+                        className="flex flex-row items-center justify-start gap-2 text-base font-semibold"
+                    >
+                        <Profile2User className="text-primary-600" />
+                        {t('about-us')}
+                    </Link>
+                </MenuItemLayout>
+                <MenuItemLayout>
+                    <Link
+                        href={'/contact-us'}
+                        className="flex flex-row items-center justify-start gap-2 text-base font-semibold"
+                    >
+                        <CallCalling className="text-primary-600" />
+                        {t('contact-us')}
+                    </Link>
+                </MenuItemLayout>
+
+                <MenuItemLayout>
+                    <a
+                        target="_blank"
+                        className="flex flex-row items-center justify-start gap-2 text-base font-semibold"
+                        href={'https://4sough.com/l/helpdesk/'}
+                    >
+                        <MessageQuestion className="text-primary-600" />
                         {t('help-center')}
                     </a>
                 </MenuItemLayout>
@@ -143,12 +165,32 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
             {mounted && userData?.status && (
                 <MenuSectionLayout>
                     <MenuTitleLayout>{account.title}</MenuTitleLayout>
-                    {account.items?.map(
+                    <MenuItemLayout>
+                        <Link
+                            href={'/dashboard'}
+                            className="flex flex-row items-center justify-start gap-2 text-base font-semibold"
+                        >
+                            <Personalcard className="text-primary-600" />
+                            {t('your-account')}
+                        </Link>
+                    </MenuItemLayout>
+                    <MenuItemLayout>
+                        <Link
+                            href={'/dashboard/order'}
+                            className="flex flex-row items-center justify-start gap-2 text-base font-semibold"
+                        >
+                            <TaskSquare className="text-primary-600" />
+                            {t('your-orders')}
+                        </Link>
+                    </MenuItemLayout>
+
+                    {/* {account.items?.map(
                         (item: { name: string; link: string }) => (
                             <li key={item.name}>
                                 <MenuItemLayout>
                                     <Link
-                                        /* @ts-expect-error */
+                                        className="flex flex-row items-center justify-start gap-2 text-base font-semibold"
+                                       
                                         href={item.link}
                                     >
                                         {item.name}
@@ -156,14 +198,14 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                                 </MenuItemLayout>
                             </li>
                         )
-                    )}
+                    )} */}
                 </MenuSectionLayout>
             )}
 
             <MenuSectionLayout>
                 <MenuTitleLayout>{t('setting')}</MenuTitleLayout>
                 <div className="me-5 flex flex-row items-center justify-between">
-                    <span className="flex flex-row items-center justify-start gap-2 text-xl font-medium text-grayscale-800">
+                    <span className="flex flex-row items-center justify-start gap-2 text-base font-semibold text-grayscale-800">
                         <LanguageSquare className="text-primary-600" />
                         {t('language')}
                     </span>
@@ -171,7 +213,7 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                     <SelectLanguage variant="secondary" />
                 </div>
                 <div className="me-5 flex flex-row items-center justify-between">
-                    <span className="flex flex-row items-center justify-start gap-2 text-xl font-medium text-grayscale-800">
+                    <span className="flex flex-row items-center justify-start gap-2 text-base font-semibold text-grayscale-800">
                         <Map className="text-primary-600" />
                         {t('select-location')}
                     </span>
@@ -179,15 +221,26 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                         <ShowLocationMobile />
                     </section>
                 </div>
+                {mounted && userData && (
+                    <li>
+                        <MenuItemLayout>
+                            <Logout
+                                trigger={
+                                    <MenuItemLayout>
+                                        <section className="flex flex-row items-center justify-start gap-2 text-base font-semibold text-grayscale-800">
+                                            <LogoutCurve
+                                                variant="Outline"
+                                                className="rotate-180 text-primary-600 rtl:rotate-0"
+                                            />
+                                            {t('logout')}
+                                        </section>
+                                    </MenuItemLayout>
+                                }
+                            />
+                        </MenuItemLayout>
+                    </li>
+                )}
             </MenuSectionLayout>
-
-            {mounted && userData && (
-                <li>
-                    <MenuItemLayout>
-                        <Logout />
-                    </MenuItemLayout>
-                </li>
-            )}
         </ul>
     )
 }

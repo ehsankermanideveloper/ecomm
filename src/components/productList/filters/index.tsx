@@ -16,9 +16,10 @@ import CityFilters from './components/CityCheckBoxField'
 
 interface FilterSidebarProps {
     className?: string
-    initialFilters?: Filters
+    initialFilters?: any
+    searchData?: any
 }
-const FilterSidebar: FC<FilterSidebarProps> = ({ className, initialFilters }) => {
+const FilterSidebar: FC<FilterSidebarProps> = ({ className, initialFilters, searchData: searchDataProp }) => {
     const { slug } = useParams()
     const { query, sort } = useFilterQuery()
 
@@ -33,6 +34,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({ className, initialFilters }) =>
         query,
         url,
         keyword,
+        enabled: !searchDataProp,
     })
 
     const { data, isLoading } = useGetProductList({
@@ -41,8 +43,9 @@ const FilterSidebar: FC<FilterSidebarProps> = ({ className, initialFilters }) =>
         sort,
     })
 
+    const activeSearchData = searchDataProp ?? searchData
     const filters = initialFilters || (!slug
-        ? searchData?.pages?.[0]?.result?.filters
+        ? activeSearchData?.pages?.[0]?.result?.filters
         : data?.pages?.[0]?.result?.filters)
 
     const isFirst = (index: number) => (index === 0 ? true : false)

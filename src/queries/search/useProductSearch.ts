@@ -2,21 +2,10 @@ const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE
 
 import { searchProduct } from '@/queries/search/searchProduct'
 import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query'
-import { ProductPLP } from '../productList/getProductList'
+import { ResultPLP } from '../productList/getProductList'
+import { Response } from '../types'
 
-type Result = {
-    category: any
-    filters: any
-    products: ProductPLP[]
-    sort: {}
-    sortOptions: { id: number }[]
-}
-
-export type ProductListDataType = {
-    result: Result
-    pagination: { total: number; currentPage: number }
-    success: boolean
-}
+export type ProductListDataType = Response<ResultPLP>
 
 export default function useProductSearch({
     slug,
@@ -25,25 +14,35 @@ export default function useProductSearch({
     query,
     sort,
     keyword,
+    enabled = true,
 }: {
     slug?:string,
     q: string | null
-    url: string | null
+    url?: string | null
     query: string
     sort?: string
-    keyword?: string
+    keyword?: string | null
+    enabled?: boolean
 }) {
-    return useInfiniteQuery({
-        queryKey: ['productSearch', { q, query, url, sort, keyword }],
-        queryFn: async ({ pageParam }) => {
-            const offset = pageParam
+    const normalizedUrl = url ?? null
+    const normalizedKeyword = keyword?.trim() ? keyword : null
+
+    return useInfiniteQuery<ProductListDataType>({
+
+        queryKey: [
+            'productSearch',
+            { q, query, url: normalizedUrl, sort, keyword: normalizedKeyword },
+        ],
+        queryFn: async ({ pageParam }): Promise<ProductListDataType> => {
+            const offset = Number(pageParam ?? 0)
             return await searchProduct({
                 q,
                 query,
                 offset,
                 size,
                 sort,
-                keyword,
+                url: normalizedUrl,
+                keyword: normalizedKeyword ?? undefined,
             })
         },
         initialPageParam: 0,
@@ -56,5 +55,6 @@ export default function useProductSearch({
                 ? lastPage.pagination.currentPage + 1
                 : null,
         placeholderData: keepPreviousData,
+        enabled,
     })
 }
