@@ -1,8 +1,11 @@
 'use client'
 
 import PageLayout from '@/components/PageLayout'
+import { isSentryEnabled } from '@/lib/sentry/config'
 import { NetworkError } from '@/queries/fetchWithAuth/fetchWithAuth'
+import * as Sentry from '@sentry/nextjs'
 import { useTranslations } from 'next-intl'
+import { useEffect } from 'react'
 
 type Props = {
     error: Error
@@ -12,6 +15,12 @@ type Props = {
 export default function Error({ error, reset }: Props) {
     const t = useTranslations()
     const isNetworkError = error instanceof NetworkError
+
+    useEffect(() => {
+        if (isSentryEnabled()) {
+            Sentry.captureException(error)
+        }
+    }, [error])
 
     return (
         <PageLayout title={t('error-page-title')}>
