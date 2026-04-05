@@ -37,22 +37,21 @@ export default function ShowLocationMobile() {
                     variant="ghost"
                     className="flex w-full cursor-pointer flex-row items-center justify-start gap-1 font-normal hover:!bg-transparent data-[state=open]:!bg-transparent"
                 >
-                    <Location className="mb-1 h-6 w-6 shrink-0" />
+                    {/* <Location className="mb-1 h-6 w-6 shrink-0" /> */}
                     <span
                         dir="ltr"
-                        className="line-clamp-1 flex max-w-40 flex-row justify-start"
+                        className="line-clamp-1 text-xs flex flex-row justify-start"
                     >
                         {displayText}
                     </span>
 
-                    <span>
-                        <ArrowRight2
-                            className={cn(
-                                'ms-10',
-                                locale === 'en' ? 'rotate-0' : 'rotate-180'
-                            )}
-                        />
-                    </span>
+                    <ArrowRight2
+
+                        className={cn(
+                            'ms-2 w-4 h-4',
+                            locale === 'en' ? 'rotate-0' : 'rotate-180'
+                        )}
+                    />
                 </Button>
             }
             modalName=""
