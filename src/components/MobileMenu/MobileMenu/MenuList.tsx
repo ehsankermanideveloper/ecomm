@@ -1,11 +1,11 @@
 'use client'
 
-import { useEffect, useState, type FC, type ReactNode } from 'react'
 import useFooterData from '@/components/footer/useFooterData'
 import Logout from '@/components/logout/Logout'
 import SelectLanguage from '@/components/selectLanguage'
 import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
 import { Button } from '@/components/ui/button'
+import ShowLocationMobile from '@/feature/customerCity/components/ShowLocationMobile'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import { selectAuth } from '@/redux/auth/authSlice'
@@ -22,8 +22,10 @@ import {
 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
+import { useEffect, useState, type FC, type ReactNode } from 'react'
 import { shallowEqual, useSelector } from 'react-redux'
-import ShowLocationMobile from '@/feature/customerCity/components/ShowLocationMobile'
+
+import CustomerPackageDelivery from '@/components/icons/CustomerPackageDelivery'
 
 interface MenuListProps {
     open: boolean
@@ -159,6 +161,17 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                         <MessageQuestion className="text-primary-600" />
                         {t('help-center')}
                     </a>
+                </MenuItemLayout>
+                <MenuItemLayout>
+                    <Link
+                        href={{
+                            pathname: '/landing/seller',
+                        }}
+                        className="flex flex-row items-center justify-start gap-2 text-base font-semibold"
+                    >
+                        <CustomerPackageDelivery size={24} />{' '}
+                        {t('start-selling')}
+                    </Link>
                 </MenuItemLayout>
             </MenuSectionLayout>
 
