@@ -89,7 +89,10 @@ export default function FaqSection({
                         )
 
                         return (
-                            <SwiperSlide key={s.id ?? idx} className=" ">
+                            <SwiperSlide
+                                key={s.id ?? idx}
+                                className="flex !h-20 items-center"
+                            >
                                 {s?.data?.href ? (
                                     <Link
                                         className="w-full"
