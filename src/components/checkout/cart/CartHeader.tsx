@@ -49,7 +49,7 @@ const CartHeader: FC<CartHeaderProps> = ({ initialCart }) => {
                 </PopoverContent>
             ) : (
                 <PopoverContent className="relative flex max-h-[30rem] w-[25rem] flex-col gap-4 overflow-hidden bg-white p-4">
-                    <div className="sticky top-0 w-full text-xl font-bold text-gray-950">
+                    <div className="sticky top-0 w-full text-xl font-bold text-grayscale-950">
                         {t('shopping-cart')} (
                         {cart?.cartItems?.length
                             ? `${cart?.cartItems?.length} ${t('total')} `
@@ -69,7 +69,7 @@ const CartHeader: FC<CartHeaderProps> = ({ initialCart }) => {
                                     <div className="flex w-full justify-start gap-2">
                                         <Image
                                             priority={false}
-                                            className="h-20 w-20 rounded-lg bg-gray-400"
+                                            className="h-20 w-20 rounded-lg bg-[#F2F2F2]"
                                             src={
                                                 product?.productInstance
                                                     ?.gallery?.[0]?.file

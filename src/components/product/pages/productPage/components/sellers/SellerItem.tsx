@@ -1,13 +1,12 @@
-import { FC } from 'react'
 import { useTranslations } from 'next-intl'
+import { FC } from 'react'
 
-import { SuggestedInstanceProps } from '@/components/product/type'
-import { Avatar } from '@/components/avatar'
-import ShowPrice from '@/components/showPrice'
-import { Button } from '@/components/ui/button'
 import ButtonAddToCart from '@/components/buttons/addToCart'
-import { ShieldTick, TruckFast } from 'iconsax-react'
+import { SuggestedInstanceProps } from '@/components/product/type'
+import ShowPrice from '@/components/showPrice'
 import { Separator } from '@/components/ui/separator'
+import { ShieldTick, TruckFast } from 'iconsax-react'
+import Image from 'next/image'
 
 interface IProps {
     seller: SuggestedInstanceProps
@@ -20,7 +19,7 @@ const SellerItem: FC<IProps> = ({ seller }) => {
         <li className="flex flex-col gap-4 rounded-2xl bg-grayscale-50 p-4">
             <div className="flex items-center justify-between">
                 <div className="flex gap-2">
-                    <img
+                    <Image
                         className="size-10 rounded-full"
                         src="/images/product/seller-default.png"
                         alt="shop"
@@ -29,7 +28,7 @@ const SellerItem: FC<IProps> = ({ seller }) => {
                     />
                     <div className="flex flex-col gap-1">
                         <span className="text-sm font-semibold text-grayscale-950">
-                            {seller.store.name}
+                            {seller?.store?.name}
                         </span>
                         <span className="flex text-xs font-normal text-success-600">
                             {t('seller-verified')}

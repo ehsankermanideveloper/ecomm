@@ -70,6 +70,7 @@ export type OrderItems = {
     product?: {
         id?: string
         modelName?: string
+        name?: string
         galleries?: {
             id?: string
             file?: {
@@ -81,7 +82,8 @@ export type OrderItems = {
     store?: {
         name?: string
         code?: string
-    }
+    },
+    link?:string
 }
 
 export type AddressOrder = {
@@ -316,16 +318,31 @@ type OnlinePaymentDetails = {
     type: string
 }
 
+export enum PaymentStatusEnum {
+    PENDING = 'PAYMENT_PENDING',
+    NOT_PAID = 'NOT_PAID',
+    PAID = 'PAID',
+    FAILED = 'FAILED',
+    REFUNDED = 'REFUNDED',
+    REJECTED = 'REJECTED',
+    PENDING_VERIFICATION = 'PENDING_VERIFICATION',
+    PARTIAL_PAYMENT_PENDING = 'PARTIAL_PAYMENT_PENDING',
+}
+
 export type ResultOrder = {
     id: string
     createdAt: string
     shippedAt: string | null
     deliveredAt: string | null
     orderCode: string
-    paymentStatus: string
+    paymentStatus: PaymentStatusEnum
+
+    paymentDetails: {
+        online?: OnlinePaymentDetails
+    }
     instanceStatusType: number
     paymentType: string
-    paymentDetails?: Record<string, unknown>
+  
     status: OrderStatus
     cart?: Cart
     paymentMethod: PaymentMethod
@@ -342,6 +359,7 @@ export type ResultOrder = {
     }
     stepper?: Stepper
     refunds?: Refunds
+    canChangePaymentMethod?: boolean
 }
 
 export type Orders = {

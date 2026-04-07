@@ -82,8 +82,8 @@ const SortBy: FC<SortByProps> = ({ value, sortOptions, onSelect }) => {
                     <span className="truncate text-start text-base font-medium">
                         {
                             sortOptions?.filter(
-                                (item) => item.id === value
-                            )?.[0].name
+                                (item) => item?.id === value
+                            )?.[0]?.name
                         }
                     </span>
                 </Button>

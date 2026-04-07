@@ -36,7 +36,7 @@ export default function CardSeller({
                 <LiaUserCheckSolid size={32} />
                 <p className="flex flex-col items-start justify-start gap-1">
                     <span className="flex flex-row items-center justify-start font-bold">
-                        {store.name}
+                        {store?.name}
                     </span>
                     <span className="flex flex-row items-center justify-start gap-1 text-xs text-success-600">
                         <FaRegCircleCheck size={14} />

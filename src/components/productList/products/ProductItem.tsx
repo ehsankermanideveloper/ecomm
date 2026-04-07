@@ -7,6 +7,7 @@ const ButtonFavorite = dynamic(() => import('@/components/buttons/favorite'), {
 import ColorBullets from '@/components/color__bullets'
 import ShowPrice from '@/components/showPrice'
 import ShowRate from '@/components/showRate'
+import ShowCities from './ShowCities'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import { ProductPLP } from '@/queries/productList/getProductList'
@@ -104,6 +105,7 @@ const ProductItem: FC<ProductItemProps> = ({
                         {title}
                     </p>
 
+                    <ShowCities cities={product.cities ?? []} />
                     <ShowRate
                         rate={review?.avg ?? 0}
                         total={review?.count ?? 0}

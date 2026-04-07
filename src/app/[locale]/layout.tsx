@@ -2,7 +2,6 @@ import { Children } from '@/_types'
 import Providers from '@/appProviders/Providers'
 import CopyRight from '@/components/footer/copyRight'
 import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google'
-import * as Sentry from '@sentry/nextjs'
 import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
 import ShowModalWithRedux from '@/components/ShowModalWithRedux/ShowModalWithRedux'
 
@@ -26,6 +25,9 @@ type Props = {
     params: { locale: Locale }
 } & Children
 
+// Avoid static generation at build time so build does not depend on API availability
+export const dynamic = 'force-dynamic'
+
 export function generateStaticParams() {
     return routing.locales.map((locale) => ({ locale }))
 }
@@ -45,9 +47,8 @@ export async function generateMetadata({
     const basePath = locale === 'fa-AF' ? '' : `/${locale}`
     const canonicalUrl = `${SITE_ORIGIN}${basePath}`
 
-    const title = 'فروشگاه چهارسوق | خرید آنلاین در افغانستان + پرداخت درب منزل'
-    const description =
-        'خرید آنلاین در افغانستان با بهترین قیمت از چهارسوق. همین‌حالا کالای مدنظرتان را با پرداخت و تحویل درب منزل سفارش دهید.'
+    const title = t('title-site')
+    const description = t('description-site')
 
     return {
         title,
@@ -56,9 +57,7 @@ export async function generateMetadata({
         manifest: '/manifest.json',
         keywords: ['4Sough', 'Online Commerce'],
         metadataBase: new URL(SITE_ORIGIN),
-        other: {
-            ...Sentry.getTraceData(),
-        },
+        other: {},
         verification: {
             google: 'fUVEwS54JeEVS2PxIjENT1xi6cRXvPsPO5SwDtVKsjg',
         },
@@ -92,7 +91,7 @@ export async function generateMetadata({
             description,
             images: [
                 {
-                    url: '/logo.png',
+                    url: '/logo.svg',
                     width: 1024,
                     height: 331,
                     alt: title,
@@ -105,7 +104,7 @@ export async function generateMetadata({
             description,
             images: [
                 {
-                    url: '/logo.png',
+                    url: '/logo.svg',
                     width: 1024,
                     height: 331,
                     alt: title,
@@ -130,7 +129,15 @@ export default async function LocaleLayout({
     // Providing all messages to the client
     // side is the easiest way to get started
     const messages = await getMessages()
-    const categoryTree = await getCategoryTree()
+    let categoryTree: Awaited<ReturnType<typeof getCategoryTree>> = {
+        success: false,
+        result: [],
+    }
+    try {
+        categoryTree = await getCategoryTree()
+    } catch {
+        // API may be unavailable at build time; use empty tree
+    }
 
     const isRTL = ['fa-AF', 'fa', 'ps'].includes(locale)
     return (

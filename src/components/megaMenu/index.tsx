@@ -3,7 +3,7 @@
 import {
     NavigationMenu,
     NavigationMenuItem,
-    NavigationMenuList
+    NavigationMenuList,
 } from '@/components/ui/navigation-menu'
 import useDir from '@/hooks/useDir'
 import { cn } from '@/lib/utils'
@@ -14,13 +14,15 @@ import * as React from 'react'
 import ContainerPrimary from '../containers/primary'
 import SelectLanguage from '../selectLanguage'
 import CategoryMenu from './CategoryMenu'
-import ShowLocation from './ShowLocation'
+import { ShowLocation } from '@/feature/customerCity'
+import { useTranslations } from 'next-intl'
 
 export default function MegaMenu({
     categoryTree,
 }: {
     categoryTree: MenuTreeCategoriesItemType[]
 }) {
+    const t = useTranslations()
     const [isMenuOpen, setIsMenuOpen] = React.useState(false)
     const menuRef = React.useRef<HTMLDivElement>(null)
     const { data: menuData } = useFeaturedCategories()
@@ -60,7 +62,7 @@ export default function MegaMenu({
 
     return (
         <div className="z-[20] w-full bg-[#F5F5F5]">
-            <ContainerPrimary className="flex items-center justify-between text-base">
+            <ContainerPrimary className="flex flex-row items-center justify-between gap-4 text-base">
                 <NavigationMenu className="bg-transparent">
                     <NavigationMenuList
                         dir={dir}
@@ -112,11 +114,20 @@ export default function MegaMenu({
                                     </Link>
                                 </NavigationMenuItem>
                             ))} */}
+
+                        <NavigationMenuItem>
+                            <SelectLanguage variant="secondary" />
+                        </NavigationMenuItem>
                         <NavigationMenuItem>
                             <ShowLocation />
                         </NavigationMenuItem>
                         <NavigationMenuItem>
-                            <SelectLanguage variant="secondary" />
+                            <a
+                                target="_blank"
+                                href={'https://4sough.com/l/helpdesk/'}
+                            >
+                                {t('help-center')}
+                            </a>
                         </NavigationMenuItem>
                     </NavigationMenuList>
                 </NavigationMenu>

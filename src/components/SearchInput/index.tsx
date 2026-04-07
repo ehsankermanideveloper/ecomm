@@ -1,14 +1,13 @@
 'use client'
+import useMounted from '@/hooks/useMounted'
 import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
 import { ArrowRight } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useParams, useRouter } from 'next/navigation'
-import { useEffect, useRef, useState, type FC } from 'react'
+import { useRef, useState, type FC } from 'react'
 import { useOnClickOutside } from 'usehooks-ts'
 import Content from './Content'
-import useFilterQuery from '@/hooks/useFilterQuery'
-import useMounted from '@/hooks/useMounted'
 
 interface indexProps {
     className?: string
@@ -21,37 +20,12 @@ const SearchInput: FC<indexProps> = ({ className }) => {
     const mounted = useMounted()
     const { isDesktop } = useResponsive()
 
-    const { sort } = useFilterQuery()
-
     const { push } = useRouter()
     const [openSuggestions, setOpenSuggestions] = useState<boolean>(false)
-    const [selectTrendingSearch, setSelectTrendingSearch] = useState('')
-    const [selectRecentSearch, setSelectRecentSearch] = useState('')
 
     const handleSetOpenSuggestions = (e: boolean) => {
-        setSelectTrendingSearch('')
-        setSelectRecentSearch('')
         setOpenSuggestions(e)
     }
-    const handelSetSelectTrendingSearch = (e: string) => {
-        setOpenSuggestions(false)
-        setSelectTrendingSearch(e)
-    }
-    const handelSetSelectRecentSearch = (e: string) => {
-        setOpenSuggestions(false)
-        setSelectRecentSearch(e)
-    }
-
-    useEffect(() => {
-        if (selectRecentSearch)
-            push(
-                `/${locale}/search?q=${selectRecentSearch}${!!sort ? '&sort=' + sort : ''}`
-            )
-        if (selectTrendingSearch)
-            push(
-                `/${locale}/search?q=${selectTrendingSearch}${!!sort ? '&sort=' + sort : ''}`
-            )
-    }, [selectRecentSearch, selectTrendingSearch])
 
     const handelRedirectToUrl = (url: string) => {
         push(`/${locale}/${url}`)
@@ -68,8 +42,6 @@ const SearchInput: FC<indexProps> = ({ className }) => {
         >
             {isDesktop ? (
                 <Content
-                    setSelectRecentSearch={handelSetSelectRecentSearch}
-                    setSelectTrendingSearch={handelSetSelectTrendingSearch}
                     className="flex"
                     openSuggestions={openSuggestions}
                     setOpenSuggestions={handleSetOpenSuggestions}
@@ -102,8 +74,6 @@ const SearchInput: FC<indexProps> = ({ className }) => {
                         </section>
                     )}
                     <Content
-                        setSelectRecentSearch={handelSetSelectRecentSearch}
-                        setSelectTrendingSearch={handelSetSelectTrendingSearch}
                         className="mx-auto max-w-full"
                         openSuggestions={openSuggestions}
                         handelRedirectToUrl={handelRedirectToUrl}

@@ -14,9 +14,10 @@ import useProductSearch from '@/queries/search/useProductSearch'
 interface indexProps {
     className?: string
     children?: ReactNode
+    searchData?: any
 }
 
-const RowFilterSection: FC<indexProps> = ({ className }) => {
+const RowFilterSection: FC<indexProps> = ({ className, searchData: searchDataProp }) => {
     const { slug } = useParams()
     const searchParams = useSearchParams()
     const q = searchParams.get('q') as string
@@ -31,6 +32,7 @@ const RowFilterSection: FC<indexProps> = ({ className }) => {
         query,
         url,
         keyword,
+        enabled: !searchDataProp,
     })
     const { data } = useGetProductList({
         query,
@@ -39,17 +41,17 @@ const RowFilterSection: FC<indexProps> = ({ className }) => {
     })
 
     const currentSort = !slug
-        ? searchData?.pages?.[0]?.result?.sort?.current
+        ? (searchDataProp ?? searchData)?.pages?.[0]?.result?.sort?.current
         : data?.pages?.[0]?.result?.sort?.current
 
     const sortOptions = !slug
-        ? searchData?.pages?.[0].result?.sortOptions
+        ? (searchDataProp ?? searchData)?.pages?.[0].result?.sortOptions
         : data?.pages?.[0].result?.sortOptions
 
     return (
         <div className={cn('flex w-full flex-row justify-start', className)}>
             <SortBy
-                value={currentSort}
+                value={sort || currentSort}
                 sortOptions={sortOptions}
                 onSelect={setSort}
             />

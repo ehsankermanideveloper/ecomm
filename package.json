@@ -8,14 +8,15 @@
         "format": "prettier src --write",
         "test": "cucumber-js -f @cucumber/pretty-formatter",
         "build": "next build",
-        "start": "next start"
+        "start": "node cluster-server.cjs",
+        "start:single": "next start"
     },
     "dependencies": {
         "@amir04lm26/react-modern-calendar-date-picker": "1.0.1",
         "@cucumber/pretty-formatter": "1.0.1",
         "@googlemaps/js-api-loader": "2.0.2",
         "@hookform/resolvers": "3.9.0",
-        "@next/third-parties": "16.1.6",
+        "@next/third-parties": "^16.1.6",
         "@radix-ui/react-accordion": "1.2.0",
         "@radix-ui/react-avatar": "1.1.0",
         "@radix-ui/react-checkbox": "1.1.0",
@@ -44,6 +45,7 @@
         "animate.css": "4.1.1",
         "class-variance-authority": "0.7.0",
         "clsx": "2.1.1",
+        "cmdk": "^1.1.1",
         "date-fns": "4.1.0",
         "date-fns-jalali": "4.1.0-0",
         "date-fns-tz": "3.2.0",

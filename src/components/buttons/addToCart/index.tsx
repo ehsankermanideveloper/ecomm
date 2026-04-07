@@ -28,12 +28,10 @@ export default function ButtonAddToCart({
     const [qty, setQty] = useState<number>(1)
 
     const { addToCart, cart, updateCartItemQuantity } = useCartActions()
-    const { suggestedInstance, canAddToCart, selectedInstances } =
+    const { suggestedInstance, canAddToCart, productSuggestedQuantity } =
         useProductData()
     const productId = productInstanceId ?? suggestedInstance?.id
-    const amount = selectedInstances.find(
-        (item) => item.id === productId
-    )?.amount
+    const quantity = productSuggestedQuantity(productId)
 
     const productOnCart = cart?.cartItems?.filter(
         (item) => item.productInstanceId === productId
@@ -106,7 +104,7 @@ export default function ButtonAddToCart({
     }, [qty])
 
     const handleAddQty = () => {
-        if (qty <= suggestedInstance?.amount) setQty((oldQty) => oldQty + 1)
+        if (qty <= quantity) setQty((oldQty) => oldQty + 1)
     }
     const handleMinesQty = () => {
         if (qty > 1) setQty((oldQty) => oldQty - 1)
@@ -134,12 +132,12 @@ export default function ButtonAddToCart({
             </ButtonModal>
         )
 
-    if (amount && amount > 0 && !productInstanceId && productOnCart)
+    if (quantity > 0 && !productInstanceId && productOnCart)
         return (
             <div className="flex w-full flex-row items-center gap-4">
                 <div className="flex h-12 flex-row items-center justify-center rounded-lg border border-grayscale-300 bg-base-white">
                     <Button
-                        disabled={qty >= suggestedInstance?.amount}
+                        disabled={qty >= quantity}
                         onClick={handleAddQty}
                         variant="outline"
                         className="w-12 border-none bg-base-white p-3 text-xl text-grayscale-950"
@@ -192,7 +190,7 @@ export default function ButtonAddToCart({
                 </Link>
             </div>
         )
-    if (amount && amount > 0)
+    if (quantity > 0)
         return (
             <ButtonModal
                 onClick={handleAddToCart}

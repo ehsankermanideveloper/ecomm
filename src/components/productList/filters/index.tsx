@@ -10,13 +10,16 @@ import BrandFilters from './components/BrandCheckBoxField'
 import CollapsibleLayoutItem from './components/CollapsibleLayoutItem'
 import PriceRangSlider from './components/priceRangSlider'
 import ShowFilterItem from './components/showFilterItem'
+
 interface FilterSidebarProps {
     className?: string
     initialFilters?: any
+    searchData?: any
 }
 const FilterSidebar: FC<FilterSidebarProps> = ({
     className,
     initialFilters,
+    searchData: searchDataProp,
 }) => {
     const { slug } = useParams()
     const { query, sort } = useFilterQuery()
@@ -32,6 +35,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
         query,
         url,
         keyword,
+        enabled: !searchDataProp,
     })
 
     const { data } = useGetProductList({
@@ -40,10 +44,11 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
         sort,
     })
 
+    const activeSearchData = searchDataProp ?? searchData
     const filters =
         initialFilters ||
         (!slug
-            ? searchData?.pages?.[0]?.result?.filters
+            ? activeSearchData?.pages?.[0]?.result?.filters
             : data?.pages?.[0]?.result?.filters)
 
     const isFirst = (index: number) => (index === 0 ? true : false)
@@ -56,6 +61,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
     const { price } = selectedFilters
     const priceRangeData = filters?.priceRange
     const brandsData = filters?.brands
+    const citiesData = filters?.cities
     const onchange = ({ from, to }: { from: number; to: number }) => {
         setPriceFilter({ max: to, min: from })
     }

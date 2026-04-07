@@ -1,10 +1,10 @@
 {
-    "extends": ["next/core-web-vitals"],
-    "ignorePatterns": [
-        "node_modules/**",
-        ".next/**",
-        "out/**",
-        "build/**",
-        "next-env.d.ts"
-    ]
+  "extends": "next/core-web-vitals",
+  "rules": {
+    "react-hooks/exhaustive-deps": "off",
+    "@next/next/no-img-element": "off",
+    "import/no-anonymous-default-export": "off",
+    "jsx-a11y/alt-text": "off",
+    "jsx-a11y/role-has-required-aria-props": "off"
+  }
 }

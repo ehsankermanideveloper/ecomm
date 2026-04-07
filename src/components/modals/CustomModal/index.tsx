@@ -20,6 +20,7 @@ import { Add } from 'iconsax-react'
 import useParams from '@/components/auth/hooks/useParams'
 import useMounted from '@/hooks/useMounted'
 
+
 type Props = {
     open?: boolean
     onClose?: () => void

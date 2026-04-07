@@ -1,10 +1,11 @@
 import ProductPage from '@/components/product/pages/productPage'
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { ProductJsonLd } from '@/components/seo/ProductJsonLd'
+import { getCustomerCityIdFromServerCookies } from '@/feature/customerCity/cookie.server'
 import { Locale, routing } from '@/i18n/routing'
 import { altLang } from '@/lib/altLang'
-import { GetProductBySlugResult } from '@/queries/product/useProductData'
 import { Response } from '@/queries/types'
+import { GetProductBySlugResult } from '@/queries/product/useProductData'
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
@@ -12,14 +13,17 @@ import { notFound } from 'next/navigation'
 const apiBase = process.env.NEXT_PUBLIC_API_URL
 const SITE_ORIGIN = 'https://4sough.com'
 
-// ---------- data fetching ----------
+// ISR: revalidate product pages every hour; on-demand revalidation via tag 'product'
+export const revalidate = 60 * 60 * 24
+
+// ---------- generateStaticParams (ISR) ----------
 
 export async function generateStaticParams() {
     try {
         const res = await fetch(`${apiBase}/v1/market/cache`, {
             headers: { 'accept-language': 'fa-AF' },
-            next: { revalidate: 60 * 60, tags: ['product'] },
-        })
+            next: { revalidate: 60 * 60 * 24, tags: ['product'] },
+        } as RequestInit)
         if (!res.ok) return []
         const data = await res.json()
         const locales = routing?.locales ?? []
@@ -33,23 +37,36 @@ export async function generateStaticParams() {
     }
 }
 
+// ---------- data fetching ----------
+
 async function getProductData({
     slug,
     locale,
+    sortCityId,
 }: {
     slug: string
     locale: Locale
+    sortCityId?: string
 }): Promise<Response<GetProductBySlugResult>> {
     const headers = new Headers()
     headers.set('Accept-Language', locale)
+    const effectiveSortCityId =
+        sortCityId ?? getCustomerCityIdFromServerCookies()
+    const sortCityParam = effectiveSortCityId
+        ? `?sortCityId=${encodeURIComponent(effectiveSortCityId)}`
+        : ''
 
     try {
         const res = await fetch(
-            `${apiBase}/v1/market/product/by-slug/${slug}`,
+            `${apiBase}/v1/market/product/by-slug/${slug}${sortCityParam}`,
             {
                 headers,
-                next: { revalidate: 60 * 60, tags: ['product'] },
-            }
+                ...(effectiveSortCityId
+                    ? { cache: 'no-store' }
+                    : {
+                          next: { revalidate: 60 * 60 * 24, tags: ['product'] },
+                      }),
+            } as RequestInit
         )
 
         if (res.status === 404) return { success: false, result: undefined }
@@ -169,6 +186,7 @@ export default async function ProductPageComponent({
                 ]}
             />
             <ProductJsonLd data={res.result} />
+            
             <ProductPage productSSR={res.result} />
         </>
     )

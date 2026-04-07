@@ -161,6 +161,9 @@ export default function HeroCarousel({
                     {slides?.map((s, idx) => {
                         const desktopSrc = s?.data?.img?.desktop?.file?.link
                         const mobileSrc = s?.data?.img?.mobile?.file?.link
+                        const link = s?.data?.href?.split('?')
+                        const href = link?.[0]
+                        const query = link?.[1]
 
                         const content = (
                             <div className="swiper-slide-content">
@@ -184,8 +187,11 @@ export default function HeroCarousel({
                             <SwiperSlide key={s.id ?? idx}>
                                 {s?.data?.href ? (
                                     <Link
-                                        // @ts-ignore
-                                        href={s?.data?.href}
+                                        href={{
+                                            // @ts-ignore
+                                            pathname: href,
+                                            query: query,
+                                        }}
                                         aria-label={`Slide ${idx + 1}`}
                                         className="slide-link"
                                     >

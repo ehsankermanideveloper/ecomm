@@ -23,7 +23,7 @@ export default function Addresses({ className }: Props) {
         <LayoutMobile
             title={t('locations')}
             backUrl="/dashboard/overview"
-            className={cn('bg-white !px-4 !py-2', className)}
+            className={cn(className,'bg-white !px-4 !py-2' )}
         >
             <GoogleProvider>
                 <div className="flex h-full flex-col gap-6 rounded-2xl bg-white py-7">

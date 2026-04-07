@@ -1,16 +1,21 @@
-import { FC } from 'react'
-import Link from 'next/link'
+'use client'
 
+import Link from 'next/link'
+import { FC } from 'react'
+
+import ButtonFavorite from '@/components/buttons/favorite'
+import ModalShareLinkSocial from '@/components/modals/shareLinkSocial'
 import { Product, SuggestedInstanceProps } from '@/components/product/type'
-import ShowRate from '@/components/showRate'
-import useReviewRating from '@/hooks/useReviewRating'
 import ShowPrice from '@/components/showPrice'
+import ShowRate from '@/components/showRate'
 import { CreateTicket } from '@/components/ticketing'
 import { Button } from '@/components/ui/button'
-import { NoteRemove } from 'iconsax-react'
-import ModalShareLinkSocial from '@/components/modals/shareLinkSocial'
-import ButtonFavorite from '@/components/buttons/favorite'
+import { defaultLocale } from '@/config'
+import useReviewRating from '@/hooks/useReviewRating'
+import useProductData from '@/queries/product/useProductData'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
+import { NoteRemove } from 'iconsax-react'
+import { useLocale } from 'next-intl'
 
 interface IProps {
     brand: Product['brand']['title']
@@ -27,12 +32,26 @@ const ProductTitle: FC<IProps> = ({
     name,
     selectedInstance,
     suggestedInstance,
-    productId,
 }) => {
+    const locale = useLocale()
     const dataReview = useReviewRating(selectedInstance?.slug)
+    const { productSuggestedPrice } = useProductData()
 
     const productInstanceSlug = suggestedInstance?.slug
     const productInstanceId = suggestedInstance?.id
+
+    const searchBase =
+        locale === defaultLocale ? '/search' : `/${locale}/search`
+    const brandHref =
+        brandCode != null && String(brandCode).trim() !== ''
+            ? `${searchBase}?brands[0]=${encodeURIComponent(String(brandCode))}`
+            : undefined
+
+    const brandEl = (
+        <span className="text-base font-semibold text-warning-600 underline">
+            {brand}
+        </span>
+    )
 
     return (
         <div className="flex gap-4">
@@ -68,13 +87,16 @@ const ProductTitle: FC<IProps> = ({
 
                 <div className="hidden md:block">
                     <ShowPrice
-                        price={selectedInstance?.formattedPrice}
+                        price={productSuggestedPrice}
                         className="text-2xl font-bold text-grayscale-950"
                     />
                 </div>
             </div>
 
-            <aside className="hidden flex-col gap-4 lg:flex" aria-label="Product actions">
+            <aside
+                className="hidden flex-col gap-4 lg:flex"
+                aria-label="Product actions"
+            >
                 <ButtonFavorite
                     style={1}
                     place="page"

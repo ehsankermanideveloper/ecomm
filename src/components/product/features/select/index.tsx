@@ -73,7 +73,7 @@ export default function FeatureSelect({
                     </span>
                 </div>
 
-                <div className="flex gap-3 px-1 py-5 lg:mt-3 lg:flex-wrap lg:p-0">
+                <div className="flex flex-wrap gap-3 px-1 py-5 lg:mt-3 lg:p-0">
                     {value?.map((item) => {
                         const available = availableAttributes[index]?.includes(
                             item.value

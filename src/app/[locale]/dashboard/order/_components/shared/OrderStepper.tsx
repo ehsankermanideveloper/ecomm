@@ -38,7 +38,7 @@ const OrderStepper: React.FC<StepperProps> = ({
     if (steps.length === 0) return null
 
     return (
-        <div className="scrollbar-hide overflow-x-auto">
+        <div className="scrollbar-hide overflow-x-auto overflow-y-hidden">
             <div
                 className={cn(
                     'relative flex min-w-[800px] flex-row items-center justify-between px-[5%] py-2 pb-10 text-sm sm:min-w-[600px] md:min-w-[700px] lg:min-w-[800px]',

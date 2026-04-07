@@ -1,5 +1,5 @@
 import { Badge } from '@/components/ui/badge'
-import { formatDateByLocale } from '@/lib/formatDate'
+import { formatDateStandard } from '@/lib/utils'
 import { PaymentStatusObject } from '@/queries/order/type'
 import { OrderTabEnum } from '@/queries/order/useOrderCount'
 import { useLocale, useTranslations } from 'next-intl'
@@ -36,7 +36,7 @@ const DeliveryStatus = ({ cart, statuses, orderTab }: DeliveryStatusProps) => {
     const getEstimatedDeliveryDate = () => {
         const dateToUse = cart?.scheduleDate
         if (dateToUse) {
-            return formatDateByLocale(dateToUse, locale)
+            return formatDateStandard(dateToUse, locale)
         }
         return t('date-unknown')
     }

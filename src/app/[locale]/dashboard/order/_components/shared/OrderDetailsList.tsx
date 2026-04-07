@@ -35,6 +35,7 @@ import useBankTransferRemaining from '@/queries/order/useBankTransferRemaining'
 import useOrderList from '@/queries/order/useOrderCount'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import { useTranslations } from 'next-intl'
+
 import BankTransferTable from './BankTransferTable'
 import CreateStripePaymentLink from './CreateStripePaymentLink'
 import ShippingInfo from './ShippingInfo'
@@ -369,6 +370,21 @@ export default function OrderDetailsList() {
                             fieldTitle={`${t('phone-number')}:`}
                             fieldValue={address?.phone}
                         />
+                        {/* <ShowFieldValue
+                            fieldTitle={`${t('country')}:`}
+                            className="gap-6 lg:gap-0"
+                            fieldValue={address?.country.name}
+                        />
+                        <ShowFieldValue
+                            fieldTitle={`${t('state')}:`}
+                            className="gap-6 lg:gap-0"
+                            fieldValue={address?.state.name}
+                        />
+                        <ShowFieldValue
+                            fieldTitle={`${t('city')}:`}
+                            className="gap-6 lg:gap-0"
+                            fieldValue={address?.city.name}
+                        /> */}
                         <ShowFieldValue
                             fieldTitle={`${t('address')}:`}
                             className="gap-6 lg:gap-0"

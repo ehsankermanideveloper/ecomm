@@ -11,10 +11,12 @@ import { Picture } from './Picture'
 import { RateReview } from './RateReview'
 import { Title } from './Title'
 import { VariantColor } from './VariantColor'
+import ShowCities from '@/components/productList/products/ShowCities'
 
 type Props = ProductPLP & { version?: 'v1.1' | 'v1' }
 
 export default function CardProduct({
+    cities,
     gallery,
     colorOptions,
     formattedPrice,
@@ -64,6 +66,7 @@ export default function CardProduct({
                 </Picture>
                 <div className="flex flex-1 flex-col gap-2">
                     <Title title={productName} className="max-w-max truncate" />
+                    <ShowCities cities={cities ?? []} />
                     {/* <Title
                         title={productName}
                         className="mb-auto max-w-max truncate text-xs lg:text-sm"
@@ -100,6 +103,7 @@ export default function CardProduct({
             </div>
 
             <ProductDetailsCard
+                cities={cities}
                 direction="horizontal"
                 formattedPrice={formattedPrice}
                 review={review}

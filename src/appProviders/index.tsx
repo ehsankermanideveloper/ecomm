@@ -23,6 +23,7 @@ import { Provider } from 'react-redux'
 import { Locale } from '@/i18n/routing'
 import Cookies from 'js-cookie'
 import { useLocale } from 'next-intl'
+import { CustomerCityDetector } from '@/feature/customerCity'
 import GetInitialData from './GetInitialData'
 import ReactToastifyProvider from './ReactToastifyProvider'
 import AppDownloadBanner from './ShowSuggestInstallApp'
@@ -70,7 +71,7 @@ export default function AppProviders({ children }: Props) {
 
     return (
         <Provider store={storeRef.current}>
-            {process.env.NEXT_PUBLIC_CLARITY_CODE && (
+            {/* {process.env.NEXT_PUBLIC_CLARITY_CODE && (
                 <Script id="microsoft-clarity" strategy="afterInteractive">
                     {`
                 (function(c,l,a,r,i,t,y){
@@ -80,10 +81,11 @@ export default function AppProviders({ children }: Props) {
                 })(window, document, "clarity", "script", "${process.env.NEXT_PUBLIC_CLARITY_CODE}");
                 `}
                 </Script>
-            )}
+            )} */}
             <dashboardCTX.Provider value={value}>
                 <QueryClientProvider client={queryClient}>
                     <GetInitialData />
+                    <CustomerCityDetector onlyIfMissing={true}  />
                     <AppDownloadBanner />
                     {children}
                     <ReactToastifyProvider />

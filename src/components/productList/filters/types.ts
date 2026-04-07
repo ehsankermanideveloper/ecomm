@@ -44,10 +44,22 @@ export type Brand = {
     description: string
     value: string
 }
-export type PriceRange = { max: number; min: number }
+export type City = {
+    id: string
+    name: string
+}
+type Price = {
+    value: number
+    currency: {
+        name: string
+        symbol: string
+    }
+}
+export type PriceRange = { max: Price; min: Price }
 
 export type Filters = {
     attributes: Attribute[]
     brands: Brand[]
     priceRange: PriceRange
+    cities: City[]
 }

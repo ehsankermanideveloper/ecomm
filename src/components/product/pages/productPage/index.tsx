@@ -1,11 +1,9 @@
 import Breadcrumb from '@/components/breadcrumb'
-import ContainerPrimary from '@/components/containers/primary'
 import {
     FieldsValueProduct,
     Product,
     SuggestedInstanceProps,
 } from '@/components/product/type'
-import ShowPrice from '@/components/showPrice'
 import { Skeleton } from '@/components/ui/skeleton'
 import { openReviewsCount } from '@/const/product'
 import { GetProductBySlugResult } from '@/queries/product/useProductData'
@@ -20,7 +18,7 @@ import ProductGallery from './components/productGallery'
 import ProductInfoClient from './components/productInfo/ProductInfoClient'
 import ProductStickyHeaderClient from './components/ProductStickyHeaderClient'
 import Sellers from './components/sellers'
-import { BreadcrumbSSR } from '@/components/breadcrumb/BreadcrumbSSR'
+import ShowPriceOnMobile from './components/ShowPriceOnMobile'
 const ButtonAddToCart = dynamic(
     () => import('@/components/buttons/addToCart'),
     {
@@ -30,7 +28,7 @@ const ButtonAddToCart = dynamic(
 )
 
 interface IProps {
-    productSSR?: GetProductBySlugResult
+    productSSR: GetProductBySlugResult
 }
 
 export default function ProductPage({ productSSR }: IProps) {
@@ -100,8 +98,11 @@ export default function ProductPage({ productSSR }: IProps) {
         })) ?? []
 
     return (
-        <div className="relative flex flex-col gap-6 lg:pb-6">
-            <ProductStickyHeaderClient isVisible={false} />
+        <section className="relative flex flex-col gap-6 lg:pb-6">
+            <ProductStickyHeaderClient
+                productSSR={productSSR}
+                isVisible={false}
+            />
 
             <div className="mx-auto grid w-full max-w-[82rem] grid-cols-12 gap-6 max-xl:px-4">
                 <div className="col-span-12 pt-6">
@@ -113,6 +114,8 @@ export default function ProductPage({ productSSR }: IProps) {
                     aria-label="Product gallery"
                 >
                     <ProductGallery
+                        productSSR={productSSR}
+                        productName={productSSR?.product?.name ?? ''}
                         galleries={
                             selectedInstance?.gallery ??
                             productSSR?.suggestedProductInstances[0].gallery ??
@@ -156,6 +159,7 @@ export default function ProductPage({ productSSR }: IProps) {
             />
 
             <ProductReviews
+                productSSR={productSSR}
                 productInstanceSlug={suggestedInstance?.slug ?? ''}
                 size={openReviewsCount}
             />
@@ -168,13 +172,9 @@ export default function ProductPage({ productSSR }: IProps) {
             <LastViewedProducts categorySlug={product?.category?.slug} />
 
             <div className="fixed bottom-0 end-0 start-0 z-10 flex flex-col items-start gap-2 bg-base-white p-4 shadow-sm lg:hidden">
-                <ShowPrice
-                    price={selectedInstance?.formattedPrice}
-                    className="text-base font-bold text-grayscale-950"
-                />
-
+                <ShowPriceOnMobile />
                 <ButtonAddToCart className="w-fit px-4" />
             </div>
-        </div>
+        </section>
     )
 }

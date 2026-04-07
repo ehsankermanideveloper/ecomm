@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl'
 import React from 'react'
 
 interface ShowPropertiesProps {
-    productSSR?: GetProductBySlugResult
+    productSSR: GetProductBySlugResult
 }
 export default function ShowProperties({ productSSR }: ShowPropertiesProps) {
     const { suggestedInstance } = useProductData()

@@ -77,7 +77,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
         useEffect(() => {
             if (isSuccess) {
                 const defaultCountry = countries?.result?.filter(
-                    (item) => item.countryCode === 'AFN'
+                    (item) => item.countryCode === 'AF'||item.countryCode === 'AFN'
                 )?.[0]
 
                 if (defaultCountry) setCountry(defaultCountry)

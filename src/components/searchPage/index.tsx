@@ -8,8 +8,8 @@ import { ResultPLP } from '@/queries/productList/getProductList'
 import useProductSearch from '@/queries/search/useProductSearch'
 import { Response } from '@/queries/types'
 import { useTranslations } from 'next-intl'
-import { useParams, useSearchParams } from 'next/navigation'
-import { Suspense, useEffect } from 'react'
+import { useSearchParams } from 'next/navigation'
+import { Suspense } from 'react'
 import RowFilterSection from '../productList/filters/rowFilterSection'
 import ChangeProductDirectionItem from '../productList/products/ChangeProductDirectionItem'
 import ShowProductsOnSearchPage from './ShowProductsOnSearchPage'
@@ -34,24 +34,29 @@ export default function Search({
     hasInitialProducts,
 }: SearchPageProps) {
     const searchParams = useSearchParams()
-    const { slug } = useParams()
     const q = searchParams.get('q') as string
+    const url = searchParams.get('url')
+    const keyword = searchParams.get('keyword')
     const { query, sort, filters } = useFilterQuery()
     const t = useTranslations()
-    const { data } = useProductSearch({
+    const {
+        data: searchData,
+        fetchNextPage,
+        isLoading,
+    } = useProductSearch({
         q,
         query,
-        url: null,
-        keyword: undefined,
+        url,
+        keyword,
         sort,
     })
     const hasProducts =
-        (data?.pages?.[0]?.result?.products?.length ?? 0) > 0 ||
+        (searchData?.pages?.[0]?.result?.products?.length ?? 0) > 0 ||
         !!hasInitialProducts
 
     const isBrands = isBrandsOnlyPage(searchParams, filters.brands)
     const brandTitle = isBrands
-        ? data?.pages?.[0]?.result?.filters?.brands?.[0]?.title ?? null
+        ? searchData?.pages?.[0]?.result?.filters?.brands?.[0]?.title ?? null
         : null
 
     return (
@@ -66,9 +71,12 @@ export default function Search({
                                     Arrow={true}
                                     icon={<FilterSearch className="ms-2" />}
                                 >
-                                    <FilterSidebar />
+                                    <FilterSidebar searchData={searchData} />
                                 </MobileFilterLayout>
-                                <RowFilterSection className="my-5 lg:flex" />
+                                <RowFilterSection
+                                    className="my-5 lg:flex"
+                                    searchData={searchData}
+                                />
                             </div>
                             <ChangeProductDirectionItem />
                         </div>
@@ -77,6 +85,7 @@ export default function Search({
                     <FilterSidebar
                         className="col-span-3 hidden lg:flex"
                         initialFilters={initialData?.result?.filters}
+                        searchData={searchData}
                     />
                 </>
             )}
@@ -91,7 +100,10 @@ export default function Search({
                                 <ShowTitle brandTitle={brandTitle} />
                             </Suspense>
                             <div className="flex flex-row justify-start gap-4">
-                                <RowFilterSection className="w-min lg:flex" />
+                                <RowFilterSection
+                                    className="w-min lg:flex"
+                                    searchData={searchData}
+                                />
                                 <ChangeProductDirectionItem />
                             </div>
                         </>
@@ -104,6 +116,9 @@ export default function Search({
                     description={t('no-results-found-description')}
                     initialData={initialData}
                     hasInitialProducts={hasInitialProducts}
+                    searchData={searchData}
+                    fetchNextPage={fetchNextPage}
+                    isLoading={isLoading}
                 />
             </div>
         </div>

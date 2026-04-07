@@ -1,13 +1,15 @@
-import { FC, useRef, useState, MouseEvent, useEffect } from 'react'
-import Image from 'next/image'
-import { cn } from '@/lib/utils'
 import { Galleries } from '@/components/product/type'
+import { cn } from '@/lib/utils'
+import { GetProductBySlugResult } from '@/queries/product/useProductData'
 import { ArrowLeft2, ArrowRight2, Maximize4 } from 'iconsax-react'
+import Image from 'next/image'
+import { FC, MouseEvent, useEffect, useRef, useState } from 'react'
 import ShowAllDialog from './ShowAllDialog'
-import useProductData from '@/queries/product/useProductData'
 
 interface IProps {
     galleries: Galleries[]
+    productName: string
+    productSSR: GetProductBySlugResult
 }
 
 interface VisualRect {
@@ -17,9 +19,7 @@ interface VisualRect {
     top: number
 }
 
-const GalleryDesktop: FC<IProps> = ({ galleries }) => {
-    const { product } = useProductData()
-
+const GalleryDesktop: FC<IProps> = ({ galleries, productName, productSSR }) => {
     const mainImageRef = useRef<HTMLDivElement>(null)
     const [selectedIndex, setSelectedIndex] = useState<number>(0)
     const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false)
@@ -195,9 +195,7 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
                         <span className="block h-full w-full">
                             <Image
                                 src={gallery.file.link}
-                                alt={
-                                    gallery.file?.altText || product?.name || ''
-                                }
+                                alt={gallery.file?.altText || productName || ''}
                                 fill
                                 className="object-cover"
                             />
@@ -237,23 +235,21 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
                     onMouseLeave={handleMouseLeave}
                     onMouseMove={handleMouseMove}
                 >
-                        <Image
-                            src={selectedGallery?.file?.link}
-                            alt={
-                                selectedGallery?.file?.altText ||
-                                product?.name ||
-                                ''
-                            }
-                            fill
-                            className="object-contain transition-all duration-300"
-                            onLoad={(e) => {
-                                const img = e.currentTarget
-                                setNaturalSize({
-                                    w: img.naturalWidth,
-                                    h: img.naturalHeight,
-                                })
-                            }}
-                        />
+                    <Image
+                        src={selectedGallery?.file?.link}
+                        alt={
+                            selectedGallery?.file?.altText || productName || ''
+                        }
+                        fill
+                        className="object-contain transition-all duration-300"
+                        onLoad={(e) => {
+                            const img = e.currentTarget
+                            setNaturalSize({
+                                w: img.naturalWidth,
+                                h: img.naturalHeight,
+                            })
+                        }}
+                    />
 
                     {showMagnifier &&
                         !isFullscreen &&
@@ -301,6 +297,7 @@ const GalleryDesktop: FC<IProps> = ({ galleries }) => {
             </div>
 
             <ShowAllDialog
+                productSSR={productSSR}
                 open={isDialogOpen}
                 galleries={galleries.map((item) => item.file)}
                 onOpenChange={setIsDialogOpen}

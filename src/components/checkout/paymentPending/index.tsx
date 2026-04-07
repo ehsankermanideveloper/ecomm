@@ -1,25 +1,24 @@
 'use client'
 
 import ContainerPrimary from '@/components/containers/primary'
-import CreateStripePaymentLink from '@/app/[locale]/dashboard/order/_components/shared/CreateStripePaymentLink'
-import { SkeletonCard } from '@/components/loading/skeleton'
+
 import { CreateTicket } from '@/components/ticketing'
 import { Button } from '@/components/ui/button'
 import useOrderDetails from '@/queries/order/useOrderDetails'
-import { getDefaultBankTransferAmount } from '@/app/[locale]/dashboard/order/_utils/getDefaultBankTransferAmount'
-import {
-    ArrowLeft,
-    Danger,
-    ExportCurve,
-    Messages3,
-    Refresh,
-} from 'iconsax-react'
+import useSupport from '@/queries/settings/useSupport'
+import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
+import { ArrowLeft, Danger, ExportCurve, Messages3 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
-import BankTransferReceiptModal from '@/app/[locale]/dashboard/order/_components/shared/BankTransferReceiptModal'
-import useSupport from '@/queries/settings/useSupport'
 import OrderSummaryView from '../cart/OrderSummaryView'
-import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
+import BankPaymentConfirmation from './BankPaymentConfirmation'
+import PaymentPendingSkeleton from './PaymentPendingSkeleton'
+import {
+    BankTransferReceiptModal,
+    CreateStripePaymentLink,
+} from '@/app/[locale]/dashboard/order/_components'
+import { getDefaultBankTransferAmount } from '@/app/[locale]/dashboard/order/_utils/getDefaultBankTransferAmount'
+// import BankPaymentConfirmation from './BankPaymentConfirmation'
 
 export default function PaymentPending({
     orderCode,
@@ -33,7 +32,7 @@ export default function PaymentPending({
 
     const { loading, result, refetch } = useOrderDetails(orderCode as string)
 
-    if (loading) return <SkeletonCard className="mx-auto" />
+    if (loading) return <PaymentPendingSkeleton className="max-lg:mt-10" />
     const Buttons = () => (
         <div className="flex w-full flex-col justify-start gap-2 lg:flex-row lg:justify-between lg:gap-3">
             <Button
@@ -171,7 +170,6 @@ export default function PaymentPending({
                             className="flex w-48 flex-row justify-center gap-3"
                             orderCode={orderCode}
                         ></CreateStripePaymentLink>
-                        test
                     </div>
                 )}
             </div>

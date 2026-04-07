@@ -7,10 +7,13 @@ import useReviewRating from '@/hooks/useReviewRating'
 import ReviewCount from '@/components/product/reviewCount'
 import ButtonAddToCart from '@/components/buttons/addToCart'
 import ShowPrice from '@/components/showPrice'
-import useProductData from '@/queries/product/useProductData'
+import useProductData, {
+    GetProductBySlugResult,
+} from '@/queries/product/useProductData'
 
 interface IProps {
     isVisible: boolean
+    productSSR: GetProductBySlugResult
 }
 
 const ProductStickyHeaderClient: FC<IProps> = ({ isVisible }) => {

@@ -1,5 +1,6 @@
 import MapPreviewMarker from '@/components/map/MapPreviewMarker'
-import Modal2 from '@/components/modals/modal2'
+import ConfirmModal from '@/components/modals/confirm-modal'
+import ResponsiveModal from '@/components/modals/responsive-modal'
 import OptionButton from '@/components/optionButton'
 import { Button } from '@/components/ui/button'
 import marker from '@/icons/marker.svg'
@@ -10,7 +11,7 @@ import { useCartActions } from '@/queries/cart/useCart'
 import { CallCalling, Edit2, Location, Trash, User } from 'iconsax-react'
 import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
 import { toast } from 'react-toastify'
 import AddNewAddressModal from '../AddNewAddressModal'
 import CustomModal from '@/components/modals/CustomModal'
@@ -65,25 +66,29 @@ export default function AddressCart({
     const getMapUrl = useCallback(
         (latitude?: number, longitude?: number) =>
             `https://maps.googleapis.com/maps/api/staticmap?center=${latitude},${longitude}&zoom=15&size=150x150&maptype=roadmap&key=${googleApiKey}&markers=icon:${marker}%7C${latitude},${longitude}&language=${locale}`,
-        [googleApiKey, locale]
+        [locale]
     )
 
-    const handleDelete = useCallback(() => {
-        if (addressId)
-            deleteAddress.mutateAsync(addressId).then(async (res) => {
-                if (res?.success) {
-                    setActionType(undefined)
-                    await refetchAddress()
-                    await refetchCart()
-                } else {
-                    setActionType(undefined)
-                }
+    const handleDelete = useCallback(
+        (onClose?: () => void) => {
+            if (addressId)
+                deleteAddress.mutateAsync(addressId).then(async (res) => {
+                    if (res?.success) {
+                        setActionType(undefined)
+                        onClose?.()
+                        await refetchAddress()
+                        await refetchCart()
+                    } else {
+                        setActionType(undefined)
+                    }
 
-                toast[res?.success ? 'success' : 'error'](
-                    res?.snackbar?.message
-                )
-            })
-    }, [addressId])
+                    toast[res?.success ? 'success' : 'error'](
+                        res?.snackbar?.message
+                    )
+                })
+        },
+        [addressId, deleteAddress, refetchAddress, refetchCart]
+    )
 
     const handleSelectAddress = useCallback(
         async (id: string) => {
@@ -95,46 +100,6 @@ export default function AddressCart({
         },
         [partialAddInfo, handleClose]
     )
-
-    const DeleteModalContent = ({ onClose }: { onClose: () => void }) => {
-        useEffect(() => {
-            if (deleteAddress?.data?.success) onClose()
-        }, [deleteAddress?.data?.success])
-        return (
-            <div className="relative w-full p-6">
-                <div className="absolute start-6 top-2 flex aspect-square w-12 items-center justify-center rounded-full bg-error-50">
-                    <div className="flex aspect-square w-8 items-center justify-center rounded-full bg-error-100">
-                        <Trash className="h-5 w-5 text-error-600" />
-                    </div>
-                </div>
-                <div className="flex flex-col gap-4 pt-10">
-                    <p className="text-lg font-semibold text-grayscale-950">
-                        {t('address-delete')}
-                    </p>
-                    <p className="text-sm text-grayscale-700">
-                        {t('address-delete-massage')}
-                    </p>
-                    <div className="flex justify-end gap-2">
-                        <Button
-                            variant="outline"
-                            onClick={() => setActionType(undefined)}
-                        >
-                            {t('cancel')}
-                        </Button>
-                        <Button
-                            variant="destructive"
-                            onClick={handleDelete}
-                            disabled={deleteAddress.isPending}
-                        >
-                            {deleteAddress.isPending
-                                ? t('deleting')
-                                : t('address-delete')}
-                        </Button>
-                    </div>
-                </div>
-            </div>
-        )
-    }
 
     const DeliveryDescription = () => (
         <div className="mt-auto min-h-16 space-y-2 border-t pt-4 text-sm">
@@ -199,27 +164,49 @@ export default function AddressCart({
     ]
     return (
         <>
-            <Modal2
-                trigger=""
-                modalName=""
+            <ConfirmModal
                 open={activeType === 'delete'}
-                onClose={async () => {
-                    setActionType(undefined)
+                onOpenChange={(open) => {
+                    if (!open) {
+                        setActionType(undefined)
+                    }
                 }}
-                component={(props) => (
-                    <DeleteModalContent onClose={() => props.handleClose()} />
-                )}
-                className={cn(
-                    'w-white z-[99] h-full max-h-[80vh] max-w-[40rem] overflow-y-auto px-0 lg:h-fit lg:max-h-[92vh]'
-                )}
+                icon={
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-error-50 text-error-600">
+                        <Trash
+                            size={20}
+                            className="h-9 w-9 rounded-full bg-error-100 p-1.5"
+                        />
+                    </div>
+                }
+                title={t('address-delete')}
+                description={t('address-delete-massage')}
+                cancelText={t('cancel')}
+                confirmText={
+                    deleteAddress.isPending
+                        ? t('deleting')
+                        : t('address-delete')
+                }
+                isConfirming={deleteAddress.isPending}
+                onConfirm={() =>
+                    handleDelete(() => {
+                        setActionType(undefined)
+                    })
+                }
+                className={cn('z-[99] max-h-[80vh] overflow-y-auto')}
             />
-            <CustomModal
-                modalName=""
+            <ResponsiveModal
                 open={activeType === 'edit'}
-                onClose={async () => {
+                onClose={() => {
                     setActionType(undefined)
                 }}
-                component={(props) => (
+                modalName={isDesktop ? undefined : t('Edit-Address')}
+                desktopWidth="max-w-[40rem]"
+                desktopHeight="max-h-[92vh]"
+                className="z-[99]"
+                contentClassName="flex flex-col h-full"
+            >
+                {(props) => (
                     <AddNewAddressModal
                         address={selectedAddress}
                         onClose={async () => {
@@ -228,12 +215,10 @@ export default function AddressCart({
                             await refetchCart()
                         }}
                         className="h-full px-4"
+                        
                     />
                 )}
-                className={cn(
-                    'w-white z-[99] h-full max-w-[40rem] overflow-y-auto px-0 lg:h-fit lg:max-h-[92vh]'
-                )}
-            />
+            </ResponsiveModal>
 
             <div
                 className={cn(
