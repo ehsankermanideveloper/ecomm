@@ -103,6 +103,7 @@ const GetPhoneNumberForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
                         validate: validateInput,
                     })}
                     icon={<CallCalling size={20} variant="Outline" />}
+                    dir="ltr"
                 />
                 {errors.PhoneNumber && (
                     <span className="text-red-500">
