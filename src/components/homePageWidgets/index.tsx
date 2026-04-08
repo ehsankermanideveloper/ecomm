@@ -19,6 +19,7 @@ import dynamic from 'next/dynamic'
 import CarouselLoadingSsr from '../carousels/products/CarouselLoadingSsr'
 import SpecialProducts from '../carousels/special-products'
 import HeroCarouselLoading from './heroCarousel/HeroCarouselLoading'
+import SupportSection from './SupportSection'
 
 type HomePageWidgetsProps = {
     widgetsData: WidgetsDataType
@@ -158,22 +159,22 @@ export default function HomePageWidgets({
                 )}
 
                 {/* بنر شبکه‌ای */}
-                <BannersMiddle {...fiveBanners} />
+                {/* <BannersMiddle {...fiveBanners} /> */}
 
                 {/* پرفروش‌ترین‌های هفته */}
-                {hotProductsOfTheWeek && (
+                {/* {hotProductsOfTheWeek && (
                     <ProductGrid
                         {...hotProductsOfTheWeek}
                         subTitle={hotProductsOfTheWeek?.description}
                     />
-                )}
+                )} */}
 
                 {/* ۲ بنر دوتایی */}
-                {mostPopularCategories?.data && (
+                {/* {mostPopularCategories?.data && (
                     <CategoriesPromotionalStaticBanner
                         data={mostPopularCategories?.data?.slice(2, 4) ?? []}
                     />
-                )}
+                )} */}
 
                 {/* جدیدترین محصولات چهارسوق */}
                 <CarouselProducts
@@ -185,7 +186,7 @@ export default function HomePageWidgets({
                 />
 
                 {/* انتخاب‌های گرم زمستانه */}
-                {winterChoices?.data && (
+                {/* {winterChoices?.data && (
                     <CarouselProducts
                         title={winterChoices?.title}
                         subTitle={winterChoices?.description}
@@ -193,10 +194,10 @@ export default function HomePageWidgets({
                         data={winterChoices?.data}
                         unmountClassName="[&_.swiper-slide]:w-[268.22px] rtl:[&_.swiper-slide]:ml-[30px] ltr:[&_.swiper-slide]:mr-[30px]"
                     />
-                )}
+                )} */}
 
                 {/* ۲ بنر */}
-                {superMarketBanners?.data?.[0]?.data?.img?.desktop?.file
+                {/* {superMarketBanners?.data?.[0]?.data?.img?.desktop?.file
                     ?.link && (
                     <ShowStaticBanner
                         href={superMarketBanners?.data?.[0]?.data?.href}
@@ -209,7 +210,7 @@ export default function HomePageWidgets({
                                 ?.file?.link
                         }
                     />
-                )}
+                )} */}
 
                 {/* دسته بندی کروسل ۱ */}
                 <CarouselCategoriesGroup
@@ -217,7 +218,7 @@ export default function HomePageWidgets({
                 />
 
                 {/* بنر ۳ */}
-                <ShowStaticBanner
+                {/* <ShowStaticBanner
                     href={digitalProductBanners?.data?.[0]?.data?.href}
                     img={
                         digitalProductBanners?.data?.[0]?.data?.img?.desktop
@@ -227,7 +228,15 @@ export default function HomePageWidgets({
                         digitalProductBanners?.data?.[0]?.data?.img?.mobile
                             ?.file?.link
                     }
-                />
+                /> */}
+
+                {/* برندها */}
+                {shopByBrand && (
+                    <ShopByBrand
+                        title={shopByBrand.title}
+                        data={shopByBrand?.data ?? []}
+                    />
+                )}
 
                 {/* پرطرفدار */}
                 <CarouselProducts
@@ -240,7 +249,7 @@ export default function HomePageWidgets({
                 />
 
                 {/* بنر شبکه‌ایی ۲ */}
-                {firstFourBanners?.data?.length && (
+                {/* {firstFourBanners?.data?.length && (
                     <ContainerPrimary className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-4">
                         {firstFourBanners?.data?.map((banner) => (
                             <ShowStaticBanner
@@ -254,51 +263,43 @@ export default function HomePageWidgets({
                             />
                         ))}
                     </ContainerPrimary>
-                )}
-
-                {/* برندها */}
-                {shopByBrand && (
-                    <ShopByBrand
-                        title={shopByBrand.title}
-                        data={shopByBrand?.data ?? []}
-                    />
-                )}
+                )} */}
 
                 {/* دسته بندی کروسل ۲ */}
-                <CarouselCategoriesGroup
+                {/* <CarouselCategoriesGroup
                     data={secondFourCategoryBanners?.data}
-                />
+                /> */}
 
                 {/* آیتم‌های اخیراً دیده‌شده */}
                 <LastViewProducts />
 
                 {/* ترندها */}
-                <CarouselProducts
+                {/* <CarouselProducts
                     title={trendingData?.title}
                     subTitle={trendingData?.description}
                     viewAll={trendingData?.viewAll}
                     data={trendingData?.data}
                     unmountClassName="[&_.swiper-slide]:w-[268.22px] rtl:[&_.swiper-slide]:ml-[30px] ltr:[&_.swiper-slide]:mr-[30px]"
-                />
+                /> */}
 
                 {/* بنر شبکه‌ایی ۳*/}
                 <BannerGrid style="1" {...blogPostBanner} />
 
                 {/* نیاز همیشگی خانه */}
-                {alwaysNeededInHome && (
+                {/* {alwaysNeededInHome && (
                     <CarouselProducts
                         {...alwaysNeededInHome}
                         unmountClassName="[&_.swiper-slide]:w-[268.22px] rtl:[&_.swiper-slide]:ml-[30px] ltr:[&_.swiper-slide]:mr-[30px]"
                     />
-                )}
+                )} */}
 
                 {/* خدمات */}
-                {serviceBanners?.data && (
+                {/* {serviceBanners?.data && (
                     <ServicesWidget
                         data={serviceBanners?.data}
                         title={serviceBanners?.title}
                     />
-                )}
+                )} */}
 
                 {/* بنر ۴ */}
                 {becomeSellerBanner?.data?.[0]?.data?.img?.desktop?.file
@@ -313,8 +314,14 @@ export default function HomePageWidgets({
                             becomeSellerBanner?.data?.[0]?.data?.img?.mobile
                                 ?.file?.link
                         }
+                        title={
+                            becomeSellerBanner?.title ??
+                            'سایر خدمات چهارسوق در یک نگاه'
+                        }
                     />
                 )}
+
+                <SupportSection />
             </div>
         </>
     )

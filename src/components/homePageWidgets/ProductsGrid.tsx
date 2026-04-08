@@ -28,16 +28,16 @@ export const ProductGrid: FC<IProductGridProps> = (props) => {
 
     const responsive = {
         320: {
-            slidesPerView: 1.2,
-            spaceBetween: 24,
+            slidesPerView: 1.5,
+            spaceBetween: 12,
         },
         768: {
-            slidesPerView: 2.8,
-            spaceBetween: 30,
+            slidesPerView: 2.5,
+            spaceBetween: 12,
         },
         1024: {
             slidesPerView: 4,
-            spaceBetween: 48,
+            spaceBetween: 12,
         },
     }
 
@@ -58,7 +58,7 @@ export const ProductGrid: FC<IProductGridProps> = (props) => {
                 }}
                 responsive={responsive}
                 className="lg:!px-0"
-                unmountClassName="[&_.swiper-slide]:w-[292px] ltr:[&_.swiper-slide]:mr-[48px] rtl:[&_.swiper-slide]:ml-[48px]"
+                unmountClassName="[&_.swiper-slide]:w-[319px] ltr:[&_.swiper-slide]:mr-[12px] rtl:[&_.swiper-slide]:ml-[12px]"
             >
                 {data?.map((products, index) => (
                     <SwiperSlide key={'products-' + id + index}>
@@ -70,10 +70,7 @@ export const ProductGrid: FC<IProductGridProps> = (props) => {
                                 }}
                                 key={'product-' + id + i}
                                 className={cn(
-                                    'relative mb-2 block h-[78px] before:absolute before:bottom-0 before:left-0 before:h-px before:w-[calc(100%-88px)] lg:mb-4 lg:h-[88px]',
-                                    i === 2
-                                        ? 'before:bg-transparent'
-                                        : 'before:bg-grayscale-100'
+                                    'relative mb-3 flex items-center rounded-lg bg-[#F7F7F7] px-2.5 py-3'
                                 )}
                             >
                                 <div className="flex items-start gap-3 lg:items-center lg:gap-4">
@@ -88,7 +85,7 @@ export const ProductGrid: FC<IProductGridProps> = (props) => {
                                         w_={72}
                                         alt=""
                                     />
-                                    <h3 className="line-clamp-1 block text-nowrap text-sm text-grayscale-950">
+                                    <h3 className="line-clamp-2 block text-nowrap text-sm text-grayscale-950">
                                         {product?.productName}
                                     </h3>
                                 </div>
