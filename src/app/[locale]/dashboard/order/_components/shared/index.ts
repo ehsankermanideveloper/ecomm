@@ -8,6 +8,10 @@ export { type BankTransferFormData } from './BankTransferReceiptModal'
 export { default as BankTransferReceiptSuccessModal } from './BankTransferReceiptSuccessModal'
 export { default as CancelOrderModal } from './cancel-order/CancelOrderModal'
 export {
+    default as ChooseRefundPaymentMethodModal,
+    type ChooseRefundPaymentMethodModalProps,
+} from './reject-order/ChooseRefundPaymentMethodModal'
+export {
     ChangePaymentMethodModal,
     PaymentTypeEnum,
     type ChangePaymentMethodModalProps,

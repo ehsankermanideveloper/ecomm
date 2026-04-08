@@ -64,13 +64,14 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
                 {...props}
             >
                 {loading ? (
-                    <span className="inset-0 flex items-center justify-center">
+                    <span className="inset-0 flex items-center justify-center gap-2">
                         {textLoading && t('loading')}
                         <svg
-                            className="h-5 w-5 animate-spin text-primary-600"
+                            className="h-5 w-5 shrink-0 animate-spin text-current"
                             xmlns="http://www.w3.org/2000/svg"
                             fill="none"
                             viewBox="0 0 24 24"
+                            aria-hidden
                         >
                             <circle
                                 className="opacity-25"

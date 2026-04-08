@@ -219,6 +219,19 @@ export type RefundDeductions = {
     customDeductions?: CustomDeduction[]
 }
 
+/** Legacy: plain number; new API: nested fixed value like invoice totals */
+export type RefundMoneyField =
+    | number
+    | string
+    | {
+          min?: unknown
+          max?: unknown
+          fixed?: {
+              value?: number | string
+              currency?: Currency
+          }
+      }
+
 export type Refunds = {
     id: string
     createdAt: string
@@ -227,7 +240,7 @@ export type Refunds = {
     orderId: string
     type: 'full' | 'partial'
     method: string
-    amount: number
+    amount: RefundMoneyField
     deductions?: RefundDeductions
     transactionCode?: string | null
     transactionDate?: string | null
@@ -235,9 +248,12 @@ export type Refunds = {
     status: string
     processedBy?: string | null
     notes?: string | null
-    orderPaidAmount: number
-    issuedRefund: number
+    orderPaidAmount: RefundMoneyField
+    issuedRefund: RefundMoneyField
+    paidRefund: RefundMoneyField
     refundedOrderItemIds?: string[] | null
+    customerBankAccountId?: string | null
+    refundCatalogPaymentMethodId?: string | null
     currency?: {
         name: string
         symbol: string
@@ -360,6 +376,7 @@ export type ResultOrder = {
     stepper?: Stepper
     refunds?: Refunds
     canChangePaymentMethod?: boolean
+    canChooseRefundPaymentMethod?: boolean
 }
 
 export type Orders = {
