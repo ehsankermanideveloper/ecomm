@@ -21,7 +21,12 @@ import {
     InvoiceModal,
     RefundDetails,
 } from '../../../_components/details'
-import { CancelOrderModal, ChangePaymentMethodModal, StripePaymentModal } from '../../../_components/shared'
+import {
+    CancelOrderModal,
+    ChangePaymentMethodModal,
+    ChooseRefundPaymentMethodModal,
+    StripePaymentModal,
+} from '../../../_components/shared'
 import BankTransferReceiptModal from '../../../_components/shared/BankTransferReceiptModal'
 import PaymentDetailsModal from '../../../_components/shared/PaymentDetailsModal'
 import WriteReviewModal from '../../../_components/shared/WriteReviewModal'
@@ -48,6 +53,8 @@ export default function OrderDetailsPage() {
     const locale = (params.locale as string) || 'fa-AF'
     const [isStripePaymentModalOpen, setIsStripePaymentModalOpen] =
         useState(false)
+    const [isChooseRefundMethodModalOpen, setIsChooseRefundMethodModalOpen] =
+        useState(false)
 
     const { loading, orderData, refetch } = useOrderData(code)
 
@@ -58,8 +65,12 @@ export default function OrderDetailsPage() {
     const invoiceData = useInvoice(orderData, formatDate)
 
     // Order status derived values
-    const { stepperData, isBankTransfer, isCashOnDelivery, isUnpaid } =
-        useOrderStatus(orderData)
+    const {
+        stepperData,
+        isBankTransfer,
+        isCashOnDelivery,
+        isUnpaid,
+    } = useOrderStatus(orderData)
 
     // Check if order is delivered (instanceStatusType 6 = DELIVERED)
     const isDelivered = orderData?.instanceStatusType === 6
@@ -91,6 +102,8 @@ export default function OrderDetailsPage() {
         setIsCancelOrderModalOpen,
         isPaymentDetailsModalOpen,
         setIsPaymentDetailsModalOpen,
+        paymentDetailsVariant,
+        openPaymentDetailsModal,
         isChangePaymentModalOpen,
         setIsChangePaymentModalOpen,
         handleMenuAction,
@@ -136,8 +149,12 @@ export default function OrderDetailsPage() {
     }, [])
 
     const handlePaymentDetailsClick = useCallback(() => {
-        setIsPaymentDetailsModalOpen(true)
-    }, [setIsPaymentDetailsModalOpen])
+        openPaymentDetailsModal('payment')
+    }, [openPaymentDetailsModal])
+
+    const handleOpenChooseRefundMethod = useCallback(() => {
+        setIsChooseRefundMethodModalOpen(true)
+    }, [])
 
     // Single props object for DeliveryAddress (mobile + desktop instances)
     const deliveryAddressProps = useMemo(
@@ -165,6 +182,11 @@ export default function OrderDetailsPage() {
             </div>
         )
     }
+
+    const hasRefundData =
+        !isCashOnDelivery &&
+        !!orderData.refunds &&
+        Object.keys(orderData.refunds as Record<string, unknown>).length > 0
 
     return (
         <GoogleProvider>
@@ -247,10 +269,22 @@ export default function OrderDetailsPage() {
                         />
                     </div>
 
-                    {isRefunded && orderData.refunds && (
+                    {hasRefundData && (
                         <div className="w-full rounded-2xl bg-white p-4">
-                            {/* Refund Details Section - Only show when payment status is REFUNDED */}
-                            <RefundDetails refunds={orderData.refunds} />
+                            <RefundDetails
+                                refunds={orderData.refunds!}
+                                canChooseRefundPaymentMethod={
+                                    orderData.canChooseRefundPaymentMethod ===
+                                    true
+                                }
+                                invoiceCurrency={
+                                    orderData.cart?.invoice?.currency
+                                }
+                                onChooseRefundMethod={handleOpenChooseRefundMethod}
+                                onRefundDetailsClick={() =>
+                                    openPaymentDetailsModal('refund')
+                                }
+                            />
                         </div>
                     )}
 
@@ -296,6 +330,13 @@ export default function OrderDetailsPage() {
             </div>
 
             {/* ==================== Modals ==================== */}
+
+            <ChooseRefundPaymentMethodModal
+                orderCode={orderData.orderCode || ''}
+                open={isChooseRefundMethodModalOpen}
+                onOpenChange={setIsChooseRefundMethodModalOpen}
+                onClose={() => setIsChooseRefundMethodModalOpen(false)}
+            />
 
             {/* Write Review Modal */}
             <WriteReviewModal
@@ -347,6 +388,7 @@ export default function OrderDetailsPage() {
                 open={isPaymentDetailsModalOpen}
                 onClose={() => setIsPaymentDetailsModalOpen(false)}
                 orderCode={orderData?.orderCode}
+                variant={paymentDetailsVariant}
             />
 
             <StripePaymentModal
