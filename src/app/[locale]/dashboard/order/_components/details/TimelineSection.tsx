@@ -31,7 +31,7 @@ const TimelineSection = ({
     const t = useTranslations()
 
     return (
-        <div className="w-full rounded-2xl bg-white p-3">
+        <div className="w-full rounded-2xl bg-white p-5">
             <h3 className="mb-4 text-lg font-semibold text-grayscale-900">
                 {t('order-timeline-title')}
             </h3>
@@ -57,7 +57,7 @@ const TimelineSection = ({
                     <span>{t('order-timeline-attach-file')}</span>
                 </Button>
             </div>
-            <div className="orderDetailDescription relative flex flex-col pr-12">
+            <div className="orderDetailDescription relative flex flex-col pr-8">
                 <div className="flex flex-col gap-3">
                     <p className="text-xs font-semibold text-grayscale-700">
                         {timelineEntry.date}
