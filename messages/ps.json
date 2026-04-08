@@ -989,6 +989,7 @@
         "notesLabel": "یادداشتونه",
         "notesPlaceholder": "یادداشتونه ورکړئ...",
         "uploadReceiptLabel": "بانکي رسید اپلوډ کړئ",
+        "uploadReceiptRequired": "د بانکي رسید اپلوډ اړین دی.",
         "fileSelected": "فایل انتخاب شو",
         "uploadPrompt": "کلیک کړئ یا فایل دلته راوړئ",
         "cancel": "لغوه کړئ",

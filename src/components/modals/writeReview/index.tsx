@@ -213,7 +213,7 @@ export default function ModalWriteReview({
     return (
         <div
             className={cn(
-                'relative w-full overflow-y-auto lg:h-full lg:max-h-[95vh]',
+                'relative w-full overflow-y-auto lg:h-full py-4',
                 !isDesktop && 'flex h-full flex-col'
             )}
         >
@@ -247,8 +247,6 @@ export default function ModalWriteReview({
                     !isDesktop && 'flex-1 overflow-y-auto'
                 )}
             >
-                {/* Desktop: Separator after header */}
-                {isDesktop && <Separator />}
 
                 <div className="flex flex-col gap-4 px-6">
                     {!!suggestedInstance && (
@@ -336,15 +334,13 @@ export default function ModalWriteReview({
                         }
                     />
 
-                    {/* Mobile Divider before footer */}
-                    {!isDesktop && <Separator />}
                 </div>
             </div>
 
             {/* Footer with Buttons - Fixed at bottom on mobile */}
             <div
                 className={cn(
-                    'flex gap-3 px-6 py-4',
+                    'flex gap-3 px-6 py-4 mt-1',
                     !isDesktop && 'border-t border-grayscale-100',
                     isDesktop && 'pt-3'
                 )}

@@ -6,7 +6,7 @@ import ShowPrice from '@/components/showPrice'
 import { Button } from '@/components/ui/button'
 import { Rating } from '@/components/ui/rating'
 import { Pagination } from '@/components/ui/pagination'
-import Modal2 from '@/components/modals/modal2'
+import ResponsiveModal from '@/components/modals/responsive-modal'
 import { SuggestedInstanceProps } from '@/components/product/type'
 import ModalWriteReview, {
     type ModalWriteReviewInitialProduct,
@@ -22,6 +22,7 @@ import useNewReviewsWaiting, {
 import useSubmitReviewRating from '@/queries/reviews/useSubmitReviewRating'
 import type { NewReviewWaitingItem } from '@/queries/reviews/useNewReviewsWaiting'
 import { formatDateSafe } from '@/utils/date'
+import useResponsive from '@/lib/useResponsive'
 
 const PAGE_SIZE = 10
 
@@ -81,6 +82,7 @@ function formatAttributes(item: NewReviewWaitingItem): string {
 
 export default function NewReviewTab() {
     const t = useTranslations()
+    const { isDesktop } = useResponsive()
     const locale = useLocale()
     const [currentPage, setCurrentPage] = useState(1)
     const [ratings, setRatings] = useState<Record<string, number>>({})
@@ -256,8 +258,10 @@ export default function NewReviewTab() {
                                         </span>
                                     </div>
                                 </div>
-                                <Modal2
-                                    modalName=""
+                                <ResponsiveModal
+                                    modalName={
+                                        isDesktop ? undefined : t('writeAReview')
+                                    }
                                     trigger={
                                         <Button
                                             className="flex w-full items-center justify-center gap-2 bg-primary-600 py-2.5 text-sm text-white hover:bg-primary-700"
@@ -270,22 +274,26 @@ export default function NewReviewTab() {
                                             <span>{t('writeAReview')}</span>
                                         </Button>
                                     }
-                                    component={(props) => (
+                                    className="max-w-2xl p-0"
+                                    contentClassName="flex flex-col h-full min-h-0"
+                                    desktopWidth="max-w-2xl"
+                                >
+                                    {({ handleClose }) => (
                                         <ModalWriteReview
                                             slug={slug}
                                             reviewTarget="orderItem"
                                             orderItemId={item?.id ?? ''}
+                                            isDesktop={isDesktop}
                                             initialProductData={itemToInitialProductData(
                                                 item
                                             )}
                                             onClose={() => {
                                                 refetch()
-                                                props.handleClose()
+                                                handleClose()
                                             }}
                                         />
                                     )}
-                                    className="max-w-2xl p-0"
-                                />
+                                </ResponsiveModal>
                             </div>
                         </div>
                     </div>

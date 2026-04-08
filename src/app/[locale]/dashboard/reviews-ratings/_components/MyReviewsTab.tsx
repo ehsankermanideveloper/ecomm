@@ -4,7 +4,7 @@ import ReviewsEmptyIcon from '@/components/icons/reviewsEmpty'
 import Divider from '@/components/divider'
 import Loading from '@/components/loading/Loading'
 import ConfirmModal from '@/components/modals/confirm-modal'
-import Modal2 from '@/components/modals/modal2'
+import ResponsiveModal from '@/components/modals/responsive-modal'
 import ModalWriteReview, {
     type ModalWriteReviewInitialProduct,
     type ModalWriteReviewInitialReview,
@@ -25,6 +25,7 @@ import useUserReviews, {
     type UserReviewsResultType,
 } from '@/queries/reviews/useUserReviews'
 import { formatDateSafe } from '@/utils/date'
+import useResponsive from '@/lib/useResponsive'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { toast } from 'react-toastify'
 
@@ -225,6 +226,7 @@ function mapReviewPriceToFormattedPrice(
 
 export default function MyReviewsTab() {
     const t = useTranslations()
+    const { isDesktop } = useResponsive()
     const locale = useLocale()
     const queryClient = useQueryClient()
     const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set())
@@ -280,16 +282,25 @@ export default function MyReviewsTab() {
 
     return (
         <div className="flex flex-col gap-6">
-            <Modal2
+            <ResponsiveModal
                 open={!!editingReview}
                 onClose={() => setEditingReview(null)}
-                trigger=""
-                modalName=""
-                component={({ handleClose }) =>
+                onOpenChange={(open) => {
+                    if (!open) setEditingReview(null)
+                }}
+                modalName={
+                    isDesktop ? undefined : t('comment-edit')
+                }
+                className="max-w-2xl p-0"
+                contentClassName="flex flex-col h-full min-h-0"
+                desktopWidth="max-w-2xl"
+            >
+                {({ handleClose }) =>
                     editingReview ? (
                         <ModalWriteReview
                             slug=""
                             mode="edit"
+                            isDesktop={isDesktop}
                             initialProductData={mapReviewToInitialProductData(
                                 editingReview
                             )}
@@ -303,8 +314,7 @@ export default function MyReviewsTab() {
                         />
                     ) : null
                 }
-                className="max-w-2xl overflow-y-auto p-0 lg:h-full lg:max-h-[95vh]"
-            />
+            </ResponsiveModal>
             <ConfirmModal
                 open={!!deletingReview}
                 onOpenChange={(open) => {
@@ -567,16 +577,17 @@ export default function MyReviewsTab() {
                 })}
             </div>
 
-            {/* Pagination */}
-            <div className="mt-4 flex justify-center">
-                <Pagination
-                    currentPage={currentPage}
-                    totalPages={totalPages}
-                    onPageChange={setCurrentPage}
-                    siblingCount={2}
-                    boundaryCount={1}
-                />
-            </div>
+            {totalPages > 5 && (
+                <div className="mt-4 flex justify-center">
+                    <Pagination
+                        currentPage={currentPage}
+                        totalPages={totalPages}
+                        onPageChange={setCurrentPage}
+                        siblingCount={2}
+                        boundaryCount={1}
+                    />
+                </div>
+            )}
         </div>
     )
 }
