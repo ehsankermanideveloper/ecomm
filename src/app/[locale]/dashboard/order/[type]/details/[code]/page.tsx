@@ -24,9 +24,9 @@ import {
 import {
     CancelOrderModal,
     ChangePaymentMethodModal,
-    ChooseRefundPaymentMethodModal,
     StripePaymentModal,
 } from '../../../_components/shared'
+import ChooseRefundPaymentMethodModal from "../../../_components/shared/reject-order/ChooseRefundPaymentMethodModal"
 import BankTransferReceiptModal from '../../../_components/shared/BankTransferReceiptModal'
 import PaymentDetailsModal from '../../../_components/shared/PaymentDetailsModal'
 import WriteReviewModal from '../../../_components/shared/WriteReviewModal'

@@ -2,6 +2,11 @@
 
 import ContainerPrimary from '@/components/containers/primary'
 
+import {
+    BankTransferReceiptModal,
+    CreateStripePaymentLink,
+} from '@/app/[locale]/dashboard/order/_components'
+import { getDefaultBankTransferAmount } from '@/app/[locale]/dashboard/order/_utils/getDefaultBankTransferAmount'
 import { CreateTicket } from '@/components/ticketing'
 import { Button } from '@/components/ui/button'
 import useOrderDetails from '@/queries/order/useOrderDetails'
@@ -11,13 +16,7 @@ import { ArrowLeft, Danger, ExportCurve, Messages3 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import OrderSummaryView from '../cart/OrderSummaryView'
-import BankPaymentConfirmation from './BankPaymentConfirmation'
 import PaymentPendingSkeleton from './PaymentPendingSkeleton'
-import {
-    BankTransferReceiptModal,
-    CreateStripePaymentLink,
-} from '@/app/[locale]/dashboard/order/_components'
-import { getDefaultBankTransferAmount } from '@/app/[locale]/dashboard/order/_utils/getDefaultBankTransferAmount'
 // import BankPaymentConfirmation from './BankPaymentConfirmation'
 
 export default function PaymentPending({

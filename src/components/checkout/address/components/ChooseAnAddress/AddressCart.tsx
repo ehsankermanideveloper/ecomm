@@ -14,8 +14,6 @@ import Image from 'next/image'
 import { useCallback, useState } from 'react'
 import { toast } from 'react-toastify'
 import AddNewAddressModal from '../AddNewAddressModal'
-import CustomModal from '@/components/modals/CustomModal'
-
 const googleApiKey = process.env.NEXT_PUBLIC_GOOGLE_API_MAP
 
 type Props = {
