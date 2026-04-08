@@ -240,7 +240,7 @@
     "order-delivery-proof-button": "مشاهده اثبات تحویل",
     "order-delivery-proof-order-id": "شناسه سفارش",
     "order-delivery-proof-delivery-status": "وضعیت حمل و نقل",
-    "order-delivery-proof-delivery-date": "تاریخ تحویل سفارش",
+    "order-delivery-proof-delivery-date": "تاریخ تخمین تحویل سفارش",
     "order-delivery-proof-recipient-name": "نام گیرنده",
     "order-delivery-proof-tracking-number": "شماره پیگیری",
     "order-delivery-proof-shipping-service": "سرویس مورد استفاده",

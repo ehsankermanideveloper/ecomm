@@ -91,7 +91,7 @@ const DeliveryProofModal = ({
             contentClassName="flex flex-col h-full"
         >
             {({ handleClose }) => (
-                <div className="flex flex-col gap-4 p-4">
+                <div className="flex flex-col gap-4">
                     {isLoading ? (
                         <div className="flex min-h-[120px] items-center justify-center text-grayscale-500">
                             {t('loading')}
