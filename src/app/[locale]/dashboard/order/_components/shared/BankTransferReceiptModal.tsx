@@ -11,6 +11,7 @@ import SelectForm, { SelectItem } from '@/components/form/select'
 import { TextArea } from '@/components/form/textArea'
 import { DatePickerInput } from '@/components/form/datePicker'
 import { UploadImage } from '@/components/form/uploadImage'
+import type { FileType } from '@/components/form/uploadImage/type'
 import { DateType } from '@/_types/date'
 import { useTranslations } from 'next-intl'
 import { BankTransferReceiptSuccessModal } from './BankTransferReceiptSuccessModal'
@@ -77,13 +78,23 @@ const createBankTransferSchema = (
             .min(1, t('referenceNumberLabel') + ' required'),
         amount: z.string().min(1, t('amountLabel') + ' required'),
         notes: z.string().optional(),
-        receiptFile: z.custom<File | null>().nullable().optional(),
-        uploadedFileId: z.string().optional(),
+        receiptFile: z
+            .union([z.instanceof(File), z.null()])
+            .refine((val): val is File => val instanceof File, {
+                message: t('uploadReceiptRequired'),
+            }),
+        uploadedFileId: z.string().min(1, t('uploadReceiptRequired')),
     })
 
-type BankTransferFormValues = z.infer<
-    ReturnType<typeof createBankTransferSchema>
->
+type BankTransferFormValues = {
+    transferDate: DateType | undefined
+    bankName: string
+    referenceNumber: string
+    amount: string
+    notes?: string
+    receiptFile: File | null
+    uploadedFileId?: string
+}
 
 // Inner component to avoid re-renders affecting the form
 function BankTransferFormContent({
@@ -93,7 +104,6 @@ function BankTransferFormContent({
     handleSubmit,
     handleClose,
     isSubmitting,
-    isUploading,
     t,
     banks,
     banksLoading,
@@ -106,7 +116,6 @@ function BankTransferFormContent({
     handleSubmit: () => void
     handleClose: () => void
     isSubmitting: boolean
-    isUploading: boolean
     t: ReturnType<typeof useTranslations<'bankTransferReceipt'>>
     banks: Array<{ id: string; name: string; logo?: string }>
     banksLoading: boolean
@@ -127,6 +136,38 @@ function BankTransferFormContent({
     const referenceNumber = watch('referenceNumber')
     const amount = watch('amount')
     const notes = watch('notes')
+    const receiptFile = watch('receiptFile')
+    const uploadedFileId = watch('uploadedFileId')
+
+    const canSubmit = useMemo(
+        () =>
+            transferDate != null &&
+            String(bankName ?? '').trim().length > 0 &&
+            String(referenceNumber ?? '').trim().length > 0 &&
+            String(amount ?? '').trim().length > 0 &&
+            receiptFile instanceof File &&
+            String(uploadedFileId ?? '').trim().length > 0,
+        [
+            transferDate,
+            bankName,
+            referenceNumber,
+            amount,
+            receiptFile,
+            uploadedFileId,
+        ]
+    )
+
+    /** Stable ref: UploadImage runs useEffect([images, filesID]) — inline callbacks cause infinite loops */
+    const handleUploadedImagesChange = useCallback(
+        (images: FileType[]) => {
+            if (images?.length > 0) {
+                setValue('uploadedFileId', images[0].id)
+            } else {
+                setValue('uploadedFileId', undefined)
+            }
+        },
+        [setValue]
+    )
 
     useEffect(() => {
         // Enable DatePicker after a short delay when modal opens
@@ -271,14 +312,15 @@ function BankTransferFormContent({
                         label={t('uploadReceiptLabel')}
                         accept="image/*,.pdf"
                         maxImages={1}
-                        filesID={(images) => {
-                            // Set the uploaded file ID when image is uploaded
-                            if (images && images.length > 0) {
-                                setValue('uploadedFileId', images[0]?.id)
-                            }
-                        }}
+                        filesID={handleUploadedImagesChange}
                         onFileSelect={onFileSelect}
                     />
+                    {(errors.receiptFile || errors.uploadedFileId) && (
+                        <p className="mt-1 text-xs text-error-500">
+                            {errors.uploadedFileId?.message ||
+                                errors.receiptFile?.message}
+                        </p>
+                    )}
                 </div>
             </div>
 
@@ -293,7 +335,7 @@ function BankTransferFormContent({
                     <Button
                         variant="outline"
                         onClick={handleClose}
-                        disabled={isSubmitting || isUploading}
+                        disabled={isSubmitting}
                         className={cn(isDesktop ? 'flex-none px-6' : 'flex-1')}
                     >
                         {t('cancel')}
@@ -301,7 +343,8 @@ function BankTransferFormContent({
                     <Button
                         variant="secondary"
                         onClick={handleSubmit}
-                        loading={isSubmitting || isUploading}
+                        loading={isSubmitting}
+                        disabled={!canSubmit || isSubmitting}
                         className={cn(isDesktop ? 'flex-none px-6' : 'flex-1')}
                     >
                         {t('submit')}
@@ -368,7 +411,6 @@ export function BankTransferReceiptModal({
 
     const [showSuccess, setShowSuccess] = useState(false)
     const [isSubmitting, setIsSubmitting] = useState(false)
-    const [isUploading, setIsUploading] = useState(false)
     const [submittedData, setSubmittedData] =
         useState<BankTransferFormData | null>(null)
 
@@ -406,10 +448,10 @@ export function BankTransferReceiptModal({
             }
 
             setValue('receiptFile', file)
-
-            // Use the file ID from UploadImage component's server upload
             if (result?.id) {
                 setValue('uploadedFileId', result.id)
+            } else {
+                setValue('uploadedFileId', undefined)
             }
         },
         [setValue]
@@ -419,12 +461,6 @@ export function BankTransferReceiptModal({
         async (data: BankTransferFormValues) => {
             if (!data.transferDate) {
                 toast.error(t('transferDateLabel') + ' required')
-                return
-            }
-
-            // Check if file is selected but not uploaded yet
-            if (data.receiptFile && !data.uploadedFileId) {
-                toast.error('Please wait for file upload to complete')
                 return
             }
 
@@ -449,7 +485,7 @@ export function BankTransferReceiptModal({
                 referenceNumber: data.referenceNumber,
                 amount: data.amount,
                 notes: data.notes || '',
-                receiptFile: data.receiptFile || null,
+                receiptFile: data.receiptFile,
                 uploadedFileId: data.uploadedFileId,
             }
             setSubmittedData(formDataForSuccess)
@@ -469,17 +505,13 @@ export function BankTransferReceiptModal({
                 // Use API mutation
                 setIsSubmitting(true)
                 try {
-                    // Build documents array if file was uploaded
-                    const documents:
-                        | Array<{ fileId: string; description: string }>
-                        | undefined = data.uploadedFileId
-                        ? [
-                              {
-                                  fileId: data.uploadedFileId,
-                                  description: data.notes || '',
-                              },
-                          ]
-                        : undefined
+                    const fileId = data.uploadedFileId as string
+                    const documents = [
+                        {
+                            fileId: fileId,
+                            description: data.notes || '',
+                        },
+                    ]
 
                     const response = await addReceiptMutation.mutateAsync({
                         orderCode,
@@ -596,7 +628,6 @@ export function BankTransferReceiptModal({
                     handleSubmit={rhfHandleSubmit(handleSubmit)}
                     handleClose={handleClose}
                     isSubmitting={isSubmitting || addReceiptMutation.isPending}
-                    isUploading={isUploading}
                     t={t}
                     banks={banks}
                     banksLoading={banksLoading}

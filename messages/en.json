@@ -1032,6 +1032,7 @@
         "notesLabel": "Notes",
         "notesPlaceholder": "Enter notes...",
         "uploadReceiptLabel": "Upload Bank Receipt",
+        "uploadReceiptRequired": "Uploading a bank receipt is required.",
         "fileSelected": "File selected",
         "uploadPrompt": "Click or drag file here",
         "cancel": "Cancel",

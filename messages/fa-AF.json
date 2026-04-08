@@ -987,6 +987,7 @@
         "notesLabel": "یادداشت",
         "notesPlaceholder": "توضیحات را وارد کنید",
         "uploadReceiptLabel": "آپلود رسید بانکی",
+        "uploadReceiptRequired": "آپلود رسید بانکی الزامی است.",
         "fileSelected": "فایل انتخاب شد",
         "uploadPrompt": "کلیک کنید یا فایل را اینجا رها کنید",
         "cancel": "لغو",
