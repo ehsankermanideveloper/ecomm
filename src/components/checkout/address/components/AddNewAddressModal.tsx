@@ -229,7 +229,7 @@ const AddNewAddressModal = ({
     }
 
     const HeaderComponent = () => (
-        <div className="relative flex flex-col px-4 py-3">
+        <div className="relative flex flex-col px-4 py-3 ">
             <div className="-mt-2 mb-2 flex aspect-square w-12 items-center justify-center rounded-full bg-primary-50 text-primary-600">
                 <div className="flex aspect-square w-9 items-center justify-center rounded-full bg-primary-100">
                     <LocationAdd size={20} />
