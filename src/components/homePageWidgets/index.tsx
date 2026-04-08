@@ -315,7 +315,7 @@ export default function HomePageWidgets({
                                 ?.file?.link
                         }
                         title={
-                            becomeSellerBanner?.title ??
+                            becomeSellerBanner?.title ||
                             'سایر خدمات چهارسوق در یک نگاه'
                         }
                     />

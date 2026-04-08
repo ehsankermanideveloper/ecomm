@@ -39,7 +39,7 @@ export default function ShopByBrand({ data, title }: ShopByBrandProps) {
                 subTitle="برندهای محبوب و مجموعه‌های انحصاری فقط در چهارسوق."
                 responsive={{
                     0: { slidesPerView: 2.5, spaceBetween: 16 },
-                    500: { slidesPerView: 3.5, spaceBetween: 16 },
+                    320: { slidesPerView: 4.2, spaceBetween: 16 },
                     768: { slidesPerView: 5.5, spaceBetween: 16 },
                     1024: { slidesPerView: 8, spaceBetween: 50 },
                 }}

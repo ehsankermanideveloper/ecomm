@@ -126,7 +126,7 @@ export default function CarouselProducts({
                     data?.map((product) => (
                         <SwiperSlide
                             key={product?.productId}
-                            className="h-auto! space-y-4"
+                            className="!h-auto space-y-4"
                         >
                             {style === '1' && (
                                 <CardProduct {...product} version="v1.1" />

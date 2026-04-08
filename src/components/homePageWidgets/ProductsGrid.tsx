@@ -85,7 +85,7 @@ export const ProductGrid: FC<IProductGridProps> = (props) => {
                                         w_={72}
                                         alt=""
                                     />
-                                    <h3 className="line-clamp-2 block text-nowrap text-sm text-grayscale-950">
+                                    <h3 className="line-clamp-2 block text-sm text-grayscale-950">
                                         {product?.productName}
                                     </h3>
                                 </div>
