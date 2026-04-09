@@ -20,6 +20,7 @@ const productOptionsState = createSlice({
     initialState,
     reducers: {
         clearOptions: (state) => {
+            state.productData=null
             state.optionField = []
             state.optionValue = []
             state.error = []
