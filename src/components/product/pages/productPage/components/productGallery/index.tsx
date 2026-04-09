@@ -3,7 +3,9 @@
 import { Galleries } from '@/components/product/type'
 import GalleryDesktop from './GalleryDesktop'
 import GalleryMobile from './GalleryMobile'
-import { GetProductBySlugResult } from '@/queries/product/useProductData'
+import useProductData, {
+    GetProductBySlugResult,
+} from '@/queries/product/useProductData'
 
 interface ProductGalleryProps {
     galleries: Galleries[]
@@ -16,12 +18,13 @@ export default function ProductGallery({
     productName,
     productSSR,
 }: ProductGalleryProps) {
+    const { selectedInstance } = useProductData()
     return (
         <>
-            <GalleryMobile  galleries={galleries} productName={productName} />
+            <GalleryMobile galleries={selectedInstance?.gallery ?? galleries} productName={productName} />
             <GalleryDesktop
                 productSSR={productSSR}
-                galleries={galleries}
+                galleries={selectedInstance?.gallery ?? galleries}
                 productName={productName}
             />
         </>
