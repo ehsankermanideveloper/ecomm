@@ -36,7 +36,7 @@ const SelectLanguage: FC<SelectLanguageProps> = ({
     const { replace } = useRouter()
     const pathname = usePathname()
     const params = useParams()
-    const { user, changeLanguage } = useUserData()
+    const { user, changeLanguage, refetch } = useUserData()
 
     const handleChangeLocale = async (thisLocale: LocaleCode) => {
         if (thisLocale)
@@ -45,22 +45,26 @@ const SelectLanguage: FC<SelectLanguageProps> = ({
             })
     }
     const handleChange = (language: LocaleCode) => {
-        if (
-            user?.user?.defaultLanguage &&
-            user?.user?.defaultLanguage !== language
-        ) {
-            changeLanguage.mutate(language)
+        if (user?.user?.defaultLanguage) {
+            if (user?.user?.defaultLanguage !== language) {
+                changeLanguage.mutate(language, {
+                    onSuccess: ({ success }) => {
+                        if (success) {
+                            refetch()
+                            // handleChangeLocale(language)
+                        }
+                    },
+                })
+            }
         } else if (language !== locale?.localeCode) {
             handleChangeLocale(language)
-        } else return
+        }
     }
 
     useEffect(() => {
-        if (
-            user?.user?.defaultLanguage &&
-            user?.user?.defaultLanguage !== locale?.localeCode
-        )
-            handleChangeLocale(user.user.defaultLanguage)
+        if (user?.user?.defaultLanguage)
+            if (user?.user?.defaultLanguage !== locale?.localeCode)
+                handleChangeLocale(user.user.defaultLanguage)
     }, [user?.user?.defaultLanguage])
 
     useEffect(() => {

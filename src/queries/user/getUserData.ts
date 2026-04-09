@@ -100,7 +100,7 @@ export const changePasswordAPI = async (
 
 export const changeLanguageAPI = async (
     language: LocaleCode
-): Promise<null> => {
+): Promise<Response<null>> => {
     const response = await fetchWithAuth(
         `/v1/user/change-language/${language}`,
         {

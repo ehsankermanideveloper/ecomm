@@ -12,6 +12,7 @@ import { Phone } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { FC } from 'react'
 import { SectionDivider } from '../SectionDivider'
+import EditEmail from '../editEmail'
 
 interface IInformation {
     className?: string
@@ -132,12 +133,16 @@ export const Information: FC<IInformation> = ({ className }) => {
                         label={t('email')}
                         value={userData?.email ?? ''}
                         status={userData?.verifiedEmail}
-                        editForm={({ handleClose }) => (
-                            <EditPhoneNumber
-                                handleClose={handleClose}
-                                mode="email"
-                            />
-                        )}
+                        editForm={({ handleClose }) =>
+                            userData?.email ? (
+                                <EditPhoneNumber
+                                    handleClose={handleClose}
+                                    mode="email"
+                                />
+                            ) : (
+                                <EditEmail handleClose={handleClose} />
+                            )
+                        }
                         sellerPortal={sellerPortal}
                         modalName={
                             isDesktop
