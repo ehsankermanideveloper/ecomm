@@ -44,9 +44,9 @@ export default function useUserData() {
     const userData = useQuery({
         queryKey: ['userData'],
         queryFn: getUserDataInit,
-        refetchInterval: false,
-        refetchOnMount: false,
-        refetchOnWindowFocus: false,
+        // refetchInterval: false,
+        // refetchOnMount: false,
+        // refetchOnWindowFocus: false,
     })
 
     useEffect(() => {
@@ -91,9 +91,6 @@ export default function useUserData() {
         })
     const changeLanguage = useMutation({
         mutationFn: changeLanguageAPI,
-        onSuccess: () => {
-            refetch()
-        },
     })
 
     return {

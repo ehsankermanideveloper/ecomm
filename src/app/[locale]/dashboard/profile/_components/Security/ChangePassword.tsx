@@ -1,15 +1,15 @@
 'use client'
 import ChangePasswordForm from '@/app/[locale]/dashboard/profile/_components/ChangePasswordForm'
 import CreatePasswordForm from '@/app/[locale]/dashboard/profile/_components/CreatePasswordForm'
-import Modal2 from '@/components/modals/modal2'
 import ResponsiveModal from '@/components/modals/responsive-modal'
 import { Button } from '@/components/ui/button'
+import { Locale } from '@/i18n/routing'
 import { formatDate } from '@/lib/formateDate'
 import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
 import useUserData from '@/queries/user/useUserData'
 import { Lock } from 'iconsax-react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { FC } from 'react'
 
 interface IChangePassword {
@@ -20,9 +20,15 @@ export const ChangePassword: FC<IChangePassword> = ({ className }) => {
     const t = useTranslations()
     const { isDesktop } = useResponsive()
     const { userData } = useUserData()
+    const locale = useLocale() as Locale
 
     return (
-        <div className={cn('flex max-md:flex-col max-md:items-start max-md:justify-start max-md:gap-4 items-end justify-between', className)}>
+        <div
+            className={cn(
+                'flex items-end justify-between max-md:flex-col max-md:items-start max-md:justify-start max-md:gap-4',
+                className
+            )}
+        >
             <div className="text-grayscale-700">
                 <strong className="font-semibold text-grayscale-900">
                     {t('password')}
@@ -34,31 +40,42 @@ export const ChangePassword: FC<IChangePassword> = ({ className }) => {
                           ? t('security-description')
                           : userData?.passwordUpdatedAt
                             ? t('last-password-change', {
-                                  time: formatDate(userData?.passwordUpdatedAt),
+                                  time: formatDate(
+                                      userData?.passwordUpdatedAt,
+                                      locale,
+                                      'dd MMMM yyyy'
+                                  ),
                               })
                             : t('security-description')}
                 </p>
             </div>
             <ResponsiveModal
                 trigger={
-                    <Button type="button" size={'sm'} variant={'secondary'} className='max-md:ms-auto'>
+                    <Button
+                        type="button"
+                        size={'sm'}
+                        variant={'secondary'}
+                        className="max-md:ms-auto"
+                    >
                         {userData?.hasPassword
                             ? t('password-change')
                             : t('Set-a-Password')}
                     </Button>
                 }
                 modalName={
-                    isDesktop ?<div className="-mt-3 flex aspect-square w-12 items-center justify-center rounded-full border-8 border-primary-50 bg-primary-100 text-primary-600">
-                        <Lock size={20} />
-                    </div>:t('password-change')
+                    isDesktop ? (
+                        <div className="-mt-3 flex aspect-square w-12 items-center justify-center rounded-full border-8 border-primary-50 bg-primary-100 text-primary-600">
+                            <Lock size={20} />
+                        </div>
+                    ) : (
+                        t('password-change')
+                    )
                 }
                 className="max-w-md"
             >
-                {
-                    userData?.hasPassword
-                        ? ChangePasswordForm
-                        : CreatePasswordForm
-                }
+                {userData?.hasPassword
+                    ? ChangePasswordForm
+                    : CreatePasswordForm}
             </ResponsiveModal>
         </div>
     )
