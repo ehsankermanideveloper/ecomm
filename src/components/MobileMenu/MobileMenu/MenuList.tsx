@@ -23,6 +23,7 @@ import {
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { shallowEqual, useSelector } from 'react-redux'
+import CustomerPackageDelivery from '@/components/icons/CustomerPackageDelivery'
 // import ShowLocationMobile from '@/feature/customerCity/components/ShowLocationMobile'
 
 interface MenuListProps {
@@ -159,6 +160,17 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                         <MessageQuestion className="text-primary-600" />
                         {t('help-center')}
                     </a>
+                </MenuItemLayout>
+                <MenuItemLayout>
+                    <Link
+                        href={{
+                            pathname: '/landing/seller',
+                        }}
+                        className="flex flex-row items-center justify-start gap-2 text-base font-semibold"
+                    >
+                        <CustomerPackageDelivery size={24} />{' '}
+                        {t('start-selling')}
+                    </Link>
                 </MenuItemLayout>
             </MenuSectionLayout>
 
