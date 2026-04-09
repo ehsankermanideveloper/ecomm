@@ -71,7 +71,7 @@ export default function ProductPage({ productSSR }: IProps) {
         sku: null,
         productIdentifier: null,
     }
-    const selectedInstance = suggestedInstance
+  
     const sellers =
         productSSR?.suggestedProductInstances?.filter(
             (s) =>
@@ -119,8 +119,7 @@ export default function ProductPage({ productSSR }: IProps) {
                         productSSR={productSSR}
                         productName={productSSR?.product?.name ?? ''}
                         galleries={
-                            selectedInstance?.gallery ??
-                            productSSR?.suggestedProductInstances[0].gallery ??
+                            productSSR?.suggestedProductInstances?.[0].gallery ??
                             []
                         }
                     />
