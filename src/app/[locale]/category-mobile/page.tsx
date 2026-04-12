@@ -1,33 +1,19 @@
 import CategoryPage from '@/components/categories/mobile/CategoryPage'
 import { routing } from '@/i18n/routing'
+import { getCategoryTree } from '@/queries/categories/useMegaCategories'
 
 
 export const revalidate = 24 * 60 * 60 // 24 hours ISR
 
 const apiBase = process.env.NEXT_PUBLIC_API_URL
 
-async function fetchCategoryTree(locale: string) {
-    try {
-        const res = await fetch(`${apiBase}/v1/categories/tree`, {
-            headers: { 'Accept-Language': locale },
-            next: { revalidate: 24 * 60 * 60 },
-        })
 
-        if (!res.ok) return []
-
-        const data = await res.json()
-        return data?.result || []
-    } catch (error) {
-        console.error('fetchCategoryTree error:', error)
-        return []
-    }
-}
 
 /* -----------------------------------------------------
    SSG برای تمامی زبان‌ها
 ----------------------------------------------------- */
 export async function generateStaticParams() {
-    return routing.locales.map((locale) => ({ locale }))
+    return routing?.locales?.map((locale) => ({ locale }))
 }
 
 /* -----------------------------------------------------
@@ -40,7 +26,7 @@ export default async function Page({
 }) {
     const { locale } = params
 
-    const categories = await fetchCategoryTree(locale)
+    const categories = await getCategoryTree(locale)
 
-    return <CategoryPage categories={categories} />
+    return <CategoryPage categories={categories?.result??[]} />
 }

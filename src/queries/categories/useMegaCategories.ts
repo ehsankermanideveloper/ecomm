@@ -35,7 +35,7 @@ export const getCategoryTree = async (
 ): Promise<Response<MenuTreeCategoriesItemType[]>> => {
     return await fetchWithAuth('/v1/categories/tree', {
         headers: locale ? { 'Accept-Language': locale } : {},
-        next: { revalidate: 2 * 60 },
+        next: { revalidate: 60 * 60 * 24 },
     }).then((r) => r.json())
 }
 
