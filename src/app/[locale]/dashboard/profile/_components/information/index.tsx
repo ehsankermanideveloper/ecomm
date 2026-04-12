@@ -64,6 +64,13 @@ export const Information: FC<IInformation> = ({ className }) => {
         size: 20,
     }
 
+    const isValidUrl = (src?: string) =>
+        src?.startsWith('http://') || src?.startsWith('https://')
+    
+    const imageSrc = isValidUrl(userData?.avatarUrl??'')
+        ? userData?.avatarUrl
+        : '/images/icons/user.svg'
+
     return (
         <>
             <div className="space-y-5 max-md:rounded-2xl max-md:bg-white max-md:p-4 max-md:pb-0">
@@ -78,7 +85,7 @@ export const Information: FC<IInformation> = ({ className }) => {
                     onFileSelect={(e) => {
                         if (e.link) handleUserAvatar(e.link)
                     }}
-                    url={userData?.avatarUrl ?? ''}
+                    url={imageSrc!}
                 />
 
                 <SectionDivider title={t('person-info')}>
