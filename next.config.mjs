@@ -18,6 +18,7 @@ const domains = sites ? sites.split(',') : []
 const nextConfig = {
     output: 'standalone',
     images: {
+        unoptimized: true,
         remotePatterns: [
             {
                 protocol: 'https',
@@ -80,7 +81,7 @@ const nextConfig = {
                 pathname: '/**',
             },
         ],
-    }
+    },
 }
 
 export default withNextIntl(withPWAConfig(nextConfig))
