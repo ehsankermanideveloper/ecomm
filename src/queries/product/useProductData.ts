@@ -98,8 +98,16 @@ export default function useProductData(productSSR?: GetProductBySlugResult) {
     const dispatch = useDispatch()
     const { slug } = useParams()
 
+    const clearSelectedOptions = () => {
+        dispatch(clearOptions())
+    }
+
     useEffect(() => {
         if (productSSR) dispatch(setProduct(productSSR))
+
+        return () => {
+            clearSelectedOptions()
+        }
     }, [productSSR, slug])
 
     const optionField = useSelector(
@@ -119,16 +127,11 @@ export default function useProductData(productSSR?: GetProductBySlugResult) {
         (state: RootState) => state?.productOption?.productData
     )
 
-
     const { data, isLoading, isError } = useQuery({
         queryKey: ['', slug],
         refetchOnMount: false,
         queryFn: async () => await getProductBySlugClient(slug as string),
     })
-
-    const clearSelectedOptions = () => {
-        dispatch(clearOptions())
-    }
 
     const selectedInstances = useMemo(() => {
         if (!suggestedProductInstances) return []
@@ -207,9 +210,9 @@ export default function useProductData(productSSR?: GetProductBySlugResult) {
         }
     }
 
-    useEffect(() => {
-        if (productData?.product.isSimpleProduct) clearSelectedOptions()
-    }, [slug])
+    // useEffect(() => {
+    //     if (productData?.product.isSimpleProduct) clearSelectedOptions()
+    // }, [slug])
 
     const productSuggestedPrice =
         data?.result?.suggestedProductInstances?.filter(
