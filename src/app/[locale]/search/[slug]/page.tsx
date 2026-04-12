@@ -1,12 +1,18 @@
+// app/[locale]/search/[slug]/page.tsx
+
 import ProductListPage from '@/components/productList/ProductListPage'
 import { CategoryJsonLd } from '@/components/seo/CategoryJsonLd '
+
 import { routing } from '@/i18n/routing'
 import { altLang } from '@/lib/altLang'
 import { getPathname } from '@/navigation'
+import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
 import { ResultPLP } from '@/queries/productList/getProductList'
 import { Response } from '@/queries/types'
 import { getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
+
+export const revalidate = 24 * 60 * 60 // ISR فعال برای کل صفحه
 
 interface ICategoryData {
     name: string
@@ -34,13 +40,10 @@ async function fetchCategory({
     slug: string
     locale: string
 }): Promise<Response<ICategoryData> | undefined> {
-    if (!slug) return
     return fetch(`${apiBase}/v1/categories/by-slug/${slug}`, {
-        headers: {
-            'Accept-Language': locale,
-        },
-        next: { revalidate: 600 },
-    }).then((res) => res.json())
+        headers: { 'Accept-Language': locale },
+        next: { revalidate: 24 * 60 * 60 },
+    }).then((r) => r.json())
 }
 
 async function fetchInitialProducts({
@@ -50,52 +53,80 @@ async function fetchInitialProducts({
     slug: string
     locale: string
 }): Promise<Response<ResultPLP> | undefined> {
-    if (!slug) return
     return fetch(
         `${apiBase}/v1/market/by-category/${slug}?size=${size}&offset=0`,
         {
-            headers: {
-                'Accept-Language': locale,
-            },
-            next: { revalidate: 600 },
+            headers: { 'Accept-Language': locale },
+            next: { revalidate: 24 * 60 * 60 },
         }
-    ).then((res) => res.json())
+    ).then((r) => r.json())
 }
+
+/* --------------------------------------------------
+   ساخت استاتیک مسیرها با تمام کتگوری‌ها
+-------------------------------------------------- */
+
+export async function generateStaticParams() {
+    const apiBase = process.env.NEXT_PUBLIC_API_URL;
+
+    try {
+        const res = await fetch(
+            `${apiBase}/v1/categories?offset=0&size=500`,
+            { cache: "no-store" }
+        );
+
+        if (!res.ok) {
+            console.error("❌ categories API failed in build");
+            return []; // مهم
+        }
+
+        const data = await res.json();
+
+        if (!data?.result) {
+            console.error("❌ categories result is empty");
+            return [];
+        }
+
+        return data.result.flatMap((cat: any) => [
+            { slug: cat.slug, locale: "fa" },
+            { slug: cat.slug, locale: "en" }
+        ]);
+
+    } catch (err) {
+        console.error("❌ generateStaticParams error:", err);
+        return []; // مهم
+    }
+}
+
+/* --------------------------------------------------
+   متادیتا
+-------------------------------------------------- */
 
 export async function generateMetadata({
     params,
 }: {
     params: { slug: string; locale: string }
 }) {
-    const isProduction = process.env.NEXT_PUBLIC_ENV === 'production'
-
     const { slug, locale } = params
-
+    const isProduction = process.env.NEXT_PUBLIC_ENV === 'production'
     const t = await getTranslations({ locale })
 
-    const isDefaultLocale = locale === routing.defaultLocale
-
-    const categoryData = await fetchCategory({
-        slug: params.slug,
-        locale: params?.locale,
-    })
+    const categoryData = await fetchCategory(params)
     const category = categoryData?.result
     if (!category) return notFound()
 
-    const title = category?.metaTitle || `خرید ${category?.name} - چهارسوق`
+    const title = category.metaTitle || `خرید ${category.name} - چهارسوق`
     const description =
-        category?.metaDescription ||
-        `خرید آنلاین ${category?.name} در افغانستان با بهترین قیمت از چهارسوق. همین‌حالا ${category?.name} مدنظرتان را با پرداخت و تحویل درب منزل سفارش دهید.`
+        category.metaDescription ||
+        `خرید آنلاین ${category.name} در افغانستان با بهترین قیمت از چهارسوق.`
 
-    const canonical = category?.seoCanonicalTag
+    const canonical = category.seoCanonicalTag
         ? category.seoCanonicalTag
-        : isDefaultLocale
+        : locale === routing.defaultLocale
           ? `/search/${slug}`
           : `/${locale}/search/${slug}`
-    const follow = isProduction ? category?.seoFollow : false
-    const index = isProduction ? category?.seoIndex : false
-    const imageUrl = category?.image?.link || '/logo.svg'
-    const keywords = category?.seoKeywords
+
+    const keywords = category.seoKeywords
         ? category.seoKeywords.split(',').map((k) => k.trim())
         : ['چهارسوق']
 
@@ -106,17 +137,20 @@ export async function generateMetadata({
             canonical,
             languages: altLang(`/search/${slug}`),
         },
-        robots: { follow, index },
+        robots: {
+            follow: isProduction ? category.seoFollow : false,
+            index: isProduction ? category.seoIndex : false,
+        },
         openGraph: {
             type: 'website',
-            locale: locale,
             url: canonical,
-            siteName: t('websiteName'),
             title,
             description,
+            locale,
+            siteName: t('websiteName'),
             images: [
                 {
-                    url: imageUrl,
+                    url: category.image?.link || '/logo.svg',
                     width: 1042,
                     height: 1042,
                     alt: title,
@@ -129,7 +163,7 @@ export async function generateMetadata({
             description,
             images: [
                 {
-                    url: imageUrl,
+                    url: category.image?.link || '/logo.svg',
                     width: 1042,
                     height: 1042,
                     alt: title,
@@ -140,6 +174,10 @@ export async function generateMetadata({
     }
 }
 
+/* --------------------------------------------------
+   صفحه اصلی PLP
+-------------------------------------------------- */
+
 export default async function Page({
     params,
 }: {
@@ -148,34 +186,29 @@ export default async function Page({
     const t = await getTranslations()
     const { slug, locale } = params
 
-    const category = await fetchCategory(params)
+    const categoryData = await fetchCategory(params)
     const initialProducts = await fetchInitialProducts(params)
 
-    if (!category?.result || !initialProducts?.result) {
-        notFound()
+    if (!categoryData?.result || !initialProducts?.result) {
+        return notFound()
     }
 
     const canonical = getPathname({
         locale,
-        href: {
-            pathname: `/search/[slug]`,
-            params: { slug },
-        },
+        href: { pathname: `/search/[slug]`, params: { slug } },
     })
 
     const breadcrumbData =
-        initialProducts?.result?.category?.hierarchyCategories?.map(
-            (category) => ({
-                title: category?.name,
-                url: getPathname({
-                    locale,
-                    href:{
-                        pathname:`/search/[slug]`,
-                        params:{slug:category?.slug}
-                    }
-                }),
-            })
-        ) || []
+        initialProducts?.result?.category?.hierarchyCategories?.map((cat) => ({
+            title: cat.name,
+            url: getPathname({
+                locale,
+                href: {
+                    pathname: `/search/[slug]`,
+                    params: { slug: cat.slug },
+                },
+            }),
+        })) || []
 
     const baseUrl = 'https://4sough.com'
 
@@ -187,23 +220,29 @@ export default async function Page({
     return (
         <>
             <CategoryJsonLd
-                title={category.result.name}
-                description={category.result.metaDescription || ''}
+                title={categoryData.result.name}
+                description={categoryData.result.metaDescription || ''}
                 url={canonical}
                 breadcrumb={breadcrumb}
-                itemList={initialProducts?.result?.products?.map((product, index) => ({
-                    position: index + 1,
-                    url:baseUrl+ getPathname({
-                        locale,href:{
-                            pathname: `/product/[slug]`,
-                            params:{slug:product.slug}
-                        }
-                    }),
-                }))}
-                numberOfItems={initialProducts?.result?.products?.length || 0}
+                itemList={initialProducts.result.products.map(
+                    (product, index) => ({
+                        position: index + 1,
+                        url:
+                            baseUrl +
+                            getPathname({
+                                locale,
+                                href: {
+                                    pathname: `/product/[slug]`,
+                                    params: { slug: product.slug },
+                                },
+                            }),
+                    })
+                )}
+                numberOfItems={initialProducts.result.products.length || 0}
             />
+
             <ProductListPage
-                title={category?.result?.name}
+                title={categoryData.result.name}
                 initialData={initialProducts}
                 breadcrumbData={breadcrumbData}
             />
