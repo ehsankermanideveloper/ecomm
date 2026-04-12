@@ -1131,6 +1131,10 @@
     "security": "امنیت",
     "profileManagement-description": "ستاسو د ملک اطلاعاتو او فعالیتونه لومړی وګورئ",
     "profile-image": "پروفایل انځور",
+    "help-center": "پوښتنه لرئ؟",
+    "age": "عمر",
+    "select-range": "حد ټاکنه وکړئ",
+    "age-range": "د عمر حد",
     "confirm-current-phone": "اوسنی د تلیفون شمېره تایید کړئ",
     "confirm-current-phone-description": "د نوي شمېرې ته د بدلون لپاره، تاسو اړتیا لرئ چې خپله اوسنۍ د تلیفون شمېره (<phone></phone>) بیا تایید کړئ.",
     "enter-new-phone-number": "نوی د موبایل شمېره",
@@ -1147,5 +1151,11 @@
     "verify-new-email-description": "هغه ۶ عددي کوډ داخل کړئ چې ستاسو نوې برېښنالیک <phone></phone> ته لېږل شوی دی.",
     "suspend": "ځنډول",
     "sorry-go": "موږ خواشیني یو چې تاسو ځئ.",
-    "help-center": "پوښتنه لرئ؟"
+    "help-center": "پوښتنه لرئ؟",
+    "age-range-optional": "د عمر حد (اختیاري)",
+    "not-specified": "نه ټاکل شوی",
+    "edit-age-range-ps": "د عمر حد سمول",
+    "add-age-range-ps": "د عمر حد اضافه کول",
+    "age-range-info-ps": "د خپل عمر په اړه د درست معلوماتو ورکولو سره، تاسو موږ سره د ښه خدمت وړاندې کولو کې مرسته کوئ.",
+    "your-age-range-ps": "ستاسې د عمر حد"
 }

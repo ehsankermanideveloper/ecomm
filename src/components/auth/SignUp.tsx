@@ -1,8 +1,7 @@
 import { cn } from '@/lib/utils'
-import { checkUser, TypeOfAction } from '@/queries/auth'
+import { checkUser, TypeOfAction, UserAgeRangeEnum } from '@/queries/auth'
 import { useSendOTP } from '@/queries/auth/sendOTP'
 import { useMutation } from '@tanstack/react-query'
-import { format } from 'date-fns'
 
 import { useTranslations } from 'next-intl'
 import { useParams as useParamsNext } from 'next/navigation'
@@ -12,9 +11,17 @@ import { Controller, SubmitHandler, useForm } from 'react-hook-form'
 import { InputWithActionButton } from '../form/inputWithActionButton'
 import { PhoneNumberInput } from '../form/phoneNumberInput'
 
-import { CalendarLocale } from '../form/datePicker/CalendarLocale'
-import FaEnDatePicker from '../form/datePicker/DariDatePicker'
+import useDir from '@/hooks/useDir'
 import { Button } from '../ui/button'
+import { Label } from '../ui/label'
+import {
+    Select,
+    SelectContent,
+    SelectGroup,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '../ui/select'
 import { FormType } from './AuthModal'
 import Description from './components/Description'
 import TitlePage from './components/TitlePage'
@@ -28,19 +35,18 @@ interface IFormInput {
     firstName: string
     lastName: string
     birthDate: string
+    ageRange: UserAgeRangeEnum
     type: TypeOfAction
 }
 
 const SignUp: FC<SignUpProps> = ({ className }) => {
     const t = useTranslations()
-    const { locale } = useParamsNext()
-  
-  
- 
-    const today = new Date()
-    const minAge = today.getFullYear() - 100
-    const maxAge = today.getFullYear() - 13
-   
+    // const { locale } = useParamsNext()
+    const dir = useDir()
+
+    // const today = new Date()
+    // const minAge = today.getFullYear() - 100
+    // const maxAge = today.getFullYear() - 13
 
     const {
         control,
@@ -51,8 +57,6 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
         handleSubmit,
         formState: { errors },
     } = useForm<IFormInput>()
-
-   
 
     const { setParamsFn } = useParams()
 
@@ -80,8 +84,9 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                     ...result,
                     lastName: getValues('lastName'),
                     firstName: getValues('firstName'),
-                    birthDate: format(getValues('birthDate'), 'yyyy-MM-dd'),
+                    // birthDate: format(getValues('birthDate'), 'yyyy-MM-dd'),
                     emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
+                    ageRange: getValues('ageRange'),
                     formType: FormType.captchaCode,
                     type: TypeOfAction.SIGNUP,
                 })
@@ -99,8 +104,9 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                 type: TypeOfAction.SIGNUP,
                 lastName: getValues('lastName'),
                 firstName: getValues('firstName'),
-                birthDate: format(getValues('birthDate'), 'yyyy-MM-dd'),
+                // birthDate: format(getValues('birthDate'), 'yyyy-MM-dd'),
                 emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
+                ageRange: getValues('ageRange'),
                 formType: FormType.getVerificationCode,
                 codeTime: sendCodeResult?.result?.ts,
                 ttl: sendCodeResult?.result?.ttl,
@@ -169,7 +175,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                 }}
                 error={errors?.emailOrPhoneNumber?.message}
             />
-            <Controller
+            {/* <Controller
                 rules={{
                     required: {
                         message: t('ThisFieldIsRequired'),
@@ -192,6 +198,40 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                     />
                 )}
                 name="birthDate"
+            /> */}
+
+            <Controller
+                name="ageRange"
+                control={control}
+                render={({ field: { onChange, value } }) => (
+                    <div className="-mt-1 w-full text-grayscale-950">
+                        <Label>{t('age-range')}</Label>
+                        <Select
+                            value={value}
+                            onValueChange={onChange}
+                            dir={dir}
+                        >
+                            <SelectTrigger className="w-full">
+                                <SelectValue placeholder={t('select-range')} />
+                            </SelectTrigger>
+                            <SelectContent className="!z-[100]">
+                                <SelectGroup>
+                                    {Object.values(UserAgeRangeEnum).map(
+                                        (v) => (
+                                            <SelectItem
+                                                key={v}
+                                                value={v}
+                                                className="text-grayscale-950"
+                                            >
+                                                {v} {t('age')}
+                                            </SelectItem>
+                                        )
+                                    )}
+                                </SelectGroup>
+                            </SelectContent>
+                        </Select>
+                    </div>
+                )}
             />
 
             <Button

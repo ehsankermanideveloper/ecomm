@@ -1,4 +1,5 @@
 'use client'
+import { Label } from '@/components/ui/label'
 import {
     Select,
     SelectContent,
@@ -105,15 +106,10 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                 className={cn('relative flex w-full flex-col gap-1', className)}
             >
                 {label && (
-                    <label
-                        className={cn(
-                            'text-sm font-medium text-[#3E5D66]',
-                            classNameLabel
-                        )}
-                    >
+                    <Label className={cn(classNameLabel)}>
                         {label}
                         {required && <span className="text-error-600">*</span>}
-                    </label>
+                    </Label>
                 )}
                 <div
                     className={cn(
