@@ -1,5 +1,10 @@
 'use client'
-import { AuthUserNameInputType, TypeOfAction, verifyOTP } from '@/queries/auth'
+import {
+    AuthUserNameInputType,
+    TypeOfAction,
+    UserAgeRangeEnum,
+    verifyOTP,
+} from '@/queries/auth'
 import { login } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
@@ -33,6 +38,7 @@ interface IFormInput {
     birthDate: string
     code: string
     type: TypeOfAction
+    ageRange: UserAgeRangeEnum
 }
 
 const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
@@ -58,6 +64,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     const firstName = param(ParamsEnum.firstName) ?? undefined
     const lastName = param(ParamsEnum.lastName) ?? undefined
     const email = param(ParamsEnum.email) ?? undefined
+    const ageRange = param(ParamsEnum.ageRange) ?? undefined
 
     const { secondsLeft } = useCountdown({ seconds: Number(ttl ?? 120) })
 
@@ -70,7 +77,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
         formState: { errors },
     } = useForm<IFormInput>()
 
-    const { mutate, isError, isPending} = useMutation({
+    const { mutate, isError, isPending } = useMutation({
         mutationFn: verifyOTP,
         onSuccess: ({ success, result, snackbar }) => {
             if (success === false) {
@@ -118,7 +125,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 setParamsFn({
                     formType: FormType.AddEmailAddress,
                 })
-                 setLoading(false)
+                setLoading(false)
             } else if (result?.token && type === TypeOfAction.SIGNIN) {
                 setLoading(false)
             }
@@ -142,7 +149,8 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 birthDate,
                 lastName,
                 firstName,
-                email
+                email,
+                ageRange,
             })
         }
     }

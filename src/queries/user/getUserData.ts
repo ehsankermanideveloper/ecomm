@@ -3,6 +3,7 @@ import { LocaleCode } from '@/hooks/useLocale'
 import { getSession } from '@/utils/session'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
+import { UserAgeRangeEnum } from '../auth'
 
 export enum ThemeEnum {
     SYSTEM = 'system',
@@ -31,6 +32,7 @@ export type UpdateUserDataProps = {
     email?: string
     signInPreference?: 'otp'
     theme?: ThemeEnum
+    ageRange?: UserAgeRangeEnum | string
 }
 export type UpdateUserDataResultProps = {
     success: boolean

@@ -1124,6 +1124,11 @@
     "avatarModal-select-file-first": "Please select a file first.",
     "avatarModal-view-profile-image": "View Profile Image",
     "avatarModal-update-image": "Update Image",
+    "help-center": "Have a question?",
+    "magazine": "Magazine",
+    "age": "Age",
+    "select-range": "Select Range",
+    "age-range": "Age Range",
     "confirm-current-phone": "Confirm current phone",
     "confirm-current-phone-description": "For switching to a new number, you need to re-confirm your current phone number (<phone></phone>).",
     "enter-new-phone-number": "New mobile number",
@@ -1154,5 +1159,11 @@
     "upload-avatar": "Upload Avatar",
     "verify-email": "Verify Email",
     "verify-phone": "Verify Phone Number",
-    "help-center": "Have a question?"
+    "help-center": "Have a question?",
+    "age-range-optional": "Age Range (Optional)",
+    "not-specified": "Not Specified",
+    "edit-age-range": "Edit Age Range",
+    "add-age-range": "Add Age Range",
+    "age-range-info": "By providing accurate information about your age, you help us deliver better services.",
+    "your-age-range": "Your Age Range"
 }

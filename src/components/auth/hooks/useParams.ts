@@ -1,5 +1,5 @@
 'use client'
-import { TypeOfAction } from '@/queries/auth'
+import { TypeOfAction, UserAgeRangeEnum } from '@/queries/auth'
 
 import { useSearchParams } from 'next/navigation'
 import { useMemo } from 'react'
@@ -23,6 +23,7 @@ type ParamsType = {
     ttl?: number
     message?: string
     email?: string
+    ageRange: UserAgeRangeEnum
 }
 
 export enum ParamsEnum {
@@ -43,6 +44,7 @@ export enum ParamsEnum {
     ttl = 'ttl',
     message = 'message',
     email = 'email',
+    ageRange = 'ageRange',
 }
 
 const useParams = () => {
@@ -62,7 +64,10 @@ const useParams = () => {
         }
     }
 
-    const params =typeof window !== 'undefined'? new URLSearchParams(window?.location?.search):[]
+    const params =
+        typeof window !== 'undefined'
+            ? new URLSearchParams(window?.location?.search)
+            : []
     const paramsObj: Partial<ParamsType> = {}
     params.forEach((value, key) => {
         paramsObj[key as keyof ParamsType] = value as any
@@ -75,7 +80,10 @@ const useParams = () => {
         [searchParams]
     )
     const clearParams = () => {
-        const url =typeof window !== 'undefined'? window.location.href.split('?')[0]:''
+        const url =
+            typeof window !== 'undefined'
+                ? window.location.href.split('?')[0]
+                : ''
         window.history.replaceState(null, '', url)
     }
 

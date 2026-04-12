@@ -1131,6 +1131,10 @@
     "security-description": "هنوز رمز عبوری برای حساب شما تنظیم نشده است.",
     "profileManagement-description": "اطلاعات و فعالیت‌های ملک خود را در حال حاضر دریافت کنید",
     "profile-image": "تصویر پروفایل",
+    "help-center": "سوالی دارید؟",
+    "age": "سال",
+    "select-range": "بازه را انتخاب کنید",
+    "age-range": "بازه سنی",
     "confirm-current-phone": "تأیید شماره تلفن فعلی",
     "confirm-current-phone-description": "برای تغییر به شماره جدید باید شماره موبایل فعلی (<phone></phone>) را دوباره تایید کنید.",
     "enter-new-phone-number": "شماره موبایل جدید",
@@ -1154,5 +1158,11 @@
     "placeholder-email": "ایمیل خود را وارد کنید",
     "placeholder-phone-number": "شماره تلفن خود را وارد کنید",
     "verify-new-email": "تأیید ایمیل جدید",
-    "help-center": "سوالی دارید؟"
+    "help-center": "سوالی دارید؟",
+    "age-range-optional": "بازه سنی (اختیاری)",
+    "not-specified": "مشخص نشده",
+    "edit-age-range": "ویرایش بازه سنی",
+    "add-age-range": "اضافه کردن بازه سنی",
+    "age-range-info": "با ارائه معلومات درست از سن‌تان، ما را در ارائه خدمات بهتر یاری رسانید.",
+    "your-age-range": "بازه سنی شما"
 }

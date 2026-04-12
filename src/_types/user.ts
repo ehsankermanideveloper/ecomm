@@ -1,6 +1,7 @@
 import { LocaleCode } from '@/hooks/useLocale'
 import { NotificationType } from './notification'
 import { ThemeEnum } from '@/queries/user/getUserData'
+import { UserAgeRangeEnum } from '@/queries/auth'
 
 export enum VerifyStatus {
     REJECTED = 1,
@@ -21,6 +22,7 @@ export type InitUserDataType = {
         firstName: string
         lastName: string
         birthDate: string
+        ageRange?: UserAgeRangeEnum
         phone: string
         email: string
         status: number
