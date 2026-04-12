@@ -12,19 +12,19 @@ import { notFound } from 'next/navigation'
 
 const apiBase = process.env.NEXT_PUBLIC_API_URL
 const SITE_ORIGIN = 'https://4sough.com'
+const REVALIDATE_12H = 60 * 60 * 12
 
-// ISR: revalidate product pages every hour; on-demand revalidation via tag 'product'
-export const revalidate = 60 * 60 * 24
-
-// ---------- generateStaticParams (ISR) ----------
+export const revalidate = REVALIDATE_12H
 
 export async function generateStaticParams() {
     try {
         const res = await fetch(`${apiBase}/v1/market/cache`, {
             headers: { 'accept-language': 'fa-AF' },
-            next: { revalidate: 60 * 60 * 24, tags: ['product'] },
-        } as RequestInit)
+            next: { revalidate: REVALIDATE_12H, tags: ['products'] },
+        })
+
         if (!res.ok) return []
+
         const data = await res.json()
         const locales = routing?.locales ?? []
 
@@ -36,8 +36,6 @@ export async function generateStaticParams() {
         return []
     }
 }
-
-// ---------- data fetching ----------
 
 async function getProductData({
     slug,
@@ -57,22 +55,24 @@ async function getProductData({
         : ''
 
     try {
-        const res = await fetch(
-            `${apiBase}/v1/market/product/by-slug/${slug}${sortCityParam}`,
-            {
-                headers,
-                ...(effectiveSortCityId
-                    ? { cache: 'no-store' }
-                    : {
-                          next: { revalidate: 60 * 60 * 24, tags: ['product'] },
-                      }),
-            } as RequestInit
-        )
+        const res = await fetch(`${apiBase}/v1/market/product/by-slug/${slug}`, {
+            headers,
+            next: {
+                revalidate: REVALIDATE_12H,
+                tags: ['products', `product:${slug}`],
+            },
+        })
 
-        if (res.status === 404) return { success: false, result: undefined }
+        if (res.status === 404) {
+            return { success: false, result: undefined }
+        }
+
+        if (!res.ok) {
+            return { success: false, result: undefined }
+        }
 
         const contentType = res.headers.get('content-type')
-        if (!contentType || !contentType.includes('application/json')) {
+        if (!contentType?.includes('application/json')) {
             return { success: false, result: undefined }
         }
 
@@ -115,14 +115,14 @@ export async function generateMetadata({
     const index = isProduction ? p?.seoIndex : false
 
     const ogImages = p?.galleries?.length
-        ? p.galleries.map((g: any) => ({
+        ? p?.galleries?.map((g: any) => ({
               url: g?.file?.link,
               alt: g?.file?.altText || p?.name,
           }))
         : []
 
     const keywords = p?.seoKeywords
-        ? p.seoKeywords.split(',').map((k: string) => k.trim())
+        ? p?.seoKeywords?.split(',').map((k: string) => k?.trim())
         : ['چهارسوق']
 
     return {
@@ -152,8 +152,6 @@ export async function generateMetadata({
         keywords,
     }
 }
-
-// ---------- صفحه اصلی ----------
 
 export default async function ProductPageComponent({
     params,
@@ -185,9 +183,8 @@ export default async function ProductPageComponent({
                     },
                 ]}
             />
-            <ProductJsonLd data={res.result} />
-            
-            <ProductPage productSSR={res.result} />
+            <ProductJsonLd data={res?.result} />
+            <ProductPage productSSR={res?.result} />
         </>
     )
 }

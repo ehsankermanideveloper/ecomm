@@ -36,7 +36,7 @@ export async function OrganizationJsonLd() {
         name,
         alternateName: '4sough',
         url: baseUrl,
-        logo: `${baseUrl}/_next/static/media/logo.dcc81f2a.svg`,
+        logo: `${baseUrl}/logo.svg`,
         description,
         address: {
             '@type': 'PostalAddress',

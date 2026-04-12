@@ -25,6 +25,8 @@ import Image from 'next/image'
 import { useEffect, useState, type FC, type ReactNode } from 'react'
 import { shallowEqual, useSelector } from 'react-redux'
 
+// import ShowLocationMobile from '@/feature/customerCity/components/ShowLocationMobile'
+
 import CustomerPackageDelivery from '@/components/icons/CustomerPackageDelivery'
 
 interface MenuListProps {
