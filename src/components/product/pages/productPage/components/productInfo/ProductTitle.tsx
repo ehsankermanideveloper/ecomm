@@ -2,7 +2,6 @@
 
 import { FC } from 'react'
 import Link from 'next/link'
-import { useLocale } from 'next-intl'
 
 import { Product, SuggestedInstanceProps } from '@/components/product/type'
 import ShowRate from '@/components/showRate'
@@ -16,10 +15,11 @@ import ButtonFavorite from '@/components/buttons/favorite'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import useProductData from '@/queries/product/useProductData'
 import { defaultLocale } from '@/config'
+import { useLocale } from 'next-intl'
 
 interface IProps {
     brand: Product['brand']['title']
-    brandCode?: string | null
+    brandCode?: Product['brand']['code']
     name: Product['name']
     productId: Product['id']
     selectedInstance: SuggestedInstanceProps
@@ -27,9 +27,9 @@ interface IProps {
 }
 
 const ProductTitle: FC<IProps> = ({
-    name,
     brand,
     brandCode,
+    name,
     selectedInstance,
     suggestedInstance,
 }) => {

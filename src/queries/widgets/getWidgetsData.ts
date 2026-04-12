@@ -4,6 +4,7 @@ import { ProductPLP } from '../productList/getProductList'
 import { Response } from '../types'
 import { Locale } from '@/i18n/routing'
 import { defaultLocale } from '@/config'
+import { getCustomerCityIdFromServerCookies } from '@/feature/customerCity/cookie.server'
 
 export enum Device {
     'desktop',
@@ -307,135 +308,141 @@ export default async function getWidgetsData({
 }: {
     locale?: Locale
 }): Promise<WidgetsDataType> {
-    const lang = locale ?? defaultLocale
+   
+    const effectiveSortCityId = getCustomerCityIdFromServerCookies()
+    const sortCityParam = effectiveSortCityId
+        ? `?sortCityId=${encodeURIComponent(effectiveSortCityId)}`
+        : ''
     try {
         const widgetsResponse: Response<WidgetsResultType[]> = await fetch(
-            `${apiUrl}/v1/market/widgets`,
+            `${apiUrl}/v1/market/widgets/${sortCityParam}`,
             {
-                headers: { 'Accept-Language': lang },
-                next: {
-                    revalidate: WIDGETS_REVALIDATE_SECONDS,
-                    tags: ['widgets', `widgets-${lang}`],
-                },
-            }
+            headers: {
+                'Accept-Language': locale,
+            },
+            ...(effectiveSortCityId
+                ? { cache: 'no-store' }
+                : { next: { revalidate: WIDGETS_REVALIDATE_SECONDS } }),
+        } as RequestInit
         ).then((r) => r?.json())
 
         const widgets = widgetsResponse?.result || []
 
-    const mostSoldProductsWidget = widgets.find(
-        (widget): widget is MostSoldProductsWidget =>
-            widget?.typeName === 'most_sold_products'
-    )
+        const mostSoldProductsWidget = widgets.find(
+            (widget): widget is MostSoldProductsWidget =>
+                widget?.typeName === 'most_sold_products'
+        )
 
-    const mostPopularProductsWidget = widgets.find(
-        (widget): widget is MostPopularProductsWidget =>
-            widget?.typeName === 'most_popular_products'
-    )
+        const mostPopularProductsWidget = widgets.find(
+            (widget): widget is MostPopularProductsWidget =>
+                widget?.typeName === 'most_popular_products'
+        )
 
-    const mostViewedProductsWidget = widgets.find(
-        (widget): widget is MostViewedProductsWidget =>
-            widget?.typeName === 'most_viewed_products'
-    )
+        const mostViewedProductsWidget = widgets.find(
+            (widget): widget is MostViewedProductsWidget =>
+                widget?.typeName === 'most_viewed_products'
+        )
 
-    const productCategoryWidget = widgets.find(
-        (widget): widget is ProductCategoryWidget =>
-            widget?.typeName === 'product_categories'
-    )
-    const alwaysNeededInHome = widgets.find(
-        (widget): widget is AlwaysNeededInHome =>
-            widget?.typeName === 'always_needed_in_home'
-    )
-    const featuredThisWeek = widgets.find(
-        (widget): widget is FeaturedThisWeek =>
-            widget?.typeName === 'featured_this_week'
-    )
-    const firstFullBanners = widgets.find(
-        (widget): widget is FirstFullBanners =>
-            widget?.typeName === 'first_full_banners'
-    )
-    const latestInChaharSough = widgets.find(
-        (widget): widget is LatestInChaharSough =>
-            widget?.typeName === 'latest_in_chahar_sough'
-    )
-    const hotProductsOfTheWeek = widgets.find(
-        (widget): widget is HotProductsOfTheWeek =>
-            widget?.typeName === 'hot_products_of_the_week'
-    )
-    const hotProductTorToday = widgets.find(
-        (widget): widget is HotProductTorToday =>
-            widget?.typeName === 'hot_product_for_today'
-    )
-    const shopByBrand = widgets.find(
-        (widget): widget is ShopByBrandItem =>
-            widget?.typeName === 'shop_by_brand'
-    )
-    const blogPostBanner = widgets.find(
-        (widget): widget is BlogPostBanner =>
-            widget?.typeName === 'blog_post_banner'
-    )
-    const carouselHeroSection = widgets.find(
-        (widget): widget is CarouselHeroSection =>
-            widget?.typeName === 'carousel_hero_section'
-    )
-    const mostPopularCategories = widgets.find(
-        (widget): widget is MostPopularCategories =>
-            widget?.typeName === 'most_popular_categories'
-    )
-    const boldCategory = widgets.find(
-        (widget): widget is BoldCategory => widget?.typeName === 'bold_category'
-    )
-    const serviceBanners = widgets.find(
-        (widget): widget is ServiceBanners =>
-            widget?.typeName === 'service_banners'
-    )
-    const carouselFaqSection = widgets.find(
-        (widget): widget is CarouselFaqSection =>
-            widget?.typeName === 'carousel_faq_section'
-    )
-    const firstFourBanners = widgets.find(
-        (widget): widget is FirstFourBanners =>
-            widget?.typeName === 'first_four_sections_banners'
-    )
-    const firstThreeBanners = widgets.find(
-        (widget): widget is FirstThreeBanners =>
-            widget?.typeName === 'first_three_in_row_banners'
-    )
-    const superMarketBanners = widgets.find(
-        (widget): widget is SuperMarketBanners =>
-            widget?.typeName === 'supermarket_banners'
-    )
-    const digitalProductBanners = widgets.find(
-        (widget): widget is DigitalProductBanners =>
-            widget?.typeName === 'digital_products_banners'
-    )
-    const newArrivalProducts = widgets.find(
-        (widget): widget is NewArrivalProducts =>
-            widget?.typeName === 'new_arrival_products'
-    )
-    const customerFavorites = widgets.find(
-        (widget): widget is CustomerFavorites =>
-            widget?.typeName === 'customer_favorites'
-    )
-    const winterChoices = widgets.find(
-        (widget): widget is WinterChoices =>
-            widget?.typeName === 'winter_choices'
-    )
-    const fiveBanners = widgets.find(
-        (widget): widget is FiveBanners =>
-            widget?.typeName === 'five_sections_banners'
-    )
-    const secondFourCategoryBanners = widgets.find(
-        (widget): widget is SecondFourCategoryBanners =>
-            widget?.typeName === 'second_four_category_banners'
-    )
-    const firstFourCategoryBanners = widgets.find(
-        (widget): widget is FirstFourCategoryBanners =>
-            widget?.typeName === 'first_four_category_banners'
-    )
-    const becomeSellerBanner = widgets.find(
-        (widget): widget is BecomeSellerBanner =>
-            widget?.typeName === 'become_seller_banner'
-    )
+        const productCategoryWidget = widgets.find(
+            (widget): widget is ProductCategoryWidget =>
+                widget?.typeName === 'product_categories'
+        )
+        const alwaysNeededInHome = widgets.find(
+            (widget): widget is AlwaysNeededInHome =>
+                widget?.typeName === 'always_needed_in_home'
+        )
+        const featuredThisWeek = widgets.find(
+            (widget): widget is FeaturedThisWeek =>
+                widget?.typeName === 'featured_this_week'
+        )
+        const firstFullBanners = widgets.find(
+            (widget): widget is FirstFullBanners =>
+                widget?.typeName === 'first_full_banners'
+        )
+        const latestInChaharSough = widgets.find(
+            (widget): widget is LatestInChaharSough =>
+                widget?.typeName === 'latest_in_chahar_sough'
+        )
+        const hotProductsOfTheWeek = widgets.find(
+            (widget): widget is HotProductsOfTheWeek =>
+                widget?.typeName === 'hot_products_of_the_week'
+        )
+        const hotProductTorToday = widgets.find(
+            (widget): widget is HotProductTorToday =>
+                widget?.typeName === 'hot_product_for_today'
+        )
+        const shopByBrand = widgets.find(
+            (widget): widget is ShopByBrandItem =>
+                widget?.typeName === 'shop_by_brand'
+        )
+        const blogPostBanner = widgets.find(
+            (widget): widget is BlogPostBanner =>
+                widget?.typeName === 'blog_post_banner'
+        )
+        const carouselHeroSection = widgets.find(
+            (widget): widget is CarouselHeroSection =>
+                widget?.typeName === 'carousel_hero_section'
+        )
+        const mostPopularCategories = widgets.find(
+            (widget): widget is MostPopularCategories =>
+                widget?.typeName === 'most_popular_categories'
+        )
+        const boldCategory = widgets.find(
+            (widget): widget is BoldCategory =>
+                widget?.typeName === 'bold_category'
+        )
+        const serviceBanners = widgets.find(
+            (widget): widget is ServiceBanners =>
+                widget?.typeName === 'service_banners'
+        )
+        const carouselFaqSection = widgets.find(
+            (widget): widget is CarouselFaqSection =>
+                widget?.typeName === 'carousel_faq_section'
+        )
+        const firstFourBanners = widgets.find(
+            (widget): widget is FirstFourBanners =>
+                widget?.typeName === 'first_four_sections_banners'
+        )
+        const firstThreeBanners = widgets.find(
+            (widget): widget is FirstThreeBanners =>
+                widget?.typeName === 'first_three_in_row_banners'
+        )
+        const superMarketBanners = widgets.find(
+            (widget): widget is SuperMarketBanners =>
+                widget?.typeName === 'supermarket_banners'
+        )
+        const digitalProductBanners = widgets.find(
+            (widget): widget is DigitalProductBanners =>
+                widget?.typeName === 'digital_products_banners'
+        )
+        const newArrivalProducts = widgets.find(
+            (widget): widget is NewArrivalProducts =>
+                widget?.typeName === 'new_arrival_products'
+        )
+        const customerFavorites = widgets.find(
+            (widget): widget is CustomerFavorites =>
+                widget?.typeName === 'customer_favorites'
+        )
+        const winterChoices = widgets.find(
+            (widget): widget is WinterChoices =>
+                widget?.typeName === 'winter_choices'
+        )
+        const fiveBanners = widgets.find(
+            (widget): widget is FiveBanners =>
+                widget?.typeName === 'five_sections_banners'
+        )
+        const secondFourCategoryBanners = widgets.find(
+            (widget): widget is SecondFourCategoryBanners =>
+                widget?.typeName === 'second_four_category_banners'
+        )
+        const firstFourCategoryBanners = widgets.find(
+            (widget): widget is FirstFourCategoryBanners =>
+                widget?.typeName === 'first_four_category_banners'
+        )
+        const becomeSellerBanner = widgets.find(
+            (widget): widget is BecomeSellerBanner =>
+                widget?.typeName === 'become_seller_banner'
+        )
 
         return {
             mostPopularProductsWidget: mostPopularProductsWidget ?? null,

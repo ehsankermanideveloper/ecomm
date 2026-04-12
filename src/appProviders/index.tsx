@@ -23,6 +23,7 @@ import { Provider } from 'react-redux'
 import { Locale } from '@/i18n/routing'
 import Cookies from 'js-cookie'
 import { useLocale } from 'next-intl'
+import { CustomerCityDetector } from '@/feature/customerCity'
 import GetInitialData from './GetInitialData'
 import ReactToastifyProvider from './ReactToastifyProvider'
 import AppDownloadBanner from './ShowSuggestInstallApp'
@@ -84,6 +85,7 @@ export default function AppProviders({ children }: Props) {
             <dashboardCTX.Provider value={value}>
                 <QueryClientProvider client={queryClient}>
                     <GetInitialData />
+                    <CustomerCityDetector onlyIfMissing={true}  />
                     <AppDownloadBanner />
                     {children}
                     <ReactToastifyProvider />

@@ -189,7 +189,11 @@ const getAddressWithLocationApi = async (
 
 export const useAddresses = () => {
     const { user } = useUserData()
-    const { data: addresses, refetch } = useQuery({
+    const {
+        data: addresses,
+        refetch,
+        isPending: isAddressesPending,
+    } = useQuery({
         queryKey: ['AddressList', user],
         enabled: !!user,
         refetchOnMount: false,
@@ -280,7 +284,7 @@ export const useAddresses = () => {
         newAddress,
         countries:
             countries?.result?.filter(
-                (cuntry) => cuntry?.countryCode === 'AFN'
+                (country) => country?.countryCode === 'AFN'||country?.countryCode === 'AF'
             ) ?? [],
 
         states,
@@ -288,6 +292,7 @@ export const useAddresses = () => {
         getCities,
         cities,
         addresses,
+        isAddressesPending,
         getAddressWithLocation,
         deleteAddress,
         updateAddress,

@@ -2,7 +2,6 @@
 import ReviewCommentCard from '@/components/dashboard/reviews/commentCard'
 import ReviewWaitingCard from '@/components/dashboard/reviews/waitingCard'
 import LayoutMobile from '@/components/mobileLayout'
-import HeaderMobile from '@/components/mobileLayout/headerMobile'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import useLocale from '@/hooks/useLocale'
 import useReviewWaiting from '@/queries/reviews/useReviewWaiting'

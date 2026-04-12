@@ -4,6 +4,7 @@ import * as React from 'react'
 import { AlertTriangle, Clock } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import useUserData from '@/queries/user/useUserData'
+import { cn } from '@/lib/utils'
 
 export default function AccountDeletionPanel({
     createdAt,
@@ -34,13 +35,11 @@ export default function AccountDeletionPanel({
         }
     }, [remaining])
 
-   
-
     const created = new Date(createdAt)
     const t = useTranslations()
 
     return (
-        <div className={'mx-auto w-full max-w-5xl ' + (className ?? '')}>
+        <div className={cn('mx-auto w-full max-w-5xl', className)}>
             <Alert className="relative rounded-xl border-warning-500 bg-amber-50 p-4 font-normal text-warning-700 md:p-5">
                 <div className="flex gap-3">
                     <div className="mt-0.5 shrink-0">

@@ -1,11 +1,11 @@
 'use client'
 
-import { useEffect, useState, type FC, type ReactNode } from 'react'
 import useFooterData from '@/components/footer/useFooterData'
 import Logout from '@/components/logout/Logout'
 import SelectLanguage from '@/components/selectLanguage'
 import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
 import { Button } from '@/components/ui/button'
+import ShowLocationMobile from '@/feature/customerCity/components/ShowLocationMobile'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import { selectAuth } from '@/redux/auth/authSlice'
@@ -22,9 +22,12 @@ import {
 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
+import { useEffect, useState, type FC, type ReactNode } from 'react'
 import { shallowEqual, useSelector } from 'react-redux'
-import CustomerPackageDelivery from '@/components/icons/CustomerPackageDelivery'
+
 // import ShowLocationMobile from '@/feature/customerCity/components/ShowLocationMobile'
+
+import CustomerPackageDelivery from '@/components/icons/CustomerPackageDelivery'
 
 interface MenuListProps {
     open: boolean
@@ -224,7 +227,7 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
 
                     <SelectLanguage variant="secondary" />
                 </div>
-                {/* <div className="me-5 flex flex-row items-center justify-between">
+                <div className="me-5 flex flex-row items-center justify-between">
                     <span className="flex flex-row items-center justify-start gap-2 text-base font-semibold text-grayscale-800">
                         <Map className="text-primary-600" />
                         {t('select-location')}
@@ -232,7 +235,7 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                     <section>
                         <ShowLocationMobile />
                     </section>
-                </div> */}
+                </div>
                 {mounted && userData && (
                     <li>
                         <MenuItemLayout>

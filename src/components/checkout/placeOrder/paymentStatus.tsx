@@ -1,6 +1,6 @@
 'use client'
 import ContainerPrimary from '@/components/containers/primary'
-import CreateStripePaymentLink from '@/components/dashboard/order/createPaymentLink/CreateStripePaymentLink'
+import CreateStripePaymentLink from '@/app/[locale]/dashboard/order/_components/shared/CreateStripePaymentLink'
 import { SkeletonCard } from '@/components/loading/skeleton'
 import { CreateTicket } from '@/components/ticketing'
 import { Button } from '@/components/ui/button'

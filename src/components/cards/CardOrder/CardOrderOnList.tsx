@@ -1,6 +1,6 @@
 'use client'
-import HeaderOrderCard from '@/components/dashboard/order/headerOrderCard'
-import CardOrderShipping from '@/components/dashboard/order/shipping'
+import { OrderCardHeaderStatus } from '@/app/[locale]/dashboard/order/_components/desktop'
+import { ShippingInfo as CardOrderShipping } from '@/app/[locale]/dashboard/order/_components/shared'
 import { useRouter } from '@/navigation'
 import { ResultOrder } from '@/queries/order/type'
 import { useParams } from 'next/navigation'
@@ -19,7 +19,6 @@ export default function CardOrderOnList(order: ResultOrder) {
         if (!code) router.push(`/dashboard/order/${type}/details/${id}`)
     }
 
-
     return (
         <div className="relative z-0 rounded-2xl border border-grayscale-100 bg-white px-3 py-4 lg:px-6">
             {/* header */}
@@ -28,13 +27,10 @@ export default function CardOrderOnList(order: ResultOrder) {
                 className="w-full"
                 onClick={() => orderCode && handleClick(orderCode)}
             >
-                <HeaderOrderCard {...order} />
+                <OrderCardHeaderStatus {...order} />
 
                 <section className="hidden lg:flex">
-                   
-                    {status && (
-                        <CardOrderShipping order={order} cart={cart} />
-                    )}
+                    {status && <CardOrderShipping order={order} cart={cart} />}
                 </section>
             </button>
 

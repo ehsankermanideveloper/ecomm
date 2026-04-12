@@ -11,7 +11,7 @@ type Props = {
     otpRequired?: boolean
 }
 
-type Result = {
+export type ResultSendOTP = {
     ttl: number
     ts: number
     message?: string
@@ -19,7 +19,7 @@ type Result = {
     type: InputType
 }
 
-export async function sendOTP(data: Props): Promise<Response<Result>> {
+export async function sendOTP(data: Props): Promise<Response<ResultSendOTP>> {
     const response = await fetchWithAuth(`/v1/auth/send-code`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -30,14 +30,13 @@ export async function sendOTP(data: Props): Promise<Response<Result>> {
 }
 
 export const useSendOTP = () => {
-    const { data, mutate, error, isPending } = useMutation({
+    return useMutation({
         mutationFn: sendOTP,
         onSuccess: ({ success, error, result }) => {
             if (!success) {
                 toast.info(result?.message)
             }
         },
+        retry:1
     })
-
-    return { data, mutate, error, isPending }
 }

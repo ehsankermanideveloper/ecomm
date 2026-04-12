@@ -5,6 +5,7 @@ import {
     Product,
     SuggestedInstanceProps,
 } from '@/components/product/type'
+import { getCustomerCityIdFromCookie } from '@/feature/customerCity'
 import {
     clearOptions,
     setError,
@@ -119,7 +120,8 @@ export default function useProductData(productSSR?: GetProductBySlugResult) {
         (state: RootState) => state?.productOption?.productData
     )
 
-
+    const effectiveSortCityId = getCustomerCityIdFromCookie()
+    
     const { data, isLoading, isError } = useQuery({
         queryKey: ['', slug],
         refetchOnMount: false,
