@@ -16,6 +16,7 @@ import ButtonFavorite from '@/components/buttons/favorite'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import useProductData from '@/queries/product/useProductData'
 import { defaultLocale } from '@/config'
+import useProductPrice from '@/queries/product/useProductPrice'
 
 interface IProps {
     brand: Product['brand']['title']
@@ -33,12 +34,13 @@ const ProductTitle: FC<IProps> = ({
     selectedInstance,
     suggestedInstance,
 }) => {
+    const productInstanceId = suggestedInstance?.id
+    const productInstanceSlug = suggestedInstance?.slug
+
     const locale = useLocale()
     const dataReview = useReviewRating(selectedInstance?.slug)
-    const { productSuggestedPrice } = useProductData()
-
-    const productInstanceSlug = suggestedInstance?.slug
-    const productInstanceId = suggestedInstance?.id
+    const { productSuggestedPrice } = useProductPrice(productInstanceSlug)
+    const price = productSuggestedPrice(productInstanceId)
 
     const searchBase =
         locale === defaultLocale ? '/search' : `/${locale}/search`
@@ -80,7 +82,7 @@ const ProductTitle: FC<IProps> = ({
 
                 <div className="hidden md:block">
                     <ShowPrice
-                        price={productSuggestedPrice}
+                        price={price}
                         className="text-2xl font-bold text-grayscale-950"
                     />
                 </div>

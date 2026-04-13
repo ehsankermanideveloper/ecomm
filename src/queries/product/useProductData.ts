@@ -12,7 +12,6 @@ import {
     setProduct,
 } from '@/redux/product/productOptionsSlice'
 import { RootState } from '@/redux/store'
-import { useQuery } from '@tanstack/react-query'
 import { useParams } from 'next/navigation'
 import { useEffect, useMemo } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
@@ -127,11 +126,7 @@ export default function useProductData(productSSR?: GetProductBySlugResult) {
         (state: RootState) => state?.productOption?.productData
     )
 
-    const { data, isLoading, isError } = useQuery({
-        queryKey: ['', slug],
-        refetchOnMount: false,
-        queryFn: async () => await getProductBySlugClient(slug as string),
-    })
+  
 
     const selectedInstances = useMemo(() => {
         if (!suggestedProductInstances) return []
@@ -214,31 +209,16 @@ export default function useProductData(productSSR?: GetProductBySlugResult) {
     //     if (productData?.product.isSimpleProduct) clearSelectedOptions()
     // }, [slug])
 
-    const productSuggestedPrice =
-        data?.result?.suggestedProductInstances?.filter(
-            (item) => item.id === selectedInstance?.id
-        )?.[0]?.formattedPrice
-
-    const productSuggestedQuantity = (id?: string) => {
-        if (!id) return 0
-        return (
-            data?.result?.suggestedProductInstances?.filter(
-                (item) => item.id === id
-            )?.[0]?.amount ?? 0
-        )
-    }
+ 
 
     return {
-        productSuggestedQuantity,
-        productSuggestedPrice,
+       
         defaultInstance: suggestedProductInstances?.[0],
         product: productData?.product,
         attributes: productData?.attributes,
         suggestedInstance: selectedInstance,
         selectedProducts: sellers,
-        sellers: sellers,
-        isLoading,
-        isError,
+        sellers: sellers,       
         selectedInstances,
         availableAttributes,
         selectedInstance,
