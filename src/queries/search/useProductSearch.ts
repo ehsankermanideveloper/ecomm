@@ -16,7 +16,7 @@ export default function useProductSearch({
     keyword,
     enabled = true,
 }: {
-    slug?:string,
+    slug?: string
     q: string | null
     url?: string | null
     query: string
@@ -28,7 +28,6 @@ export default function useProductSearch({
     const normalizedKeyword = keyword?.trim() ? keyword : null
 
     return useInfiniteQuery<ProductListDataType>({
-
         queryKey: [
             'productSearch',
             { q, query, url: normalizedUrl, sort, keyword: normalizedKeyword },
@@ -45,6 +44,7 @@ export default function useProductSearch({
                 keyword: normalizedKeyword ?? undefined,
             })
         },
+
         initialPageParam: 0,
         getPreviousPageParam: (firstPage) =>
             (firstPage?.pagination?.currentPage ?? 1) - 1,
@@ -54,7 +54,7 @@ export default function useProductSearch({
             lastPage.pagination.currentPage !== undefined
                 ? lastPage.pagination.currentPage + 1
                 : null,
-        placeholderData: keepPreviousData,
-        enabled,
+
+        enabled: !!q,
     })
 }
