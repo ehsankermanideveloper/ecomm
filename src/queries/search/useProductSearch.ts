@@ -55,6 +55,6 @@ export default function useProductSearch({
                 ? lastPage.pagination.currentPage + 1
                 : null,
 
-        enabled: !!q,
+        //enabled: !!q,
     })
 }
