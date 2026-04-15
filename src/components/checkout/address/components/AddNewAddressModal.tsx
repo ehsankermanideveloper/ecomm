@@ -109,7 +109,10 @@ const AddNewAddressModal = ({
     } = useAddresses()
     const { partialAddInfo, partialAddInfoPending } = useCartActions()
     const afghanistanPhoneValidation = countries?.find(
-        (country) => country?.countryCode === 'AFN'
+        (country) =>
+            country?.countryCode === 'AFN' ||
+            country?.countryCode === 'AF' ||
+            country?.countryCode === 'AFG'
     )?.phoneValidation
 
     const form = useForm<CardAddress>({ defaultValues })
@@ -229,7 +232,7 @@ const AddNewAddressModal = ({
     }
 
     const HeaderComponent = () => (
-        <div className="relative flex flex-col px-4 py-3 ">
+        <div className="relative flex flex-col px-4 py-3">
             <div className="-mt-2 mb-2 flex aspect-square w-12 items-center justify-center rounded-full bg-primary-50 text-primary-600">
                 <div className="flex aspect-square w-9 items-center justify-center rounded-full bg-primary-100">
                     <LocationAdd size={20} />
@@ -286,6 +289,7 @@ const AddNewAddressModal = ({
                 className={cn('-mt-4 text-xs lg:space-y-2', className)}
             >
                 {address?.id ? <UpdateModalHeader /> : <HeaderComponent />}
+
                 <div className="grid grid-cols-1 gap-2 lg:grid-cols-2">
                     <FormField
                         control={form.control}
@@ -539,7 +543,7 @@ const AddNewAddressModal = ({
                         <FormField
                             control={form.control}
                             name="name"
-                            rules={{ required: t('name-required') as any }}
+                            rules={{ required: t('name-required') }}
                             render={({ field }) => (
                                 <FormItem>
                                     <FormLabel>{t('name')}</FormLabel>
@@ -563,12 +567,11 @@ const AddNewAddressModal = ({
                                 </FormItem>
                             )}
                         />
-
                         <FormField
                             control={form.control}
                             name="phone"
                             rules={{
-                                required: t('phone-require') as any,
+                                required: t('phone-require'),
                                 validate: (value) => {
                                     const rawValue = value?.trim() ?? ''
                                     const normalizedValue = rawValue
@@ -583,16 +586,14 @@ const AddNewAddressModal = ({
                                         afghanistanPhoneValidation?.regex
 
                                     if (!afghanistanPhoneRegex)
-                                        return t('phone-valid') as any
+                                        return t('phone-valid')
                                     return (
                                         RegExp(afghanistanPhoneRegex).test(
                                             normalizedValue
                                         ) ||
                                         (normalizedValue.startsWith('+93')
-                                            ? (t('phone-valid') as any)
-                                            : (t(
-                                                  'phone-valid-afghanistan'
-                                              ) as any))
+                                            ? t('phone-valid')
+                                            : t('phone-valid-afghanistan'))
                                     )
                                 },
                             }}
