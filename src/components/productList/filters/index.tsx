@@ -75,7 +75,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({ className, initialFilters, sear
                 selectedFilters.price !== null) && (
                 <li className="flex w-full flex-row items-center justify-between gap-4 py-3 text-xl font-bold text-[#212121]">
                     <button
-                        className="cursor-pointer text-base font-medium text-[#DF5D54] underline"
+                        className="cursor-pointer text-base font-medium text-error-500 underline"
                         onClick={clearAllFilters}
                     >
                         {t('clear-all')}

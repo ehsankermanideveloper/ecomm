@@ -45,7 +45,7 @@ export default function ShippingInfo({ order, cart }: Props) {
 
             case OrderTabEnum.DELIVERED:
                 return {
-                    color: '#108b62',
+                    color: '#3B7636',
                     name: t('delivered-customer'),
                     next: '',
                     percent: 100,

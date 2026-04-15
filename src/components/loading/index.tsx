@@ -18,7 +18,7 @@ export default function Loading({ color, type, className }: Props) {
             {type == 'skeleton' && (
                 <div className="relative flex h-full w-full items-center justify-start bg-gray-200">
                     <div className="absolute inset-0 overflow-hidden">
-                        <div className="animate-shimmer absolute inset-0 bg-gradient-to-r from-transparent via-[#EDF0F2] to-transparent"></div>
+                        <div className="animate-shimmer absolute inset-0 bg-gradient-to-r from-transparent via-[#F5F5F5] to-transparent"></div>
                     </div>
                 </div>
             )}

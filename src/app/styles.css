@@ -180,7 +180,7 @@ input[type='number'] {
 }
 
 .pagination-style-2 .swiper-pagination-bullet {
-    @apply h-2 w-2 rounded-xl bg-[#C9D0D8] duration-200 lg:h-3 lg:w-3;
+    @apply h-2 w-2 rounded-xl bg-[#D3D3D3] duration-200 lg:h-3 lg:w-3;
 }
 
 .pagination-style-2 .swiper-pagination-bullet-active {
@@ -247,7 +247,7 @@ table tr:nth-child(even) {
     font-weight: 700;
 }
 .calendarToday {
-    background-color: #edf0f2 !important;
+    background-color: #F5F5F5 !important;
 }
 
 .ql-container.ql-snow {

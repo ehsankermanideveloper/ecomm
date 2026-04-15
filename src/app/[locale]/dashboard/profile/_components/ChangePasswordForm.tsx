@@ -149,54 +149,54 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
             />
             <section>
                 <span
-                    className={`flex flex-row gap-1 text-sm font-normal ${passwordLengthValid ? 'text-[#20BF86]' : 'text-[#3E5D66]'}`}
+                    className={`flex flex-row gap-1 text-sm font-normal ${passwordLengthValid ? 'text-success-500' : 'text-[#3E5D66]'}`}
                 >
                     {passwordLengthValid ? (
                         <TickCircle
                             variant="Bold"
-                            className="w-4 overflow-hidden rounded-full text-[#20BF86]"
+                            className="w-4 overflow-hidden rounded-full text-success-500"
                             size="1rem"
                         />
                     ) : (
                         <CloseCircle
                             variant="Bold"
-                            className="w-4 overflow-hidden rounded-full text-[#DF5D54]"
+                            className="w-4 overflow-hidden rounded-full text-error-500"
                             size="1rem"
                         />
                     )}
                     8-100 {t('characters')}
                 </span>
                 <span
-                    className={`flex flex-row gap-1 text-sm font-normal ${passwordUpperLowerValid ? 'text-[#20BF86]' : 'text-[#3E5D66]'}`}
+                    className={`flex flex-row gap-1 text-sm font-normal ${passwordUpperLowerValid ? 'text-success-500' : 'text-[#3E5D66]'}`}
                 >
                     {passwordUpperLowerValid ? (
                         <TickCircle
                             variant="Bold"
-                            className="w-4 overflow-hidden rounded-full text-[#20BF86]"
+                            className="w-4 overflow-hidden rounded-full text-success-500"
                             size="1rem"
                         />
                     ) : (
                         <CloseCircle
                             variant="Bold"
-                            className="w-4 overflow-hidden rounded-full text-[#DF5D54]"
+                            className="w-4 overflow-hidden rounded-full text-error-500"
                             size="1rem"
                         />
                     )}
                     {t('letter-upper-lower')}
                 </span>
                 <span
-                    className={`flex flex-row gap-1 text-sm font-normal ${passwordNumberSpecialValid ? 'text-[#20BF86]' : 'text-[#3E5D66]'}`}
+                    className={`flex flex-row gap-1 text-sm font-normal ${passwordNumberSpecialValid ? 'text-success-500' : 'text-[#3E5D66]'}`}
                 >
                     {passwordNumberSpecialValid ? (
                         <TickCircle
                             variant="Bold"
-                            className="w-4 overflow-hidden rounded-full text-[#20BF86]"
+                            className="w-4 overflow-hidden rounded-full text-success-500"
                             size="1rem"
                         />
                     ) : (
                         <CloseCircle
                             variant="Bold"
-                            className="w-4 overflow-hidden rounded-full text-[#DF5D54]"
+                            className="w-4 overflow-hidden rounded-full text-error-500"
                             size="1rem"
                         />
                     )}

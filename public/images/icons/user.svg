@@ -1,5 +1,5 @@
 <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<circle id="user" cx="32" cy="32" r="31.5" fill="url(#pattern0_7688_158534)" fill-opacity="0.64" stroke="#DEE3E7"/>
+<circle id="user" cx="32" cy="32" r="31.5" fill="url(#pattern0_7688_158534)" fill-opacity="0.64" stroke="#E6E6E6"/>
 <defs>
 <pattern id="pattern0_7688_158534" patternContentUnits="objectBoundingBox" width="1" height="1">
 <use xlink:href="#image0_7688_158534" transform="scale(0.00195312)"/>

@@ -56,7 +56,7 @@ export function MobileFilterLayout({
                         <span className="flex flex-row items-center justify-center gap-4 text-xl font-bold text-[#212121]">
                             {title}
                             <button
-                                className="cursor-pointer text-base font-medium text-[#DF5D54] underline"
+                                className="cursor-pointer text-base font-medium text-error-500 underline"
                                 onClick={clear}
                             >
                                 Clear all
