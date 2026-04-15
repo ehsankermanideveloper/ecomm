@@ -19,7 +19,7 @@ const SelectTrigger = React.forwardRef<
     <SelectPrimitive.Trigger
         ref={ref}
         className={cn(
-            'flex h-10 w-full items-center justify-between rounded-lg bg-white px-3 py-2 text-sm font-medium text-grayscale-950 ring-offset-background',
+            'flex h-10 w-full items-center justify-between rounded-lg border bg-white px-3 py-2 text-sm font-medium text-grayscale-950 ring-offset-background',
             /* Radix sets data-placeholder on trigger when empty — not a native placeholder */
             'data-[placeholder]:font-normal data-[placeholder]:text-grayscale-500',
             'focus:outline-none disabled:cursor-not-allowed disabled:border-grayscale-200 disabled:bg-grayscale-50 disabled:text-grayscale-600 disabled:shadow-none [&>span]:line-clamp-1',
