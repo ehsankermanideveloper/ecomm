@@ -138,8 +138,8 @@ const ProductDetailsItem: FC<ProductItemProps> = ({
                 <div className="flex flex-row items-center gap-2">
                     <div className="flex items-center gap-1.5 text-xs font-normal text-grayscale-950 md:text-sm">
                         <Star
-                            color="#E5C60D"
-                            stroke="#C69B08"
+                            color="#F36C21"
+                            stroke="#F2581C"
                             size="1rem"
                             type="outline-2"
                         />

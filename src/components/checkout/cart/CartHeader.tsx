@@ -127,7 +127,7 @@ const CartHeader: FC<CartHeaderProps> = ({ initialCart }) => {
                                             variant="outline"
                                             size="icon"
                                         >
-                                            <Trash className="h-5 w-5 text-[#df5d54]" />
+                                            <Trash className="h-5 w-5 text-error-500" />
                                         </Button>
                                     </div>
                                 </div>

@@ -18,7 +18,7 @@ const BackButtonMobile: FC<BackButtonMobileProps> = ({ className, url }) => {
             >
                 <ArrowLeft
                     className="text-2xl rtl:rotate-180"
-                    color="#2F3237"
+                    color="#0B0B0B"
                 />
             </Link>
         )
@@ -27,7 +27,7 @@ const BackButtonMobile: FC<BackButtonMobileProps> = ({ className, url }) => {
             className="flex h-12 w-12 flex-row items-center justify-center rounded-full bg-white shadow-sm"
             onClick={() => router.back()}
         >
-            <ArrowLeft className="text-2xl rtl:rotate-180" color="#2F3237" />
+            <ArrowLeft className="text-2xl rtl:rotate-180" color="#0B0B0B" />
         </button>
     )
 }

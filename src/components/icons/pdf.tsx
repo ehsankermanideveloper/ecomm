@@ -20,7 +20,7 @@ export default function Pdf({ size, color, className }: Props) {
         >
             <path
                 d="M4 4C4 1.79086 5.79086 0 8 0H24L36 12V36C36 38.2091 34.2091 40 32 40H8C5.79086 40 4 38.2091 4 36V4Z"
-                fill={color ?? '#CB4137'}
+                fill={color ?? '#DD2F1E'}
             />
             <path
                 opacity="0.3"

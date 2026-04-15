@@ -66,7 +66,7 @@ export default function ButtonAddToCart({
                 icon: false,
                 className:
                     'bg-error-50 w-[90vw] lg:w-[700px] text-error-700 border border-error-700 text-red-700 rounded relative p-0',
-                style: { background: '#fff1f3' },
+                style: { background: '#FDEFEF' },
             }
         )
     }

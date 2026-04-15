@@ -144,7 +144,7 @@ export function Rating({
 
                     const starStyle = {
                         fill: `url(#star-gradient-${uniqueId}-${i})`,
-                        stroke: fillPercent > 0 ? '#C69B08' : '#C9D0D8',
+                        stroke: fillPercent > 0 ? '#F2581C' : '#D3D3D3',
                     }
 
                     return readOnly ? (
