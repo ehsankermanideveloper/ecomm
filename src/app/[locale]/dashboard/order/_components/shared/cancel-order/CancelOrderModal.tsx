@@ -372,7 +372,7 @@ function CancelOrderModalContent({
                         {/* Actions */}
                         <div
                             className={cn(
-                                'flex flex-col gap-2 px-6 py-4',
+                                'flex flex-col gap-2 py-4',
                                 !isDesktop && 'border-t border-grayscale-100'
                             )}
                         >
