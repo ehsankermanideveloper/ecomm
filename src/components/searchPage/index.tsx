@@ -42,6 +42,7 @@ export default function Search() {
         url,
         keyword,
         sort,
+        enabled: !!q || !!keyword || !!url,
     })
     const hasProducts =
         (searchData?.pages?.[0]?.result?.products?.length ?? 0) > 0
