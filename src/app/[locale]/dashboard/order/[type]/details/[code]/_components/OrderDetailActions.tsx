@@ -8,9 +8,11 @@ export type OrderDetailActionsProps = {
     showSendReceipt?: boolean
     showChangePaymentMethod?: boolean
     showViewInvoice?: boolean
+    showCreateTicket?: boolean
     onViewInvoice: () => void
     onOpenSendReceipt: () => void
     onOpenChangePayment?: () => void
+    onOpenCreateTicket?: () => void
 }
 
 const PRIMARY_BTN_CLASS = 'bg-primary-50 text-sm text-primary-500'
@@ -24,13 +26,18 @@ export const OrderDetailActionsDesktop: FC<OrderDetailActionsProps> = ({
     showSendReceipt,
     showChangePaymentMethod,
     showViewInvoice,
+    showCreateTicket,
     onViewInvoice,
     onOpenSendReceipt,
     onOpenChangePayment,
+    onOpenCreateTicket,
 }) => {
     const t = useTranslations()
     const hasAny =
-        showViewInvoice || showSendReceipt || showChangePaymentMethod
+        showViewInvoice ||
+        showSendReceipt ||
+        showChangePaymentMethod ||
+        showCreateTicket
     if (!hasAny) return null
 
     return (
@@ -51,6 +58,14 @@ export const OrderDetailActionsDesktop: FC<OrderDetailActionsProps> = ({
                     {t('order-send-receipt')}
                 </Button>
             )}
+            {showCreateTicket && (
+                <Button
+                    className={PRIMARY_BTN_CLASS}
+                    onClick={onOpenCreateTicket}
+                >
+                    {t('order-ticket')}
+                </Button>
+            )}
             <Button
                 className={VIEW_INVOICE_BTN_CLASS}
                 onClick={onViewInvoice}
@@ -69,13 +84,18 @@ export const OrderDetailActionsMobile: FC<OrderDetailActionsProps> = ({
     showSendReceipt,
     showChangePaymentMethod,
     showViewInvoice,
+    showCreateTicket,
     onViewInvoice,
     onOpenSendReceipt,
     onOpenChangePayment,
+    onOpenCreateTicket,
 }) => {
     const t = useTranslations()
     const hasAny =
-        showViewInvoice || showSendReceipt || showChangePaymentMethod
+        showViewInvoice ||
+        showSendReceipt ||
+        showChangePaymentMethod ||
+        showCreateTicket
     if (!hasAny) return null
 
     return (
@@ -102,6 +122,14 @@ export const OrderDetailActionsMobile: FC<OrderDetailActionsProps> = ({
                         onClick={onOpenChangePayment}
                     >
                         {t('order-change-payment-method')}
+                    </Button>
+                )}
+                {showCreateTicket && (
+                    <Button
+                        className={`w-full ${PRIMARY_BTN_CLASS}`}
+                        onClick={onOpenCreateTicket}
+                    >
+                        {t('order-ticket')}
                     </Button>
                 )}
             </div>

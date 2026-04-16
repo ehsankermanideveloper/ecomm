@@ -75,7 +75,7 @@ export function ResponsiveMenu({
                                     setIsOpen(false)
                                 }}
                             >
-                                {showIconsOnDesktop ? item.icon : null}
+                                {showIconsOnDesktop ? null : item.icon}
                                 <span>{item.label}</span>
                             </li>
                         ))}

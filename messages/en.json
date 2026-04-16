@@ -394,7 +394,7 @@
     "delivery-receiver": "Receiver delivery",
     "order-date": "Order Date",
     "order-code": "Order Code",
-    "order-ticket": "create ticket for order",
+    "order-ticket": "track refund return",
     "item": "Item",
     "items": "Items",
     "price": "Price",

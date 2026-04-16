@@ -39,7 +39,7 @@ const CreateTicketForm: FC<CreateTicketFormProps> = ({
         handleSubmit,
         formState: { errors },
     } = useForm<IFormInput>()
-const {isDesktop}=useResponsive()
+    const { isDesktop } = useResponsive()
     const { createTicket } = useTicketingData()
     const [fileIds, setFileIds] = useState<{ id: string; link: string }[]>([])
     const onSubmit: SubmitHandler<IFormInput> = (data) => {
@@ -64,14 +64,14 @@ const {isDesktop}=useResponsive()
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="flex h-full w-full flex-col items-start justify-center gap-4 overflow-y-auto pb-10"
+            className="flex w-full flex-col items-start gap-4 overflow-y-auto pb-6"
         >
            
 
             <InputWithActionButton
                 autoFocus
                 placeholder={t('title-placeholder')}
-                value={title}
+                defaultValue={title}
                 type="text"
                 label={t('title')}
                 {...register('title', {
@@ -93,7 +93,7 @@ const {isDesktop}=useResponsive()
                     {...register('about', {
                         required: 'About is required',
                     })}
-                    value={refId}
+                    defaultValue={refId}
                     error={errors?.about?.message}
                 />
             )}
@@ -105,7 +105,7 @@ const {isDesktop}=useResponsive()
                     {...register('message', {
                         required: t('Message-is-required'),
                     })}
-                    rows={isDesktop?10:5}
+                    rows={isDesktop ? 10 : 5}
                     placeholder={t('message-placeholder')}
                     className="resize-none"
                 />

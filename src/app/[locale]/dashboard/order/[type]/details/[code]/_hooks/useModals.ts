@@ -12,6 +12,8 @@ import {
     CloseCircle,
 } from 'iconsax-react'
 
+export type MenuAction = 'support' | 'feedback' | 'invoice' | 'cancel'
+
 /**
  * Icons for menu actions
  */
@@ -25,7 +27,10 @@ export const ACTION_ICONS = {
 /**
  * Hook for managing modals state and actions in order details page
  */
-export const useModals = (invoiceData?: InvoiceData | undefined) => {
+export const useModals = (
+    invoiceData?: InvoiceData | undefined,
+    onSupportClick?: () => void
+) => {
     const [isInvoiceModalOpen, setIsInvoiceModalOpen] = useState(false)
     const [isBankTransferModalOpen, setIsBankTransferModalOpen] =
         useState(false)
@@ -54,11 +59,11 @@ export const useModals = (invoiceData?: InvoiceData | undefined) => {
         useState(false)
 
     const handleSupportClick = useCallback(() => {
-        // TODO: Implement support contact
-    }, [])
+        onSupportClick?.()
+    }, [onSupportClick])
 
     const handleMenuAction = useCallback(
-        (action: string) => {
+        (action: MenuAction) => {
             switch (action) {
                 case 'support':
                     handleSupportClick()
@@ -71,6 +76,8 @@ export const useModals = (invoiceData?: InvoiceData | undefined) => {
                     break
                 case 'cancel':
                     setIsCancelOrderModalOpen(true)
+                    break
+                default:
                     break
             }
         },
