@@ -14,6 +14,8 @@ import { toast } from 'react-toastify'
 import { useMediaQuery } from 'usehooks-ts'
 import ButtonModal from '../modal'
 import { type ButtonAddToCart } from './type'
+import useProductPrice from '@/queries/product/useProductPrice'
+import { useParams } from 'next/navigation'
 
 export default function ButtonAddToCart({
     className,
@@ -23,13 +25,16 @@ export default function ButtonAddToCart({
 }: ButtonAddToCart) {
     const t = useTranslations()
     const { locale } = useLocale()
+    const { slug } = useParams()
 
     const [open, setOpen] = useState<boolean>(false)
     const [qty, setQty] = useState<number>(1)
 
     const { addToCart, cart, updateCartItemQuantity } = useCartActions()
-    const { suggestedInstance, canAddToCart, productSuggestedQuantity } =
-        useProductData()
+    const { suggestedInstance, canAddToCart } = useProductData()
+    
+    const { productSuggestedQuantity } = useProductPrice(slug as string)
+
     const productId = productInstanceId ?? suggestedInstance?.id
     const quantity = productSuggestedQuantity(productId)
 

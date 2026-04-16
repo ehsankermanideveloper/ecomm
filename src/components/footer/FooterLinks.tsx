@@ -42,13 +42,18 @@ const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
                                 (
                                     item: { link: string; name: string },
                                     index: number
-                                ) => (
-                                    <li key={`useful-item-${index}`}>
-                                        <a href={`/${locale}${item?.link}`}>
-                                            {item.name}
-                                        </a>
-                                    </li>
-                                )
+                                ) =>
+                                    item.link.startsWith('http') ? (
+                                        <li key={`useful-item-${index}`}>
+                                            <a href={item?.link}>{item.name}</a>
+                                        </li>
+                                    ) : (
+                                        <li key={`useful-item-${index}`}>
+                                            <a href={`/${locale}${item?.link}`}>
+                                                {item.name}
+                                            </a>
+                                        </li>
+                                    )
                             )}
                         </ul>
                     </div>

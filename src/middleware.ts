@@ -1,11 +1,11 @@
-import { NextRequest, NextResponse, userAgent } from 'next/server'
 import createMiddleware from 'next-intl/middleware'
-import { routing } from './i18n/routing'
-import type { Locale } from './i18n/routing'
-import { defaultLocale, locales, protectedRoutes } from './config'
+import { NextRequest, NextResponse, userAgent } from 'next/server'
 import enMessages from '../messages/en.json'
 import faAFMessages from '../messages/fa-AF.json'
 import psMessages from '../messages/ps.json'
+import { defaultLocale, locales, protectedRoutes } from './config'
+import type { Locale } from './i18n/routing'
+import { routing } from './i18n/routing'
 
 const intlMiddleware = createMiddleware(routing)
 const apiBase = process.env.NEXT_PUBLIC_API_URL
