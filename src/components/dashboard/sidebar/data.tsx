@@ -36,7 +36,7 @@ export const menuData = [
     },
     {
         icon: <Star1 size="1.5rem" variant="Outline" />,
-        name: 'Reviews & Ratings',
+        name: 'My Reviews & Ratings',
         link: '/dashboard/reviews-ratings',
     },
     // {
@@ -131,7 +131,7 @@ export const menuData_fa = [
     },
     {
         icon: <Messages2 size="1.5rem" variant="Outline" />,
-        name: 'دیدگاه ها و امتیازها',
+        name: 'نظرات و امتیازها',
         link: '/dashboard/reviews-ratings',
     },
     // {
