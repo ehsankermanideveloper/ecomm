@@ -23,6 +23,24 @@ deploy structure:
 }
 ```
 
+*** Revalidate route ***
+api:POST https://your-domain.com/api/revalidate
+
+## all product
+{
+  "type": "all",
+  "secret": "YOUR_SECRET"
+}
+## single product
+{
+  "type": "product",
+  "slug": "my-product-slug",
+  "secret": "YOUR_SECRET"
+}
+
+
+
+
 ## docker build -t nexttest:1.0.0 .
 ## docker run -p 3000:3000 nexttest:1.0.0
 ## docker login repo.baroholdinghub.com
