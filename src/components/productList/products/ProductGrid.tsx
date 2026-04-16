@@ -12,7 +12,7 @@ export default function ProductGrid({ items, direction = 'horizontal' }: Product
         <div className={cn('grid w-full grid-cols-12 gap-2 lg:gap-6')}>
             {items.map((item) => (
                 <ProductItem
-                    key={item.slug}
+                    key={item.productId}
                     className={cn(
                         direction === 'horizontal'
                             ? 'col-span-12 sm:col-span-6 lg:col-span-4'

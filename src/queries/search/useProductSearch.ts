@@ -1,14 +1,13 @@
 const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE
 
 import { searchProduct } from '@/queries/search/searchProduct'
-import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query'
+import { useInfiniteQuery } from '@tanstack/react-query'
 import { ResultPLP } from '../productList/getProductList'
 import { Response } from '../types'
 
 export type ProductListDataType = Response<ResultPLP>
 
 export default function useProductSearch({
-    slug,
     q,
     url,
     query,
@@ -16,17 +15,22 @@ export default function useProductSearch({
     keyword,
     enabled = true,
 }: {
-    slug?:string,
+    slug?: string
     q: string | null
-    url: string | null
+    url?: string | null
     query: string
     sort?: string
-    keyword?: string
+    keyword?: string | null
     enabled?: boolean
 }) {
-    return useInfiniteQuery<ProductListDataType>({
+    const normalizedUrl = url ?? null
+    const normalizedKeyword = keyword?.trim() ? keyword : null
 
-        queryKey: ['productSearch', { q, query, url, sort, keyword }],
+    return useInfiniteQuery<ProductListDataType>({
+        queryKey: [
+            'productSearch',
+            { q, query, url: normalizedUrl, sort, keyword: normalizedKeyword },
+        ],
         queryFn: async ({ pageParam }): Promise<ProductListDataType> => {
             const offset = Number(pageParam ?? 0)
             return await searchProduct({
@@ -35,9 +39,11 @@ export default function useProductSearch({
                 offset,
                 size,
                 sort,
-                keyword,
+                url: normalizedUrl,
+                keyword: normalizedKeyword ?? undefined,
             })
         },
+
         initialPageParam: 0,
         getPreviousPageParam: (firstPage) =>
             (firstPage?.pagination?.currentPage ?? 1) - 1,
@@ -47,7 +53,7 @@ export default function useProductSearch({
             lastPage.pagination.currentPage !== undefined
                 ? lastPage.pagination.currentPage + 1
                 : null,
-        placeholderData: keepPreviousData,
+
         enabled,
     })
 }

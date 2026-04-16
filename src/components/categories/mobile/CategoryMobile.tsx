@@ -10,18 +10,18 @@ import {
 import useQueryParams from '@/hooks/useQueryParams'
 import useResponsive from '@/lib/useResponsive'
 import { Link, redirect } from '@/navigation'
-import useMegaCategories from '@/queries/categories/useMegaCategories'
+import { MenuTreeCategoriesItemType } from '@/queries/categories/useMegaCategories'
 import { useLocale } from 'next-intl'
 import { useEffect, useMemo } from 'react'
 
-export default function CategoryMobile() {
+export default function CategoryMobile({
+    categories,
+}: {
+    categories: MenuTreeCategoriesItemType[]
+}) {
     const { isDesktop } = useResponsive()
     const locale = useLocale()
     const { setParam, param } = useQueryParams()
-
-    const { data } = useMegaCategories(locale as string)
-
-    const categories = data?.result || []
 
     const categoryId = param('categoryId')
 
@@ -46,7 +46,7 @@ export default function CategoryMobile() {
         <div className="relative top-0 flex h-[calc(100vh-187px)] w-full items-start overflow-hidden py-3">
             {/* Sidebar */}
             <div className="ms-3 h-full w-24 overflow-hidden rounded-b-2xl rounded-t-2xl bg-grayscale-50">
-                <div className="h-full overflow-y-auto scrollbar-floating">
+                <div className="scrollbar-floating h-full overflow-y-auto">
                     {categories?.map((cat) => {
                         const imgSrc = cat?.icon?.link as string
                         return (
@@ -70,7 +70,7 @@ export default function CategoryMobile() {
                                 <Image
                                     src={imgSrc}
                                     alt={cat?.name as string}
-                                    className="aspect-square w-10"
+                                    className={`aspect-square w-10 ${cat?.id === categoryId && 'invert'}`}
                                     width={200}
                                     height={200}
                                     unoptimized={imgSrc?.includes('.svg')}
@@ -148,7 +148,6 @@ export default function CategoryMobile() {
                     ))}
                 </Accordion>
             </div>
-      
         </div>
     )
 }

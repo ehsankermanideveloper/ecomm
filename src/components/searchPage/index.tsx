@@ -16,93 +16,100 @@ import { useTranslations } from 'next-intl'
 import { Response } from '@/queries/types'
 import { ResultPLP } from '@/queries/productList/getProductList'
 
-interface SearchPageProps {
-    initialData?: Response<ResultPLP> | null
-    hasInitialProducts?: boolean
-}
-
 /** True when URL is like search?brands[0]=19 and no q (only brands filter). */
-function isBrandsOnlyPage(searchParams: URLSearchParams, brandsFromQuery: string[]): boolean {
+function isBrandsOnlyPage(
+    searchParams: URLSearchParams,
+    brandsFromQuery: string[]
+): boolean {
     const hasQ = !!searchParams.get('q')?.trim()
     return !hasQ && brandsFromQuery.length > 0
 }
 
-export default function Search({ initialData, hasInitialProducts }: SearchPageProps) {
+export default function Search() {
     const searchParams = useSearchParams()
     const q = searchParams.get('q') as string
+    const url = searchParams.get('url')
+    const keyword = searchParams.get('keyword')
     const { query, sort, filters } = useFilterQuery()
     const t = useTranslations()
-    const { data: searchData } = useProductSearch({
+    const {
+        data: searchData,
+        fetchNextPage,
+        isLoading,
+    } = useProductSearch({
         q,
         query,
-        url: null,
-        keyword: undefined,
+        url,
+        keyword,
         sort,
+        enabled: !!q || !!keyword || !!url,
     })
-    const hasProducts = (searchData?.pages?.[0]?.result?.products?.length ?? 0) > 0 || !!hasInitialProducts
+    const hasProducts =
+        (searchData?.pages?.[0]?.result?.products?.length ?? 0) > 0
 
     const isBrands = isBrandsOnlyPage(searchParams, filters.brands)
-    const brandTitle =
-        isBrands ? searchData?.pages?.[0]?.result?.filters?.brands?.[0]?.title ?? null : null
+    const brandTitle = isBrands
+        ? searchData?.pages?.[0]?.result?.filters?.brands?.[0]?.title ?? null
+        : null
 
     return (
-      
-            <div className="grid w-full grid-cols-12 gap-2 lg:gap-6">
-                {hasProducts && (
-                    <>
-                        <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
-                            <div className="flex w-full flex-row items-center justify-between lg:hidden">
-                                <div className="flex flex-row items-center justify-start gap-2">
-                                    <MobileFilterLayout
-                                        className="flex flex-row justify-start lg:hidden"
-                                        Arrow={true}
-                                        icon={<FilterSearch className="ms-2" />}
-                                    >
-                                        <FilterSidebar searchData={searchData} />
-                                    </MobileFilterLayout>
-                                    <RowFilterSection className="my-5 lg:flex" searchData={searchData} />
-                                </div>
-                                <ChangeProductDirectionItem />
+        <div className="grid w-full grid-cols-12 gap-2 lg:gap-6">
+            {hasProducts && (
+                <>
+                    <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
+                        <div className="flex w-full flex-row items-center justify-between lg:hidden">
+                            <div className="flex flex-row items-center justify-start gap-2">
+                                <MobileFilterLayout
+                                    className="flex flex-row justify-start lg:hidden"
+                                    Arrow={true}
+                                    icon={<FilterSearch className="ms-2" />}
+                                >
+                                    <FilterSidebar searchData={searchData} />
+                                </MobileFilterLayout>
+                                <RowFilterSection
+                                    className="my-5 lg:flex"
+                                    searchData={searchData}
+                                />
                             </div>
+                            <ChangeProductDirectionItem />
                         </div>
-
-                        <FilterSidebar
-                            className="col-span-3 hidden lg:flex"
-                            initialFilters={initialData?.result?.filters}
-                            searchData={searchData}
-                        />
-                    </>
-                )}
-
-                <div
-                    className={`col-span-12 ${hasProducts ? 'lg:col-span-9' : 'lg:col-span-12'}`}
-                >
-                    <div className="hidden w-full flex-row items-center justify-between gap-3 pb-4 lg:flex">
-                        {hasProducts && (
-                            <>
-                                <Suspense>
-                                    <ShowTitle brandTitle={brandTitle} />
-                                </Suspense>
-                                <div className="flex flex-row justify-start gap-4">
-                                    <RowFilterSection className="w-min lg:flex" searchData={searchData} />
-                                    <ChangeProductDirectionItem />
-                                </div>
-                            </>
-                        )}
                     </div>
 
-
-
-                    <ShowProductsOnSearchPage
-                        className="col-span-12  pb-20 lg:col-span-9 "
-                        title={t('no-results-found') + (q ? `: ${q}` : '')}
-                        description={t('no-results-found-description')}
-                        initialData={initialData}
-                        hasInitialProducts={hasInitialProducts}
+                    <FilterSidebar
+                        className="col-span-3 hidden lg:flex"
                         searchData={searchData}
                     />
+                </>
+            )}
+
+            <div
+                className={`col-span-12 ${hasProducts ? 'lg:col-span-9' : 'lg:col-span-12'}`}
+            >
+                <div className="hidden w-full flex-row items-center justify-between gap-3 pb-4 lg:flex">
+                    {hasProducts && (
+                        <>
+                            <ShowTitle brandTitle={brandTitle} />
+
+                            <div className="flex flex-row justify-start gap-4">
+                                <RowFilterSection
+                                    className="w-min lg:flex"
+                                    searchData={searchData}
+                                />
+                                <ChangeProductDirectionItem />
+                            </div>
+                        </>
+                    )}
                 </div>
+
+                <ShowProductsOnSearchPage
+                    className="col-span-12 pb-20 lg:col-span-9"
+                    title={t('no-results-found') + (q ? `: ${q}` : '')}
+                    description={t('no-results-found-description')}
+                    searchData={searchData}
+                    fetchNextPage={fetchNextPage}
+                    isLoading={isLoading}
+                />
             </div>
-       
+        </div>
     )
 }

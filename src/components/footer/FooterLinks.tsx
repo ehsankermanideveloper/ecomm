@@ -13,6 +13,7 @@ import useSupport, { SupportResult } from '@/queries/settings/useSupport'
 import useUserData from '@/queries/user/useUserData'
 import useShowModal from '../ShowModalWithRedux/useShowModal'
 import Android from '../icons/android'
+import Image from 'next/image'
 
 interface FooterLinksProps {
     supportData?: SupportResult
@@ -41,13 +42,18 @@ const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
                                 (
                                     item: { link: string; name: string },
                                     index: number
-                                ) => (
-                                    <li key={`useful-item-${index}`}>
-                                        <a href={`/${locale}${item?.link}`}>
-                                            {item.name}
-                                        </a>
-                                    </li>
-                                )
+                                ) =>
+                                    item.link.startsWith('http') ? (
+                                        <li key={`useful-item-${index}`}>
+                                            <a href={item?.link}>{item.name}</a>
+                                        </li>
+                                    ) : (
+                                        <li key={`useful-item-${index}`}>
+                                            <a href={`/${locale}${item?.link}`}>
+                                                {item.name}
+                                            </a>
+                                        </li>
+                                    )
                             )}
                         </ul>
                     </div>
@@ -195,7 +201,9 @@ const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
                                 rel="noopener noreferrer"
                             >
                                 <div className="flex w-[200px] items-center gap-2 rounded-lg py-3">
-                                    <img
+                                    <Image
+                                        height={32}
+                                        width={32}
                                         src="/images/magazine.png"
                                         alt="4Sough Magazine"
                                         className="h-8 w-8 rounded object-cover"

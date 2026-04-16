@@ -30,6 +30,7 @@ export enum ParamsEnum {
     needCaptcha = 'needCaptcha',
     type = 'type',
     formType = 'formType',
+    form = 'form',
     emailOrPhoneNumber = 'emailOrPhoneNumber',
     codeTime = 'codeTime',
     backUrl = 'backUrl',
@@ -59,7 +60,10 @@ const useParams = () => {
         }
     }
 
-    const params =typeof window !== 'undefined'? new URLSearchParams(window?.location?.search):[]
+    const params =
+        typeof window !== 'undefined'
+            ? new URLSearchParams(window?.location?.search)
+            : []
     const paramsObj: Partial<ParamsType> = {}
     params.forEach((value, key) => {
         paramsObj[key as keyof ParamsType] = value as any
@@ -72,7 +76,10 @@ const useParams = () => {
         [searchParams]
     )
     const clearParams = () => {
-        const url =typeof window !== 'undefined'? window.location.href.split('?')[0]:''
+        const url =
+            typeof window !== 'undefined'
+                ? window.location.href.split('?')[0]
+                : ''
         window.history.replaceState(null, '', url)
     }
 
