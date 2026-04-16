@@ -8,7 +8,8 @@ export type SignupAPIProps = {
     phone?: string
     firstName: string
     lastName: string
-    birthDate: string
+    birthDate?: string
+    ageRange?: string
 }
 export type SignUpResponse = {
     refreshToken: string

@@ -1,9 +1,5 @@
 import ContainerPrimary from '@/components/containers/primary'
 import SearchClientWrapper from './_components/SearchClientWrapper'
-import { fetchInitialSearch, searchQueryKey } from './_queries/search'
-import { QueryClient } from '@tanstack/react-query'
-import { dehydrate, HydrationBoundary } from '@tanstack/react-query'
-import { getCustomerCityIdFromServerCookies } from '@/feature/customerCity/cookie.server'
 
 export async function generateMetadata({
     params,
@@ -32,22 +28,10 @@ export default async function Page({
     searchParams: { q?: string }
 }) {
     const q = searchParams.q
-    const queryClient = new QueryClient()
-
-    if (q) {
-        const sortCityId = getCustomerCityIdFromServerCookies()
-        await queryClient.prefetchQuery({
-            queryKey: searchQueryKey(q, params.locale),
-            queryFn: () =>
-                fetchInitialSearch({ q, locale: params.locale, sortCityId }),
-        })
-    }
 
     return (
         <ContainerPrimary>
-            <HydrationBoundary state={dehydrate(queryClient)}>
-                <SearchClientWrapper q={q || ''} locale={params.locale} />
-            </HydrationBoundary>
+            <SearchClientWrapper />
         </ContainerPrimary>
     )
 }
