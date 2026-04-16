@@ -2,7 +2,6 @@
 
 import PageLayout from '@/components/PageLayout'
 import { isSentryEnabled } from '@/lib/sentry/config'
-import { NetworkError } from '@/queries/fetchWithAuth/fetchWithAuth'
 import * as Sentry from '@sentry/nextjs'
 import { useTranslations } from 'next-intl'
 import { useEffect } from 'react'
@@ -14,7 +13,7 @@ type Props = {
 
 export default function Error({ error, reset }: Props) {
     const t = useTranslations()
-    const isNetworkError = error instanceof NetworkError
+    const isNetworkError = error
 
     useEffect(() => {
         if (isSentryEnabled()) {
