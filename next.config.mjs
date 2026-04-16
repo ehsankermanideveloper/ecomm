@@ -1,3 +1,4 @@
+import { withSentryConfig } from '@sentry/nextjs'
 import createNextIntlPlugin from 'next-intl/plugin'
 import withPWA from 'next-pwa'
 
@@ -84,4 +85,16 @@ const nextConfig = {
     },
 }
 
-export default withNextIntl(withPWAConfig(nextConfig))
+const withPlugins = withNextIntl(withPWAConfig(nextConfig))
+
+export default withSentryConfig(withPlugins, {
+    org: 'sentry',
+    project: 'frontend-4sough-store',
+    url: 'https://log.bsla.dev',
+    silent: !process.env.CI,
+    authToken: process.env.SENTRY_AUTH_TOKEN,
+    telemetry: false,
+}, {
+    hideSourceMaps: true,
+    disableLogger: true,
+})
