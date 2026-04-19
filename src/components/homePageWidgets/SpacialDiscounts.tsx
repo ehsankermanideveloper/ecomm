@@ -25,7 +25,7 @@ export default function SpacialDiscounts({
 
     return (
         <ContainerPrimary>
-            <div className="relative flex items-start rounded-2xl bg-primary-100 py-3 lg:gap-6 lg:px-4 lg:pt-6">
+            <div className="relative flex items-start rounded-2xl border border-[#FFD6C5] bg-[#FFF8F5] py-3 lg:gap-6 lg:px-4 lg:py-6">
                 <div className="relative flex w-[131px] flex-col items-center justify-center gap-3 bg-transparent py-6 ps-4 lg:w-[260px] lg:gap-6">
                     <Image
                         alt="Popular Product"
@@ -43,7 +43,7 @@ export default function SpacialDiscounts({
                         persianDigits={true}
                     /> */}
 
-                    <p className="px-4 text-start font-bold text-grayscale-950 lg:px-6 lg:text-2xl">
+                    <p className="px-4 text-justify text-start font-bold text-grayscale-950 lg:px-6 lg:text-2xl">
                         {title}
                     </p>
                     {href && (

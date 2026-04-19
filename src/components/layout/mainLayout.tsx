@@ -28,14 +28,11 @@ const MainLayout: FC<MainLayoutProps> = async ({
         <>
             <div className={className}>
                 <Header categoryTree={categoryTree} locale={locale} />
-                <div className="pb-20 lg:min-h-[calc(100vh-400px)] lg:pb-0">
-                    {children}
-                </div>
+                <div className="lg:min-h-[calc(100vh-400px)]">{children}</div>
                 <footer>
                     <Footer supportData={supportData?.result} />
                 </footer>
             </div>
-
         </>
     )
 }

@@ -49,12 +49,9 @@ export default function CardProduct({
                 <div className="flex flex-1 flex-col gap-2">
                     <Title title={productName} className="max-w-max truncate" />
                     <ShowCities cities={cities ?? []} />
-                    {/* <Title
-                        title={productName}
-                        className="mb-auto max-w-max truncate text-xs lg:text-sm"
-                    /> */}
+
                     <RateReview
-                        className="max-md:hidden"
+                        className="mt-auto max-md:hidden"
                         rate={review?.avg}
                         reviewCount={review?.count}
                     />
