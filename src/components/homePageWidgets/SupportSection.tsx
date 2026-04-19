@@ -1,23 +1,21 @@
 'use client'
-import React from 'react'
-import ContainerPrimary from '../containers/primary'
-import { CallCalling, Shop, TruckFast } from 'iconsax-react'
-import Carousel from '../carousels/carousel'
+import useResponsive from '@/lib/useResponsive'
+import { BannerData, WidgetsType } from '@/queries/widgets/getWidgetsData'
+import Image from 'next/image'
 import { SwiperSlide } from 'swiper/react'
+import Carousel from '../carousels/carousel'
+import ContainerPrimary from '../containers/primary'
 
-interface ISupportSection {
+interface ISupportSection extends WidgetsType<BannerData> {
     variant?: '3columns'
 }
 
-const fakeData = [
-    { title: 'پشتیبانی رایگان ۲۴ ساعته', Icon: CallCalling },
-    { title: 'ایجاد دکان رایگان', Icon: Shop },
-    { title: 'ارسال ۱۰۰٪ رایگان', Icon: TruckFast },
-]
-
 export default function SupportSection({
     variant = '3columns',
+    data,
 }: ISupportSection) {
+    const { isDesktop } = useResponsive()
+
     if (variant === '3columns')
         return (
             <ContainerPrimary>
@@ -35,17 +33,27 @@ export default function SupportSection({
                         },
                     }}
                 >
-                    {fakeData.map(({ title, Icon }, index) => (
+                    {data?.map(({ data }, index) => (
                         <SwiperSlide
                             key={'3columns-support' + index}
                             className="line-clamp-1 !flex !h-auto items-center justify-center gap-2 rounded-lg bg-grayscale-50 p-3 text-xl font-semibold text-grayscale-950 max-lg:flex-col max-lg:text-center max-lg:text-xs"
                         >
-                            <Icon
-                                className="text-primary-600"
-                                size={28}
-                                variant="Outline"
-                            />
-                            {title}
+                            <div>
+                                <Image
+                                    src={
+                                        isDesktop
+                                            ? data?.img?.desktop?.file?.link
+                                            : data?.img?.mobile?.file?.link
+                                    }
+                                    alt=""
+                                    unoptimized
+                                    width={32}
+                                    height={32}
+                                />
+                            </div>
+                            {isDesktop
+                                ? data?.img?.desktop?.caption
+                                : data?.img?.mobile?.caption}
                         </SwiperSlide>
                     ))}
                 </Carousel>

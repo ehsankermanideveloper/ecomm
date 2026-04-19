@@ -47,6 +47,7 @@ export default function HomePageWidgets({
         serviceBanners,
         carouselFaqSection,
         firstThreeBanners,
+        secondThreeBanners,
         newArrivalProducts,
         winterChoices,
         customerFavorites,
@@ -105,7 +106,9 @@ export default function HomePageWidgets({
                 )}
 
                 {/* سوالات  */}
-                <FaqSection slides={carouselFaqSection?.data ?? []} />
+                {/* <FaqSection slides={carouselFaqSection?.data ?? []} /> */}
+
+                <ServicesWidget data={serviceBanners?.data ?? []} />
 
                 {/* دسته بندی‌‌ها */}
                 {productCategoryWidget && (
@@ -177,13 +180,15 @@ export default function HomePageWidgets({
                 )} */}
 
                 {/* جدیدترین محصولات چهارسوق */}
-                <CarouselProducts
-                    title={newArrivalProducts?.title}
-                    subTitle={newArrivalProducts?.description}
-                    viewAll={newArrivalProducts?.viewAll}
-                    data={newArrivalProducts?.data}
-                    unmountClassName="[&_.swiper-slide]:w-[268.22px] rtl:[&_.swiper-slide]:ml-[30px] ltr:[&_.swiper-slide]:mr-[30px]"
-                />
+                {newArrivalProducts?.data && (
+                    <CarouselProducts
+                        title={newArrivalProducts?.title}
+                        subTitle={newArrivalProducts?.description}
+                        viewAll={newArrivalProducts?.viewAll}
+                        data={newArrivalProducts?.data}
+                        unmountClassName="[&_.swiper-slide]:w-[268.22px] rtl:[&_.swiper-slide]:ml-[30px] ltr:[&_.swiper-slide]:mr-[30px]"
+                    />
+                )}
 
                 {/* انتخاب‌های گرم زمستانه */}
                 {/* {winterChoices?.data && (
@@ -213,9 +218,11 @@ export default function HomePageWidgets({
                 )} */}
 
                 {/* دسته بندی کروسل ۱ */}
-                <CarouselCategoriesGroup
-                    data={firstFourCategoryBanners?.data}
-                />
+                {firstFourCategoryBanners?.data && (
+                    <CarouselCategoriesGroup
+                        data={firstFourCategoryBanners?.data}
+                    />
+                )}
 
                 {/* بنر ۳ */}
                 {/* <ShowStaticBanner
@@ -239,14 +246,17 @@ export default function HomePageWidgets({
                 )}
 
                 {/* پرطرفدار */}
-                <CarouselProducts
-                    title={customerFavorites?.title}
-                    subTitle={customerFavorites?.description}
-                    viewAll={customerFavorites?.viewAll}
-                    banner={firstThreeBanners?.data?.[0]}
-                    data={customerFavorites?.data}
-                    unmountClassName="[&_.swiper-slide]:w-[268.22px] rtl:[&_.swiper-slide]:ml-[30px] ltr:[&_.swiper-slide]:mr-[30px]"
-                />
+
+                {firstThreeBanners?.data && (
+                    <CarouselProducts
+                        title={customerFavorites?.title}
+                        subTitle={customerFavorites?.description}
+                        viewAll={customerFavorites?.viewAll}
+                        banner={firstThreeBanners?.data?.[0]}
+                        data={customerFavorites?.data}
+                        unmountClassName="[&_.swiper-slide]:w-[268.22px] rtl:[&_.swiper-slide]:ml-[30px] ltr:[&_.swiper-slide]:mr-[30px]"
+                    />
+                )}
 
                 {/* بنر شبکه‌ایی ۲ */}
                 {/* {firstFourBanners?.data?.length && (
@@ -283,7 +293,9 @@ export default function HomePageWidgets({
                 /> */}
 
                 {/* بنر شبکه‌ایی ۳*/}
-                <BannerGrid style="1" {...blogPostBanner} />
+                {blogPostBanner?.data && (
+                    <BannerGrid style="1" {...blogPostBanner} />
+                )}
 
                 {/* نیاز همیشگی خانه */}
                 {/* {alwaysNeededInHome && (
@@ -321,7 +333,9 @@ export default function HomePageWidgets({
                     />
                 )}
 
-                <SupportSection />
+                {secondThreeBanners?.data && (
+                    <SupportSection data={secondThreeBanners?.data ?? []} />
+                )}
             </div>
         </>
     )

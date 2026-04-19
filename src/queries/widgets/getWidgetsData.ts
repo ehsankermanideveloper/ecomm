@@ -187,6 +187,9 @@ export interface FirstFourBanners extends WidgetsType<BannerData> {
 export interface FirstThreeBanners extends WidgetsType<BannerData> {
     typeName?: 'first_three_in_row_banners'
 }
+export interface SecondThreeBanners extends WidgetsType<BannerData> {
+    typeName?: 'second_three_in_row_banners'
+}
 export interface NewArrivalProducts extends WidgetsType<ProductPLP> {
     typeName?: 'new_arrival_products'
 }
@@ -238,6 +241,7 @@ export type WidgetsDataType = {
     digitalProductBanners?: DigitalProductBanners
     firstFourBanners?: FirstFourBanners
     firstThreeBanners?: FirstThreeBanners
+    secondThreeBanners?: SecondThreeBanners
     newArrivalProducts?: NewArrivalProducts
     winterChoices?: WinterChoices
     customerFavorites?: CustomerFavorites
@@ -270,6 +274,7 @@ export type WidgetsResultType =
     | DigitalProductBanners
     | FirstFourBanners
     | FirstThreeBanners
+    | SecondThreeBanners
     | NewArrivalProducts
     | WinterChoices
     | CustomerFavorites
@@ -400,6 +405,10 @@ export default async function getWidgetsData({
         (widget): widget is FirstThreeBanners =>
             widget?.typeName === 'first_three_in_row_banners'
     )
+    const secondThreeBanners = widgets.find(
+        (widget): widget is SecondThreeBanners =>
+            widget?.typeName === 'second_three_in_row_banners'
+    )
     const superMarketBanners = widgets.find(
         (widget): widget is SuperMarketBanners =>
             widget?.typeName === 'supermarket_banners'
@@ -455,6 +464,7 @@ export default async function getWidgetsData({
             serviceBanners: serviceBanners ?? null,
             carouselFaqSection: carouselFaqSection ?? null,
             firstThreeBanners,
+            secondThreeBanners,
             newArrivalProducts,
             winterChoices,
             customerFavorites,
