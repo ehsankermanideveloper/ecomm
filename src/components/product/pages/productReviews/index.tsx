@@ -59,8 +59,8 @@ const ProductReviews: FC<ProductReviewsProps> = ({
 
     const imagesList = useMemo(() => {
         return (customersImagesData?.result ?? [])
-            .map((item) => item.files.map((file) => file))
-            .flat()
+            .map((item) => item?.files?.map((file) => file))
+            ?.flat()
     }, [customersImagesData])
 
     if (isFetching) {
@@ -139,12 +139,12 @@ const ProductReviews: FC<ProductReviewsProps> = ({
                         </Select>
                     </div>
 
-                    <ShowReviews
+                    {/* <ShowReviews
                         key={sortValue}
                         reviews={reviewsData?.result}
                         showAllReviews={showAllReviews}
                         onShowAllReviewsChange={setShowAllReviews}
-                    />
+                    /> */}
                 </ContainerProduct>
             </ContainerPrimary>
         )
