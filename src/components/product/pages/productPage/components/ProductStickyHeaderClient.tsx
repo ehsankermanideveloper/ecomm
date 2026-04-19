@@ -21,8 +21,9 @@ const ProductStickyHeaderClient: FC<IProps> = ({ isVisible, productSSR }) => {
     const product = productSSR?.product
     const data = useReviewRating(selectedInstance?.slug || '')
 
-     const selectedInstanceSSR=productSSR?.suggestedProductInstances?.filter(item=>item?.id===selectedInstance?.id)?.[0]
-
+    const selectedInstanceSSR = productSSR?.suggestedProductInstances?.filter(
+        (item) => item?.id === selectedInstance?.id
+    )?.[0]
 
     return (
         <section
@@ -32,7 +33,9 @@ const ProductStickyHeaderClient: FC<IProps> = ({ isVisible, productSSR }) => {
                 <div className="flex items-center gap-4">
                     <Image
                         className="h-[64px] w-[64px] rounded-lg border border-grayscale-200 bg-[#F2F2F2]"
-                        src={selectedInstanceSSR?.gallery?.[0]?.file?.link || ''}
+                        src={
+                            selectedInstanceSSR?.gallery?.[0]?.file?.link || ''
+                        }
                         alt={
                             selectedInstanceSSR?.gallery?.[0]?.file?.altText ||
                             selectedInstanceSSR?.name ||
@@ -50,7 +53,7 @@ const ProductStickyHeaderClient: FC<IProps> = ({ isVisible, productSSR }) => {
                             {product?.name}
                         </span>
                         <ReviewCount
-                            rate={Number(data?.result?.avg) ?? 0}
+                            rate={Number(data?.result?.avg ?? 0)}
                             number={data?.result?.total ?? 0}
                             sizeStar={16}
                         />
