@@ -49,8 +49,8 @@ export async function generateMetadata({
     const basePath = locale === 'fa-AF' ? '' : `/${locale}`
     const canonicalUrl = `${SITE_ORIGIN}${basePath}`
 
-    const title = t("title-site")
-    const description =t("description-site")
+    const title = t('title-site')
+    const description = t('description-site')
 
     return {
         title,
@@ -130,7 +130,10 @@ export default async function LocaleLayout({
     // Providing all messages to the client
     // side is the easiest way to get started
     const messages = await getMessages()
-    let categoryTree: Awaited<ReturnType<typeof getCategoryTree>> = { success: false, result: [] }
+    let categoryTree: Awaited<ReturnType<typeof getCategoryTree>> = {
+        success: false,
+        result: [],
+    }
     try {
         categoryTree = await getCategoryTree()
     } catch {
@@ -142,19 +145,21 @@ export default async function LocaleLayout({
         <html
             lang={locale}
             dir={isRTL ? 'rtl' : 'ltr'}
-            className={` ${DM_Sans.variable} ${Yekan.variable} ${Vazirmatn.variable}`}
+            className={` ${DM_Sans.variable} ${Yekan.variable} ${Vazirmatn.variable} font-`}
         >
-            {process.env.NEXT_PUBLIC_TAGMANAGER_ID && (
-                <GoogleTagManager
-                    gtmId={process.env.NEXT_PUBLIC_TAGMANAGER_ID}
-                />
-            )}
-
-            {process.env.NEXT_PUBLIC_ANALYTICS_ID && (
-                <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_ANALYTICS_ID} />
-            )}
-
             <body style={{ position: 'relative' }}>
+                {process.env.NEXT_PUBLIC_TAGMANAGER_ID && (
+                    <GoogleTagManager
+                        gtmId={process.env.NEXT_PUBLIC_TAGMANAGER_ID}
+                    />
+                )}
+
+                {process.env.NEXT_PUBLIC_ANALYTICS_ID && (
+                    <GoogleAnalytics
+                        gaId={process.env.NEXT_PUBLIC_ANALYTICS_ID}
+                    />
+                )}
+
                 <NextIntlClientProvider messages={messages}>
                     <Providers>
                         <MainLayout
