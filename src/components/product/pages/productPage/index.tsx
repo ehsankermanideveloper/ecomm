@@ -5,7 +5,6 @@ import {
     Product,
     SuggestedInstanceProps,
 } from '@/components/product/type'
-import ShowPrice from '@/components/showPrice'
 import { Skeleton } from '@/components/ui/skeleton'
 import { openReviewsCount } from '@/const/product'
 import { GetProductBySlugResult } from '@/queries/product/useProductData'
@@ -71,7 +70,7 @@ export default function ProductPage({ productSSR }: IProps) {
         sku: null,
         productIdentifier: null,
     }
-    const selectedInstance = suggestedInstance
+
     const sellers =
         productSSR?.suggestedProductInstances?.filter(
             (s) =>
@@ -119,9 +118,8 @@ export default function ProductPage({ productSSR }: IProps) {
                         productSSR={productSSR}
                         productName={productSSR?.product?.name ?? ''}
                         galleries={
-                            selectedInstance?.gallery ??
-                            productSSR?.suggestedProductInstances[0].gallery ??
-                            []
+                            productSSR?.suggestedProductInstances?.[0]
+                                .gallery ?? []
                         }
                     />
                 </div>
@@ -168,7 +166,7 @@ export default function ProductPage({ productSSR }: IProps) {
             <LastViewedProducts categorySlug={product?.category?.slug} />
 
             <div className="fixed bottom-0 end-0 start-0 z-10 flex flex-col items-start gap-2 bg-base-white p-4 shadow-sm lg:hidden">
-                <ShowPriceOnMobile />
+                <ShowPriceOnMobile  />
                 <ButtonAddToCart className="w-fit px-4" />
             </div>
         </section>

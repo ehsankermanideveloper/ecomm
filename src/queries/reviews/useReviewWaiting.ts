@@ -34,15 +34,36 @@ export type ProductWaiting = {
         ]
     }
 }
-async function getWaitingReviewProducts(): Promise<Response<ProductWaiting[]>> {
-    return (await fetchWithAuth('/v1/orders/items/waiting-review')).json()
+
+export type UseReviewWaitingParams = {
+    page?: number
+    size?: number
 }
 
-const useReviewWaiting = () => {
-    const products = useQuery({
-        queryKey: ['waitingReviewProducts'],
-        queryFn: getWaitingReviewProducts,
+async function getWaitingReviewProducts(
+    page: number = 1,
+    size: number = 10
+): Promise<Response<ProductWaiting[]>> {
+    const offset = (page - 1) * size
+    const params = new URLSearchParams({
+        page: String(page),
+        offset: String(offset),
+        size: String(size),
     })
-    return { products }
+    const res = await fetchWithAuth(
+        `/v1/orders/items/waiting-review?${params.toString()}`
+    )
+    return res.json()
+}
+
+const useReviewWaiting = (params?: UseReviewWaitingParams) => {
+    const page = params?.page ?? 1
+    const size = params?.size ?? 10
+
+    const products = useQuery({
+        queryKey: ['waitingReviewProducts', page, size],
+        queryFn: () => getWaitingReviewProducts(page, size),
+    })
+    return { products, page, size }
 }
 export default useReviewWaiting

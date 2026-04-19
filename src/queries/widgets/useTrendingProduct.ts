@@ -5,6 +5,7 @@ import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { ProductPLP } from '../productList/getProductList'
 import { Response } from '../types'
 import { WidgetsType } from './getWidgetsData'
+import { getCustomerCityIdFromServerCookies } from '@/feature/customerCity/cookie.server'
 
 export default function useTrendingProduct() {
     return useQuery({
@@ -24,15 +25,27 @@ export async function getTrendingProduct({
 }: {
     locale?: Locale
 }): Promise<Response<WidgetsType<ProductPLP>>> {
+    const effectiveSortCityId = getCustomerCityIdFromServerCookies()
+    const sortCityParam = effectiveSortCityId
+        ? `&sortCityId=${encodeURIComponent(effectiveSortCityId)}`
+        : ''
+
     try {
         const widgetsResponse: Response<WidgetsType<ProductPLP>> = await fetch(
-            `${apiUrl}/v1/market/trending-products?size=20&offset=0`,
+            `${apiUrl}/v1/market/trending-products?size=20&offset=0${sortCityParam}`,
             {
                 headers: { 'Accept-Language': locale ?? defaultLocale },
-                next: {
-                    revalidate: 5 * 60,
-                    tags: ['trending-products', `trending-products-${locale ?? defaultLocale}`],
-                },
+                ...(effectiveSortCityId
+                    ? { cache: 'no-store' }
+                    : {
+                          next: {
+                              revalidate: 5 * 60,
+                              tags: [
+                                  'trending-products',
+                                  `trending-products-${locale ?? defaultLocale}`,
+                              ],
+                          },
+                      }),
             }
         ).then((r) => r?.json())
 

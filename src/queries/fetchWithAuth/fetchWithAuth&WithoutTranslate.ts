@@ -1,7 +1,4 @@
-import { Locale } from '@/i18n/routing'
-
 import { clearSession, getSession } from '@/utils/session'
-import Cookies from 'js-cookie'
 import { refetchToken } from '../user/useUserData'
 
 const apiUrl = process.env.NEXT_PUBLIC_API_URL
@@ -10,8 +7,6 @@ export default async function fetchWithAuthWithoutTranslate(
     url: string,
     options: RequestInit = {}
 ): Promise<Response> {
-    const { store } = await import('@/redux/store')
-
     const token = await getSession()
     const accessToken = token.accessToken
     const headers = new Headers(options.headers || {})

@@ -96,7 +96,7 @@ const CartPage: FC<CartPageProps> = ({
         <>
             <div className="absolute top-2 flex aspect-square w-12 items-center justify-center rounded-full bg-error-50">
                 <div className="flex aspect-square w-8 items-center justify-center rounded-full bg-error-100">
-                    <Trash className="h-5 w-5 text-[#df5d54]" />
+                    <Trash className="h-5 w-5 text-error-500" />
                 </div>
             </div>
             <div className="flex flex-col gap-3 pt-10">

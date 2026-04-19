@@ -14,7 +14,7 @@ import * as React from 'react'
 import ContainerPrimary from '../containers/primary'
 import SelectLanguage from '../selectLanguage'
 import CategoryMenu from './CategoryMenu'
-import ShowLocation from './ShowLocation'
+import { ShowLocation } from '@/feature/customerCity'
 import { useTranslations } from 'next-intl'
 
 export default function MegaMenu({
@@ -62,7 +62,7 @@ export default function MegaMenu({
 
     return (
         <div className="z-[20] w-full bg-[#F5F5F5]">
-            <ContainerPrimary className="flex flex-row items-center justify-between text-base gap-4">
+            <ContainerPrimary className="flex flex-row items-center justify-between gap-4 text-base">
                 <NavigationMenu className="bg-transparent">
                     <NavigationMenuList
                         dir={dir}
@@ -116,13 +116,16 @@ export default function MegaMenu({
                             ))} */}
 
                         <NavigationMenuItem>
-                            <ShowLocation />
-                        </NavigationMenuItem>
-                        <NavigationMenuItem>
                             <SelectLanguage variant="secondary" />
                         </NavigationMenuItem>
                         <NavigationMenuItem>
-                            <a target='_blank' href={'https://4sough.com/l/helpdesk/'}>
+                            <ShowLocation />
+                        </NavigationMenuItem>
+                        <NavigationMenuItem>
+                            <a
+                                target="_blank"
+                                href={'https://4sough.com/l/helpdesk/'}
+                            >
                                 {t('help-center')}
                             </a>
                         </NavigationMenuItem>

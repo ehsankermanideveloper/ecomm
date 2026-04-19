@@ -78,7 +78,7 @@ const ShowItemQuantity: FC<ShowItemQuantityProps> = ({
                     size="icon"
                     onClick={() => handleDeleteItem(product?.id)}
                 >
-                    <Trash className="h-5 w-5 text-[#df5d54]" />
+                    <Trash className="h-5 w-5 text-error-500" />
                 </Button>
             )} */}
 

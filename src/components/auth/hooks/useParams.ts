@@ -1,5 +1,5 @@
 'use client'
-import { TypeOfAction } from '@/queries/auth'
+import { TypeOfAction, UserAgeRangeEnum } from '@/queries/auth'
 
 import { useSearchParams } from 'next/navigation'
 import { useMemo } from 'react'
@@ -22,6 +22,8 @@ type ParamsType = {
     typeOfUserName?: InputType
     ttl?: number
     message?: string
+    email?: string
+    ageRange: UserAgeRangeEnum
 }
 
 export enum ParamsEnum {
@@ -41,6 +43,9 @@ export enum ParamsEnum {
     typeOfUserName = 'typeOfUserName',
     ttl = 'ttl',
     message = 'message',
+    email = 'email',
+    ageRange = 'ageRange',
+    requestTime = 'requestTime',
 }
 
 const useParams = () => {

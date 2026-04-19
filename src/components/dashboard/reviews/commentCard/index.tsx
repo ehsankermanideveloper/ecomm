@@ -42,7 +42,10 @@ export default function ReviewCommentCard({
             <div className="flex gap-5">
                 <div>
                     <Image
-                        src={product?.galleries?.[0]?.file?.link as string}
+                        src={
+                            (product?.galleries?.[0]?.file?.link as string) ||
+                            ''
+                        }
                         alt=""
                         className="aspect-auto w-40"
                         priority={false}
@@ -52,7 +55,7 @@ export default function ReviewCommentCard({
                 </div>
                 <div className="flex flex-1 flex-col gap-5">
                     <p className="text-xl text-grayscale-950">
-                        {productInstance?.title}
+                        {productInstance?.title ?? product?.name ?? ''}
                     </p>
 
                     {status === 0 && (

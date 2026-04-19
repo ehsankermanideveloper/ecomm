@@ -1,6 +1,7 @@
 import HomePageWidgets from '@/components/homePageWidgets'
 import AboutHome from '@/components/homePageWidgets/aboutHome'
 import { OrganizationJsonLd } from '@/components/seo/OrganizationJsonLd'
+import { getCustomerCityIdFromServerCookies } from '@/feature/customerCity/cookie.server'
 import { Locale, routing } from '@/i18n/routing'
 import getWidgetsData from '@/queries/widgets/getWidgetsData'
 import { getTrendingProduct } from '@/queries/widgets/useTrendingProduct'
@@ -22,14 +23,13 @@ export default async function IndexPage({
 
     return (
         <div className="space-y-4 lg:space-y-6">
-            
             <HomePageWidgets
                 trendingData={trendingData?.result}
                 widgetsData={widgets}
             />
 
             <AboutHome params={Promise.resolve({ locale })} />
-            
+
             <OrganizationJsonLd />
         </div>
     )

@@ -1,5 +1,7 @@
 import { LocaleCode } from '@/hooks/useLocale'
 import { NotificationType } from './notification'
+import { ThemeEnum } from '@/queries/user/getUserData'
+import { UserAgeRangeEnum } from '@/queries/auth'
 
 export enum VerifyStatus {
     REJECTED = 1,
@@ -20,6 +22,7 @@ export type InitUserDataType = {
         firstName: string
         lastName: string
         birthDate: string
+        ageRange?: UserAgeRangeEnum
         phone: string
         email: string
         status: number
@@ -36,6 +39,11 @@ export type InitUserDataType = {
         deletionRequestRemaining?: number
         deletionRequestStatus?: UserDeletionRequestStatusEnum
         deletionRequestCreatedAt?: string
+        passwordUpdatedAt?: null
+        roleName?: string
+        rolePortal?: string
+        signInPreference?: 'otp'
+        theme?: ThemeEnum
     }
     address?: {
         isActive: boolean
@@ -70,7 +78,6 @@ export type InitUserDataType = {
     }
     review: {
         count: number
-    },
+    }
     sellerPortal?: boolean
-
 }

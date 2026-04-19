@@ -3,10 +3,7 @@ import { WidgetsDataType, WidgetsType } from '@/queries/widgets/getWidgetsData'
 import CarouselCategories from '../carousels/categories'
 import CarouselCategoriesGroup from '../carousels/categories-bottom'
 
-import ContainerPrimary from '../containers/primary'
-
 import CategoriesPromotionalStaticBanner from './CategoriesPromotionalStaticBanner'
-import FaqSection from './FaqSection'
 
 import { ProductGrid } from './ProductsGrid'
 import { ServicesWidgetSkeleton } from './Services'

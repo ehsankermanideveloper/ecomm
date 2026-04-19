@@ -99,7 +99,7 @@ export default function ButtonFavorite({
                     <Loader2 className="animate-spin text-primary-600" />
                 ) : (
                     <Heart
-                        color={status ? '#F02D3A' : '#747b8e'}
+                        color={status ? '#F02D3A' : '#404040'}
                         variant={status ? 'Bold' : 'Outline'}
                         className="aspect-square w-4 lg:w-6"
                     />

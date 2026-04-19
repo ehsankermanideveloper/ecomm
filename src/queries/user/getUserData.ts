@@ -3,6 +3,13 @@ import { LocaleCode } from '@/hooks/useLocale'
 import { getSession } from '@/utils/session'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
+import { UserAgeRangeEnum } from '../auth'
+
+export enum ThemeEnum {
+    SYSTEM = 'system',
+    DARK = 'dark',
+    LIGHT = 'light',
+}
 
 export const getUserDataInit =
     async (): Promise<Response<InitUserDataType> | null> => {
@@ -22,6 +29,10 @@ export type UpdateUserDataProps = {
     avatarUrl?: string
     birthDate?: string
     idNumber?: string
+    email?: string
+    signInPreference?: 'otp'
+    theme?: ThemeEnum
+    ageRange?: UserAgeRangeEnum | string
 }
 export type UpdateUserDataResultProps = {
     success: boolean
@@ -91,11 +102,14 @@ export const changePasswordAPI = async (
 
 export const changeLanguageAPI = async (
     language: LocaleCode
-): Promise<null> => {
-    const response = await fetchWithAuth(`/v1/user/change-language/${language}`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
-    })
+): Promise<Response<null>> => {
+    const response = await fetchWithAuth(
+        `/v1/user/change-language/${language}`,
+        {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json' },
+        }
+    )
     return await response.json()
 }
 
@@ -139,3 +153,5 @@ export const userCheck = async ({
 
     return await response.json()
 }
+
+// Contact Change API Functions for Phone Number Update

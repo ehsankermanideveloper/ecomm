@@ -1,13 +1,11 @@
 'use client'
-import dynamic from 'next/dynamic'
-import { Suspense } from 'react'
+import { MenuTreeCategoriesItemType } from '@/queries/categories/useMegaCategories'
+import CategoryMobile from './CategoryMobile'
 
-export default function CategoryPage() {
-    const CategoryMobile = dynamic(() => import('./CategoryMobile'))
-
-    return (
-        <Suspense>
-            <CategoryMobile />
-        </Suspense>
-    )
+export default function CategoryPage({
+    categories,
+}: {
+    categories: MenuTreeCategoriesItemType[]
+}) {
+    return <CategoryMobile categories={categories} />
 }

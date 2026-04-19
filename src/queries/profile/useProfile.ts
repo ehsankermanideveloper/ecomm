@@ -4,8 +4,8 @@ import { Response } from '../types'
 
 export type ResultRequestCode = {
     ts: number
-    message: string
-    hasPassword: boolean
+    message?: string
+    hasPassword?: boolean
     type: string
     ttl: number
 }
@@ -38,7 +38,7 @@ export default function useProfile() {
     })
 
     const requestDeletion = useMutation({
-        mutationKey: ['deletion-cancel'],
+        mutationKey: ['deletion-request'],
         mutationFn: async (): Promise<Response<null>> =>
             await fetchWithAuth(`/v1/user/deletion/request`, {
                 method: 'POST',

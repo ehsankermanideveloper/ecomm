@@ -18,6 +18,7 @@ const domains = sites ? sites.split(',') : []
 const nextConfig = {
     output: 'standalone',
     images: {
+        unoptimized: true,
         remotePatterns: [
             {
                 protocol: 'https',
@@ -63,6 +64,12 @@ const nextConfig = {
             },
             {
                 protocol: 'https',
+                hostname: 'stage-4sough-core.liara.run',
+                port: '',
+                pathname: '/**',
+            },
+            {
+                protocol: 'https',
                 hostname: 'stage-4sough-api.liara.run',
                 port: '',
                 pathname: '/**',
@@ -80,7 +87,7 @@ const nextConfig = {
                 pathname: '/**',
             },
         ],
-    }
+    },
 }
 
 export default withNextIntl(withPWAConfig(nextConfig))

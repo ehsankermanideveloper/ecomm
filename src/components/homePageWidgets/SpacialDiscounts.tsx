@@ -22,6 +22,7 @@ export default function SpacialDiscounts({
 }: SpacialDiscountsProps) {
     const t = useTranslations()
     const query = href?.split('?')?.[1] ?? ''
+
     return (
         <ContainerPrimary>
             <div className="relative flex items-start rounded-2xl border border-[#FFD6C5] bg-[#FFF8F5] py-3 lg:gap-6 lg:px-4 lg:py-6">

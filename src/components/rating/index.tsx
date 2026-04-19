@@ -32,7 +32,7 @@ export default function Rating({
                         <Star
                             type={count >= index + 1 ? 'solid2' : 'outline-2'}
                             color={count >= index + 1 ? '#FFC700' : '#fff'}
-                            stroke={count >= index + 1 ? '#FFC700' : '#C9D0D8'}
+                            stroke={count >= index + 1 ? '#FFC700' : '#D3D3D3'}
                             size={size}
                         />
                     </button>

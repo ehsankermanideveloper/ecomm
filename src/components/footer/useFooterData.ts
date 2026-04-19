@@ -1,5 +1,4 @@
 import { useTranslations } from 'next-intl'
-import { Span } from 'next/dist/trace'
 
 const useFooterData = () => {
     const t = useTranslations()
@@ -14,7 +13,7 @@ const useFooterData = () => {
                 name: t('cancellation-policy'),
                 link: '/policy#cancellation',
             },
-            { name: t('FAQ'), link: '/faq' },
+            { name: t('FAQ'), link: 'https://4sough.com/l/helpdesk/' },
         ],
     }
     const socialNetworks = {
