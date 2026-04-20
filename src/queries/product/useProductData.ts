@@ -101,13 +101,13 @@ export default function useProductData(productSSR?: GetProductBySlugResult) {
         dispatch(clearOptions())
     }
 
-    useEffect(() => {
-        if (productSSR) dispatch(setProduct(productSSR))
+    // useEffect(() => {
+    //     if (productSSR) dispatch(setProduct(productSSR))
 
-        return () => {
-            clearSelectedOptions()
-        }
-    }, [productSSR, slug])
+    //     return () => {
+    //         clearSelectedOptions()
+    //     }
+    // }, [productSSR, slug])
 
     const optionField = useSelector(
         (state: RootState) => state?.productOption?.optionField
@@ -126,7 +126,12 @@ export default function useProductData(productSSR?: GetProductBySlugResult) {
         (state: RootState) => state?.productOption?.productData
     )
 
-  
+    console.log({
+        suggestedProductInstances,
+        productData,
+        optionField,
+        optionValue,
+    })
 
     const selectedInstances = useMemo(() => {
         if (!suggestedProductInstances) return []
@@ -209,16 +214,13 @@ export default function useProductData(productSSR?: GetProductBySlugResult) {
     //     if (productData?.product.isSimpleProduct) clearSelectedOptions()
     // }, [slug])
 
- 
-
     return {
-       
         defaultInstance: suggestedProductInstances?.[0],
         product: productData?.product,
         attributes: productData?.attributes,
         suggestedInstance: selectedInstance,
         selectedProducts: sellers,
-        sellers: sellers,       
+        sellers: sellers,
         selectedInstances,
         availableAttributes,
         selectedInstance,
