@@ -62,10 +62,10 @@ export const useOrderDetailsPage = () => {
 
         dispatch(
             showTicket({
-                refId: orderData.orderCode,
+                refId: orderData.id,
                 refType: TicketTypeEnum.ORDER,
-                refSubject: orderData.orderCode,
-                title: t('order-ticket'),
+                refSubject: "",
+                title:"",
             })
         )
     }, [dispatch, orderData?.orderCode, t])

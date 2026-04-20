@@ -52,6 +52,7 @@ type Props = {
     reviewTarget?: ReviewTargetType
     /** فقط وقتی reviewTarget برابر orderItem باشد استفاده می‌شود */
     orderItemId?: string
+    maxImages?:number
     mode?: ReviewModalMode
     initialReviewData?: ModalWriteReviewInitialReview
     /** Optional isDesktop override for ResponsiveModal integration */
@@ -63,6 +64,7 @@ export default function ModalWriteReview({
     slug,
     initialProductData,
     reviewTarget = 'product',
+    maxImages,
     orderItemId,
     mode = 'create',
     initialReviewData,
@@ -311,6 +313,7 @@ export default function ModalWriteReview({
                     {mode !== 'edit' && (
                         <UploadImage
                             label={t('upload-title-1')}
+                            maxImages={maxImages}
                             filesID={(e) =>
                                 setValue(
                                     'gallery',
