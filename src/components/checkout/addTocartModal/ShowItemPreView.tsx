@@ -40,7 +40,7 @@ const ShowItemPreView: FC<ShowItemPreViewProps> = ({
             <Image
                 className="col-span-2 my-auto h-auto w-full"
                 src={product?.productInstance?.gallery?.[0]?.file?.link ?? ''}
-                alt={product?.productInstance?.product?.name || ''}
+                alt={`${product?.productInstance?.product?.name}  کد${product?.productInstance?.product?.code}` || ''}
                 priority={false}
                 width={200}
                 height={200}

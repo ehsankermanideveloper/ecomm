@@ -27,6 +27,7 @@ export type Cities = {
 export type ProductPLP = {
     title?: string
     productName?: string
+    productCode:string
     cities: Cities[]
     productModel?: string
     productId?: string

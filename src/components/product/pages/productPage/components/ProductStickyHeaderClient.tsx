@@ -47,7 +47,7 @@ const ProductStickyHeaderClient: FC<IProps> = ({ isVisible, productSSR }) => {
                             {product?.brand?.title}
                         </span>
                         <span className="text-base font-semibold text-grayscale-950">
-                            {product?.name}
+                            {`${product?.name}  کد${product?.code}`}
                         </span>
                         <ReviewCount
                             rate={Number(data?.result?.avg) ?? 0}

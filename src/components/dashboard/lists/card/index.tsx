@@ -21,7 +21,7 @@ export default function MyListCard({
 
     const image = product?.galleries?.[0]?.file?.link ?? ''
 
-    const title = productInstance?.title
+    const title = `${product?.name} کد ${product?.code}`
 
     const review = productInstance?.review
 

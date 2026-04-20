@@ -77,7 +77,7 @@ export default function DesktopScreen({
                 >
                     <ProductGallery
                         productSSR={productSSR}
-                        productName={productSSR?.product?.name ?? ''}
+                        productName={`${productSSR?.product?.name}  کد${productSSR?.product?.code}`}
                         galleries={
                             selectedInstance?.gallery ??
                             productSSR?.suggestedProductInstances[0].gallery ??
@@ -86,7 +86,9 @@ export default function DesktopScreen({
                     />
 
                     <ProductData
-                        productName={product?.name || ''}
+                        productName={
+                            `${product?.name}  کد${product?.code}` || ''
+                        }
                         highlights={highlights}
                         description={description}
                         fieldsValue={fieldsValue}
