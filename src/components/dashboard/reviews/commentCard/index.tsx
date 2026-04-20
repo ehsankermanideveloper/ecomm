@@ -55,7 +55,7 @@ export default function ReviewCommentCard({
                 </div>
                 <div className="flex flex-1 flex-col gap-5">
                     <p className="text-xl text-grayscale-950">
-                        {productInstance?.title ?? product?.name ?? ''}
+                        {`${product?.name}  کد${product?.code}`}
                     </p>
 
                     {status === 0 && (

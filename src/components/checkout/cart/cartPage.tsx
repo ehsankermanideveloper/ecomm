@@ -55,7 +55,7 @@ const CartPage: FC<CartPageProps> = ({
                                     // @ts-expect-error
                                     href={`/product/${product.productInstance.slug}`}
                                 >
-                                    {product?.productInstance?.product?.name}
+                                    {`${product?.productInstance?.product?.name}  کد${product?.productInstance?.product?.code}`}
                                 </Link>
                             </div>
                             <section>

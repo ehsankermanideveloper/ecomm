@@ -20,7 +20,7 @@ interface IProps {
 const ProductInfo: FC<IProps> = ({ productSSR }) => {
     const { attributes, suggestedInstance, selectedInstance } = useProductData()
     const product = productSSR?.product
-    const productName = productSSR?.product?.name || product?.name || ''
+    const productName = `${productSSR?.product?.name}  کد${productSSR?.product?.code}`
     const productBrand =
         productSSR?.product?.brand?.title || product?.brand?.title || ''
     const productBrandCode =
@@ -28,8 +28,9 @@ const ProductInfo: FC<IProps> = ({ productSSR }) => {
     const selectedInstanceP =
         selectedInstance ?? productSSR?.suggestedProductInstances?.[0]
 
-         const selectedInstanceSSR=productSSR?.suggestedProductInstances?.filter(item=>item?.id===selectedInstance?.id)?.[0]
-
+    const selectedInstanceSSR = productSSR?.suggestedProductInstances?.filter(
+        (item) => item?.id === selectedInstance?.id
+    )?.[0]
 
     return (
         <section className="flex flex-col gap-6">

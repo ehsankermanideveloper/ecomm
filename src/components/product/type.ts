@@ -57,6 +57,7 @@ export type Product = {
     updatedAt: string
     deletedAt: null
     name: string
+    code:string
     nameSearch: string
     keywords: string
     sku: string | number | null
@@ -116,6 +117,7 @@ export type SuggestedInstanceProps = {
     id: string
     title: string
     name: string
+    code:string
     slug: string
     uniqueSlug: string
     price: number

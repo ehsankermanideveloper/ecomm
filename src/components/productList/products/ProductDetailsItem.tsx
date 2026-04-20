@@ -33,7 +33,7 @@ const ProductDetailsItem: FC<ProductItemProps> = ({
         gallery,
         formattedPrice,
         slug,
-        productId,
+        productCode,
         productName,
         productInstanceIds,
         review,
@@ -131,7 +131,7 @@ const ProductDetailsItem: FC<ProductItemProps> = ({
                 )}
             >
                 <span className="line-clamp-2 h-[2.6em] text-start text-xs font-semibold leading-tight text-grayscale-950 md:h-[3em] lg:text-base">
-                    {productName}
+                    {`${productName} کد ${productCode}`}
                 </span>
                 <ShowCities cities={product.cities ?? []} />
 

@@ -37,7 +37,7 @@ function itemToInitialProductData(
     const preview: Partial<SuggestedInstanceProps> = {
         id: pi?.id,
         title: pi?.title,
-        name: product?.name,
+        name: `${product?.name}  کد${product?.code}`,
         gallery: product?.galleries?.map((g) => ({
             id: g?.id,
             file: { link: g?.file?.link },
@@ -175,11 +175,11 @@ const OrderItemsCard: FC<Props> = ({
 
     // دریافت نام محصول
     const getProductName = (item: OrderItems) => {
-        return (
-            item.productInstance?.title ||
-            item.product?.modelName ||
-            t('order-product')
-        )
+        return `${item?.product?.name} کد${item?.product?.code}`
+            // item.productInstance?.title ||
+            // item.product?.modelName ||
+            // t('order-product')
+    
     }
 
     // دریافت نام فروشگاه

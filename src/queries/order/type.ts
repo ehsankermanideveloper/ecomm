@@ -41,6 +41,7 @@ export type OrderItems = {
         id?: string
         title?: string
         name?: string
+        code?: string
         slug?: string
         uniqueSlug?: string
         price?: number
@@ -70,6 +71,7 @@ export type OrderItems = {
     product?: {
         id?: string
         modelName?: string
+        code?: string
         name?: string
         galleries?: {
             id?: string
@@ -82,8 +84,8 @@ export type OrderItems = {
     store?: {
         name?: string
         code?: string
-    },
-    link?:string
+    }
+    link?: string
 }
 
 export type AddressOrder = {
@@ -358,7 +360,7 @@ export type ResultOrder = {
     }
     instanceStatusType: number
     paymentType: string
-  
+
     status: OrderStatus
     cart?: Cart
     paymentMethod: PaymentMethod

@@ -6,6 +6,7 @@ import { TFaqItem } from '@/types/product'
 
 interface IProps {
     productName: string
+    productCode: string
     highlights: Product['highlights']
     description: Product['description']
     fieldsValue: FieldsValueProduct[]
@@ -15,6 +16,7 @@ interface IProps {
 
 const ProductData: FC<IProps> = ({
     productName,
+    productCode,
     highlights,
     description,
     fieldsValue,
@@ -23,7 +25,7 @@ const ProductData: FC<IProps> = ({
 }) => {
     return (
         <ProductDataClient
-            productName={productName}
+            productName={`${productName} کد ${productCode}`}
             highlights={highlights}
             description={description}
             fieldsValue={fieldsValue}

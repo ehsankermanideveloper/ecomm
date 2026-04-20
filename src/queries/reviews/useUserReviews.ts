@@ -31,6 +31,7 @@ type ReviewGallery = {
 type ReviewProduct = {
     id?: string
     name?: string
+    code: string
     modelName?: string
     galleries?: ReviewGallery[]
     price?: ReviewProductPrice
