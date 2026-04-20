@@ -112,7 +112,7 @@ export default function OrderSummaryView({ orderCode }: Props) {
                                 fieldValue={`${
                                     result?.cart?.invoice?.subTotal?.fixed
                                         ?.currency?.symbol
-                                } ${result?.cart?.invoice?.subTotal?.fixed?.value}`}
+                                } ${Number(result?.cart?.invoice?.subTotal?.fixed?.value).toLocaleString()}`}
                             />
                             <ShowFieldValue
                                 fieldTitle={t('order-discount')}
@@ -162,7 +162,7 @@ export default function OrderSummaryView({ orderCode }: Props) {
                                         result?.cart?.invoice?.total?.fixed
                                             ?.currency?.symbol
                                     }{' '}
-                                    {result?.cart?.invoice?.total?.fixed?.value}
+                                    {Number(result?.cart?.invoice?.total?.fixed?.value).toLocaleString()}
                                 </span>
                             </div>
                         </div>

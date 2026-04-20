@@ -292,6 +292,7 @@ export default function NewReviewTab() {
                                             slug={slug}
                                             reviewTarget="orderItem"
                                             orderItemId={item?.id ?? ''}
+                                            maxImages={3}
                                             isDesktop={isDesktop}
                                             initialProductData={itemToInitialProductData(
                                                 item
