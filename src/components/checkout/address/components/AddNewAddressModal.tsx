@@ -605,7 +605,6 @@ const AddNewAddressModal = ({
                                             placeholder={`+93 ${afghanistanPhoneValidation?.placeHolder ?? '701234567'}`}
                                             disabled={isRecipient}
                                             className={cn(
-                                                'rtl:text-right',
                                                 isRecipient &&
                                                     'bg-grayscale-50 text-grayscale-600'
                                             )}
