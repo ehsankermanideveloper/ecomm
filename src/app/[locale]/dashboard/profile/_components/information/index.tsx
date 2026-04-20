@@ -65,8 +65,8 @@ export const Information: FC<IInformation> = ({ className }) => {
 
     const isValidUrl = (src?: string) =>
         src?.startsWith('http://') || src?.startsWith('https://')
-    
-    const imageSrc = isValidUrl(userData?.avatarUrl??'')
+
+    const imageSrc = isValidUrl(userData?.avatarUrl ?? '')
         ? userData?.avatarUrl
         : '/images/icons/user.svg'
 
@@ -111,29 +111,7 @@ export const Information: FC<IInformation> = ({ className }) => {
                     status={userData?.verifiedIdNumber}
                     editForm={EditIdNumber}
                 /> */}
-                    <SellerPortalShowField
-                        Icon={<Phone {...iconProps} />}
-                        valueStyle={{ direction: 'ltr' }}
-                        label={t('phone-number')}
-                        value={userData?.phone ?? ''}
-                        status={userData?.verifiedPhone}
-                        editForm={({ handleClose }) => (
-                            <EditPhoneNumber
-                                handleClose={handleClose}
-                                mode="phone"
-                            />
-                        )}
-                        sellerPortal={sellerPortal}
-                        modalName={
-                            isDesktop
-                                ? getModalIcon(
-                                      !!sellerPortal,
-                                      <Edit size={20} />
-                                  )
-                                : t('edit-phone-number')
-                        }
-                        className='[&_span[datatype="title"]]:w-48'
-                    />
+
                     <SellerPortalShowField
                         Icon={<Sms {...iconProps} />}
                         label={t('email')}
@@ -161,6 +139,29 @@ export const Information: FC<IInformation> = ({ className }) => {
                         className='[&_span[datatype="title"]]:w-48'
                     />
 
+                    <SellerPortalShowField
+                        Icon={<Phone {...iconProps} />}
+                        valueStyle={{ direction: 'ltr' }}
+                        label={t('phone-number')}
+                        value={userData?.phone ?? ''}
+                        status={userData?.verifiedPhone}
+                        editForm={({ handleClose }) => (
+                            <EditPhoneNumber
+                                handleClose={handleClose}
+                                mode="phone"
+                            />
+                        )}
+                        sellerPortal={sellerPortal}
+                        modalName={
+                            isDesktop
+                                ? getModalIcon(
+                                      !!sellerPortal,
+                                      <Edit size={20} />
+                                  )
+                                : t('edit-phone-number')
+                        }
+                        className='[&_span[datatype="title"]]:w-48'
+                    />
                     {/* <SellerPortalShowField
                         Icon={<Calendar1 {...iconProps} />}
                         label={t('birthday-your')}

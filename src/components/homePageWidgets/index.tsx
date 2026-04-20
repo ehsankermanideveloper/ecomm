@@ -16,6 +16,7 @@ import dynamic from 'next/dynamic'
 import CarouselLoadingSsr from '../carousels/products/CarouselLoadingSsr'
 import SpecialProducts from '../carousels/special-products'
 import HeroCarouselLoading from './heroCarousel/HeroCarouselLoading'
+import AccountDeletionPanel from '../dashboard/deleteAccount/AccountDeletonPanel'
 import SupportSection from './SupportSection'
 
 type HomePageWidgetsProps = {
@@ -94,7 +95,8 @@ export default function HomePageWidgets({
                 id="landing-main"
                 className={`mt-5 space-y-5 lg:mt-8 lg:space-y-10 ${className}`}
             >
-                {/* اسلایدر */}
+                <AccountDeletionPanel />
+
                 {carouselHeroSection?.data && (
                     <HeroCarousel
                         slides={carouselHeroSection?.data ?? []}
@@ -118,7 +120,6 @@ export default function HomePageWidgets({
                 {/* پیشنهادات ویژه */}
                 <SpecialProducts />
 
-                {/* نخفیف‌ها */}
                 {latestInChaharSough?.data &&
                     latestInChaharSough?.data?.length > 0 && (
                         <SpacialDiscounts
