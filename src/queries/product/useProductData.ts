@@ -126,13 +126,6 @@ export default function useProductData(productSSR?: GetProductBySlugResult) {
         (state: RootState) => state?.productOption?.productData
     )
 
-    console.log({
-        suggestedProductInstances,
-        productData,
-        optionField,
-        optionValue,
-    })
-
     const selectedInstances = useMemo(() => {
         if (!suggestedProductInstances) return []
 

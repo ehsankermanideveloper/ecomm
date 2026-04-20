@@ -7,10 +7,10 @@ type ShowPriceOnMobileProps={
 }
 
 export default function ShowPriceOnMobile({productSSR}:ShowPriceOnMobileProps) {
-    const { suggestedInstance,selectedInstance } = useProductData(productSSR)
+    const { suggestedInstance } = useProductData(productSSR)
     const { productSuggestedPrice } = useProductPrice()
     const price = productSuggestedPrice(suggestedInstance?.id)
-    console.log({ price,  suggestedInstance ,selectedInstance})
+  
     return (
         <ShowPrice
             price={price}
