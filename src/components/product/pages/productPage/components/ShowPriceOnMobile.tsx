@@ -1,16 +1,20 @@
 'use client'
 import ShowPrice from '@/components/showPrice'
-import useProductData, { GetProductBySlugResult } from '@/queries/product/useProductData'
+import useProductData, {
+    GetProductBySlugResult,
+} from '@/queries/product/useProductData'
 import useProductPrice from '@/queries/product/useProductPrice'
-type ShowPriceOnMobileProps={
+type ShowPriceOnMobileProps = {
     productSSR: GetProductBySlugResult
 }
 
-export default function ShowPriceOnMobile({productSSR}:ShowPriceOnMobileProps) {
+export default function ShowPriceOnMobile({
+    productSSR,
+}: ShowPriceOnMobileProps) {
     const { suggestedInstance } = useProductData(productSSR)
     const { productSuggestedPrice } = useProductPrice()
     const price = productSuggestedPrice(suggestedInstance?.id)
-  
+
     return (
         <ShowPrice
             price={price}

@@ -79,8 +79,7 @@ export function Rating({
 
     const getStarFill = (starIndex: number) => {
         const currentValue = hoverValue !== null ? hoverValue : value
-        const reversedIndex = max - starIndex - 1
-        const difference = currentValue - reversedIndex
+        const difference = currentValue - starIndex
 
         if (difference >= 1) return 100
         if (difference <= 0) return 0
@@ -118,7 +117,7 @@ export function Rating({
 
             <div
                 className={cn(
-                    'flex flex-row-reverse items-center gap-1',
+                    'flex flex-row items-center gap-1',
                     className
                 )}
             >
@@ -145,7 +144,7 @@ export function Rating({
 
                     const starStyle = {
                         fill: `url(#star-gradient-${uniqueId}-${i})`,
-                        stroke: fillPercent > 0 ? '#C69B08' : '#C9D0D8',
+                        stroke: fillPercent > 0 ? '#F2581C' : '#D3D3D3',
                     }
 
                     return readOnly ? (

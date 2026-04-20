@@ -33,3 +33,27 @@ export default function useOrderDetails(code: string) {
         refetch,
     }
 }
+
+export function useOrderDetailsDelivery(
+    orderCode: string,
+    options?: { enabled?: boolean }
+) {
+    const enabled = options?.enabled !== false && !!orderCode
+    const { data, isPending, refetch } = useQuery({
+        queryKey: ['proofOfDelivery', { orderCode }],
+        enabled,
+        refetchOnMount: false,
+        refetchOnWindowFocus: false,
+        queryFn: async (): Promise<Response<any>> =>
+            await fetchWithAuth(
+                `/v1/orders/proof-of-delivery/${orderCode}`
+            ).then((r) => r.json()),
+    })
+
+    return {
+        success: data?.success,
+        loading: isPending,
+        result: data?.result,
+        refetch,
+    }
+}

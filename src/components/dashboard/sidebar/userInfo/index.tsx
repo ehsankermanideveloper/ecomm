@@ -1,5 +1,3 @@
-'use client'
-
 import Image from 'next/image'
 
 type Props = { user: any }
@@ -16,9 +14,9 @@ export default function UserInfo({ user }: Props) {
                 className="rounded-full"
             />
             <div>
-                <p className="m-0 text-lg font-semibold leading-none text-[#070707]">
+                <span className="m-0 text-lg font-semibold leading-none text-[#070707]">
                     {user?.firstName} {user?.lastName}
-                </p>
+                </span>
                 <span className="text-xs font-normal text-[#888]" dir="ltr">
                     {user?.email || user?.phone}
                 </span>

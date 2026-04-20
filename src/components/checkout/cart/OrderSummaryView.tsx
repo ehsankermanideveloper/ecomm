@@ -1,4 +1,4 @@
-import ShowFieldValue from '@/components/dashboard/order/details/ShowFieldValue'
+import { ShowFieldValue } from '@/app/[locale]/dashboard/order/_components/shared'
 import Image from '@/components/image'
 import ShowDateAndTime from '@/components/ShowDateAndTime'
 import ShowPrice from '@/components/showPrice'

@@ -27,8 +27,8 @@ export default function CarouselCategories({
                 prevID={'category-widget-prev'}
                 responsive={{
                     320: {
-                        slidesPerView: 3.5,
-                        spaceBetween: 20,
+                        slidesPerView: 4.3,
+                        spaceBetween: 6,
                     },
                     760: {
                         slidesPerView: 5.5,

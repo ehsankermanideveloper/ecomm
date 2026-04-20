@@ -22,14 +22,13 @@ export default async function IndexPage({
 
     return (
         <div className="space-y-4 lg:space-y-6">
-            
             <HomePageWidgets
                 trendingData={trendingData?.result}
                 widgetsData={widgets}
             />
 
             <AboutHome params={Promise.resolve({ locale })} />
-            
+
             <OrganizationJsonLd />
         </div>
     )

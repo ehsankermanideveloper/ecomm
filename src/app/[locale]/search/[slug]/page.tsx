@@ -2,7 +2,7 @@
 
 import ProductListPage from '@/components/productList/ProductListPage'
 import { CategoryJsonLd } from '@/components/seo/CategoryJsonLd '
-
+import { getCustomerCityIdFromServerCookies } from '@/feature/customerCity/cookie.server'
 import { routing } from '@/i18n/routing'
 import { altLang } from '@/lib/altLang'
 import { getPathname } from '@/navigation'
@@ -49,12 +49,21 @@ async function fetchCategory({
 async function fetchInitialProducts({
     locale,
     slug,
+    sortCityId,
 }: {
     slug: string
     locale: string
+    sortCityId?: string
 }): Promise<Response<ResultPLP> | undefined> {
+    if (!slug) return
+    const effectiveSortCityId =
+        sortCityId ?? getCustomerCityIdFromServerCookies()
+    const sortCityParam = effectiveSortCityId
+        ? `&sortCityId=${encodeURIComponent(effectiveSortCityId)}`
+        : ''
+
     return fetch(
-        `${apiBase}/v1/market/by-category/${slug}?size=${size}&offset=0`,
+        `${apiBase}/v1/market/by-category/${slug}?size=${size}&offset=0${sortCityParam}`,
         {
             headers: { 'Accept-Language': locale },
             next: { revalidate: 24 * 60 * 60 },

@@ -65,6 +65,12 @@ const nextConfig = {
             },
             {
                 protocol: 'https',
+                hostname: 'stage-4sough-core.liara.run',
+                port: '',
+                pathname: '/**',
+            },
+            {
+                protocol: 'https',
                 hostname: 'stage-4sough-api.liara.run',
                 port: '',
                 pathname: '/**',

@@ -7,12 +7,17 @@ const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE || '20'
 export async function fetchInitialSearch({
     q,
     locale,
+    sortCityId,
 }: {
     q: string
     locale: string
+    sortCityId?: string
 }): Promise<Response<ResultPLP> | undefined> {
+    const sortCityParam = sortCityId
+        ? `&sortCityId=${encodeURIComponent(sortCityId)}`
+        : ''
     const search = q ? '&q=' + q : ''
-    const searchUrl = `/v1/search/global?offset=0&size=${size}${search}`
+    const searchUrl = `/v1/search/global?offset=0&size=${size}${sortCityParam}${search}`
 
     if (!search) return
 
@@ -21,8 +26,8 @@ export async function fetchInitialSearch({
             'Accept-Language': locale,
             'Cache-Control': 'no-cache',
         },
-        next: { revalidate: 600 },
-    }).then((res) => res.json())
+        ...(sortCityId ? { cache: 'no-store' } : { next: { revalidate: 600 } }),
+    } as RequestInit).then((res) => res.json())
 }
 
 export const searchQueryKey = (q: string, locale: string) => ['search', locale, q]

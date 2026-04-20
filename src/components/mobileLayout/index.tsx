@@ -3,6 +3,7 @@ import { Children } from '@/_types'
 import { ReactNode, useContext, useEffect } from 'react'
 import HeaderMobile from './headerMobile'
 import { dashboardCTX } from '@/appProviders'
+import { cn } from '@/lib/utils'
 
 type Props = {
     title: string
@@ -29,8 +30,7 @@ export default function LayoutMobile({
 
             <div
                 className={
-                    'flex h-full w-full flex-col rounded-2xl bg-white px-6 py-7 pb-28 lg:py-7' +
-                    className
+                    cn('flex h-full w-full flex-col rounded-2xl px-6 py-7 pb-28 lg:py-7', className)
                 }
             >
                 {/* <div className="hidden w-full items-center justify-between pb-4 lg:flex">

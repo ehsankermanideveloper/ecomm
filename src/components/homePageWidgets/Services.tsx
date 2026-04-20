@@ -6,6 +6,14 @@ import Title from '../carousels/carousel/Title'
 import ContainerPrimary from '../containers/primary'
 import { Skeleton } from '../ui/skeleton'
 import useResponsive from '@/lib/useResponsive'
+import {
+    A11y,
+    Autoplay,
+    EffectFade,
+    Keyboard,
+    Pagination,
+} from 'swiper/modules'
+import { Swiper, SwiperSlide } from 'swiper/react'
 
 type ServicesWidgetProps = {
     data: BannerData[]
@@ -20,34 +28,49 @@ export default function ServicesWidget({
     title,
     subTitle,
 }: ServicesWidgetProps) {
-    const { isDesktop } = useResponsive()
+    const breakpoints = {
+        320: { slidesPerView: 1.5, spaceBetween: 20 },
+        420: { slidesPerView: 2, spaceBetween: 20 },
+        500: { slidesPerView: 2.5, spaceBetween: 20 },
+        768: { slidesPerView: 4, spaceBetween: 20 },
+    }
+
+    const swiperProps = {
+        modules: [Pagination, Autoplay, Keyboard, A11y, EffectFade],
+        speed: 700,
+        keyboard: { enabled: true },
+        a11y: { enabled: true },
+        breakpoints,
+    }
     return (
         <ContainerPrimary>
             {title && <Title title={title} subTitle={subTitle} />}
-            <div
-                className={cn(
-                    'grid grid-cols-2 gap-6 max-lg:mt-4 lg:grid-cols-4',
-                    className
-                )}
+            <Swiper
+                {...swiperProps}
+                className="[&_.swiper-slide]:w-[246.4px] ltr:[&_.swiper-slide]:mr-5 rtl:[&_.swiper-slide]:ml-5"
             >
                 {data?.map((item) => (
-                    <div
-                        key={item?.id}
-                        className="col-span-1 flex flex-col items-center gap-3"
-                    >
-                        <Image
-                            width={isDesktop ? 72 : 60}
-                            height={isDesktop ? 72 : 60}
-                            src={item?.data?.img?.desktop?.file?.link}
-                            alt={item.data?.img?.desktop?.caption as string}
-                            unoptimized
-                        />
-                        <span className="text-sm font-semibold text-grayscale-900 lg:text-base">
-                            {item.data?.img?.desktop?.caption}
-                        </span>
-                    </div>
+                    <SwiperSlide key={item?.id} className="!h-auto">
+                        <div className="flex flex-col items-center gap-2 rounded-xl lg:h-20 lg:flex-row lg:bg-[linear-gradient(90deg,#EEF4FF_0%,#FFFFFF_100%)] lg:p-3">
+                            <div className="flex h-14 w-14 items-center justify-center rounded-full border-0 border-primary-50 bg-primary-100">
+                                <Image
+                                    width={56}
+                                    height={56}
+                                    src={item?.data?.img?.desktop?.file?.link}
+                                    alt={
+                                        item.data?.img?.desktop
+                                            ?.caption as string
+                                    }
+                                    unoptimized
+                                />
+                            </div>
+                            <span className="text-sm font-semibold text-grayscale-900 lg:text-base">
+                                {item.data?.img?.desktop?.caption}
+                            </span>
+                        </div>
+                    </SwiperSlide>
                 ))}
-            </div>
+            </Swiper>
         </ContainerPrimary>
     )
 }

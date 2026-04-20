@@ -59,6 +59,7 @@ export async function generateMetadata({
         manifest: '/manifest.json',
         keywords: ['4Sough', 'Online Commerce'],
         metadataBase: new URL(SITE_ORIGIN),
+        other: {},
         verification: {
             google: 'fUVEwS54JeEVS2PxIjENT1xi6cRXvPsPO5SwDtVKsjg',
         },
