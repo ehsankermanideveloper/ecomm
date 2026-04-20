@@ -1,9 +1,9 @@
 'use client'
 import useParams, { ParamsEnum } from '@/components/auth/hooks/useParams'
 import type { FC } from 'react'
-import CaptchaForm from './captchaForm'
 import GetPhoneNumberForm from './GetPhoneNumberForm'
-import GetVerificationCodeForm from './GetVerificationCodeForm'
+import CaptchaForm from '@/app/[locale]/dashboard/profile/_components/editEmail/captchaForm'
+import GetVerificationCodeForm from '@/app/[locale]/dashboard/profile/_components/editEmail/GetVerificationCodeForm'
 
 interface EditPhoneNumberProps {
     handleClose?: () => void

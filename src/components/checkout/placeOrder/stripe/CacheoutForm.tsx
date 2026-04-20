@@ -12,9 +12,15 @@ import { Button } from '@/components/ui/button'
 interface CheckoutFormByNameProps {
     showButton?: boolean
     orderCode?: string
+    /** وقتی پرداخت با موفقیت انجام شد صدا زده می‌شود (مثلاً برای ریدایرکت به paymentMethodConfirmed)؛ در این حالت redirect داخلی انجام نمی‌شود */
+    onPaymentSuccess?: () => void
 }
 
-const CheckoutForm = ({ showButton, orderCode }: CheckoutFormByNameProps) => {
+const CheckoutForm = ({
+    showButton,
+    orderCode,
+    onPaymentSuccess,
+}: CheckoutFormByNameProps) => {
     const { placeOrder, refetch, getData } = useCartActions()
     const renderCount = useRef(0)
 
@@ -53,8 +59,8 @@ const CheckoutForm = ({ showButton, orderCode }: CheckoutFormByNameProps) => {
 
         setLoading(true)
 
-        await stripe
-            .confirmPayment({
+        try {
+            const { error } = await stripe.confirmPayment({
                 elements,
                 confirmParams: {
                     payment_method_data: {
@@ -65,13 +71,17 @@ const CheckoutForm = ({ showButton, orderCode }: CheckoutFormByNameProps) => {
                 },
                 redirect: 'if_required',
             })
-            .finally(() => {
+            if (!error && onPaymentSuccess) {
+                onPaymentSuccess()
+            } else if (!error && !onPaymentSuccess) {
                 router.push(
                     `/${locale}/checkout/paymentStatus/${placeOrder?.data?.orderCode ?? orderCode}`
                 )
-                refetch()
-                setLoading(false)
-            })
+            }
+        } finally {
+            refetch()
+            setLoading(false)
+        }
     }
 
     const placeOrderCart = async () => {

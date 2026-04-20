@@ -108,6 +108,12 @@ const AddNewAddressModal = ({
         newAddress,
     } = useAddresses()
     const { partialAddInfo, partialAddInfoPending } = useCartActions()
+    const afghanistanPhoneValidation = countries?.find(
+        (country) =>
+            country?.countryCode === 'AFN' ||
+            country?.countryCode === 'AF' ||
+            country?.countryCode === 'AFG'
+    )?.phoneValidation
 
     const form = useForm<CardAddress>({ defaultValues })
     const [isRecipient, setIsRecipient] = useState<boolean>(
@@ -283,6 +289,7 @@ const AddNewAddressModal = ({
                 className={cn('-mt-4 text-xs lg:space-y-2', className)}
             >
                 {address?.id ? <UpdateModalHeader /> : <HeaderComponent />}
+
                 <div className="grid grid-cols-1 gap-2 lg:grid-cols-2">
                     <FormField
                         control={form.control}
@@ -299,10 +306,9 @@ const AddNewAddressModal = ({
                                             getStates(value)
                                             setDetailAddress((prev) => ({
                                                 ...prev,
-                                                country:
-                                                    countries?.find(
-                                                        (f) => f.id === value
-                                                    )?.name,
+                                                country: countries?.find(
+                                                    (f) => f.id === value
+                                                )?.name,
                                             }))
                                         }}
                                         dir={dir}
@@ -315,16 +321,14 @@ const AddNewAddressModal = ({
                                             />
                                         </SelectTrigger>
                                         <SelectContent className="z-[101]">
-                                            {countries?.map(
-                                                (country) => (
-                                                    <SelectItem
-                                                        key={country.id}
-                                                        value={country.id}
-                                                    >
-                                                        {country.name}
-                                                    </SelectItem>
-                                                )
-                                            )}
+                                            {countries?.map((country) => (
+                                                <SelectItem
+                                                    key={country.id}
+                                                    value={country.id}
+                                                >
+                                                    {country.name}
+                                                </SelectItem>
+                                            ))}
                                         </SelectContent>
                                     </Select>
                                 </FormControl>
@@ -539,7 +543,7 @@ const AddNewAddressModal = ({
                         <FormField
                             control={form.control}
                             name="name"
-                            rules={{ required: t('name-required') as any }}
+                            rules={{ required: t('name-required') }}
                             render={({ field }) => (
                                 <FormItem>
                                     <FormLabel>{t('name')}</FormLabel>
@@ -563,17 +567,42 @@ const AddNewAddressModal = ({
                                 </FormItem>
                             )}
                         />
-
                         <FormField
                             control={form.control}
                             name="phone"
-                            rules={{ required: t('phone-require') as any }}
+                            rules={{
+                                required: t('phone-require'),
+                                validate: (value) => {
+                                    const rawValue = value?.trim() ?? ''
+                                    const normalizedValue = rawValue
+                                        .replace(/[۰-۹]/g, (d) =>
+                                            String(d.charCodeAt(0) - 1776)
+                                        )
+                                        .replace(/[٠-٩]/g, (d) =>
+                                            String(d.charCodeAt(0) - 1632)
+                                        )
+                                        .replace(/[\s-]/g, '')
+                                    const afghanistanPhoneRegex =
+                                        afghanistanPhoneValidation?.regex
+
+                                    if (!afghanistanPhoneRegex)
+                                        return t('phone-valid')
+                                    return (
+                                        RegExp(afghanistanPhoneRegex).test(
+                                            normalizedValue
+                                        ) ||
+                                        (normalizedValue.startsWith('+93')
+                                            ? t('phone-valid')
+                                            : t('phone-valid-afghanistan'))
+                                    )
+                                },
+                            }}
                             render={({ field }) => (
                                 <FormItem>
                                     <FormLabel>{t('phone-number')}</FormLabel>
                                     <FormControl>
                                         <Input
-                                            placeholder="+93 xxx-xxx-xxx"
+                                            placeholder={`+93 ${afghanistanPhoneValidation?.placeHolder ?? '701234567'}`}
                                             disabled={isRecipient}
                                             className={cn(
                                                 'rtl:text-right',
@@ -679,8 +708,15 @@ const AddNewAddressModal = ({
                     </Button>
                     <Button
                         type="submit"
+                        loading={
+                            updateAddress?.isPending ||
+                            partialAddInfoPending ||
+                            newAddress?.isPending
+                        }
                         disabled={
-                            updateAddress?.isPending || partialAddInfoPending
+                            updateAddress?.isPending ||
+                            partialAddInfoPending ||
+                            newAddress?.isPending
                         }
                     >
                         {updateAddress?.isPending || partialAddInfoPending

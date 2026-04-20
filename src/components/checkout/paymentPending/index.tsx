@@ -1,8 +1,12 @@
 'use client'
 
 import ContainerPrimary from '@/components/containers/primary'
-import CreateStripePaymentLink from '@/components/dashboard/order/createPaymentLink/CreateStripePaymentLink'
-import Modal2 from '@/components/modals/modal2'
+
+import {
+    BankTransferReceiptModal,
+    CreateStripePaymentLink,
+} from '@/app/[locale]/dashboard/order/_components'
+import { getDefaultBankTransferAmount } from '@/app/[locale]/dashboard/order/_utils/getDefaultBankTransferAmount'
 import { CreateTicket } from '@/components/ticketing'
 import { Button } from '@/components/ui/button'
 import useOrderDetails from '@/queries/order/useOrderDetails'
@@ -12,7 +16,6 @@ import { ArrowLeft, Danger, ExportCurve, Messages3 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import OrderSummaryView from '../cart/OrderSummaryView'
-import BankPaymentConfirmation from './BankPaymentConfirmation'
 import PaymentPendingSkeleton from './PaymentPendingSkeleton'
 // import BankPaymentConfirmation from './BankPaymentConfirmation'
 
@@ -62,16 +65,11 @@ export default function PaymentPending({
                     </Button>
                 }
             />
-            <Modal2
-                component={
-                    <BankPaymentConfirmation
-                        className="z-20 -mt-6 h-full w-full px-4"
-                        orderDate={result?.createdAt}
-                        handleClose={() => {}}
-                        orderCode={orderCode as string}
-                    />
-                }
-                // open
+            <BankTransferReceiptModal
+                orderCode={orderCode as string}
+                onSuccess={refetch}
+                defaultAmount={getDefaultBankTransferAmount(result)}
+                showSuccessModal={false}
                 trigger={
                     <Button
                         size={'sm'}
@@ -83,8 +81,6 @@ export default function PaymentPending({
                         {t('upload-receipt')}
                     </Button>
                 }
-                modalName={''}
-                className="h-[92vh] px-0 lg:w-[470px]"
             />
         </div>
     )

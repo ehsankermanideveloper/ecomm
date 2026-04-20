@@ -1,23 +1,30 @@
+'use client'
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert'
 import * as React from 'react'
 
 import { AlertTriangle, Clock } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import useUserData from '@/queries/user/useUserData'
+import { cn } from '@/lib/utils'
+import { UserDeletionRequestStatusEnum } from '@/_types/user'
 
 export default function AccountDeletionPanel({
-    createdAt,
-    endsAt,
     onCancel,
     className,
 }: {
-    createdAt: Date | string
-    endsAt: Date | string
-    onCancel: () => void
+    onCancel?: () => void
     className?: string
 }) {
+    const { refetch, status, userData } = useUserData()
+    const endsAt = new Date(
+        Date.now() +
+            (userData?.deletionRequestRemaining ||
+            userData?.deletionRequestRemaining == 0
+                ? Number(userData?.deletionRequestRemaining) * 1000
+                : 15 * 60 * 1000)
+    ).toISOString()
+
     const endTime = React.useMemo(() => new Date(endsAt).getTime(), [endsAt])
-    const { refetch, status } = useUserData()
 
     const [remaining, setRemaining] = React.useState(() => endTime - Date.now())
 
@@ -34,58 +41,69 @@ export default function AccountDeletionPanel({
         }
     }, [remaining])
 
-   
-
-    const created = new Date(createdAt)
     const t = useTranslations()
 
+    if (
+        !userData?.deletionRequestStatus ||
+        (Number(mm) === 0 && Number(ss) === 0)
+    )
+        return
+
     return (
-        <div className={'mx-auto w-full max-w-5xl ' + (className ?? '')}>
-            <Alert className="relative rounded-xl border-warning-500 bg-amber-50 p-4 font-normal text-warning-700 md:p-5">
-                <div className="flex gap-3">
-                    <div className="mt-0.5 shrink-0">
-                        <AlertTriangle className="h-5 w-5" aria-hidden />
-                    </div>
-                    <div className="min-w-0 space-y-1">
-                        <AlertTitle className="font-semibold">
-                            {t('Account-Deletion-in-Progress')}
-                        </AlertTitle>
-                        <AlertDescription className="text-sm leading-relaxed">
-                            {t(
-                                'Per-your-request-we-started-the-process-of-deleting-your-account-and-all-associated-data'
+        userData?.deletionRequestStatus !==
+            UserDeletionRequestStatusEnum.CANCELED && (
+            <div className={cn('mx-auto w-full max-w-5xl px-4', className)}>
+                <Alert className="relative rounded-xl border-warning-500 bg-amber-50 p-4 font-normal text-warning-700 md:p-5">
+                    <div className="flex gap-3">
+                        <div className="mt-0.5 shrink-0">
+                            <AlertTriangle className="h-5 w-5" aria-hidden />
+                        </div>
+                        <div className="min-w-0 space-y-1">
+                            <AlertTitle className="font-semibold">
+                                {t('Account-Deletion-in-Progress')}
+                            </AlertTitle>
+                            <AlertDescription className="text-sm leading-relaxed">
+                                {t(
+                                    'Per-your-request-we-started-the-process-of-deleting-your-account-and-all-associated-data'
+                                )}
+                                <br />
+                                <br />
+                                {t(
+                                    'If-you-did-not-make-this-request-please'
+                                )}{' '}
+                                <a
+                                    href="#support"
+                                    className="font-semibold text-warning-700 underline underline-offset-4 hover:no-underline"
+                                >
+                                    {t('contact-support-team')}
+                                </a>{' '}
+                                {t(
+                                    'immediately-to-ensure-the-security-of-your-account-Unauthorized-actions-may-indicate-that-your-account-has-been-compromised'
+                                )}
+                            </AlertDescription>
+                            {Number(mm) === 0 && Number(ss) === 0 ? (
+                                ''
+                            ) : (
+                                <div className="da flex items-center gap-2 pt-2 text-sm font-medium text-amber-900">
+                                    <Clock className="h-4 w-4" aria-hidden />
+                                    <span className="font-semibold text-warning-600">
+                                        {t('Time-remaining')}
+                                    </span>
+                                    <span
+                                        aria-live="polite"
+                                        aria-atomic="true"
+                                        className="tabular-nums"
+                                    >
+                                        {mm}:{ss}
+                                    </span>
+                                </div>
                             )}
-                            <br />
-                            <br />
-                            {t('If-you-did-not-make-this-request-please')}{' '}
-                            <a
-                                href="#support"
-                                className="font-semibold text-warning-700 underline underline-offset-4 hover:no-underline"
-                            >
-                                {t('contact-support-team')}
-                            </a>{' '}
-                            {t(
-                                'immediately-to-ensure-the-security-of-your-account-Unauthorized-actions-may-indicate-that-your-account-has-been-compromised'
-                            )}
-                        </AlertDescription>
-                        <div className="da flex items-center gap-2 pt-2 text-sm font-medium text-amber-900">
-                            <Clock className="h-4 w-4" aria-hidden />
-                            <span className="font-semibold text-warning-600">
-                                {t('Time-remaining')}
-                            </span>
-                            <span
-                                aria-live="polite"
-                                aria-atomic="true"
-                                className="tabular-nums"
-                            >
-                                {mm}:{ss}
-                            </span>
                         </div>
                     </div>
-                </div>
-            </Alert>
+                </Alert>
 
-            {/* Status row */}
-            {/* <Card className="mt-4 p-4 md:p-5">
+                {/* Status row */}
+                {/* <Card className="mt-4 p-4 md:p-5">
                 <div className="flex flex-col gap-4">
                     <div className="flex items-start justify-between gap-4">
                         <div>
@@ -120,7 +138,8 @@ export default function AccountDeletionPanel({
                     </p>
                 </div>
             </Card> */}
-        </div>
+            </div>
+        )
     )
 }
 

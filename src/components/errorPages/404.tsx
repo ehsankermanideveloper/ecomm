@@ -3,6 +3,9 @@ import Image from 'next/image'
 import React from 'react'
 import { Button } from '../ui/button'
 import Link from 'next/link'
+// import * as Sentry from "@sentry/nextjs";
+// import Error from "next/error";
+// import { useEffect } from "react";
 
 export default async function Page404() {
     const t = await getTranslations()

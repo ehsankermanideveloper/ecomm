@@ -4,6 +4,7 @@ import { ProductPLP } from '../productList/getProductList'
 import { Response } from '../types'
 import { Locale } from '@/i18n/routing'
 import { defaultLocale } from '@/config'
+import { getCustomerCityIdFromServerCookies } from '@/feature/customerCity/cookie.server'
 
 export enum Device {
     'desktop',
@@ -187,6 +188,9 @@ export interface FirstFourBanners extends WidgetsType<BannerData> {
 export interface FirstThreeBanners extends WidgetsType<BannerData> {
     typeName?: 'first_three_in_row_banners'
 }
+export interface SecondThreeBanners extends WidgetsType<BannerData> {
+    typeName?: 'second_three_in_row_banners'
+}
 export interface NewArrivalProducts extends WidgetsType<ProductPLP> {
     typeName?: 'new_arrival_products'
 }
@@ -238,6 +242,7 @@ export type WidgetsDataType = {
     digitalProductBanners?: DigitalProductBanners
     firstFourBanners?: FirstFourBanners
     firstThreeBanners?: FirstThreeBanners
+    secondThreeBanners?: SecondThreeBanners
     newArrivalProducts?: NewArrivalProducts
     winterChoices?: WinterChoices
     customerFavorites?: CustomerFavorites
@@ -270,6 +275,7 @@ export type WidgetsResultType =
     | DigitalProductBanners
     | FirstFourBanners
     | FirstThreeBanners
+    | SecondThreeBanners
     | NewArrivalProducts
     | WinterChoices
     | CustomerFavorites
@@ -307,35 +313,40 @@ export default async function getWidgetsData({
 }: {
     locale?: Locale
 }): Promise<WidgetsDataType> {
-    const lang = locale ?? defaultLocale
+   
+    const effectiveSortCityId = getCustomerCityIdFromServerCookies()
+    const sortCityParam = effectiveSortCityId
+        ? `?sortCityId=${encodeURIComponent(effectiveSortCityId)}`
+        : ''
     try {
         const widgetsResponse: Response<WidgetsResultType[]> = await fetch(
-            `${apiUrl}/v1/market/widgets`,
+            `${apiUrl}/v1/market/widgets/${sortCityParam}`,
             {
-                headers: { 'Accept-Language': lang },
-                next: {
-                    revalidate: WIDGETS_REVALIDATE_SECONDS,
-                    tags: ['widgets', `widgets-${lang}`],
-                },
-            }
+            headers: {
+                'Accept-Language': locale,
+            },
+            ...(effectiveSortCityId
+                ? { cache: 'no-store' }
+                : { next: { revalidate: WIDGETS_REVALIDATE_SECONDS } }),
+        } as RequestInit
         ).then((r) => r?.json())
 
         const widgets = widgetsResponse?.result || []
 
-    const mostSoldProductsWidget = widgets.find(
-        (widget): widget is MostSoldProductsWidget =>
-            widget?.typeName === 'most_sold_products'
-    )
+        const mostSoldProductsWidget = widgets.find(
+            (widget): widget is MostSoldProductsWidget =>
+                widget?.typeName === 'most_sold_products'
+        )
 
-    const mostPopularProductsWidget = widgets.find(
-        (widget): widget is MostPopularProductsWidget =>
-            widget?.typeName === 'most_popular_products'
-    )
+        const mostPopularProductsWidget = widgets.find(
+            (widget): widget is MostPopularProductsWidget =>
+                widget?.typeName === 'most_popular_products'
+        )
 
-    const mostViewedProductsWidget = widgets.find(
-        (widget): widget is MostViewedProductsWidget =>
-            widget?.typeName === 'most_viewed_products'
-    )
+        const mostViewedProductsWidget = widgets.find(
+            (widget): widget is MostViewedProductsWidget =>
+                widget?.typeName === 'most_viewed_products'
+        )
 
     const productCategoryWidget = widgets.find(
         (widget): widget is ProductCategoryWidget =>
@@ -400,6 +411,10 @@ export default async function getWidgetsData({
         (widget): widget is FirstThreeBanners =>
             widget?.typeName === 'first_three_in_row_banners'
     )
+    const secondThreeBanners = widgets.find(
+        (widget): widget is SecondThreeBanners =>
+            widget?.typeName === 'second_three_in_row_banners'
+    )
     const superMarketBanners = widgets.find(
         (widget): widget is SuperMarketBanners =>
             widget?.typeName === 'supermarket_banners'
@@ -455,6 +470,7 @@ export default async function getWidgetsData({
             serviceBanners: serviceBanners ?? null,
             carouselFaqSection: carouselFaqSection ?? null,
             firstThreeBanners,
+            secondThreeBanners,
             newArrivalProducts,
             winterChoices,
             customerFavorites,

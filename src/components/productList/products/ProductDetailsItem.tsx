@@ -15,6 +15,7 @@ import { Add } from 'iconsax-react'
 import useUserData from '@/queries/user/useUserData'
 import { useCartActions } from '@/queries/cart/useCart'
 import { useRouter } from 'next/navigation'
+import ShowCities from './ShowCities'
 
 interface ProductItemProps {
     product: ProductPLP
@@ -132,12 +133,13 @@ const ProductDetailsItem: FC<ProductItemProps> = ({
                 <span className="line-clamp-2 h-[2.6em] text-start text-xs font-semibold leading-tight text-grayscale-950 md:h-[3em] lg:text-base">
                     {productName}
                 </span>
+                <ShowCities cities={product.cities ?? []} />
 
                 <div className="flex flex-row items-center gap-2">
                     <div className="flex items-center gap-1.5 text-xs font-normal text-grayscale-950 md:text-sm">
                         <Star
-                            color="#E5C60D"
-                            stroke="#C69B08"
+                            color="#F36C21"
+                            stroke="#F2581C"
                             size="1rem"
                             type="outline-2"
                         />

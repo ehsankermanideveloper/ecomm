@@ -87,5 +87,4 @@ export default async function fetchWithAuth(
     }
 
     return response
-    
 }

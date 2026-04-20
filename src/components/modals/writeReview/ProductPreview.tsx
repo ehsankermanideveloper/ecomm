@@ -6,7 +6,7 @@ import ShowPrice from '@/components/showPrice'
 import { SuggestedInstanceProps } from '@/components/product/type'
 
 interface IProps {
-    product?: SuggestedInstanceProps
+    product?: Partial<SuggestedInstanceProps>
 }
 
 const ProductPreview: FC<IProps> = ({ product }) => {

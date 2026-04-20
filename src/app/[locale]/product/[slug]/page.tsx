@@ -1,6 +1,7 @@
 import ProductPage from '@/components/product/pages/productPage'
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { ProductJsonLd } from '@/components/seo/ProductJsonLd'
+import { getCustomerCityIdFromServerCookies } from '@/feature/customerCity/cookie.server'
 import { Locale, routing } from '@/i18n/routing'
 import { altLang } from '@/lib/altLang'
 import { Response } from '@/queries/types'
@@ -39,12 +40,19 @@ export async function generateStaticParams() {
 async function getProductData({
     slug,
     locale,
+    sortCityId,
 }: {
     slug: string
     locale: Locale
+    sortCityId?: string
 }): Promise<Response<GetProductBySlugResult>> {
     const headers = new Headers()
     headers.set('Accept-Language', locale)
+    const effectiveSortCityId =
+        sortCityId ?? getCustomerCityIdFromServerCookies()
+    const sortCityParam = effectiveSortCityId
+        ? `?sortCityId=${encodeURIComponent(effectiveSortCityId)}`
+        : ''
 
     try {
         const res = await fetch(`${apiBase}/v1/market/product/by-slug/${slug}`, {

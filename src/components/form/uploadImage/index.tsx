@@ -2,7 +2,6 @@
 import Image from '@/components/image'
 import addFile from '@/queries/uploadFile/addFile'
 import deleteFile from '@/queries/uploadFile/deleteFile'
-import { useMutation } from '@tanstack/react-query'
 import { DocumentUpload } from 'iconsax-react'
 import { ChangeEvent, DragEvent, useEffect, useRef, useState } from 'react'
 import { FileType, type UploadImage } from './type'
@@ -10,14 +9,22 @@ import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { Loader2 } from 'lucide-react'
+import { useMutation } from '@tanstack/react-query'
 
 export function UploadImage({
     filesID,
     className,
     label,
-    maxImages = 5, // Add max images limit prop with default value
+    maxImages = 5,
+    accept = 'image/*',
+    onFileSelect,
     ...rest
-}: UploadImage) {
+}: UploadImage & {
+    onFileSelect?: (
+        file: File | null,
+        result?: { id: string; link: string }
+    ) => void
+}) {
     const t = useTranslations()
     const id = label.split(' ').join('-').toLocaleLowerCase()
 
@@ -30,11 +37,12 @@ export function UploadImage({
         mutationKey: ['add-image-file'],
         mutationFn: addFile,
         onSuccess: (res) => {
-            if (res.success)
-                setImages((img) => [
-                    ...img,
-                    { link: res.result.link, id: res.result.id },
-                ])
+            if (res.success) {
+                const newFile = { link: res.result.link, id: res.result.id }
+                setImages((img) => [...img, newFile])
+                // Call onFileSelect with both the File object and server response
+                onFileSelect?.(selectedFile, newFile)
+            }
         },
     })
 
@@ -42,13 +50,9 @@ export function UploadImage({
     const deleteFileMutation = useMutation({
         mutationKey: ['delete-image-file'],
         mutationFn: deleteFile,
-        onSuccess: (res) => {
-            if (res.success) {
-            } else {
-                alert('This action not work, Please not try!')
-            }
-        },
     })
+
+    const [selectedFile, setSelectedFile] = useState<File | null>(null)
 
     const uploadHandle = () => {
         if (images.length >= maxImages) {
@@ -60,53 +64,54 @@ export function UploadImage({
 
     const deleteHandle = (imageId: string) => {
         setImages((oldData) => oldData.filter((img) => img?.id !== imageId))
-        // deleteFileMutation.mutateAsync(imageId)
+        // Call delete API
+        deleteFileMutation.mutateAsync(imageId).catch(() => {})
     }
 
     const changeHandle = (e: ChangeEvent<HTMLInputElement>) => {
         const file = e?.target?.files
-
         if (file && file.length > 0) {
             if (images.length >= maxImages) {
                 alert(`Maximum ${maxImages} images allowed`)
                 return
             }
 
-            const formData = new FormData()
+            setSelectedFile(file[0])
 
+            const formData = new FormData()
             formData.append('file', file[0])
             formData.append('description', file[0].name)
             formData.append('isPublic', 'true')
             formData.append('storagePath', 'markets')
 
-            addFileMutation.mutateAsync(formData)
+            addFileMutation.mutate(formData)
         }
     }
 
     const handleDrop = (e: DragEvent<HTMLButtonElement>) => {
         e.preventDefault()
         const files = e.dataTransfer.files
-
         if (files && files.length > 0) {
             if (images.length >= maxImages) {
                 alert(`Maximum ${maxImages} images allowed`)
                 return
             }
 
-            const formData = new FormData()
+            setSelectedFile(files[0])
 
+            const formData = new FormData()
             formData.append('file', files[0])
             formData.append('description', files[0].name)
             formData.append('isPublic', 'true')
             formData.append('storagePath', 'markets')
 
-            addFileMutation.mutateAsync(formData)
+            addFileMutation.mutate(formData)
         }
     }
 
     useEffect(() => {
         if (filesID) filesID(images)
-    }, [images])
+    }, [images, filesID])
 
     return (
         <div className={cn('relative flex flex-col gap-1.5', className)}>
@@ -160,7 +165,7 @@ export function UploadImage({
                 type="file"
                 className="hidden"
                 onChange={changeHandle}
-                accept="image/*"
+                accept={accept}
                 style={{
                     boxShadow: '0px 1px 2px 0px #1018280D',
                 }}
@@ -201,3 +206,5 @@ export function UploadImage({
         </div>
     )
 }
+
+export default UploadImage

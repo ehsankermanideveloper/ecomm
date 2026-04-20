@@ -3,9 +3,12 @@ import {
     Heart,
     Home,
     Location,
+    Message,
     Message2,
+    Messages2,
     Notification,
     Personalcard,
+    Star1,
     TaskSquare,
 } from 'iconsax-react'
 import { Menu } from './type'
@@ -32,10 +35,15 @@ export const menuData = [
         link: '/dashboard/myList',
     },
     {
-        icon: <Message2 size="1.5rem" variant="Outline" />,
-        name: 'Write Reviews',
-        link: '/dashboard/reviews',
+        icon: <Star1 size="1.5rem" variant="Outline" />,
+        name: 'My Reviews & Ratings',
+        link: '/dashboard/reviews-ratings',
     },
+    // {
+    //     icon: <Message2 size="1.5rem" variant="Outline" />,
+    //     name: 'Write Reviews',
+    //     link: '/dashboard/reviews',
+    // },
     {
         icon: <Notification size="1.5rem" variant="Outline" />,
         name: 'Support & Messages',
@@ -75,10 +83,15 @@ export const menuData_ps = [
         link: '/dashboard/myList',
     },
     {
-        icon: <Message2 size="1.5rem" variant="Outline" />,
-        name: 'تبصرې ولیکئ',
-        link: '/dashboard/reviews',
+        icon: <Star1 size="1.5rem" variant="Outline" />,
+        name: 'کتنې او څانګې',
+        link: '/dashboard/reviews-ratings',
     },
+    // {
+    //     icon: <Message2 size="1.5rem" variant="Outline" />,
+    //     name: 'تبصرې ولیکئ',
+    //     link: '/dashboard/reviews',
+    // },
     {
         icon: <Notification size="1.5rem" variant="Outline" />,
         name: 'ملاتړ او پیغامونه',
@@ -117,10 +130,15 @@ export const menuData_fa = [
         link: '/dashboard/myList',
     },
     {
-        icon: <Message2 size="1.5rem" variant="Outline" />,
-        name: 'نوشتن نظرات',
-        link: '/dashboard/reviews',
+        icon: <Messages2 size="1.5rem" variant="Outline" />,
+        name: 'نظرات و امتیازها',
+        link: '/dashboard/reviews-ratings',
     },
+    // {
+    //     icon: <Message2 size="1.5rem" variant="Outline" />,
+    //     name: 'نوشتن نظرات',
+    //     link: '/dashboard/reviews',
+    // },
     {
         icon: <Notification size="1.5rem" variant="Outline" />,
         name: 'پشتیبانی و پیام ها',
@@ -128,7 +146,7 @@ export const menuData_fa = [
     },
     {
         icon: <TaskSquare size="1.5rem" variant="Outline" />,
-        name: 'تیکت‌ها',
+        name: 'تیکت‌ها', 
         link: '/dashboard/tickets',
     },
     {
