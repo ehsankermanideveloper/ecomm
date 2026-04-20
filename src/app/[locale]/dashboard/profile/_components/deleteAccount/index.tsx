@@ -22,10 +22,13 @@ export const AccountDelete: FC<IAccountDelete> = ({ className }) => {
     const router = useRouter()
     const t = useTranslations()
     const { refetch, userData } = useUserData()
-    const { date, time } = useLocaleDateFNS(new Date(), {
-        dateFormat: 'd MMMM, yyyy',
-        timeFormat: 'HH:mm',
-    })
+    const { date, time } = useLocaleDateFNS(
+        new Date(userData?.createdAt as string),
+        {
+            dateFormat: 'd MMMM, yyyy',
+            timeFormat: 'HH:mm',
+        }
+    )
 
     const { cancelDeletion } = useProfile()
 
@@ -49,21 +52,7 @@ export const AccountDelete: FC<IAccountDelete> = ({ className }) => {
                 className
             )}
         >
-            {userData?.deletionRequestStatus !==
-                UserDeletionRequestStatusEnum.CANCELED && (
-                <AccountDeletionPanel
-                    createdAt="2022-09-05T16:01:00Z"
-                    endsAt={new Date(
-                        Date.now() +
-                            (userData?.deletionRequestRemaining ||
-                            userData?.deletionRequestRemaining == 0
-                                ? Number(userData?.deletionRequestRemaining) *
-                                  1000
-                                : 15 * 60 * 1000)
-                    ).toISOString()}
-                    onCancel={() => /* call your API */ {}}
-                />
-            )}
+            <AccountDeletionPanel />
 
             <div className="flex items-end justify-between max-md:flex-col max-md:items-start max-md:justify-start max-md:gap-4">
                 <div className="space-y-3">
@@ -102,7 +91,12 @@ export const AccountDelete: FC<IAccountDelete> = ({ className }) => {
                 ) : (
                     <Button
                         type="button"
-                        className="bg-error-50 text-xs font-semibold text-error-500 max-md:ms-auto"
+                        className={cn(
+                            'bg-error-50 text-xs font-semibold text-error-500 max-md:ms-auto',
+                            userData?.status === UserStatusEnum.DELETED
+                                ? 'hidden'
+                                : ''
+                        )}
                         onClick={() => router.push('/dashboard/profile/delete')}
                     >
                         {t('close-my-account')}

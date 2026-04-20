@@ -18,6 +18,7 @@ export enum UserDeletionRequestStatusEnum {
 export type InitUserDataType = {
     user: {
         id: string
+        createdAt: string
         defaultLanguage: LocaleCode
         firstName: string
         lastName: string

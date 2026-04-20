@@ -1,7 +1,6 @@
 import HomePageWidgets from '@/components/homePageWidgets'
 import AboutHome from '@/components/homePageWidgets/aboutHome'
 import { OrganizationJsonLd } from '@/components/seo/OrganizationJsonLd'
-import { getCustomerCityIdFromServerCookies } from '@/feature/customerCity/cookie.server'
 import { Locale, routing } from '@/i18n/routing'
 import getWidgetsData from '@/queries/widgets/getWidgetsData'
 import { getTrendingProduct } from '@/queries/widgets/useTrendingProduct'
