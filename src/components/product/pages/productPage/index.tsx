@@ -172,7 +172,7 @@ export default function ProductPage({ productSSR }: IProps) {
             <LastViewedProducts categorySlug={product?.category?.slug} />
 
             <div className="fixed bottom-0 end-0 start-0 z-10 flex flex-col items-start gap-2 bg-base-white p-4 shadow-sm lg:hidden">
-                <ShowPriceOnMobile />
+                <ShowPriceOnMobile productSSR={productSSR} />
                 <ButtonAddToCart className="w-fit px-4" />
             </div>
         </section>

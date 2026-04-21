@@ -50,6 +50,7 @@ export const DM_Sans = localFont({
     ],
     display: 'swap',
     variable: '--DM_Sans',
+    preload: false,
 })
 
 export const Yekan = localFont({
@@ -61,6 +62,11 @@ export const Yekan = localFont({
         },
         {
             path: './yekan/woff/YekanBakhFaNum-Light.woff',
+            weight: '200',
+            style: 'normal',
+        },
+        {
+            path: './yekan/woff/YekanBakhFaNum-Light.woff',
             weight: '300',
             style: 'normal',
         },
@@ -68,6 +74,11 @@ export const Yekan = localFont({
         {
             path: './yekan/woff/YekanBakhFaNum-Regular.woff',
             weight: '400',
+            style: 'normal',
+        },
+        {
+            path: './yekan/woff/YekanBakhFaNum-Regular.woff',
+            weight: '500',
             style: 'normal',
         },
 
@@ -91,12 +102,9 @@ export const Yekan = localFont({
             weight: '900',
             style: 'normal',
         },
-        {
-            path: './yekan/woff/YekanBakhFaNum-ExtraBlack.woff',
-            weight: '950',
-            style: 'normal',
-        },
     ],
+    preload: false,
+    display: 'swap',
     variable: '--Yekan',
 })
 
@@ -105,6 +113,11 @@ export const Vazirmatn = localFont({
         {
             path: './Vazirmatn/static/Vazirmatn-Thin.ttf',
             weight: '100',
+            style: 'normal',
+        },
+        {
+            path: './Vazirmatn/static/Vazirmatn-Thin.ttf',
+            weight: '200',
             style: 'normal',
         },
         {
@@ -146,5 +159,7 @@ export const Vazirmatn = localFont({
             style: 'normal',
         },
     ],
+    preload: false,
+    display: 'swap',
     variable: '--Vazirmatn',
 })
