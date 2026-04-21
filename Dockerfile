@@ -1,23 +1,29 @@
-# STAGE 1: Build (use local node_modules)
-FROM node:20-bookworm-slim AS builder
+# STAGE 1: Dependencies
+FROM node:20-alpine AS deps
 
+RUN corepack enable && corepack prepare pnpm@latest --activate
 WORKDIR /app
 
-COPY package.json pnpm-lock.yaml ./
-COPY node_modules ./node_modules
+COPY pnpm-lock.yaml package.json ./
+# RUN pnpm install --frozen-lockfile
+
+# STAGE 2: Build
+FROM node:20-alpine AS builder
+
+RUN corepack enable && corepack prepare pnpm@latest --activate
+WORKDIR /app
+
 COPY . .
+COPY --from=deps /app/node_modules ./node_modules
 
 # Ensure standalone build
-RUN npm run build
+RUN pnpm run build
 
-# STAGE 2: Runner
-FROM node:20-bookworm-slim AS runner
+# STAGE 3: Runner
+FROM node:20-alpine AS runner
 
 WORKDIR /app
 ENV NODE_ENV=production
-
-ENV HOSTNAME=0.0.0.0
-ENV PORT=3000
 
 # Copy only the necessary output
 COPY --from=builder /app/.next/standalone ./
