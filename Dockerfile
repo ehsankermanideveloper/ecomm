@@ -4,8 +4,8 @@ FROM node:20-alpine AS deps
 RUN corepack enable && corepack prepare pnpm@latest --activate
 WORKDIR /app
 
-COPY pnpm-lock.yaml package.json ./
-# RUN pnpm install --frozen-lockfile
+# COPY pnpm-lock.yaml package.json ./
+RUN pnpm install 
 
 # STAGE 2: Build
 FROM node:20-alpine AS builder
