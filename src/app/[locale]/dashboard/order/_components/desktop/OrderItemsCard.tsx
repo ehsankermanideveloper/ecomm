@@ -146,7 +146,7 @@ const ItemActionButtons: FC<{
                     )}
                 </ResponsiveModal>
 
-                <ResponsiveMenu
+                {/* <ResponsiveMenu
                     menuItems={menuItems}
                     trigger={
                         <More
@@ -155,7 +155,7 @@ const ItemActionButtons: FC<{
                         />
                     }
                     className="flex items-center gap-2 rounded-lg bg-grayscale-100 p-2 hover:bg-grayscale-50"
-                />
+                /> */}
             </div>
         </>
     )
