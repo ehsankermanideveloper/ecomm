@@ -101,13 +101,13 @@ export default function useProductData(productSSR?: GetProductBySlugResult) {
         dispatch(clearOptions())
     }
 
-    useEffect(() => {
-        if (productSSR) dispatch(setProduct(productSSR))
+    // useEffect(() => {
+    //     if (productSSR) dispatch(setProduct(productSSR))
 
-        return () => {
-            clearSelectedOptions()
-        }
-    }, [productSSR, slug])
+    //     return () => {
+    //         clearSelectedOptions()
+    //     }
+    // }, [productSSR, slug])
 
     const optionField = useSelector(
         (state: RootState) => state?.productOption?.optionField
