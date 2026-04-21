@@ -31,7 +31,7 @@ export default function InformationProduct({
     const productInstanceId = suggestedInstance?.id
 
     const name = new DOMParser().parseFromString(
-        product?.name ?? productSSR?.product?.name ?? '',
+        `${productSSR?.product?.name}  کد${productSSR?.product?.code}`,
         'text/html'
     ).documentElement.textContent
 

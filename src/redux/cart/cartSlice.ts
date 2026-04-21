@@ -33,6 +33,7 @@ export interface CartItem {
         }
         fieldsValue: FieldsValueProduct[]
         product: {
+            code:string
             id: string
             name: string
             modelName: string

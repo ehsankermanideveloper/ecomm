@@ -20,6 +20,7 @@ export type NewReviewWaitingItem = {
     product: {
         id: string
         name: string
+        code: string
         galleries: Array<{
             id: string
             file: {
@@ -46,7 +47,10 @@ export type NewReviewWaitingItem = {
         formattedPrice?: {
             min: unknown
             max: unknown
-            fixed?: { value: number; currency: { name: string; symbol: string } }
+            fixed?: {
+                value: number
+                currency: { name: string; symbol: string }
+            }
         }
     }
 }

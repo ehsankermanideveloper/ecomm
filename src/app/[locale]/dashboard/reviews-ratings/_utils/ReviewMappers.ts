@@ -70,15 +70,27 @@ export function formatReviewAttributes(review: UserReviewsResultType): string {
 
 export function mapReviewPriceToFormattedPrice(
     price?: {
-        min?: { value?: number; currency?: { name?: string; symbol?: string } } | null
-        max?: { value?: number; currency?: { name?: string; symbol?: string } } | null
-        fixed?: { value?: number; currency?: { name?: string; symbol?: string } } | null
+        min?: {
+            value?: number
+            currency?: { name?: string; symbol?: string }
+        } | null
+        max?: {
+            value?: number
+            currency?: { name?: string; symbol?: string }
+        } | null
+        fixed?: {
+            value?: number
+            currency?: { name?: string; symbol?: string }
+        } | null
     } | null
 ): FormattedPrice | undefined {
     if (!price) return undefined
 
     const mapItem = (
-        item?: { value?: number; currency?: { name?: string; symbol?: string } } | null
+        item?: {
+            value?: number
+            currency?: { name?: string; symbol?: string }
+        } | null
     ) =>
         item?.value != null
             ? {
@@ -121,16 +133,9 @@ export function mapReviewToInitialProductData(
 ): ModalWriteReviewInitialProduct {
     const preview: Partial<SuggestedInstanceProps> = {
         id: review.product?.id ?? review.productInstance?.id ?? '',
-        title:
-            review.productInstance?.title ??
-            review.product?.name ??
-            review.product?.modelName ??
-            '',
-        name:
-            review.productInstance?.name ??
-            review.product?.name ??
-            review.product?.modelName ??
-            '',
+        title: `${review?.product?.name}  کد${review.product?.code}`,
+
+        name: `${review.product?.name}  کد${review?.product?.code}`,
         gallery: review.product?.galleries?.map((g, i) => ({
             id: g?.id ?? String(i),
             file: { link: g?.file?.link ?? '' },
@@ -145,7 +150,8 @@ export function mapReviewToInitialProductData(
     }
 
     return {
-        productInstanceId: review.product?.id ?? review.productInstance?.id ?? '',
+        productInstanceId:
+            review.product?.id ?? review.productInstance?.id ?? '',
         productId: review.product?.id ?? '',
         preview,
     }
