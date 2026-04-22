@@ -134,9 +134,8 @@ export default function ProductPage({ productSSR }: IProps) {
 
                 <div className="col-span-12 lg:col-span-7">
                     <ProductData
-                        productName={
-                            `${product?.name}  کد${product?.code}` || ''
-                        }
+                        productCode={product?.code}
+                        productName={product?.name}
                         highlights={highlights}
                         description={description}
                         fieldsValue={fieldsValue}

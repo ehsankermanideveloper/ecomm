@@ -65,7 +65,7 @@ export default function MobileScreen({
         <section className="flex flex-col gap-5 px-4 pb-16 lg:hidden">
             <ProductGallery
                 productSSR={productSSR}
-                productName={`${productSSR?.product?.name}  کد${productSSR?.product?.code}` }
+                productName={`${productSSR?.product?.name}  کد${productSSR?.product?.code}`}
                 galleries={
                     selectedInstance?.gallery ??
                     productSSR?.product?.galleries ??
@@ -85,7 +85,8 @@ export default function MobileScreen({
             <ProductInfoClient productSSR={productSSR} />
 
             <ProductData
-                productName={`${product?.name}  کد${product?.code}` || ''}
+                productCode={product?.code || ''}
+                productName={product?.name || ''}
                 highlights={highlights}
                 description={description}
                 fieldsValue={fieldsValue}
