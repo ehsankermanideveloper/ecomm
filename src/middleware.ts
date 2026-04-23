@@ -143,6 +143,6 @@ export const config = {
     matcher: [
         // '/((?!api|trpc|_next|robots.txt|_vercel|.*(?:css|webp|jpg|png|jpeg|svg|gif|mp4|xml|ico|json)).*)',
         // '/((?!api|_next|.*\\..*).*)',
-        '/((?!api|_next|static|favicon.ico|robots.txt|.*\\.(?:css|webp|jpg|png|jpeg|svg|gif|mp4|xml|ico|json)$).*)',
+        '/((?!api|_next|static|favicon.ico|robots.txt|.well-known/apple-developer-merchantid-domain-association.txt|.*\\.(?:css|webp|jpg|png|jpeg|svg|gif|mp4|xml|ico|json)$).*)',
     ],
 }
