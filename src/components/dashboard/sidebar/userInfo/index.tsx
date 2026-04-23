@@ -13,7 +13,7 @@ export default function UserInfo({ user }: Props) {
                 height={48}
                 className="rounded-full"
             />
-            <div>
+            <div className='flex flex-col gap-2'>
                 <span className="m-0 text-lg font-semibold leading-none text-[#070707]">
                     {user?.firstName} {user?.lastName}
                 </span>
