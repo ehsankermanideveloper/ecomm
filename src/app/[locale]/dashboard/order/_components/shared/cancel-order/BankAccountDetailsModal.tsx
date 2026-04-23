@@ -183,9 +183,32 @@ function BankAccountDetailsModalContent({
                                     {t('description')}
                                 </p>
                             </div>
-                        )}
+                        )}  
 
-                        {/* Bank Name - Select from API */}
+                        {/* Account Name */}
+                        <FormField
+                            control={control}
+                            name="accountName"
+                            render={({ field }) => (
+                                <FormItem className="space-y-1">
+                                    <FormLabel className="text-sm text-grayscale-700">
+                                        {t('accountHolderName')}
+                                    </FormLabel>
+                                    <FormControl>
+                                        <Input
+                                            {...field}
+                                            placeholder={t(
+                                                'accountHolderNamePlaceholder'
+                                            )}
+                                            className="text-grayscale-950"
+                                        />
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+
+                         {/* Bank Name - Select from API */}
                         <FormField
                             control={control}
                             name="bankId"
@@ -222,29 +245,6 @@ function BankAccountDetailsModalContent({
                                             ))}
                                         </SelectContent>
                                     </Select>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-
-                        {/* Account Name */}
-                        <FormField
-                            control={control}
-                            name="accountName"
-                            render={({ field }) => (
-                                <FormItem className="space-y-1">
-                                    <FormLabel className="text-sm text-grayscale-700">
-                                        {t('accountHolderName')}
-                                    </FormLabel>
-                                    <FormControl>
-                                        <Input
-                                            {...field}
-                                            placeholder={t(
-                                                'accountHolderNamePlaceholder'
-                                            )}
-                                            className="text-grayscale-950"
-                                        />
-                                    </FormControl>
                                     <FormMessage />
                                 </FormItem>
                             )}
