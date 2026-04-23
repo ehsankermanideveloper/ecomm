@@ -123,8 +123,8 @@ export default function OrderSummaryView({ orderCode }: Props) {
                                               result?.cart?.invoice?.discount
                                                   ?.fixed?.currency?.symbol
                                           }${
-                                              result?.cart?.invoice?.discount
-                                                  ?.fixed?.value
+                                              Number(result?.cart?.invoice?.discount
+                                                ?.fixed?.value||0).toLocaleString()
                                           }`
                                         : 0
                                 }
@@ -138,8 +138,8 @@ export default function OrderSummaryView({ orderCode }: Props) {
                                               result?.cart?.invoice?.vat?.fixed
                                                   ?.currency?.symbol
                                           } ${
-                                              result?.cart?.invoice?.vat?.fixed
-                                                  ?.value
+                                              Number(result?.cart?.invoice?.vat?.fixed
+                                                ?.value||0).toLocaleString()
                                           }`
                                         : 0
                                 }
