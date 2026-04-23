@@ -37,11 +37,11 @@ export default function ReviewCount({
                         {rate}
                     </span>
                 )}
-                {number && (
+                {number && number > 0 ? (
                     <span className="whitespace-nowrap text-base text-grayscale-700">
                         ({number} {t('review')})
                     </span>
-                )}
+                ) : null}
                 {title && (
                     <span className="text-base text-grayscale-700">
                         {title ?? number}
