@@ -72,7 +72,7 @@ const AvatarModal: FC<AvatarModalProps> = ({
     }, [upload?.data])
 
     return (
-        <div className="flex flex-col gap-6 w-full max-md:h-full">
+        <div className="flex w-full flex-col gap-6 max-md:h-full">
             <input
                 ref={fileInputRef}
                 type="file"
@@ -81,21 +81,18 @@ const AvatarModal: FC<AvatarModalProps> = ({
                 className="hidden"
             />
             {/* Header */}
-            {isDesktop && (
+            <div className="relative">
                 <div className="relative">
-                    <div className="relative">
-                        <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary-100">
-                            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-50 text-primary-600">
-                                <ProfileCircle size={21} />
-                            </div>
+                    <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary-100">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary-50 text-primary-600">
+                            <ProfileCircle size={21} />
                         </div>
                     </div>
-
-                    <h2 className="mt-4 text-xl font-bold text-grayscale-950">
-                        {t('avatarModal-view-profile-image')}
-                    </h2>
                 </div>
-            ) }
+                <h2 className="mt-4 text-xl font-bold text-grayscale-950">
+                    {t('profile-image')}
+                </h2>
+            </div>
 
             <div
                 className="relative mx-auto flex h-fit w-fit cursor-pointer justify-center"
@@ -119,18 +116,18 @@ const AvatarModal: FC<AvatarModalProps> = ({
                         <User size="120" className="text-gray-400" />
                     )}
                 </div>
-                <div
+                {/* <div
                     className={cn(
-                        'absolute flex h-[30px] w-[30px] items-center justify-center rounded-full border border-gray-200 bg-white',
+                        'absolute flex  h-[30px] w-[30px] items-center justify-center rounded-full border border-gray-200 bg-white',
                         isDesktop ? 'bottom-10 right-10' : 'bottom-5 right-5'
                     )}
                 >
                     <Camera size={32} />
-                </div>
+                </div> */}
             </div>
 
             {/* Update Button */}
-            <div className="flex p-4 md:pb-6 lg:relative max-md:mt-auto">
+            <div className="flex p-4 max-md:mt-auto md:pb-6 lg:relative">
                 <Button
                     loading={upload?.isPending}
                     onClick={handleUpload}
