@@ -112,7 +112,7 @@ const ProductDetailsItem: FC<ProductItemProps> = ({
                 </div>
 
                 <Image
-                    src={gallery?.[0]?.url as string}
+                    src={(gallery?.[0]?.url as string)+'&x-oss-process=image%2Fresize&h_=250&w_=250'}
                     width={310}
                     height={310}
                     h_={300}
