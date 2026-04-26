@@ -49,7 +49,7 @@ export default function CategoriesPromotionalStaticBanner({
                             width={1000}
                             height={500}
                             alt={`Categories Promotional Banner ${index}`}
-                            src={image?.data?.img?.desktop?.file?.link}
+                            src={image?.data?.img?.desktop?.file?.link+'&x-oss-process=image%2Fresize&h_=250&w_=250'}
                             unoptimized
                         />
                     </Link>
