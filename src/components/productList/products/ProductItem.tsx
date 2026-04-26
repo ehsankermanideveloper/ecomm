@@ -12,6 +12,7 @@ import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import { ProductPLP } from '@/queries/productList/getProductList'
 import Image from 'next/image'
+import { FormattedPrice } from '@/queries/types'
 
 interface ProductItemProps {
     product: ProductPLP
@@ -100,7 +101,7 @@ const ProductItem: FC<ProductItemProps> = ({
                     />
 
                     <ShowPrice
-                        price={formattedPrice}
+                        price={formattedPrice as FormattedPrice}
                         className={cn(
                             'truncate text-start font-bold text-grayscale-950',
                             formattedPrice?.max?.value ? 'text-xl' : 'text-sm'

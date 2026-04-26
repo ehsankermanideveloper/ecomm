@@ -3,7 +3,6 @@ import { Button } from '@/components/ui/button'
 import useFilterQuery from '@/hooks/useFilterQuery'
 import { cn } from '@/lib/utils'
 import { useRouter } from '@/navigation'
-import { useGetProductList } from '@/queries/productList/getProductList'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { useParams, useSearchParams } from 'next/navigation'
@@ -14,7 +13,10 @@ import SkeletonProductList from '../SkeletonProductList'
 import { selectProductListCartDirection } from '@/redux/productListCartDirection/productListCartDirectionSlice'
 import { useSelector } from 'react-redux'
 import { Response } from '@/queries/types'
-import { ResultPLP } from '@/queries/productList/getProductList'
+import {
+    ResultPLP,
+    useGetProductList,
+} from '@/queries/productList/getProductList'
 const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE
 
 export interface ProductsProps {
@@ -47,7 +49,11 @@ const Products: FC<ProductsProps> = ({ className, initialData }) => {
     }, [inView])
 
     // Use initialData if available and no client data yet
-    const currentData = data?.pages?.length ? data : initialData ? { pages: [initialData] } : data
+    const currentData = data?.pages?.length
+        ? data
+        : initialData
+          ? { pages: [initialData] }
+          : data
 
     const productCount = currentData?.pages[0]?.pagination?.total ?? 0
     const items = currentData?.pages ?? []
@@ -56,7 +62,8 @@ const Products: FC<ProductsProps> = ({ className, initialData }) => {
     const count = items?.length * Number(size)
     const isButton = size && count > 0 && count < productCount && isProduct
 
-    const currentItems = items?.flatMap(page => page?.result?.products ?? []) ?? []
+    const currentItems =
+        items?.flatMap((page) => page?.result?.products ?? []) ?? []
 
     if (isLoading && !initialData)
         return (

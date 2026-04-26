@@ -25,6 +25,7 @@ export const Picture: FC<IPictureProps> = (props) => {
                 h_={360}
                 w_={360}
                 className="h-full w-full object-cover"
+                unoptimized
             />
             {props?.children}
         </div>
