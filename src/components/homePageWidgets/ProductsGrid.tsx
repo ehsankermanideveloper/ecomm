@@ -79,7 +79,7 @@ export const ProductGrid: FC<IProductGridProps> = (props) => {
                                 <div className="flex items-start gap-3 lg:items-center lg:gap-4">
                                     <Image
                                         src={
-                                            product?.gallery?.[0]?.url as string
+                                            (product?.gallery?.[0]?.url as string)+'&x-oss-process=image%2Fresize&h_=250&w_=250'
                                         }
                                         className="inline-block h-[72px] w-[72px] rounded-xl"
                                         width={72}
