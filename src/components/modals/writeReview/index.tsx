@@ -1,28 +1,25 @@
 'use client'
 
-import { SuggestedInstanceProps } from '@/components/product/type'
 import { InputWithActionButton } from '@/components/form/inputWithActionButton'
+import type { SuggestedInstanceProps } from '@/components/product/type'
 import { Button } from '@/components/ui/button'
-import { Separator } from '@/components/ui/separator'
 import useUrl from '@/hooks/useUrl'
+import type { Locale } from '@/i18n/routing'
 import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
+import { getProductData } from '@/queries/product/getProductData'
 import addReview, { CreateReviewProps } from '@/queries/reviews/addReview'
 import useReviewUpdate from '@/queries/reviews/useReviewUpdate'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Messages2 } from 'iconsax-react'
 import { useLocale, useTranslations } from 'next-intl'
-import { useEffect } from 'react'
+import { useEffect, useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
 import { CheckBox, TextArea, UploadImage } from '../../form'
 import Rating from '../../rating'
 import ProductPreview from './ProductPreview'
-import { Locale } from '@/i18n/routing'
-import { getProductBySlugClient } from '@/queries/product/useProductData'
-import { getProductData } from '@/queries/product/getProductData'
 
-/** وقتی از بیرون دیتای محصول داریم (مثلاً از لیست آیتم‌های در انتظار نظر) */
 export type ModalWriteReviewInitialProduct = {
     productInstanceId: string
     productId?: string
@@ -33,7 +30,7 @@ export type ReviewTargetType = 'product' | 'orderItem'
 export type ReviewModalMode = 'create' | 'edit'
 
 export type ModalWriteReviewInitialReview = {
-    reviewId: string
+    reviewId?: string
     title?: string | null
     content?: string
     rating?: number
@@ -41,21 +38,20 @@ export type ModalWriteReviewInitialReview = {
     negativePoints?: string[]
     tags?: string[]
     isAnonymous?: boolean
+    /** تصاویر قبلاً ثبت‌شدهٔ نظر (فقط نمایش در حالت ویرایش) */
+    existingGallery?: Array<{ id: string; link: string }>
 }
 
 type Props = {
     slug: string
     onClose?: () => void
-    /** وقتی ارسال شود، محصول از slug گرفته نمی‌شود و از همین دیتا استفاده می‌شود */
     initialProductData?: ModalWriteReviewInitialProduct
-    /** پیش‌فرض روی محصول است تا استفاده‌های قبلی نشکند */
     reviewTarget?: ReviewTargetType
-    /** فقط وقتی reviewTarget برابر orderItem باشد استفاده می‌شود */
     orderItemId?: string
-    maxImages?:number
+    maxImages?: number
     mode?: ReviewModalMode
     initialReviewData?: ModalWriteReviewInitialReview
-    /** Optional isDesktop override for ResponsiveModal integration */
+    showAffectPrice?: boolean
     isDesktop?: boolean
 }
 
@@ -68,11 +64,16 @@ export default function ModalWriteReview({
     orderItemId,
     mode = 'create',
     initialReviewData,
+    showAffectPrice = true,
     isDesktop: isDesktopProp,
 }: Props) {
     const locale = useLocale() as Locale
     const { isDesktop: isDesktopHook } = useResponsive()
     const isDesktop = isDesktopProp ?? isDesktopHook
+    const t = useTranslations()
+    const url = useUrl()
+    const queryClient = useQueryClient()
+    const updateReviewMutation = useReviewUpdate()
 
     const { data } = useQuery({
         queryKey: ['product-by-slug', slug],
@@ -87,9 +88,9 @@ export default function ModalWriteReview({
                   ...initialProductData.preview,
               } as SuggestedInstanceProps)
             : data?.result?.suggestedProductInstances?.[0]
+
     const productId = initialProductData?.productId ?? data?.result?.product?.id
 
-    const t = useTranslations()
     const {
         register,
         watch,
@@ -110,9 +111,22 @@ export default function ModalWriteReview({
         },
     })
 
-    const url = useUrl()
-    const queryClient = useQueryClient()
-    const updateReviewMutation = useReviewUpdate()
+    const existingGalleryJson = JSON.stringify(
+        initialReviewData?.existingGallery ?? []
+    )
+
+    const initialGalleryFileIds = useMemo((): { fileId: string }[] => {
+        if (mode !== 'edit' || existingGalleryJson === '[]') return []
+        try {
+            const items = JSON.parse(existingGalleryJson) as Array<{
+                id: string
+                link: string
+            }>
+            return items.map((g) => ({ fileId: g.id }))
+        } catch {
+            return []
+        }
+    }, [mode, existingGalleryJson])
 
     useEffect(() => {
         reset({
@@ -120,14 +134,14 @@ export default function ModalWriteReview({
             content: initialReviewData?.content ?? '',
             rating: initialReviewData?.rating ?? 0,
             isAnonymous: initialReviewData?.isAnonymous ?? false,
-            gallery: [],
+            gallery: initialGalleryFileIds,
             negativePoints: initialReviewData?.negativePoints ?? [],
             positivePoints: initialReviewData?.positivePoints ?? [],
             tags: initialReviewData?.tags ?? [],
             productId: undefined,
             orderItemId: undefined,
         })
-    }, [initialReviewData, reset])
+    }, [initialReviewData, initialGalleryFileIds, mode, reset])
 
     const addReviewMutation = useMutation({
         mutationKey: ['add-review'],
@@ -214,11 +228,10 @@ export default function ModalWriteReview({
     return (
         <div
             className={cn(
-                'relative w-full overflow-y-auto lg:h-full py-4',
+                'relative w-full overflow-y-auto py-4 lg:h-full',
                 !isDesktop && 'flex h-full flex-col'
             )}
         >
-            {/* Desktop: Header with Icon */}
             {isDesktop && (
                 <div className="mb-4 flex flex-col gap-3 px-6">
                     <div className="hidden w-fit items-center justify-center rounded-full bg-primary-50 p-2 md:flex">
@@ -241,24 +254,24 @@ export default function ModalWriteReview({
                 </div>
             )}
 
-            {/* Mobile: Scrollable Content */}
             <div
                 className={cn(
                     'flex flex-col gap-5',
                     !isDesktop && 'flex-1 overflow-y-auto'
                 )}
             >
-
                 <div className="flex flex-col gap-4 px-6">
                     {!!suggestedInstance && (
-                        <ProductPreview product={suggestedInstance} />
+                        <ProductPreview
+                            product={suggestedInstance}
+                            showAffectPrice={showAffectPrice}
+                        />
                     )}
 
                     <div className="flex flex-col gap-3">
                         <span className="text-sm text-grayscale-950">
                             {t('rate-it')}
                         </span>
-
                         <div className="flex items-center gap-6">
                             <Rating
                                 {...register('rating', {
@@ -275,9 +288,11 @@ export default function ModalWriteReview({
                                 count={watch('rating')}
                                 error={errors?.rating?.message}
                             />
-                            <span className="text-sm text-grayscale-600">
-                                {watch('rating') || 0} {t('star')}
-                            </span>
+                            {watch('rating') > 0 && (
+                                <span className="text-sm text-grayscale-600">
+                                    {watch('rating') || 0} {t('star')}
+                                </span>
+                            )}
                         </div>
                     </div>
 
@@ -310,19 +325,17 @@ export default function ModalWriteReview({
                         error={errors?.content?.message}
                     />
 
-                    {mode !== 'edit' && (
-                        <UploadImage
-                            label={t('upload-title-1')}
-                            maxImages={maxImages}
-                            filesID={(e) =>
-                                setValue(
-                                    'gallery',
-                                    e?.map((item) => ({ fileId: item?.id })) ??
-                                        []
-                                )
-                            }
-                        />
-                    )}
+                    <UploadImage
+                        key={`${mode}-${initialReviewData?.reviewId ?? 'new'}`}
+                        label={t('upload-title-1')}
+                        maxImages={maxImages ?? 5}
+                        filesID={(e) =>
+                            setValue(
+                                'gallery',
+                                e?.map((item) => ({ fileId: item?.id })) ?? []
+                            )
+                        }
+                    />
 
                     <CheckBox
                         label={t('review-anonymously')}
@@ -335,14 +348,12 @@ export default function ModalWriteReview({
                             setValue('isAnonymous', e as boolean)
                         }
                     />
-
                 </div>
             </div>
 
-            {/* Footer with Buttons - Fixed at bottom on mobile */}
             <div
                 className={cn(
-                    'flex gap-3 px-6 py-4 mt-1',
+                    'mt-1 flex gap-3 px-6 py-4',
                     !isDesktop && 'border-t border-grayscale-100',
                     isDesktop && 'pt-3'
                 )}
@@ -355,7 +366,6 @@ export default function ModalWriteReview({
                 >
                     {t('cancel')}
                 </Button>
-
                 <Button
                     loading={
                         mode === 'edit'

@@ -1,3 +1,4 @@
+import { DateType } from '@/_types/date'
 import moment from 'moment-jalaali'
 
 /**
@@ -37,3 +38,11 @@ export function convertJalaliToGregorianDate(
 }
 
 export default convertJalaliToGregorian
+
+/**
+ * `DateType` از دیت‌پیکر = قطعات تقویم جلالی — باید به میلادی تبدیل شود تا
+ * `moment(...)` / `formatDateByLocale` آن را درست بخوانند (نه اینکه سال جلالی را به‌عنوان میلادی قالب کنیم).
+ */
+export const convertDateTypeToStandardDate = (date: DateType): string => {
+    return convertJalaliToGregorian(date.year, date.month, date.day)
+}
