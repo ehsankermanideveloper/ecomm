@@ -157,11 +157,11 @@ export default function OrderDetailsPage() {
                     )}
 
                     {/* Timeline Section */}
-                    <TimelineSection
+                    {/* <TimelineSection
                         onSubmit={actions.handleTimelineSubmit}
                         onFileUpload={actions.handleFileUpload}
                         timelineEntry={DEFAULT_TIMELINE_ENTRY}
-                    />
+                    /> */}
 
                     {/* Mobile sticky action buttons */}
                     <OrderDetailActionsMobile

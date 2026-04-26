@@ -12,6 +12,7 @@ import { useTranslations } from 'next-intl'
 import { FC, useEffect } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
+import { getSession } from '@/utils/session'
 
 interface ChangePasswordFormProps {
     handleClose: () => void
@@ -22,6 +23,7 @@ interface IFormInput {
     newPassword: string
     confirmPassword: string
 }
+
 
 const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
     const t = useTranslations()
@@ -35,6 +37,7 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
     const router = useRouter()
     const { refetch: refetchUserData, userData } = useUserData()
     const { setModal, hideModal } = useShowModal()
+    const { refreshToken } =  getSession();
 
     const { data, isError, isSuccess, error, mutate } = useMutation({
         mutationFn: changePasswordAPI,
@@ -47,10 +50,13 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
     })
 
     const onSubmit: SubmitHandler<IFormInput> = (data) => {
-        mutate({
-            password: data.password,
-            newPassword: data.newPassword,
-        })
+        if(refreshToken){
+            mutate({
+                password: data.password,
+                newPassword: data.newPassword,
+                refreshToken
+            })
+        }
     }
 
     useEffect(() => {

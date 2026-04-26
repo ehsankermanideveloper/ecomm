@@ -188,12 +188,12 @@ const OrderCardHeaderActions = (props: OrderCardHeaderActionsProps) => {
                                 {t('order-view-details')}
                             </Link>
                         </li>
-                        <li
+                        {/* <li
                             className="cursor-pointer py-2 px-3 text-sm text-grayscale-900 hover:bg-primary-50"
                             onClick={() => setIsWriteReviewModalOpen(true)}
                         >
                             {t('order-write-feedback')}
-                        </li>
+                        </li> */}
                         <li
                             className="cursor-pointer py-2 px-3 text-sm text-grayscale-900 hover:bg-primary-50"
                             onClick={() => setIsInvoiceModalOpen(true)}

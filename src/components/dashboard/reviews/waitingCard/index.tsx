@@ -45,7 +45,7 @@ export default function ReviewWaitingCard({
             <div className="flex flex-1 flex-col gap-3">
                 <div className="flex w-full flex-col gap-6">
                     <p className="text-xl text-grayscale-950">
-                        {product?.productInstance?.title}
+                        {`${product?.productInstance?.name} کد ${product?.productInstance?.code}`}
                     </p>
 
                     <div className="flex justify-between text-xs text-grayscale-500">

@@ -202,11 +202,11 @@ export const useOrderMenuItems = (
         }
 
         items.push(
-            {
-                text: t('order-write-feedback'),
-                onClick: () => handleMenuAction('feedback'),
-                icon: ACTION_ICONS.feedback,
-            },
+            // {
+            //     text: t('order-write-feedback'),
+            //     onClick: () => handleMenuAction('feedback'),
+            //     icon: ACTION_ICONS.feedback,
+            // },
             {
                 text: t('order-view-invoice'),
                 onClick: () => handleMenuAction('invoice'),

@@ -1,7 +1,9 @@
 import type { FC } from 'react'
 import dynamic from 'next/dynamic'
 
-const ButtonFavorite = dynamic(() => import('@/components/buttons/favorite'), { ssr: false })
+const ButtonFavorite = dynamic(() => import('@/components/buttons/favorite'), {
+    ssr: false,
+})
 import ColorBullets from '@/components/color__bullets'
 import ShowPrice from '@/components/showPrice'
 import ShowRate from '@/components/showRate'
@@ -28,10 +30,10 @@ const ProductItem: FC<ProductItemProps> = ({
         colorOptions,
         gallery,
         formattedPrice,
-
         slug,
         title,
         productName,
+        productCode,
     } = product
 
     return (
@@ -85,7 +87,7 @@ const ProductItem: FC<ProductItemProps> = ({
             >
                 <div className="flex flex-col justify-start gap-2">
                     <h2 className="truncate text-start text-sm font-semibold text-grayscale-950 lg:text-base">
-                        {productName}
+                        {`${productName} کد ${productCode}`}
                     </h2>
                     <p className="w-full truncate text-sm font-semibold text-grayscale-950 md:text-sm">
                         {title}

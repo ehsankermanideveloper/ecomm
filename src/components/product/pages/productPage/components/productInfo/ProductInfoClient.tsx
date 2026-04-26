@@ -23,7 +23,9 @@ const ProductInfoClient: FC<IProps> = ({ productSSR }) => {
     const { attributes, selectedInstance } = useProductData(productSSR)
     const product = productSSR?.product
 
-    const productName = productSSR?.product?.name || product?.name || ''
+    const productName = productSSR?.product?.name
+        ? `${productSSR?.product?.name}  کد${productSSR?.product?.code}`
+        : ''
     const productBrand =
         productSSR?.product?.brand?.title || product?.brand?.title || ''
 
@@ -32,7 +34,6 @@ const ProductInfoClient: FC<IProps> = ({ productSSR }) => {
     )?.[0]
     const productBrandCode =
         productSSR?.product?.brand?.code ?? product?.brand?.code ?? ''
-   
 
     return (
         <section className="flex flex-col gap-6">

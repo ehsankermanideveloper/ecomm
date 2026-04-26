@@ -116,7 +116,11 @@ export default function ProductPage({ productSSR }: IProps) {
                 <div className="col-span-12 lg:col-span-7">
                     <ProductGallery
                         productSSR={productSSR}
-                        productName={productSSR?.product?.name ?? ''}
+                        productName={
+                            productSSR?.product?.name
+                                ? `${productSSR?.product?.name}  کد${productSSR?.product?.code}`
+                                : ''
+                        }
                         galleries={
                             productSSR?.suggestedProductInstances?.[0]
                                 .gallery ?? []
@@ -130,7 +134,8 @@ export default function ProductPage({ productSSR }: IProps) {
 
                 <div className="col-span-12 lg:col-span-7">
                     <ProductData
-                        productName={product?.name || ''}
+                        productCode={product?.code}
+                        productName={product?.name}
                         highlights={highlights}
                         description={description}
                         fieldsValue={fieldsValue}

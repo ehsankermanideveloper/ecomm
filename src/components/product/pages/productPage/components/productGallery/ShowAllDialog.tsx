@@ -93,7 +93,7 @@ const ShowAllDialog: FC<IProps> = ({ open, galleries,productSSR, onOpenChange })
                                     src={selectedGallery?.link}
                                     alt={
                                         selectedGallery?.altText ||
-                                        product?.name ||
+                                        `${product?.name}  کد${product?.code}` ||
                                         ''
                                     }
                                     fill
@@ -161,7 +161,7 @@ const ShowAllDialog: FC<IProps> = ({ open, galleries,productSSR, onOpenChange })
                                                 src={gallery.link}
                                                 alt={
                                                     gallery.altText ||
-                                                    product?.name ||
+                                                    `${product?.name}  کد${product?.code}` ||
                                                     ''
                                                 }
                                                 fill

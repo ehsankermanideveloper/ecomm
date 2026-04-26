@@ -74,6 +74,7 @@ export const verifyEmailOrPhoneAPI = async (
 export type ChangePasswordProps = {
     password: string
     newPassword: string
+    refreshToken:string
 }
 
 export type ChangePasswordResponseType = {
