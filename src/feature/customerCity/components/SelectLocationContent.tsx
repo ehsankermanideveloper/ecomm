@@ -4,7 +4,10 @@ import { Button } from '@/components/ui/button'
 import {
     Combobox,
     ComboboxContent,
-    ComboboxTrigger,
+    ComboboxEmpty,
+    ComboboxInput,
+    ComboboxItem,
+    ComboboxList,
 } from '@/components/ui/combobox'
 import { Label } from '@/components/ui/label'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
@@ -27,12 +30,6 @@ import { setCustomerCityIdCookie } from '../cookie'
 import { CityCacheItem } from '../types'
 import { useCitiesCache } from '../hooks/useCitiesCache'
 import { useCustomerCityId } from '../hooks/useCustomerCityId'
-import {
-    CommandEmpty,
-    CommandInput,
-    CommandItem,
-    CommandList,
-} from '@/components/ui/command'
 
 interface SelectLocationContentProps {
     handleClose: () => void
@@ -63,7 +60,7 @@ const SelectLocationContent: FC<SelectLocationContentProps> = ({
 
     const t = useTranslations()
     const [search, setSearch] = useState('')
-    const [selectedCity, setSelectedCity] = useState('')
+    const [searchText, setSearchText] = useState('')
     const [showSuggestion, setShowSuggestion] = useState<boolean>(false)
     const [selection, setSelection] = useState<LocationSelection | null>(null)
     const [useCurrentLocationLoading, setUseCurrentLocationLoading] =
@@ -90,10 +87,10 @@ const SelectLocationContent: FC<SelectLocationContentProps> = ({
     const showSavedAddresses = Boolean(user && sortedAddresses.length > 0)
 
     const filteredCities = useMemo(() => {
-        const q = search.trim().toLowerCase()
+        const q = searchText.trim().toLowerCase()
         if (!q || q?.length == 0) return cities
         return cities.filter((c) => c.name.toLowerCase().includes(q))
-    }, [cities, search])
+    }, [cities, searchText])
 
     /** Once: prime selection from default address or cookie city (typing clears selection without re-init). */
     useEffect(() => {
@@ -118,7 +115,7 @@ const SelectLocationContent: FC<SelectLocationContentProps> = ({
         const city = cities.find((c) => c.id === cityIdFromCookie)
         if (city) {
             setSelection({ type: 'city', city })
-           
+            setSearch(city.name)
         }
         didInitSelectionRef.current = true
     }, [
@@ -198,8 +195,9 @@ const SelectLocationContent: FC<SelectLocationContentProps> = ({
     )
 
     const onSearchChange = (value: string) => {
+        setSearchText(value)
         setSearch(value)
-        setSelection(null)
+        // setSelection(null)
     }
 
     const onPickCity = (city: CityCacheItem) => {
@@ -218,61 +216,65 @@ const SelectLocationContent: FC<SelectLocationContentProps> = ({
                 <Label htmlFor="location-search">
                     {t('choose-location-field-label')}
                 </Label>
-
                 <Combobox
-                    items={filteredCities?.map((c) => ({
-                        label: c.name,
-                        value: c.id,
-                    }))}
-                    value={selection?.type === 'city' ? selection.city.id : ''}
-                    onValueChange={(val) => {
-                        const city = cities.find((c) => c.id === val)
-                        if (!city) return
-                        setSelection({ type: 'city', city })
-                        onPickCity(city)
-                        // setSearch(city.name)
-                    }}
+                    items={filteredCities}
+                    value={search}
+                    onValueChange={onSearchChange}
+                    isLoading={isCitiesLoading}
+                    className="rounded-xl border border-grayscale-300 bg-white text-grayscale-900"
                 >
-                    <ComboboxTrigger
-                        placeholder={t('province-city-placeholder')}
-                    />
-
-                    {/* ✅ Dropdown واقعی */}
-                    <ComboboxContent>
-                        <CommandInput
+                    {showSuggestion ? (
+                        <ComboboxInput
+                            id="location-search"
                             placeholder={t('province-city-placeholder')}
-                            value={search}
-                            onValueChange={(val) => {
-                                setSearch(val)
-                                setSelection(null)
+                            onFocus={() => {
+                                setShowSuggestion(true)
                             }}
+                            value={searchText}
+                            onBlur={() => {
+                                setTimeout(() => {
+                                    setSearchText('')
+                                    setShowSuggestion(false)
+                                }, 120)
+                            }}
+                            className="h-11 bg-white text-sm text-grayscale-900 placeholder:text-grayscale-500"
                         />
-
-                        <CommandEmpty className="py-3 text-sm text-grayscale-500">
-                            {t('province-city-placeholder')}
-                        </CommandEmpty>
-
-                        <CommandList className="max-h-48">
-                            {filteredCities?.map((city) => (
-                                <CommandItem
-                                    key={city.id}
-                                    value={city.name}
-                                    onSelect={() => {
-                                        setSelection({ type: 'city', city })
-                                        setSearch(city.name)
-                                    }}
-                                    className={cn(
-                                        'cursor-pointer',
-                                        selection?.type === 'city' &&
-                                            selection.city.id === city.id &&
-                                            'bg-accent'
-                                    )}
-                                >
-                                    {city.name}
-                                </CommandItem>
-                            ))}
-                        </CommandList>
-                    </ComboboxContent>
+                    ) : (
+                        <ComboboxInput
+                            id="location-search"
+                            placeholder={t('province-city-placeholder')}
+                            onFocus={() => setShowSuggestion(true)}
+                            value={search}
+                            onBlur={() => {
+                                setTimeout(() => setShowSuggestion(false), 120)
+                            }}
+                            className="h-11 bg-white text-sm text-grayscale-900 placeholder:text-grayscale-500"
+                        />
+                    )}
+                    {showSuggestion && (
+                        <ComboboxContent className="mt-3 rounded-2xl border-0 p-3">
+                            <ComboboxEmpty className="text-sm text-grayscale-500">
+                                {t('province-city-placeholder')}
+                            </ComboboxEmpty>
+                            <ComboboxList className="max-h-48 bg-white ">
+                                {(city: CityCacheItem) => (
+                                    <ComboboxItem
+                                        key={city.id}
+                                        value={city.name}
+                                        onSelect={() => onPickCity(city)}
+                                        className={cn(
+                                            'rounded-xl bg-white p-1 text-grayscale-950 py-2 data-[selected=true]:bg-white data-[selected=true]:text-grayscale-950',
+                                            selection?.type === 'city' &&
+                                                selection.city.id === city.id &&
+                                                'data-[selected=true]:bg-white'
+                                        )}
+                                    >
+                                        {city.name}
+                                    </ComboboxItem>
+                                )}
+                            </ComboboxList>
+                        </ComboboxContent>
+                    )}
                 </Combobox>
             </div>
 
