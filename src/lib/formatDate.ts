@@ -36,6 +36,23 @@ export const formatDateByLocale = (
 }
 
 /**
+ * تاریخ + ساعت بر اساس locale (۲۴ ساعته، محلی moment)
+ * - fa-AF / ps: جلالی + HH:mm
+ * - سایر: میلادی + HH:mm
+ */
+export const formatDateTimeByLocale = (
+    dateString?: string | null,
+    locale?: string
+): string => {
+    if (!dateString) return ''
+    const m = moment(dateString)
+    const isJalali = locale === 'fa-AF' || locale === 'ps'
+    return isJalali
+        ? m.format('HH:mm - jYYYY/jMM/jDD')
+        : m.format('YYYY/MM/DD HH:mm')
+}
+
+/**
  * Format date to Persian abbreviated format (e.g., "۲۰۲۴/sep/۹")
  */
 export const formatDateToPersian = (dateString?: string | null): string => {

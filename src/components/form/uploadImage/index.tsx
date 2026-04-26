@@ -64,7 +64,6 @@ export function UploadImage({
 
     const deleteHandle = (imageId: string) => {
         setImages((oldData) => oldData.filter((img) => img?.id !== imageId))
-        // Call delete API
         deleteFileMutation.mutateAsync(imageId).catch(() => {})
     }
 

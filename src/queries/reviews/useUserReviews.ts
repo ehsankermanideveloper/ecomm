@@ -20,12 +20,16 @@ type ReviewProductPrice = {
 type ReviewGalleryFile = {
     mimeType?: string
     link?: string
+    url?: string
     type?: 'IMAGE' | 'VIDEO'
 }
 
 type ReviewGallery = {
     id?: string
     file?: ReviewGalleryFile
+    /** در برخی پاسخ‌های API لینک مستقیم روی آیتم گالری است */
+    link?: string
+    url?: string
 }
 
 type ReviewProduct = {
@@ -75,6 +79,17 @@ type ReviewOrderItem = {
     totalPrice?: ReviewProductPrice | null
 }
 
+export enum Variant {
+    "Warning" = "warning",
+    "Error" = "error",
+    "success" = "success",
+    "danger" = "danger",
+    "Default" = "default",
+    "Secondary" = "secondary",
+    "outline" = "outline",
+    "primary" = "primary",
+  }
+
 /**
  * Single review item from GET /v1/reviews (my reviews list).
  * Matches actual API response schema.
@@ -98,6 +113,11 @@ export type UserReviewsResultType = {
     productInstance?: ReviewProductInstance | null
     product?: ReviewProduct | null
     orderItem?: ReviewOrderItem | null
+    statusMetadata?: {
+        title: string
+        value: number
+        variant: Variant
+    }
 }
 
 type UseUserReviewsParams = {
