@@ -7,7 +7,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 import useResponsive from '@/lib/useResponsive'
 import { useMemo, useRef } from 'react'
-import { formatDateStandard } from '@/lib/utils'
+import { formatDateTimeStandard } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { useReactToPrint } from 'react-to-print'
 
@@ -46,7 +46,7 @@ const DeliveryProofModal = ({
 }: DeliveryProofModalProps) => {
     const t = useTranslations()
     const { isDesktop: responsiveIsDesktop } = useResponsive()
-    const locale=useLocale();
+    const locale = useLocale()
 
     const isDesktop = useMemo(() => responsiveIsDesktop, [responsiveIsDesktop])
 
@@ -62,7 +62,7 @@ const DeliveryProofModal = ({
 
               {
                   key: t('order-delivery-proof-delivery-date'),
-                  value: formatDateStandard(data.deliveredAt,locale),
+                  value: formatDateTimeStandard(data.deliveredAt, locale),
               },
               {
                   key: t('order-delivery-proof-deliver-to'),

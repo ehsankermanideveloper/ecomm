@@ -10,8 +10,7 @@ import {
     OrderDetailHeader,
     OrderItems,
     OrderStepperSection,
-    OrderSummary,
-    TimelineSection,
+    OrderSummary
 } from '../../../_components'
 import {
     DeliveryAddress,
@@ -23,13 +22,12 @@ import {
     ChangePaymentMethodModal,
     StripePaymentModal,
 } from '../../../_components/shared'
-import ChooseRefundPaymentMethodModal from "../../../_components/shared/reject-order/ChooseRefundPaymentMethodModal"
 import BankTransferReceiptModal from '../../../_components/shared/BankTransferReceiptModal'
 import PaymentDetailsModal from '../../../_components/shared/PaymentDetailsModal'
 import WriteReviewModal from '../../../_components/shared/WriteReviewModal'
+import ChooseRefundPaymentMethodModal from "../../../_components/shared/reject-order/ChooseRefundPaymentMethodModal"
 import { OrderDetailActionsDesktop, OrderDetailActionsMobile } from './_components/OrderDetailActions'
 import { useOrderDetailsPage } from './_hooks/useOrderDetailsPage'
-import { DEFAULT_TIMELINE_ENTRY } from './constants'
 
 export default function OrderDetailsPage() {
     const {

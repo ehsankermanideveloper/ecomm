@@ -147,6 +147,8 @@ export default function CustomerRatings({ total }: { total: number }) {
                             <ModalWriteReview
                                 slug={productInstanceSlug}
                                 onClose={props.handleClose}
+                                showAffectPrice={false}
+                                maxImages={3}
                             />
                         )}
                         className="w-full p-0 md:max-w-[640px]"

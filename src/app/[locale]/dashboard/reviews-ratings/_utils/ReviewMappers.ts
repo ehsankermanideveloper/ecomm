@@ -60,8 +60,7 @@ export function formatReviewAttributes(review: UserReviewsResultType): string {
     return attrs
         .map((attr) => {
             const label = attr?.field?.name ?? ''
-            const value =
-                attr?.option?.name ?? attr?.option?.value ?? attr?.value ?? ''
+            const value = attr?.option?.name ?? attr?.option?.value ?? attr?.value ?? ''
             return label || value ? `${label}: ${String(value).trim()}` : ''
         })
         .filter(Boolean)
@@ -114,9 +113,7 @@ export function mapReviewPriceToFormattedPrice(
 export function getReviewDisplayPrice(
     review: UserReviewsResultType
 ): FormattedPrice | undefined {
-    const orderItemPrice = mapReviewPriceToFormattedPrice(
-        review.orderItem?.totalPrice
-    )
+    const orderItemPrice = mapReviewPriceToFormattedPrice(review.orderItem?.totalPrice)
     if (orderItemPrice) return orderItemPrice
 
     const productPrice = mapReviewPriceToFormattedPrice(review.product?.price)
@@ -134,7 +131,6 @@ export function mapReviewToInitialProductData(
     const preview: Partial<SuggestedInstanceProps> = {
         id: review.product?.id ?? review.productInstance?.id ?? '',
         title: `${review?.product?.name}  کد${review.product?.code}`,
-
         name: `${review.product?.name}  کد${review?.product?.code}`,
         gallery: review.product?.galleries?.map((g, i) => ({
             id: g?.id ?? String(i),
@@ -162,6 +158,24 @@ export function mapReviewToInitialReviewData(
 ): ModalWriteReviewInitialReview | undefined {
     if (!review.id) return undefined
 
+    const existingGallery =
+        review.galleries
+            ?.map((g, i) => {
+                const file = g.file
+                const link =
+                    (typeof file?.link === 'string' && file.link) ||
+                    (typeof file?.url === 'string' && file.url) ||
+                    (typeof g.link === 'string' && g.link) ||
+                    (typeof g.url === 'string' && g.url) ||
+                    ''
+                if (!link) return null
+                return {
+                    id: g.id ?? `${review.id}-gallery-${i}`,
+                    link,
+                }
+            })
+            .filter((x): x is { id: string; link: string } => x != null) ?? []
+
     return {
         reviewId: review.id,
         title: review.title ?? '',
@@ -171,5 +185,7 @@ export function mapReviewToInitialReviewData(
         negativePoints: review.negativePoints ?? [],
         tags: review.tags ?? [],
         isAnonymous: review.isAnonymous ?? false,
+        existingGallery:
+            existingGallery.length > 0 ? existingGallery : undefined,
     }
 }

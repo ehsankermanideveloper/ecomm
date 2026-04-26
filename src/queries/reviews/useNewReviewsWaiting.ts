@@ -16,7 +16,7 @@ export type NewReviewWaitingItem = {
         }
     }
     store: { id: string; name: string; slug: string }
-    review: { rating?: string } | null
+    review: {id?:string, rating?: string } | null
     product: {
         id: string
         name: string

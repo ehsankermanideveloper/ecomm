@@ -1,21 +1,23 @@
 'use client'
 
-import Divider from '@/components/divider'
-import Loading from '@/components/loading/Loading'
-import ShowPrice from '@/components/showPrice'
+import { useState } from 'react'
+import { useLocale, useTranslations } from 'next-intl'
+import { toast } from 'react-toastify'
+import Image from 'next/image'
+import { Messages2 } from 'iconsax-react'
 import { Button } from '@/components/ui/button'
 import { Rating } from '@/components/ui/rating'
 import { Pagination } from '@/components/ui/pagination'
+import Divider from '@/components/divider'
+import Loading from '@/components/loading/Loading'
+import ShowPrice from '@/components/showPrice'
 import ResponsiveModal from '@/components/modals/responsive-modal'
-import { SuggestedInstanceProps } from '@/components/product/type'
-import ModalWriteReview, {
-    type ModalWriteReviewInitialProduct,
+import ModalWriteReview from '@/components/modals/writeReview'
+import type {
+    ModalWriteReviewInitialProduct,
+    ModalWriteReviewInitialReview,
 } from '@/components/modals/writeReview'
-import { Messages2 } from 'iconsax-react'
-import Image from 'next/image'
-import { useLocale, useTranslations } from 'next-intl'
-import { useState } from 'react'
-import { toast } from 'react-toastify'
+import type { SuggestedInstanceProps } from '@/components/product/type'
 import useNewReviewsWaiting, {
     mapNewReviewItemToPrice,
 } from '@/queries/reviews/useNewReviewsWaiting'
@@ -26,12 +28,14 @@ import useResponsive from '@/lib/useResponsive'
 
 const PAGE_SIZE = 10
 
+
 function itemToInitialProductData(
     item: NewReviewWaitingItem
 ): ModalWriteReviewInitialProduct {
     const pi = item?.productInstance
     const product = item?.product
     const store = item?.store
+
     const preview: Partial<SuggestedInstanceProps> = {
         id: pi?.id,
         title: pi?.title,
@@ -67,10 +71,25 @@ function itemToInitialProductData(
             },
         })) as SuggestedInstanceProps['fieldsValue'],
     }
+
     return {
         productInstanceId: pi?.id ?? '',
         productId: product?.id ?? '',
         preview,
+    }
+}
+
+function mapWaitingReviewToInitialReviewData(
+    item: NewReviewWaitingItem
+): ModalWriteReviewInitialReview | undefined {
+    const review = item.review
+    if (!review) return undefined
+
+    return {
+        reviewId: review.id,
+        rating: review.rating ? Number(review.rating) : undefined,
+        // title: review.title,
+        // content: review.content,
     }
 }
 
@@ -86,6 +105,7 @@ function formatAttributes(item: NewReviewWaitingItem): string {
         .filter(Boolean)
         .join(' — ')
 }
+
 
 export default function NewReviewTab() {
     const t = useTranslations()
@@ -120,11 +140,13 @@ export default function NewReviewTab() {
             savedRating != null && !Number.isNaN(savedRating)
                 ? savedRating
                 : ratings[id] ?? 0
+
         if (value === currentRating) return
 
         setRatings((prev) => ({ ...prev, [id]: value }))
         const orderItemId = item?.id
         if (!orderItemId) return
+
         try {
             const res = await submitRating({
                 productId: null,
@@ -194,7 +216,7 @@ export default function NewReviewTab() {
                             />
                         )}
                         <div className="flex flex-col gap-3 py-3 sm:gap-4 sm:py-4 lg:flex-row lg:items-start lg:justify-between">
-                            {/* بلوک محصول: تصویر + جزئیات */}
+                            {/* بلوک محصول */}
                             <div className="flex min-w-0 flex-1 flex-row gap-3 sm:gap-4">
                                 <div className="h-[80px] w-[80px] flex-shrink-0 overflow-hidden rounded-lg bg-grayscale-100 sm:h-[100px] sm:w-[100px] lg:h-[120px] lg:w-[120px]">
                                     <Image
@@ -226,7 +248,6 @@ export default function NewReviewTab() {
                                             className="text-base font-semibold text-grayscale-950 sm:text-xl"
                                         />
                                     ) : null}
-                                    {/* تاریخ خرید در موبایل اینجا نمایش داده می‌شود تا ترتیب مطابق طرح باشد */}
                                     <p className="text-xs text-grayscale-600 sm:hidden">
                                         {t('reviews-ratings-purchased-on', {
                                             date: purchasedAt,
@@ -235,7 +256,6 @@ export default function NewReviewTab() {
                                 </div>
                             </div>
 
-                            {/* بلوک اقدام: تاریخ (دسکتاپ)، امتیاز، دکمه */}
                             <div className="flex w-full flex-col gap-3 border-t border-grayscale-100 pt-3 sm:gap-4 sm:border-0 sm:pt-0 lg:w-[280px]">
                                 <p className="hidden text-sm text-grayscale-600 sm:block">
                                     {t('reviews-ratings-purchased-on', {
@@ -257,10 +277,7 @@ export default function NewReviewTab() {
                                                 handleRatingChange(item, value)
                                             }
                                         />
-                                        <span
-                                            className="text-sm text-grayscale-950"
-                                            aria-label={`${displayRating} از ۵`}
-                                        >
+                                        <span className="text-sm text-grayscale-950">
                                             {displayRating}/۵
                                         </span>
                                     </div>
@@ -294,6 +311,9 @@ export default function NewReviewTab() {
                                             orderItemId={item?.id ?? ''}
                                             maxImages={3}
                                             isDesktop={isDesktop}
+                                            initialReviewData={mapWaitingReviewToInitialReviewData(
+                                                item
+                                            )}
                                             initialProductData={itemToInitialProductData(
                                                 item
                                             )}

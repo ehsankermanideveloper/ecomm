@@ -1,57 +1,31 @@
 'use client'
 
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useTranslations, useLocale } from 'next-intl'
+import { toast } from 'react-toastify'
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { z } from 'zod'
+import { CardTick } from 'iconsax-react'
 import { Button } from '@/components/ui/button'
 import ResponsiveModal from '@/components/modals/responsive-modal'
-import { CardTick } from 'iconsax-react'
-import useResponsive from '@/lib/useResponsive'
-import { ReactNode, useState, useCallback, useMemo, useEffect } from 'react'
-import { cn } from '@/lib/utils'
 import { Input } from '@/components/form/input'
 import SelectForm, { SelectItem } from '@/components/form/select'
 import { TextArea } from '@/components/form/textArea'
 import { DatePickerInput } from '@/components/form/datePicker'
 import { UploadImage } from '@/components/form/uploadImage'
 import type { FileType } from '@/components/form/uploadImage/type'
-import { DateType } from '@/_types/date'
-import { useTranslations } from 'next-intl'
-import { BankTransferReceiptSuccessModal } from './BankTransferReceiptSuccessModal'
-import { FormattedPrice } from '@/queries/types'
+import { cn, formatDateStandard } from '@/lib/utils'
+import useResponsive from '@/lib/useResponsive'
 import useAvailableBanks from '@/queries/order/useAvailableBanks'
 import useAddReceipt from '@/queries/bankTransfer/useAddReceipt'
-import { toast } from 'react-toastify'
-import { convertJalaliToGregorian } from '@/utils/convertJalaliToGregorian'
-import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { z } from 'zod'
+import { convertJalaliToGregorian, convertDateTypeToStandardDate } from '@/utils/convertJalaliToGregorian'
+import { BankTransferReceiptSuccessModal } from './BankTransferReceiptSuccessModal'
+import type { FormattedPrice } from '@/queries/types'
+import type { DateType } from '@/_types/date'
+import type { ReactNode } from 'react'
 
-/**
- * BankTransferReceiptModal - Modal for uploading bank transfer receipt
- *
- * Desktop (~lg):
- * - ~400px centered Dialog modal
- * - CardTick icon at top
- * - Title below icon
- * - Form fields for bank transfer details
- * - Buttons side by side (not full width)
- *
- * Mobile (<lg):
- * - Full-screen Drawer
- * - ArrowRight + Title header
- * - Form fields (scrollable)
- * - Buttons at bottom with divider
- */
-interface BankTransferReceiptModalProps {
-    orderCode: string
-    open?: boolean
-    onClose?: () => void
-    onOpenChange?: (open: boolean) => void
-    trigger?: ReactNode
-    onSubmit?: (data: BankTransferFormData) => Promise<void>
-    className?: string
-    onSuccess?: () => void
-    defaultAmount?: string // Default amount to pre-fill
-    showSuccessModal?: boolean // Whether to show success modal after submission
-}
+/* ------------------ Types ------------------ */
 
 export interface BankTransferFormData {
     transferDate: DateType | undefined
@@ -63,7 +37,31 @@ export interface BankTransferFormData {
     uploadedFileId?: string
 }
 
-// Schema for form validation
+export interface BankTransferFormValues {
+    transferDate: DateType | undefined
+    bankName: string
+    referenceNumber: string
+    amount: string
+    notes?: string
+    receiptFile: File | null
+    uploadedFileId?: string
+}
+
+interface BankTransferReceiptModalProps {
+    orderCode: string
+    open?: boolean
+    onClose?: () => void
+    onOpenChange?: (open: boolean) => void
+    trigger?: ReactNode
+    onSubmit?: (data: BankTransferFormData) => Promise<void>
+    className?: string
+    onSuccess?: () => void
+    defaultAmount?: string
+    showSuccessModal?: boolean
+}
+
+/* ------------------ Schema ------------------ */
+
 const createBankTransferSchema = (
     t: ReturnType<typeof useTranslations<'bankTransferReceipt'>>
 ) =>
@@ -86,17 +84,22 @@ const createBankTransferSchema = (
         uploadedFileId: z.string().min(1, t('uploadReceiptRequired')),
     })
 
-type BankTransferFormValues = {
-    transferDate: DateType | undefined
-    bankName: string
-    referenceNumber: string
-    amount: string
-    notes?: string
-    receiptFile: File | null
-    uploadedFileId?: string
+function buildEmptyFormValues(
+    defaultAmount: string | undefined
+): BankTransferFormValues {
+    return {
+        transferDate: undefined,
+        bankName: '',
+        referenceNumber: '',
+        amount: defaultAmount || '',
+        notes: '',
+        receiptFile: null,
+        uploadedFileId: undefined,
+    }
 }
 
-// Inner component to avoid re-renders affecting the form
+/* ------------------ Inner Form Component ------------------ */
+
 function BankTransferFormContent({
     isDesktop,
     watch,
@@ -108,6 +111,7 @@ function BankTransferFormContent({
     banks,
     banksLoading,
     errors,
+    isValid,
     onFileSelect,
 }: {
     isDesktop: boolean
@@ -122,71 +126,63 @@ function BankTransferFormContent({
     errors: ReturnType<
         typeof useForm<BankTransferFormValues>
     >['formState']['errors']
+    isValid: boolean
     onFileSelect: (
         file: File | null,
         result?: { id: string; link: string }
     ) => void
 }) {
-    // State to delay DatePicker activation
     const [datePickerEnabled, setDatePickerEnabled] = useState(false)
 
-    // Watch form values
     const transferDate = watch('transferDate')
     const bankName = watch('bankName')
     const referenceNumber = watch('referenceNumber')
     const amount = watch('amount')
     const notes = watch('notes')
-    const receiptFile = watch('receiptFile')
-    const uploadedFileId = watch('uploadedFileId')
 
-    const canSubmit = useMemo(
-        () =>
-            transferDate != null &&
-            String(bankName ?? '').trim().length > 0 &&
-            String(referenceNumber ?? '').trim().length > 0 &&
-            String(amount ?? '').trim().length > 0 &&
-            receiptFile instanceof File &&
-            String(uploadedFileId ?? '').trim().length > 0,
-        [
-            transferDate,
-            bankName,
-            referenceNumber,
-            amount,
-            receiptFile,
-            uploadedFileId,
-        ]
-    )
-
-    /** Stable ref: UploadImage runs useEffect([images, filesID]) — inline callbacks cause infinite loops */
     const handleUploadedImagesChange = useCallback(
         (images: FileType[]) => {
             if (images?.length > 0) {
-                setValue('uploadedFileId', images[0].id)
+                setValue('uploadedFileId', images[0].id, { shouldValidate: true })
             } else {
-                setValue('uploadedFileId', undefined)
+                setValue('uploadedFileId', undefined, { shouldValidate: true })
             }
         },
         [setValue]
     )
 
+    const handleDateChange = useCallback(
+        (date: DateType) => {
+            setValue('transferDate', date, { shouldValidate: true })
+        },
+        [setValue]
+    )
+
+    const handleBankChange = useCallback(
+        (value: string) => {
+            setValue('bankName', value, { shouldValidate: true })
+        },
+        [setValue]
+    )
+
+    const handleReferenceChange = useCallback(
+        (e: React.ChangeEvent<HTMLInputElement>) => {
+            setValue('referenceNumber', e.target.value, { shouldValidate: true })
+        },
+        [setValue]
+    )
+
     useEffect(() => {
-        // Enable DatePicker after a short delay when modal opens
-        const timer = setTimeout(() => {
-            setDatePickerEnabled(true)
-        }, 100)
+        const timer = setTimeout(() => setDatePickerEnabled(true), 100)
         return () => clearTimeout(timer)
     }, [])
 
-    // Desktop header with icon (like Modal2)
-    const desktopHeader = useMemo(
-        () => (
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-success-50">
-                <div className="flex aspect-square w-7 items-center justify-center rounded-full bg-success-100">
-                    <CardTick size="20" className="text-success-600" />
-                </div>
+    const desktopHeaderIcon = (
+        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-success-50">
+            <div className="flex aspect-square w-7 items-center justify-center rounded-full bg-success-100">
+                <CardTick size="20" className="text-success-600" />
             </div>
-        ),
-        []
+        </div>
     )
 
     return (
@@ -196,36 +192,29 @@ function BankTransferFormContent({
                 !isDesktop && 'flex h-full flex-col'
             )}
         >
-            {/* Desktop: Header with Icon */}
-            {isDesktop && <div className="mb-4">{desktopHeader}</div>}
+            {isDesktop && <div className="mb-4">{desktopHeaderIcon}</div>}
 
-            {/* Content */}
             <div
                 className={cn(
                     'flex flex-col gap-4',
                     !isDesktop && 'flex-1 overflow-y-auto'
                 )}
             >
-                {/* Title - Desktop: below header, Mobile: in drawer header */}
                 {isDesktop && (
                     <h2 className="text-lg font-bold text-black">
                         {t('title')}
                     </h2>
                 )}
 
-                {/* Description */}
                 <p className="text-sm text-grayscale-700">{t('description')}</p>
 
-                {/* Form Fields */}
                 <div className="mt-2 flex flex-col gap-4">
                     {/* Transfer Date */}
                     <div>
                         <DatePickerInput
                             label={t('transferDateLabel')}
                             value={transferDate}
-                            onSelectDate={(date) =>
-                                setValue('transferDate', date)
-                            }
+                            onSelectDate={handleDateChange}
                             placeholder={t('transferDatePlaceholder')}
                             disabled={!datePickerEnabled}
                         />
@@ -236,15 +225,13 @@ function BankTransferFormContent({
                         )}
                     </div>
 
-                    {/* Bank Name - Dynamic from API */}
+                    {/* Bank Name */}
                     <div>
                         <SelectForm
                             label={t('bankNameLabel')}
                             placeholder={t('bankNamePlaceholder')}
                             value={bankName}
-                            onValueChange={(value) =>
-                                setValue('bankName', value)
-                            }
+                            onValueChange={handleBankChange}
                             disable={banksLoading || banks.length === 0}
                         >
                             {banks.map((bank) => (
@@ -265,9 +252,7 @@ function BankTransferFormContent({
                         <Input
                             label={t('referenceNumberLabel')}
                             value={referenceNumber || ''}
-                            onChange={(
-                                e: React.ChangeEvent<HTMLInputElement>
-                            ) => setValue('referenceNumber', e.target.value)}
+                            onChange={handleReferenceChange}
                             placeholder={t('referenceNumberPlaceholder')}
                         />
                         {errors.referenceNumber && (
@@ -282,9 +267,9 @@ function BankTransferFormContent({
                         <Input
                             label={t('amountLabel')}
                             value={amount || ''}
-                            onChange={(
-                                e: React.ChangeEvent<HTMLInputElement>
-                            ) => setValue('amount', e.target.value)}
+                            onChange={(e) =>
+                                setValue('amount', e.target.value, { shouldValidate: true })
+                            }
                             placeholder={t('amountPlaceholder')}
                             type="text"
                             disabled
@@ -300,14 +285,14 @@ function BankTransferFormContent({
                     <TextArea
                         label={t('notesLabel')}
                         value={notes || ''}
-                        onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
-                            setValue('notes', e.target.value)
+                        onChange={(e) =>
+                            setValue('notes', e.target.value, { shouldValidate: true })
                         }
                         placeholder={t('notesPlaceholder')}
                         rows={3}
                     />
 
-                    {/* Receipt File Upload */}
+                    {/* Receipt Upload */}
                     <UploadImage
                         label={t('uploadReceiptLabel')}
                         accept="image/*,.pdf"
@@ -315,12 +300,6 @@ function BankTransferFormContent({
                         filesID={handleUploadedImagesChange}
                         onFileSelect={onFileSelect}
                     />
-                    {(errors.receiptFile || errors.uploadedFileId) && (
-                        <p className="mt-1 text-xs text-error-500">
-                            {errors.uploadedFileId?.message ||
-                                errors.receiptFile?.message}
-                        </p>
-                    )}
                 </div>
             </div>
 
@@ -331,7 +310,7 @@ function BankTransferFormContent({
                     !isDesktop && 'border-t border-grayscale-100 p-4'
                 )}
             >
-                <div className={cn('flex items-center gap-2')}>
+                <div className="flex items-center gap-2">
                     <Button
                         variant="outline"
                         onClick={handleClose}
@@ -344,7 +323,7 @@ function BankTransferFormContent({
                         variant="secondary"
                         onClick={handleSubmit}
                         loading={isSubmitting}
-                        disabled={!canSubmit || isSubmitting}
+                        disabled={!isValid || isSubmitting}
                         className={cn(isDesktop ? 'flex-none px-6' : 'flex-1')}
                     >
                         {t('submit')}
@@ -354,6 +333,8 @@ function BankTransferFormContent({
         </div>
     )
 }
+
+/* ------------------ Main Modal ------------------ */
 
 export function BankTransferReceiptModal({
     orderCode,
@@ -369,90 +350,86 @@ export function BankTransferReceiptModal({
 }: BankTransferReceiptModalProps) {
     const { isDesktop } = useResponsive()
     const t = useTranslations('bankTransferReceipt')
+    const locale = useLocale()
 
-    // Track modal open state for conditional API fetching
     const [isModalOpen, setIsModalOpen] = useState(false)
 
-    // Handle modal open/close to trigger API fetch
-    const handleOpenChange = (open: boolean) => {
-        setIsModalOpen(open)
-        onOpenChange?.(open)
-    }
+    const handleOpenChange = useCallback(
+        (open: boolean) => {
+            setIsModalOpen(open)
+            onOpenChange?.(open)
+        },
+        [onOpenChange]
+    )
 
-    // API hooks - only fetch when modal is open
     const { data: banks = [], isLoading: banksLoading } = useAvailableBanks(
         orderCode,
         isModalOpen || !!openProp
     )
     const addReceiptMutation = useAddReceipt()
 
-    // Form schema
     const schema = useMemo(() => createBankTransferSchema(t), [t])
 
-    // React Hook Form
+    const defaultFormValues = useMemo(
+        () => buildEmptyFormValues(defaultAmount),
+        [defaultAmount]
+    )
+
     const {
         watch,
         setValue,
         handleSubmit: rhfHandleSubmit,
         reset,
-        formState: { errors },
+        formState: { errors, isValid },
     } = useForm<BankTransferFormValues>({
         resolver: zodResolver(schema),
-        defaultValues: {
-            transferDate: undefined,
-            bankName: '',
-            referenceNumber: '',
-            amount: defaultAmount || '',
-            notes: '',
-            receiptFile: null,
-            uploadedFileId: undefined,
-        },
+        mode: 'onChange',
+        defaultValues: defaultFormValues,
     })
 
     const [showSuccess, setShowSuccess] = useState(false)
     const [isSubmitting, setIsSubmitting] = useState(false)
-    const [submittedData, setSubmittedData] =
-        useState<BankTransferFormData | null>(null)
+    const [submittedData, setSubmittedData] = useState<BankTransferFormData | null>(null)
 
-    // Set default amount when modal opens or defaultAmount changes
+    const isControlledOpen = openProp !== undefined
+    const wasUncontrolledOpenRef = useRef(false)
+
+    const resetFormState = useCallback(() => {
+        reset(buildEmptyFormValues(defaultAmount))
+        setShowSuccess(false)
+        setSubmittedData(null)
+    }, [reset, defaultAmount])
+
+    const isModalVisible = Boolean(openProp) || isModalOpen
+
     useEffect(() => {
-        if (openProp && defaultAmount) {
-            setValue('amount', defaultAmount)
-        }
-    }, [openProp, defaultAmount, setValue])
+        if (!defaultAmount) return
+        if (!isModalVisible) return
+        setValue('amount', defaultAmount, { shouldValidate: true })
+    }, [defaultAmount, isModalVisible, setValue])
 
-    // Reset form when modal closes
     useEffect(() => {
-        if (!openProp) {
-            reset({
-                transferDate: undefined,
-                bankName: '',
-                referenceNumber: '',
-                amount: defaultAmount || '',
-                notes: '',
-                receiptFile: null,
-                uploadedFileId: undefined,
-            })
-            setShowSuccess(false)
-            setSubmittedData(null)
+        if (isControlledOpen) {
+            if (openProp === false) {
+                resetFormState()
+            }
+            return
         }
-    }, [openProp, reset, defaultAmount])
+        if (wasUncontrolledOpenRef.current && !isModalOpen) {
+            resetFormState()
+        }
+        wasUncontrolledOpenRef.current = isModalOpen
+    }, [isControlledOpen, openProp, isModalOpen, resetFormState])
 
-    // Handle file selection - get file info from UploadImage component
     const handleFileSelect = useCallback(
         (file: File | null, result?: { id: string; link: string }) => {
             if (!file) {
-                setValue('receiptFile', null)
-                setValue('uploadedFileId', undefined)
+                setValue('receiptFile', null, { shouldValidate: true })
+                setValue('uploadedFileId', undefined, { shouldValidate: true })
                 return
             }
-
-            setValue('receiptFile', file)
-            if (result?.id) {
-                setValue('uploadedFileId', result.id)
-            } else {
-                setValue('uploadedFileId', undefined)
-            }
+            setValue('receiptFile', file, { shouldValidate: true })
+            setValue('uploadedFileId', result?.id, { shouldValidate: true })
         },
         [setValue]
     )
@@ -464,21 +441,16 @@ export function BankTransferReceiptModal({
                 return
             }
 
-            // Convert Jalali date to Gregorian
             const gregorianDate = convertJalaliToGregorian(
                 data.transferDate.year,
                 data.transferDate.month,
                 data.transferDate.day
             )
-
-            // Convert to ISO 8601 format
             const transactionDate = `${gregorianDate}T00:00:00.000Z`
 
-            // Find bank name from selected value
             const selectedBank = banks.find((b) => b.id === data.bankName)
             const bankName = selectedBank?.name || data.bankName
 
-            // Store submitted data for success modal
             const formDataForSuccess: BankTransferFormData = {
                 transferDate: data.transferDate,
                 bankName: data.bankName,
@@ -491,65 +463,60 @@ export function BankTransferReceiptModal({
             setSubmittedData(formDataForSuccess)
 
             if (onSubmit) {
-                // Use custom onSubmit if provided
                 setIsSubmitting(true)
                 try {
                     await onSubmit(formDataForSuccess)
                     setShowSuccess(true)
-                } catch (error) {
-                    console.error('Submit error:', error)
+                } catch {
+                    // خطا مدیریت می‌شود
                 } finally {
                     setIsSubmitting(false)
                 }
-            } else {
-                // Use API mutation
-                setIsSubmitting(true)
-                try {
-                    const fileId = data.uploadedFileId as string
-                    const documents = [
-                        {
-                            fileId: fileId,
-                            description: data.notes || '',
-                        },
-                    ]
+                return
+            }
 
-                    const response = await addReceiptMutation.mutateAsync({
-                        orderCode,
-                        transactionCode: data.referenceNumber,
-                        transactionDate,
-                        bankName,
-                        price: Number(data.amount),
+            setIsSubmitting(true)
+            try {
+                const fileId = data.uploadedFileId as string
+                const documents = [
+                    {
+                        fileId,
                         description: data.notes || '',
-                        documents,
-                    })
+                    },
+                ]
 
-                    // Only show success modal if API returns success
-                    if (response?.success) {
-                        toast.success(t('successMessage'))
-                        if (showSuccessModal) {
-                            setShowSuccess(true)
-                        } else {
-                            // Close modal if success modal is disabled
-                            onClose?.()
-                        }
-                        onSuccess?.()
+                const response = await addReceiptMutation.mutateAsync({
+                    orderCode,
+                    transactionCode: data.referenceNumber,
+                    transactionDate,
+                    bankName,
+                    price: Number(data.amount),
+                    description: data.notes || '',
+                    documents,
+                })
+
+                if (response?.success) {
+                    toast.success(t('successMessage'))
+                    if (showSuccessModal) {
+                        setShowSuccess(true)
                     } else {
-                        // Show error toast and keep modal open
-                        const errorMessages = response?.error?.message
-                        const errorMessage =
-                            response?.snackbar?.message ||
-                            (Array.isArray(errorMessages)
-                                ? errorMessages.join(', ')
-                                : errorMessages) ||
-                            t('errorMessage')
-                        toast.error(errorMessage)
+                        onClose?.()
                     }
-                } catch (error) {
-                    // Show error toast and keep modal open
-                    toast.error(t('errorMessage'))
-                } finally {
-                    setIsSubmitting(false)
+                    onSuccess?.()
+                } else {
+                    const errorMessages = response?.error?.message
+                    const errorMessage =
+                        response?.snackbar?.message ||
+                        (Array.isArray(errorMessages)
+                            ? errorMessages.join(', ')
+                            : errorMessages) ||
+                        t('errorMessage')
+                    toast.error(errorMessage)
                 }
+            } catch {
+                toast.error(t('errorMessage'))
+            } finally {
+                setIsSubmitting(false)
             }
         },
         [
@@ -569,29 +536,14 @@ export function BankTransferReceiptModal({
         onClose?.()
     }, [onClose])
 
-    // Show success modal
     if (showSuccessModal && showSuccess && submittedData) {
-        // Format the transfer date for display
-        const formatDate = (date: DateType | undefined) => {
-            if (!date) return ''
-            const d = new Date(date.year, date.month - 1, date.day)
-            const hours = d.getHours()
-            const minutes = d.getMinutes()
-            const amPM = hours < 12 ? 'am' : 'pm'
-            const formattedHours = hours < 10 ? `0${hours}` : hours
-            const formattedMinutes = minutes < 10 ? `0${minutes}` : minutes
-            return (
-                d.toLocaleDateString('fa-IR', {
-                    year: 'numeric',
-                    month: 'long',
-                    day: 'numeric',
-                }) + ` - ${formattedHours}:${formattedMinutes} ${amPM}`
-            )
-        }
+        const uploadDateStr = submittedData.transferDate
+            ? formatDateStandard(
+                  convertDateTypeToStandardDate(submittedData.transferDate),
+                  locale
+              )
+            : ''
 
-        const uploadDate = formatDate(submittedData.transferDate)
-
-        // Convert amount string to FormattedPrice
         const amountPrice: FormattedPrice = {
             fixed: {
                 value: submittedData.amount,
@@ -605,7 +557,7 @@ export function BankTransferReceiptModal({
                 onClose={handleSuccessClose}
                 referenceNumber={submittedData.referenceNumber}
                 amount={amountPrice}
-                uploadDate={uploadDate}
+                uploadDate={uploadDateStr}
             />
         )
     }
@@ -632,6 +584,7 @@ export function BankTransferReceiptModal({
                     banks={banks}
                     banksLoading={banksLoading}
                     errors={errors}
+                    isValid={isValid}
                     onFileSelect={handleFileSelect}
                 />
             )}

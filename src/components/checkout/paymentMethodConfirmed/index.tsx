@@ -139,7 +139,7 @@ export default function PaymentMethodConfirmed({ orderCode, method }: Props) {
             </div>
 
             <div className="flex w-full flex-col gap-2 lg:flex-row lg:gap-3">
-            <Button
+                <Button
                     size="sm"
                     type="button"
                     variant="secondary"
@@ -153,9 +153,8 @@ export default function PaymentMethodConfirmed({ orderCode, method }: Props) {
                     />
                     {t('payment-method-confirmed-return-to-order')}
                 </Button>
-                
-                
-             <BankTransferReceiptModal
+
+                <BankTransferReceiptModal
                     orderCode={orderCode}
                     onSuccess={refetch}
                     defaultAmount={getDefaultBankTransferAmount(result)}

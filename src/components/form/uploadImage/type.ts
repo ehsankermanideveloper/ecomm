@@ -1,4 +1,4 @@
-import { Dispatch, InputHTMLAttributes, SetStateAction } from 'react'
+import type { InputHTMLAttributes } from 'react'
 
 export type FileType = {
     link: string

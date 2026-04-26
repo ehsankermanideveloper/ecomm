@@ -59,11 +59,13 @@ const DeliveryStatus = ({ cart, statuses, orderTab }: DeliveryStatusProps) => {
                     </span>
                 </div>
             )}
-            <Badge
-                className={`justify-center ${deliveryStatus.className} ${deliveryStatus.bgClass} ${deliveryStatus.borderClass}`}
-            >
-                {statusLabel}
-            </Badge>
+            {statusLabel && (
+                <Badge
+                    className={`justify-center ${deliveryStatus.className} ${deliveryStatus.bgClass} ${deliveryStatus.borderClass}`}
+                >
+                    {statusLabel}
+                </Badge>
+            )}
         </div>
     )
 }
