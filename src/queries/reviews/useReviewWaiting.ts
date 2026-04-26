@@ -7,6 +7,8 @@ export type ProductWaiting = {
     productInstance: {
         id: string
         title: string
+        name:string
+        code:string
         slug: string
         reviews: []
         store: {

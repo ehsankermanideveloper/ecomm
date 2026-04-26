@@ -45,10 +45,8 @@ export function ReviewItem({
             : reviewText.slice(0, MAX_PREVIEW_LENGTH) + '...'
 
     const productName =
-        review.productInstance?.title ??
-        review.product?.name ??
-        review.product?.modelName ??
-        ''
+        review?.productInstance?.title ??
+        `${review?.product?.name}  کد${review?.product?.code}` 
     const productImage =
         review.product?.galleries?.[0]?.file?.link ??
         '/images/product/product-2.png'

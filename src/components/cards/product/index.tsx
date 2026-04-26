@@ -22,6 +22,7 @@ export default function CardProduct({
     version,
     slug,
     productName,
+    productCode,
     title,
 }: Props) {
     if (version === 'v1.1') {
@@ -52,7 +53,7 @@ export default function CardProduct({
                     />
                 </Picture>
                 <div className="flex flex-1 flex-col gap-2">
-                    <Title title={productName} className="max-w-max truncate" />
+                    <Title title={`${productName} کد ${productCode}`} className="max-w-max truncate" />
                     <ShowCities cities={cities ?? []} />
 
                     <RateReview
@@ -97,7 +98,7 @@ export default function CardProduct({
                 direction="horizontal"
                 formattedPrice={formattedPrice}
                 review={review}
-                title={productName}
+                title={`${productName} کد ${productCode}`}
             />
         </Link>
     )

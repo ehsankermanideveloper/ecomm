@@ -35,18 +35,25 @@ function itemToInitialProductData(
     const preview: Partial<SuggestedInstanceProps> = {
         id: pi?.id,
         title: pi?.title,
-        name: product?.name,
-        gallery:
-            product?.galleries?.map((g) => ({
-                id: g?.id,
-                file: { link: g?.file?.link },
-            })) as SuggestedInstanceProps['gallery'],
-        store: store?.name != null ? { name: store.name } as SuggestedInstanceProps['store'] : undefined,
-        formattedPrice: pi?.formattedPrice as SuggestedInstanceProps['formattedPrice'],
+        name: `${product?.name}  کد${product?.code}`,
+        gallery: product?.galleries?.map((g) => ({
+            id: g?.id,
+            file: { link: g?.file?.link },
+        })) as SuggestedInstanceProps['gallery'],
+        store:
+            store?.name != null
+                ? ({ name: store.name } as SuggestedInstanceProps['store'])
+                : undefined,
+        formattedPrice:
+            pi?.formattedPrice as SuggestedInstanceProps['formattedPrice'],
         fieldsValue: pi?.fieldsValue?.map((fv, i) => ({
             id: String(i),
             fieldId: '',
-            field: { name: fv?.field?.name ?? '', fieldName: '', affectPrice: false },
+            field: {
+                name: fv?.field?.name ?? '',
+                fieldName: '',
+                affectPrice: false,
+            },
             type: 'select' as const,
             options: [
                 {
@@ -158,12 +165,12 @@ export default function NewReviewTab() {
     return (
         <div className="flex flex-col">
             {items.map((item, index) => {
-                const id = item?.id ?? item?.productInstance?.id ?? String(index)
+                const id =
+                    item?.id ?? item?.productInstance?.id ?? String(index)
                 const imageSrc =
                     item?.product?.galleries?.[0]?.file?.link ??
                     '/images/product/product-2.png'
-                const productName =
-                    item?.productInstance?.title ?? item?.product?.name ?? ''
+                const productName = `${item?.product?.name}  کد${item?.product?.code}`
                 const storeName = item?.store?.name ?? ''
                 const slug = item?.productInstance?.slug ?? ''
                 const priceForDisplay = mapNewReviewItemToPrice(item)
@@ -188,7 +195,7 @@ export default function NewReviewTab() {
                         )}
                         <div className="flex flex-col gap-3 py-3 sm:gap-4 sm:py-4 lg:flex-row lg:items-start lg:justify-between">
                             {/* بلوک محصول: تصویر + جزئیات */}
-                            <div className="flex flex-1 min-w-0 flex-row gap-3 sm:gap-4">
+                            <div className="flex min-w-0 flex-1 flex-row gap-3 sm:gap-4">
                                 <div className="h-[80px] w-[80px] flex-shrink-0 overflow-hidden rounded-lg bg-grayscale-100 sm:h-[100px] sm:w-[100px] lg:h-[120px] lg:w-[120px]">
                                     <Image
                                         src={imageSrc}
@@ -209,7 +216,7 @@ export default function NewReviewTab() {
                                         </span>
                                     </div>
                                     {attributesText ? (
-                                        <p className="text-xs text-grayscale-700 text-wrap">
+                                        <p className="text-wrap text-xs text-grayscale-700">
                                             {attributesText}
                                         </p>
                                     ) : null}
@@ -260,7 +267,9 @@ export default function NewReviewTab() {
                                 </div>
                                 <ResponsiveModal
                                     modalName={
-                                        isDesktop ? undefined : t('writeAReview')
+                                        isDesktop
+                                            ? undefined
+                                            : t('writeAReview')
                                     }
                                     trigger={
                                         <Button
@@ -283,6 +292,7 @@ export default function NewReviewTab() {
                                             slug={slug}
                                             reviewTarget="orderItem"
                                             orderItemId={item?.id ?? ''}
+                                            maxImages={3}
                                             isDesktop={isDesktop}
                                             initialProductData={itemToInitialProductData(
                                                 item
