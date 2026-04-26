@@ -18,7 +18,7 @@ const domains = sites ? sites.split(',') : []
 const nextConfig = {
     output: 'standalone',
     images: {
-        unoptimized: true,
+        // unoptimized: true,
         remotePatterns: [
             {
                 protocol: 'https',
