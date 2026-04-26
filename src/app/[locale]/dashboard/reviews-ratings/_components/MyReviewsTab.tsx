@@ -1,24 +1,20 @@
 'use client'
 
+import { useMemo, useState } from 'react'
 import { useTranslations } from 'next-intl'
-import { useState } from 'react'
 import { toast } from 'react-toastify'
 import { useMutation, useQueryClient } from '@tanstack/react-query'
-
+import { Trash } from 'iconsax-react'
 import ReviewsEmptyIcon from '@/components/icons/reviewsEmpty'
 import Loading from '@/components/loading/Loading'
 import ConfirmModal from '@/components/modals/confirm-modal'
 import ResponsiveModal from '@/components/modals/responsive-modal'
 import ModalWriteReview from '@/components/modals/writeReview'
 import { Pagination } from '@/components/ui/pagination'
-import { Trash } from 'iconsax-react'
-
-import useUserReviews, {
-    type UserReviewsResultType,
-} from '@/queries/reviews/useUserReviews'
+import useUserReviews from '@/queries/reviews/useUserReviews'
+import type { UserReviewsResultType } from '@/queries/reviews/useUserReviews'
 import deleteReview from '@/queries/reviews/deleteReview'
 import useResponsive from '@/lib/useResponsive'
-
 import { ReviewItem } from './ReviewItem'
 import {
     mapReviewToInitialProductData,
@@ -35,10 +31,7 @@ export default function MyReviewsTab() {
     const queryClient = useQueryClient()
 
     const [currentPage, setCurrentPage] = useState(1)
-    const [editingReview, setEditingReview] =
-        useState<UserReviewsResultType | null>(null)
-    const [deletingReview, setDeletingReview] =
-        useState<UserReviewsResultType | null>(null)
+    const [deletingReview, setDeletingReview] = useState<UserReviewsResultType | null>(null)
 
     const { data, isPending } = useUserReviews({
         page: currentPage,
@@ -49,16 +42,13 @@ export default function MyReviewsTab() {
         mutationFn: deleteReview,
     })
 
-    const { open, images, initialIndex, openLightbox, closeLightbox } =
-        useLightbox()
+    const { open, images, initialIndex, openLightbox, closeLightbox } = useLightbox()
 
     const reviews = data?.result ?? []
     const pagination = data?.pagination
     const totalPages = Math.max(
         1,
-        Math.ceil(
-            (pagination?.total ?? 0) / (pagination?.pageSize ?? PAGE_SIZE)
-        )
+        Math.ceil((pagination?.total ?? 0) / (pagination?.pageSize ?? PAGE_SIZE))
     )
 
     const handleDeleteConfirm = () => {
@@ -101,37 +91,6 @@ export default function MyReviewsTab() {
                 onClose={closeLightbox}
             />
 
-            {/* Edit Modal */}
-            <ResponsiveModal
-                open={!!editingReview}
-                onClose={() => setEditingReview(null)}
-                modalName={isDesktop ? undefined : t('comment-edit')}
-                className="max-w-2xl p-0"
-                contentClassName="flex flex-col h-full min-h-0"
-                desktopWidth="max-w-2xl"
-            >
-                {({ handleClose }) =>
-                    editingReview && (
-                        <ModalWriteReview
-                            slug=""
-                            mode="edit"
-                            isDesktop={isDesktop}
-                            initialProductData={mapReviewToInitialProductData(
-                                editingReview
-                            )}
-                            initialReviewData={mapReviewToInitialReviewData(
-                                editingReview
-                            )}
-                            onClose={() => {
-                                setEditingReview(null)
-                                handleClose()
-                            }}
-                        />
-                    )
-                }
-            </ResponsiveModal>
-
-            {/* Delete Confirm Modal */}
             <ConfirmModal
                 open={!!deletingReview}
                 onOpenChange={(open) => !open && setDeletingReview(null)}
@@ -152,14 +111,12 @@ export default function MyReviewsTab() {
                 className="max-w-[480px]"
             />
 
-            {/* Reviews List */}
             <div className="flex flex-col">
                 {reviews.map((review, index) => (
                     <ReviewItem
                         key={review.id ?? index}
                         review={review}
                         isFirst={index === 0}
-                        onEdit={setEditingReview}
                         onDelete={setDeletingReview}
                         onImageClick={openLightbox}
                     />

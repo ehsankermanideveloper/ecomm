@@ -1,15 +1,17 @@
 'use client'
 
-import Image from 'next/image'
-import { useLocale, useTranslations } from 'next-intl'
-import { useState } from 'react'
-import { ArrowDown2, ArrowUp2, More, Refresh2, Trash } from 'iconsax-react'
+import Divider from '@/components/divider'
+import ShowPrice from '@/components/showPrice'
+import { Badge } from '@/components/ui/badge'
 import { Rating } from '@/components/ui/rating'
 import { ResponsiveMenu } from '@/components/ui/responsive-menu'
-import ShowPrice from '@/components/showPrice'
-import Divider from '@/components/divider'
-import { formatDateSafe } from '@/utils/date'
 import type { UserReviewsResultType } from '@/queries/reviews/useUserReviews'
+import { formatDateSafe } from '@/utils/date'
+import { ArrowDown2, ArrowUp2, More, Trash } from 'iconsax-react'
+import { useLocale, useTranslations } from 'next-intl'
+import Image from 'next/image'
+import { useState } from 'react'
+import { getVariantBadgeClassName } from '../../order/_utils/variantUtils'
 import {
     formatReviewAttributes,
     getReviewDisplayPrice,
@@ -20,7 +22,6 @@ const MAX_PREVIEW_LENGTH = 120
 interface ReviewItemProps {
     review: UserReviewsResultType
     isFirst: boolean
-    onEdit: (review: UserReviewsResultType) => void
     onDelete: (review: UserReviewsResultType) => void
     onImageClick: (images: string[], index: number) => void
 }
@@ -28,7 +29,6 @@ interface ReviewItemProps {
 export function ReviewItem({
     review,
     isFirst,
-    onEdit,
     onDelete,
     onImageClick,
 }: ReviewItemProps) {
@@ -46,7 +46,7 @@ export function ReviewItem({
 
     const productName =
         review?.productInstance?.title ??
-        `${review?.product?.name}  کد${review?.product?.code}` 
+        `${review?.product?.name}  کد${review?.product?.code}`
     const productImage =
         review.product?.galleries?.[0]?.file?.link ??
         '/images/product/product-2.png'
@@ -60,11 +60,14 @@ export function ReviewItem({
     const ratingValue = Number(review.rating ?? 0) || 0
     const productPrice = getReviewDisplayPrice(review)
     const reviewMeta =
-        formatReviewAttributes(review) || review.tags?.filter(Boolean).join(' — ')
+        formatReviewAttributes(review) ||
+        review.tags?.filter(Boolean).join(' — ')
 
     return (
         <>
-            {!isFirst && <Divider className="my-6 w-full" direction="horizontal" />}
+            {!isFirst && (
+                <Divider className="my-6 w-full" direction="horizontal" />
+            )}
             <div className="flex flex-col gap-4 py-4 lg:flex-row lg:items-start lg:justify-between lg:gap-20">
                 {/* Product Card */}
                 <div className="flex flex-1 flex-row gap-4">
@@ -88,7 +91,9 @@ export function ReviewItem({
                             </span>
                         </div>
                         {reviewMeta && (
-                            <p className="text-xs text-grayscale-700">{reviewMeta}</p>
+                            <p className="text-xs text-grayscale-700">
+                                {reviewMeta}
+                            </p>
                         )}
                         {productPrice && (
                             <ShowPrice
@@ -101,6 +106,15 @@ export function ReviewItem({
 
                 {/* Review Content */}
                 <div className="flex w-full flex-1 flex-col gap-2 lg:min-w-[280px]">
+                    <div>
+                        <Badge
+                         className={getVariantBadgeClassName(
+                            review.statusMetadata.variant
+                        )}
+                        >
+                            {review.statusMetadata.title}
+                        </Badge>
+                    </div>
                     <div className="flex items-start justify-between gap-2">
                         <div className="flex items-center gap-3">
                             <Rating
@@ -123,13 +137,13 @@ export function ReviewItem({
                             }
                             menuItems={[
                                 {
-                                    label: t('comment-edit'),
-                                    icon: <Refresh2 size={18} />,
-                                    onClick: () => onEdit(review),
-                                },
-                                {
                                     label: t('comment-delete'),
-                                    icon: <Trash size={18} className="text-error-600" />,
+                                    icon: (
+                                        <Trash
+                                            size={18}
+                                            className="text-error-600"
+                                        />
+                                    ),
                                     className: 'text-error-600',
                                     onClick: () => onDelete(review),
                                 },
@@ -147,7 +161,9 @@ export function ReviewItem({
                         </p>
                     )}
 
-                    <p className="text-sm text-grayscale-800">{displayedText}</p>
+                    <p className="text-sm text-grayscale-800">
+                        {displayedText}
+                    </p>
 
                     {/* Review Images */}
                     {reviewImages.length > 0 && (
@@ -160,7 +176,9 @@ export function ReviewItem({
                                     <div
                                         key={i}
                                         className="relative flex h-14 w-14 cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-grayscale-200 bg-grayscale-200 p-2"
-                                        onClick={() => onImageClick(reviewImages, i)}
+                                        onClick={() =>
+                                            onImageClick(reviewImages, i)
+                                        }
                                     >
                                         <Image
                                             src={src}

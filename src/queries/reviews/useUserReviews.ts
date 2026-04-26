@@ -1,5 +1,6 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import getUserReviewsFetch from './getUserReviewsFetch'
+import { Variant } from '@/utils/statuses'
 
 type ReviewProductPriceCurrency = {
     symbol?: string
@@ -20,12 +21,16 @@ type ReviewProductPrice = {
 type ReviewGalleryFile = {
     mimeType?: string
     link?: string
+    url?: string
     type?: 'IMAGE' | 'VIDEO'
 }
 
 type ReviewGallery = {
     id?: string
     file?: ReviewGalleryFile
+    /** در برخی پاسخ‌های API لینک مستقیم روی آیتم گالری است */
+    link?: string
+    url?: string
 }
 
 type ReviewProduct = {
@@ -98,6 +103,11 @@ export type UserReviewsResultType = {
     productInstance?: ReviewProductInstance | null
     product?: ReviewProduct | null
     orderItem?: ReviewOrderItem | null
+    statusMetadata: {
+        title: string
+        value: number
+        variant: Variant
+    }
 }
 
 type UseUserReviewsParams = {
