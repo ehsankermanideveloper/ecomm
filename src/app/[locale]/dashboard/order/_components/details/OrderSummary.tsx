@@ -1,19 +1,18 @@
 import Divider from '@/components/divider'
-import { Badge } from '@/components/ui/badge'
-import { cn } from '@/lib/utils'
 import ShowPrice from '@/components/showPrice'
-import { useTranslations } from 'next-intl'
-import { FormattedPrice } from '@/queries/types'
-import { ResultOrder, Refunds } from '@/queries/order/type'
 import {
     Accordion,
     AccordionContent,
     AccordionItem,
     AccordionTrigger,
 } from '@/components/ui/accordion'
+import { Badge } from '@/components/ui/badge'
+import { cn } from '@/lib/utils'
+import { Refunds, ResultOrder } from '@/queries/order/type'
+import { FormattedPrice } from '@/queries/types'
+import { useTranslations } from 'next-intl'
 import { getVariantBadgeClassName } from '../../_utils/variantUtils'
 import { ShowFieldValue } from '../shared'
-import { divide } from 'lodash'
 
 interface PaymentHistoryItem {
     date: string
@@ -114,18 +113,26 @@ const OrderSummary = ({
                                 /> */}
                                 <ShowFieldValue
                                     fieldValue={
-                                        discount?.fixed?.value != 0
-                                            ?(<div className='flex text-sm gap-1'>
-                                                <span>{
-                                                  discount?.fixed?.currency
-                                                      ?.symbol
-                                              }</span>
-                                                <span>{-Number(
-                                                  discount?.fixed?.value || 0
-                                              ).toLocaleString()}</span>
-                                                
-                                            </div>)
-                                            : 0
+                                        discount?.fixed?.value != 0 ? (
+                                            <div className="flex gap-1 text-sm">
+                                                <span>
+                                                    {
+                                                        discount?.fixed
+                                                            ?.currency?.symbol
+                                                    }
+                                                </span>
+                                                <span>
+                                                    {
+                                                        -Number(
+                                                            discount?.fixed
+                                                                ?.value || 0
+                                                        ).toLocaleString()
+                                                    }
+                                                </span>
+                                            </div>
+                                        ) : (
+                                            0
+                                        )
                                     }
                                 />
                             </div>

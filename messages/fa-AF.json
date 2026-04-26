@@ -242,7 +242,7 @@
     "order-delivery-proof-delivery-status": "وضعیت حمل و نقل",
     "order-delivery-proof-delivery-date": "تحویل در تاریخ",
     "order-delivery-proof-deliver-to": "تحویل به",
-    "order-delivery-proof-print-delivery-receipt":"چاپ گواهی تحویل",
+    "order-delivery-proof-print-delivery-receipt": "چاپ گواهی تحویل",
     "order-delivery-proof-tracking-number": "شماره پیگیری",
     "order-delivery-proof-shipping-service": "سرویس مورد استفاده",
     "order-delivery-proof-weight": "وزن",
@@ -1165,5 +1165,10 @@
     "edit-age-range": "ویرایش بازه سنی",
     "add-age-range": "اضافه کردن بازه سنی",
     "age-range-info": "با ارائه معلومات درست از سن‌تان، ما را در ارائه خدمات بهتر یاری رسانید.",
-    "your-age-range": "بازه سنی شما"
+    "your-age-range": "بازه سنی شما",
+    "location": "موقعیت",
+    "store-id": "شناسه فروشگاه",
+    "membership-date": "تاریخ عضویت",
+    "guest-user": "کاربر مهمان",
+    "all-items": "همه آیتم‌ها"
 }

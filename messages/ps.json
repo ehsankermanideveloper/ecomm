@@ -227,7 +227,7 @@
     "order-delivery-proof-delivery-status": "د تحویل وضعیت",
     "order-delivery-proof-delivery-date": "د تحویل نیټه",
     "order-delivery-proof-deliver-to": "ورسپارل کېږي",
-    "order-delivery-proof-print-delivery-receipt":"د تحویلۍ د سند چاپ",
+    "order-delivery-proof-print-delivery-receipt": "د تحویلۍ د سند چاپ",
     "order-delivery-proof-tracking-number": "د تعقیب شمېره",
     "order-delivery-proof-shipping-service": "د لېږدونې خدمات",
     "order-delivery-proof-weight": "وزن",
@@ -1158,5 +1158,10 @@
     "edit-age-range-ps": "د عمر حد سمول",
     "add-age-range-ps": "د عمر حد اضافه کول",
     "age-range-info-ps": "د خپل عمر په اړه د درست معلوماتو ورکولو سره، تاسو موږ سره د ښه خدمت وړاندې کولو کې مرسته کوئ.",
-    "your-age-range-ps": "ستاسې د عمر حد"
+    "your-age-range-ps": "ستاسې د عمر حد",
+    "location": "ځای",
+    "store-id": "د پلورنځي پېژندنه",
+    "membership-date": "د غړيتوب نېټه",
+    "guest-user": "میلمه کارن",
+    "all-items": "ټول توکي"
 }

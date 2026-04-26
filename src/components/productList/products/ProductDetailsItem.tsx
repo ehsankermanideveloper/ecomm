@@ -16,6 +16,7 @@ import useUserData from '@/queries/user/useUserData'
 import { useCartActions } from '@/queries/cart/useCart'
 import { useRouter } from 'next/navigation'
 import ShowCities from './ShowCities'
+import { FormattedPrice } from '@/queries/types'
 
 interface ProductItemProps {
     product: ProductPLP
@@ -152,7 +153,7 @@ const ProductDetailsItem: FC<ProductItemProps> = ({
                 </div>
 
                 <ShowPrice
-                    price={formattedPrice}
+                    price={formattedPrice as FormattedPrice}
                     className={cn(
                         'truncate text-base font-bold text-grayscale-950 md:text-2xl'
                     )}

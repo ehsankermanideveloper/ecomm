@@ -7,6 +7,7 @@ import { ProductPLP } from '@/queries/productList/getProductList'
 import Image from 'next/image'
 import { Link } from '@/navigation'
 import ColorBullets from '@/components/color__bullets'
+import { FormattedPrice } from '@/queries/types'
 
 interface ProductItemProps {
     product: ProductPLP
@@ -73,7 +74,7 @@ const TrendProductItem: FC<ProductItemProps> = ({
                 )}
             >
                 <ShowPrice
-                    price={formattedPrice}
+                    price={formattedPrice as FormattedPrice}
                     className={cn(
                         'truncate text-base font-bold text-grayscale-950 md:text-xl'
                     )}
