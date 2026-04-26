@@ -80,7 +80,7 @@ export const AccountDelete: FC<IAccountDelete> = ({ className }) => {
                     UserDeletionRequestStatusEnum.CANCELED ? (
                     <Button
                         type="button"
-                        className="text bg-error-50 text-error-500 max-md:ms-auto"
+                        className="bg-error-50 text-sm font-medium text-error-500 max-md:ms-auto"
                         variant={'ghost'}
                         onClick={handleCancelRequest}
                         disabled={cancelDeletion.isPending}
@@ -92,7 +92,7 @@ export const AccountDelete: FC<IAccountDelete> = ({ className }) => {
                     <Button
                         type="button"
                         className={cn(
-                            'bg-error-50 text-xs font-semibold text-error-500 max-md:ms-auto',
+                            'bg-error-50 text-sm font-medium text-error-500 max-md:ms-auto',
                             userData?.status === UserStatusEnum.DELETED
                                 ? 'hidden'
                                 : ''
