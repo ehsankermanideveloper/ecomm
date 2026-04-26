@@ -32,7 +32,7 @@ export default function CardProduct({
                 className="flex h-full flex-col gap-4"
             >
                 <Picture
-                    src={gallery?.[0]?.url || ''}
+                    src={gallery?.[0]?.url?gallery?.[0]?.url+'&x-oss-process=image%2Fresize&h_=250&w_=250' : ''}
                     alt=""
                     className="max-w-80 bg-[#F2F2F2]"
                 >
@@ -69,8 +69,9 @@ export default function CardProduct({
             className="grid w-full grid-cols-12 gap-3 rounded-md border-[1px] border-gray-300 p-5 hover:shadow-2xl"
         >
             <div className="col-span-12 max-w-64 overflow-hidden rounded-2xl lg:w-full">
+              
                 <Image
-                    src={gallery?.[0]?.url || ''}
+                    src={gallery?.[0]?.url?gallery?.[0]?.url +'&x-oss-process=image%2Fresize&h_=250&w_=250': ''}
                     alt=""
                     priority={false}
                     width={360}
@@ -81,13 +82,13 @@ export default function CardProduct({
                 />
                 <ColorBullets colors={colorOptions || []} />
             </div>
-
-            <ProductDetailsCard
+  3333333333333333333
+            {/* <ProductDetailsCard
                 direction="horizontal"
                 formattedPrice={formattedPrice}
                 review={review}
                 title={productName}
-            />
+            /> */}
         </Link>
     )
 }
