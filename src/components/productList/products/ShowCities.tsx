@@ -31,10 +31,13 @@ const ShowCities: FC<ShowCitiesProps> = ({ cities, className }) => {
             )}
         >
             <span className="font-medium text-grayscale-700">
-                {t('store')}:
-            </span>
-            <span className="cursor-pointer font-medium text-error-600 underline decoration-error-600 underline-offset-2">
-                {citiesDisplay}
+                {t.rich('store-in-city', {
+                    city: () => (
+                        <span className="cursor-pointer font-medium text-error-600 underline decoration-error-600 underline-offset-2">
+                            {citiesDisplay}
+                        </span>
+                    ),
+                })}
             </span>
         </div>
     )
