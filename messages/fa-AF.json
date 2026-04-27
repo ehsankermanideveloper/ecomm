@@ -1139,7 +1139,7 @@
     "confirm-current-phone": "تأیید شماره تلفن فعلی",
     "confirm-current-phone-description": "برای تغییر به شماره جدید باید شماره موبایل فعلی (<phone></phone>) را دوباره تایید کنید.",
     "enter-new-phone-number": "شماره موبایل جدید",
-    "enter-new-phone-number-placeholder": "شماره موبایل جدید را وارد کنید.",
+    "enter-new-phone-number-placeholder": "شماره موبایل جدید را وارد کنید",
     "we-will-send-verification-code": "ما یک کد تأیید برای شما ارسال خواهیم کرد",
     "verify-its-you": "تایید کد امنیتی",
     "enter-captcha-to-continue": "به دلیل ورود نادرست کد، لطفا برای ادامه، CAPTCHA را تکمیل کنید.",

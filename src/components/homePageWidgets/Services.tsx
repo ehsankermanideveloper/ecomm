@@ -47,7 +47,7 @@ export default function ServicesWidget({
             {title && <Title title={title} subTitle={subTitle} />}
             <Swiper
                 {...swiperProps}
-                className="[&_.swiper-slide]:w-[246.4px] ltr:[&_.swiper-slide]:mr-5 rtl:[&_.swiper-slide]:ml-5"
+                className="[&_.swiper-slide]:w-[313px] ltr:[&_.swiper-slide]:mr-5 rtl:[&_.swiper-slide]:ml-5"
             >
                 {data?.map((item) => (
                     <SwiperSlide key={item?.id} className="!h-auto">

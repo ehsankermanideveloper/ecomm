@@ -150,13 +150,14 @@ const GetPhoneNumberForm: FC<GetPhoneNumberFormProps> = ({
             )}
             <div className="flex w-full flex-col">
                 <InputWithActionButton
-                    className="w-full [&_input]:text-start"
+                    className="w-full [&_input]:placeholder:text-start"
                     placeholder={t('enter-new-phone-number-placeholder')}
                     label={t('enter-new-phone-number')}
                     autoFocus
                     {...phoneForm.register('PhoneNumber', {
                         validate: validatePhone,
                     })}
+                    dir="ltr"
                 />
                 {phoneForm.formState.errors.PhoneNumber && (
                     <span className="text-red-500">
