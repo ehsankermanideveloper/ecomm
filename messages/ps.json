@@ -196,7 +196,7 @@
     "order-cancel-reason-delivery-time": "د تحویل وخت ډیر دی",
     "order-cancel-reason-wrong-item": "غلط توکي وپیرل",
     "order-cancel-reason-other": "نور",
-    "order-cancel-notes-label": "اضافي یادښتونه",
+    "order-cancel-notes-label": " اضافي یادښتونه (اختیاری) ",
     "order-cancel-notes-placeholder": "مهرباني وکړئ نور تفصیلات وړاندې کړئ...",
     "order-cancel-refund-method-label": "د بیرته ورکیدونکي طریقه",
     "order-cancel-refund-method-placeholder": "د بیرته ورکیدونکي طریقه انتخاب کړئ",
