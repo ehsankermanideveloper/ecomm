@@ -531,6 +531,7 @@
     "notifications": "Notifications",
     "tickets": "Tickets",
     "store": "Store",
+    "store-in-city": "Store in <city></city>",
     "otherCitiesLabel": "Other Cities",
     "menu": "Menu",
     "welcome": "Welcome to 4sough",
