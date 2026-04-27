@@ -31,6 +31,6 @@ export const bankDetailsSchema = z
 
 export const cancelOrderSchema = z.object({
     reason: z.string().min(1, 'لطفاً دلیل لغو سفارش را انتخاب کنید'),
-    additionalNotes: z.string().min(1, 'یادداشت‌های اضافی الزامی است'),
+    additionalNotes: z.string().min(1, 'یادداشت‌های اضافی الزامی است').optional(),
     refundMethod: z.string().optional(),
 })

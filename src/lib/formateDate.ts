@@ -1,5 +1,4 @@
 import { Locale } from '@/i18n/routing'
-import { format, getMonth } from 'date-fns-jalali'
 
 // Month dictionaries
 const MONTHS: Record<Locale, string[]> = {
@@ -47,7 +46,6 @@ const MONTHS: Record<Locale, string[]> = {
     ],
 }
 
-// Safe date parser
 function parseDate(input: string | number | Date): Date {
     const d = input instanceof Date ? input : new Date(input)
     if (isNaN(d.getTime())) {
@@ -56,33 +54,29 @@ function parseDate(input: string | number | Date): Date {
     return d
 }
 
-// Escape text for date-fns format
-function escapeText(text: string): string {
-    return `'${text}'`
+function pad(n: number): string {
+    return String(n).padStart(2, '0')
 }
 
 /**
- * Format date using localized (Afghan) month names safely
+ * Safe localized date formatter (Gregorian-based)
  */
 export function formatDate(
     date: string | Date | number,
     locale: Locale = 'fa-AF',
     formatStr: string = 'dd MMMM yyyy'
 ): string {
-    const parsedDate = parseDate(date)
+    const d = parseDate(date)
 
-    const monthIndex = getMonth(parsedDate)
+    const day = pad(d.getDate())
+    const year = d.getFullYear()
 
-    const monthNames = MONTHS[locale] ?? MONTHS['fa-AF']
-    const monthName = monthNames[monthIndex]
+    const monthIndex = d.getMonth()
+    const monthName =
+        MONTHS[locale]?.[monthIndex] ?? MONTHS['fa-AF'][monthIndex]
 
-    // Escape month to avoid date-fns token errors (e.g. "January" -> 'January')
-    const safeMonthName = escapeText(monthName)
-
-    // Replace MMMM safely
-    const finalFormat = formatStr.includes('MMMM')
-        ? formatStr.replace(/MMMM/g, safeMonthName)
-        : formatStr
-
-    return format(parsedDate, finalFormat)
+    return formatStr
+        .replace(/dd/g, day)
+        .replace(/MMMM/g, monthName)
+        .replace(/yyyy/g, String(year))
 }
