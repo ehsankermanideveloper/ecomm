@@ -38,14 +38,6 @@ const AddPhoneNumber: FC<AddPhoneNumberProps> = ({ className, onClose }) => {
         handleSubmit,
     } = useForm<IFormType>()
 
-    const { data: countries } = useQuery({
-        queryKey: ['countries'],
-        queryFn: async (): Promise<Response<CountryType[]>> => {
-            const response = await fetchWithAuth('/v1/locations/countries')
-            return await response.json()
-        },
-    })
-
     const { setParamsFn, param } = useParams()
     const needCaptcha = param(ParamsEnum.needCaptcha)
     const {
@@ -118,7 +110,7 @@ const AddPhoneNumber: FC<AddPhoneNumberProps> = ({ className, onClose }) => {
                         value: true,
                     },
                 })}
-                onChangeValue={(e) =>{
+                onChangeValue={(e) => {
                     setValue('phone', `${e.country?.phonePrefix}${e.number}`)
                 }}
                 error={errors?.phone?.message}

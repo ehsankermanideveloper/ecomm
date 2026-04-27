@@ -100,20 +100,28 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     }
 
     return (
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-6 max-md:h-full">
-            {isDesktop && (<div>
-                <strong className="text-lg font-semibold text-grayscale-950">
-                    {param(ParamsEnum.emailOrPhoneNumber)
-                        ? t('verify-new-email')
-                        : t('verify-new-phone')}
-                </strong>
-                <p className="text-sm text-grayscale-700">
-                    {t('enter-6-digit', { count: 6 })}
-                </p>
-                <p className="text-sm text-primary-500">
-                    {param(ParamsEnum.emailOrPhoneNumber)}
-                </p>
-            </div>)}    
+        <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="flex flex-col gap-6 max-md:h-full"
+        >
+            {isDesktop && (
+                <div>
+                    <strong className="text-lg font-semibold text-grayscale-950">
+                        {param(ParamsEnum.emailOrPhoneNumber)
+                            ? t('verify-new-email')
+                            : t('verify-new-phone')}
+                    </strong>
+                    <p className="text-sm text-grayscale-700">
+                        {t.rich('verify-new-email-description', {
+                            phone: () => (
+                                <span className="text-primary-500" dir="ltr">
+                                    {param(ParamsEnum.emailOrPhoneNumber)}
+                                </span>
+                            ),
+                        })}
+                    </p>
+                </div>
+            )}
             <div className="justify-center">
                 {/* <label className="text-sm font-medium text-[#3E5D66]">
                     {t('verify-code-number')}

@@ -69,15 +69,27 @@ export function formatReviewAttributes(review: UserReviewsResultType): string {
 
 export function mapReviewPriceToFormattedPrice(
     price?: {
-        min?: { value?: number; currency?: { name?: string; symbol?: string } } | null
-        max?: { value?: number; currency?: { name?: string; symbol?: string } } | null
-        fixed?: { value?: number; currency?: { name?: string; symbol?: string } } | null
+        min?: {
+            value?: number
+            currency?: { name?: string; symbol?: string }
+        } | null
+        max?: {
+            value?: number
+            currency?: { name?: string; symbol?: string }
+        } | null
+        fixed?: {
+            value?: number
+            currency?: { name?: string; symbol?: string }
+        } | null
     } | null
 ): FormattedPrice | undefined {
     if (!price) return undefined
 
     const mapItem = (
-        item?: { value?: number; currency?: { name?: string; symbol?: string } } | null
+        item?: {
+            value?: number
+            currency?: { name?: string; symbol?: string }
+        } | null
     ) =>
         item?.value != null
             ? {

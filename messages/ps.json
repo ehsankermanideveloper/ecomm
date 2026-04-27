@@ -1139,7 +1139,7 @@
     "confirm-current-phone": "اوسنی د تلیفون شمېره تایید کړئ",
     "confirm-current-phone-description": "د نوي شمېرې ته د بدلون لپاره، تاسو اړتیا لرئ چې خپله اوسنۍ د تلیفون شمېره (<phone></phone>) بیا تایید کړئ.",
     "enter-new-phone-number": "نوی د موبایل شمېره",
-    "enter-new-phone-number-placeholder": "خپل نوې د موبایل شمېره داخل کړئ.",
+    "enter-new-phone-number-placeholder": "خپل نوې د موبایل شمېره داخل کړئ",
     "we-will-send-verification-code": "موږ به تاسو ته د تایید کوډ واستوو",
     "verify-its-you": "د امنیتي کوډ تایید",
     "enter-captcha-to-continue": "د ناسم کوډ د داخلولو له امله، مهرباني وکړئ د دوام لپاره CAPTCHA بشپړ کړئ.",
