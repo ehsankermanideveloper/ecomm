@@ -89,8 +89,8 @@ const VerifyNewPhoneOTP: FC<VerifyNewPhoneOTPProps> = ({
             onSubmit={handleSubmit(onSubmit)}
             className="flex w-full flex-col gap-6 max-md:h-full md:max-w-md"
         >
-            <div className="flex flex-col items-center gap-2 text-center">
-                <h3 className="text-lg font-semibold text-grayscale-950">
+            <div className="flex flex-col gap-2">
+                <h3 className="text-start text-lg font-semibold text-grayscale-950">
                     {t(
                         contactType === 'email'
                             ? 'verify-new-email'
