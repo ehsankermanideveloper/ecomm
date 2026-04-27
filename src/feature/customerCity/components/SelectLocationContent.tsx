@@ -60,6 +60,7 @@ const SelectLocationContent: FC<SelectLocationContentProps> = ({
 
     const t = useTranslations()
     const [search, setSearch] = useState('')
+    const [searchText, setSearchText] = useState('')
     const [showSuggestion, setShowSuggestion] = useState<boolean>(false)
     const [selection, setSelection] = useState<LocationSelection | null>(null)
     const [useCurrentLocationLoading, setUseCurrentLocationLoading] =
@@ -86,10 +87,10 @@ const SelectLocationContent: FC<SelectLocationContentProps> = ({
     const showSavedAddresses = Boolean(user && sortedAddresses.length > 0)
 
     const filteredCities = useMemo(() => {
-        const q = search.trim().toLowerCase()
+        const q = searchText.trim().toLowerCase()
         if (!q || q?.length == 0) return cities
         return cities.filter((c) => c.name.toLowerCase().includes(q))
-    }, [cities, search])
+    }, [cities, searchText])
 
     /** Once: prime selection from default address or cookie city (typing clears selection without re-init). */
     useEffect(() => {
@@ -194,8 +195,9 @@ const SelectLocationContent: FC<SelectLocationContentProps> = ({
     )
 
     const onSearchChange = (value: string) => {
+        setSearchText(value)
         setSearch(value)
-        setSelection(null)
+        // setSelection(null)
     }
 
     const onPickCity = (city: CityCacheItem) => {
@@ -221,28 +223,47 @@ const SelectLocationContent: FC<SelectLocationContentProps> = ({
                     isLoading={isCitiesLoading}
                     className="rounded-xl border border-grayscale-300 bg-white text-grayscale-900"
                 >
-                    <ComboboxInput
-                        id="location-search"
-                        placeholder={t('province-city-placeholder')}
-                        onFocus={() => setShowSuggestion(true)}
-                        onBlur={() => {
-                            setTimeout(() => setShowSuggestion(false), 120)
-                        }}
-                        className="h-11 bg-white text-sm text-grayscale-900 placeholder:text-grayscale-500"
-                    />
+                    {showSuggestion ? (
+                        <ComboboxInput
+                            id="location-search"
+                            placeholder={t('province-city-placeholder')}
+                            onFocus={() => {
+                                setShowSuggestion(true)
+                            }}
+                            value={searchText}
+                            onBlur={() => {
+                                setTimeout(() => {
+                                    setSearchText('')
+                                    setShowSuggestion(false)
+                                }, 120)
+                            }}
+                            className="h-11 bg-white text-sm text-grayscale-900 placeholder:text-grayscale-500"
+                        />
+                    ) : (
+                        <ComboboxInput
+                            id="location-search"
+                            placeholder={t('province-city-placeholder')}
+                            onFocus={() => setShowSuggestion(true)}
+                            value={search}
+                            onBlur={() => {
+                                setTimeout(() => setShowSuggestion(false), 120)
+                            }}
+                            className="h-11 bg-white text-sm text-grayscale-900 placeholder:text-grayscale-500"
+                        />
+                    )}
                     {showSuggestion && (
-                        <ComboboxContent className="mt-3 rounded-2xl border-0  p-3">
+                        <ComboboxContent className="mt-3 rounded-2xl border-0 p-3">
                             <ComboboxEmpty className="text-sm text-grayscale-500">
                                 {t('province-city-placeholder')}
                             </ComboboxEmpty>
-                            <ComboboxList className="max-h-48 bg-white">
+                            <ComboboxList className="max-h-48 bg-white ">
                                 {(city: CityCacheItem) => (
                                     <ComboboxItem
                                         key={city.id}
                                         value={city.name}
                                         onSelect={() => onPickCity(city)}
                                         className={cn(
-                                            'rounded-xl bg-white p-1 text-grayscale-950 data-[selected=true]:bg-white data-[selected=true]:text-grayscale-950',
+                                            'rounded-xl bg-white p-1 text-grayscale-950 py-2 data-[selected=true]:bg-white data-[selected=true]:text-grayscale-950',
                                             selection?.type === 'city' &&
                                                 selection.city.id === city.id &&
                                                 'data-[selected=true]:bg-white'
@@ -274,7 +295,7 @@ const SelectLocationContent: FC<SelectLocationContentProps> = ({
     )
 
     return (
-        <div className="relative flex min-h-[500px] flex-col gap-4 p-4 pe-8 bg-white">
+        <div className="relative flex min-h-[500px] flex-col gap-4 bg-white p-4 pe-8">
             <div className="flex flex-col gap-1">
                 <h2 className="text-base font-semibold text-grayscale-950">
                     {modalTitle}

@@ -121,7 +121,7 @@ export default function CustomerRatings({ total }: { total: number }) {
                         >
                             {t('writeAReview')}
                         </Button>
-                        {!isReviewPage && data?.result?.avg && (
+                        {!isReviewPage && data?.result?.avg ? (
                             <Button
                                 type="button"
                                 variant="outline"
@@ -130,7 +130,7 @@ export default function CustomerRatings({ total }: { total: number }) {
                             >
                                 {t('see-all-reviews')} ({total})
                             </Button>
-                        )}
+                        ):null}
                     </div>
                 </div>
 

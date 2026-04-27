@@ -119,7 +119,7 @@ export default function OrderSummaryView({ orderCode }: Props) {
                                         </span>
                                         <span>
                                             {
-                                                -Number(
+                                                Number(
                                                     result?.cart?.invoice
                                                         ?.subTotal?.fixed?.value
                                                 ).toLocaleString()
@@ -171,7 +171,7 @@ export default function OrderSummaryView({ orderCode }: Props) {
                                             </span>
                                             <span>
                                                 {
-                                                    -Number(
+                                                    Number(
                                                         result?.cart?.invoice
                                                             ?.vat?.fixed
                                                             ?.value || 0
@@ -204,7 +204,7 @@ export default function OrderSummaryView({ orderCode }: Props) {
                                             </span>
                                             <span>
                                                 {
-                                                    -Number(
+                                                    Number(
                                                         result.cart?.invoice
                                                             ?.shipmentAndHandling
                                                             ?.fixed?.value || 0

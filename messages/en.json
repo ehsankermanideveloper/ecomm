@@ -1133,7 +1133,7 @@
     "confirm-current-phone": "Confirm current phone",
     "confirm-current-phone-description": "For switching to a new number, you need to re-confirm your current phone number (<phone></phone>).",
     "enter-new-phone-number": "New mobile number",
-    "enter-new-phone-number-placeholder": "Enter your new mobile number.",
+    "enter-new-phone-number-placeholder": "Enter your new mobile number",
     "we-will-send-verification-code": "We will send you a verification code",
     "verify-its-you": "Verify security code",
     "enter-captcha-to-continue": "Due to incorrect code entry, please complete the CAPTCHA to continue.",

@@ -60,24 +60,29 @@ export default function DeleteAccountPage() {
                     refetch()
                 }
 
-                toast[res.success ? 'success' : 'warn'](
-                    res.snackbar?.message
-                )
+                toast[res.success ? 'success' : 'warn'](res.snackbar?.message)
             },
         })
     }
 
     return (
-        <LayoutMobile title={t('profile')} backUrl="/dashboard/overview">
+        <LayoutMobile
+            title={largeScreen ? t('profile') : t('delete-account')}
+            backUrl="/dashboard/overview"
+        >
             {/* Desktop Back */}
             {largeScreen && (
-                <button
-                    onClick={() => router.back()}
-                    className="flex items-center gap-2 font-semibold text-grayscale-950"
-                >
-                    <ArrowLeft size={20} className="rtl:rotate-180" />
-                    {t('delete-account')}
-                </button>
+                <div className="flex items-center gap-2 font-semibold text-grayscale-950">
+                    <button onClick={() => router.back()}>
+                        <ArrowLeft size={24} className="rtl:rotate-180" />
+                    </button>
+                    <div>
+                        <p className="text-2xl">{t('delete-account')}</p>
+                        {/* <span className="font-semibold text-grayscale-700">
+                            اطلاعات و فعالیت‌های ملک شما در لحظه
+                        </span> */}
+                    </div>
+                </div>
             )}
 
             <div className="space-y-5 py-5">
@@ -142,8 +147,7 @@ export default function DeleteAccountPage() {
                                 {t.rich('delete-account-message', {
                                     email: () => (
                                         <strong dir="ltr">
-                                            {userData?.email ??
-                                                userData?.phone}
+                                            {userData?.email ?? userData?.phone}
                                         </strong>
                                     ),
                                 })}
@@ -170,9 +174,7 @@ export default function DeleteAccountPage() {
                                 {t('account-delete-alternatives-title')}
                             </p>
                             <p className="text-lg font-semibold text-error-500">
-                                {t(
-                                    'account-delete-alternatives-description'
-                                )}
+                                {t('account-delete-alternatives-description')}
                             </p>
                             <li>{t('account-update-credentials')}</li>
                             <li>{t('communication-preferences')}</li>
