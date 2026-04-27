@@ -109,10 +109,10 @@ export function ReviewItem({
                     <div>
                         <Badge
                          className={getVariantBadgeClassName(
-                            review.statusMetadata.variant
+                            review?.statusMetadata?.variant
                         )}
                         >
-                            {review.statusMetadata.title}
+                            {review?.statusMetadata?.title}
                         </Badge>
                     </div>
                     <div className="flex items-start justify-between gap-2">

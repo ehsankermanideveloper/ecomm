@@ -1,6 +1,5 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import getUserReviewsFetch from './getUserReviewsFetch'
-import { Variant } from '@/utils/statuses'
 
 type ReviewProductPriceCurrency = {
     symbol?: string
@@ -80,6 +79,17 @@ type ReviewOrderItem = {
     totalPrice?: ReviewProductPrice | null
 }
 
+export enum Variant {
+    "Warning" = "warning",
+    "Error" = "error",
+    "success" = "success",
+    "danger" = "danger",
+    "Default" = "default",
+    "Secondary" = "secondary",
+    "outline" = "outline",
+    "primary" = "primary",
+  }
+
 /**
  * Single review item from GET /v1/reviews (my reviews list).
  * Matches actual API response schema.
@@ -103,7 +113,7 @@ export type UserReviewsResultType = {
     productInstance?: ReviewProductInstance | null
     product?: ReviewProduct | null
     orderItem?: ReviewOrderItem | null
-    statusMetadata: {
+    statusMetadata?: {
         title: string
         value: number
         variant: Variant
