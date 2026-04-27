@@ -255,6 +255,7 @@ function CancelOrderModalContent({
                                         <FormItem className="space-y-1">
                                             <FormLabel className="text-sm text-grayscale-700">
                                                 {t('order-cancel-reason-label')}
+                                                <span className='text-error-600 ms-1 align-super'>*</span>
                                             </FormLabel>
                                             <Select
                                                 value={field.value}
@@ -328,6 +329,8 @@ function CancelOrderModalContent({
                                                     {t(
                                                         'order-cancel-refund-method-label'
                                                     )}
+                                                <span className='text-error-600 ms-1 align-super'>*</span>
+
                                                 </FormLabel>
                                                 <Select
                                                     value={field.value}
@@ -397,11 +400,9 @@ function CancelOrderModalContent({
                                     disabled={
                                         hasRefundMethods
                                             ? !watch('reason') ||
-                                              !watch('additionalNotes') ||
                                               !watch('refundMethod') ||
                                               isSubmitting
                                             : !watch('reason') ||
-                                              !watch('additionalNotes') ||
                                               isSubmitting
                                     }
                                     loading={isSubmitting}

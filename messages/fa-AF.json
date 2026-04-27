@@ -211,7 +211,7 @@
     "order-cancel-reason-delivery-time": "زمان تحویل طولانی است",
     "order-cancel-reason-wrong-item": "کالای اشتباه سفارش دادم",
     "order-cancel-reason-other": "سایر",
-    "order-cancel-notes-label": "یادداشت‌های اضافی",
+    "order-cancel-notes-label": " یادداشت‌های اضافی (اختیاری)",
     "order-cancel-notes-placeholder": "لطفاً جزئیات بیشتری ارائه دهید...",
     "order-cancel-refund-method-label": "روش بازگشت وجه",
     "order-cancel-refund-method-placeholder": "انتخاب روش بازگشت وجه",
