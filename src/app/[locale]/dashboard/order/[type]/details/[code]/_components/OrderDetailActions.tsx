@@ -42,14 +42,14 @@ export const OrderDetailActionsDesktop: FC<OrderDetailActionsProps> = ({
 
     return (
         <div className="hidden items-center justify-end gap-2 lg:flex">
-            {showChangePaymentMethod && (
+            {/* {showChangePaymentMethod && (
                 <Button
                     className={PRIMARY_BTN_CLASS}
                     onClick={onOpenChangePayment}
                 >
                     {t('order-change-payment-method')}
                 </Button>
-            )}
+            )} */}
             {showSendReceipt && (
                 <Button
                     className={PRIMARY_BTN_CLASS}
@@ -116,14 +116,14 @@ export const OrderDetailActionsMobile: FC<OrderDetailActionsProps> = ({
                         {t('order-send-receipt')}
                     </Button>
                 )}
-                {showChangePaymentMethod && (
+                {/* {showChangePaymentMethod && (
                     <Button
                         className={`w-full ${PRIMARY_BTN_CLASS}`}
                         onClick={onOpenChangePayment}
                     >
                         {t('order-change-payment-method')}
                     </Button>
-                )}
+                )} */}
                 {showCreateTicket && (
                     <Button
                         className={`w-full ${PRIMARY_BTN_CLASS}`}

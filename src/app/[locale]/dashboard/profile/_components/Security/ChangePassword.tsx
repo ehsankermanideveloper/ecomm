@@ -38,15 +38,14 @@ export const ChangePassword: FC<IChangePassword> = ({ className }) => {
                         ? ''
                         : !userData?.hasPassword
                           ? t('security-description')
-                          : userData?.passwordUpdatedAt
-                            ? t('last-password-change', {
-                                  time: formatDate(
-                                      userData?.passwordUpdatedAt,
-                                      locale,
-                                      'dd MMMM yyyy'
-                                  ),
-                              })
-                            : t('security-description')}
+                          : t('last-password-change', {
+                                time: formatDate(
+                                    userData?.passwordUpdatedAt ??
+                                        userData?.createdAt,
+                                    locale,
+                                    'dd MMMM yyyy'
+                                ),
+                            })}
                 </p>
             </div>
             <ResponsiveModal

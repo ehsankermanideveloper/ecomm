@@ -40,7 +40,7 @@ export type InitUserDataType = {
         deletionRequestRemaining?: number
         deletionRequestStatus?: UserDeletionRequestStatusEnum
         deletionRequestCreatedAt?: string
-        passwordUpdatedAt?: null
+        passwordUpdatedAt?: null | string
         roleName?: string
         rolePortal?: string
         signInPreference?: 'otp'
