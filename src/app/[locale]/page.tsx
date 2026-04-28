@@ -5,7 +5,7 @@ import { Locale, routing } from '@/i18n/routing'
 import getWidgetsData from '@/queries/widgets/getWidgetsData'
 import { getTrendingProduct } from '@/queries/widgets/useTrendingProduct'
 
-/** ISR: revalidate this page every 5 minutes (matches widgets fetch). */
+
 export const revalidate = 5 * 60
 
 export function generateStaticParams() {
