@@ -1,21 +1,10 @@
 'use client'
 
 import { Button } from '@/components/ui/button'
-import {
-    Combobox,
-    ComboboxContent,
-    ComboboxEmpty,
-    ComboboxInput,
-    ComboboxItem,
-    ComboboxList,
-} from '@/components/ui/combobox'
-import { Label } from '@/components/ui/label'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
-import { cn } from '@/lib/utils'
 import { AddressType, useAddresses } from '@/queries/addresses/addresses'
 import useUserData from '@/queries/user/useUserData'
 import { Location } from 'iconsax-react'
-import { Loader2 } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import {
     useCallback,
@@ -30,7 +19,11 @@ import { setCustomerCityIdCookie } from '../cookie'
 import { CityCacheItem } from '../types'
 import { useCitiesCache } from '../hooks/useCitiesCache'
 import { useCustomerCityId } from '../hooks/useCustomerCityId'
-import { SearchableSelect } from '@/components/form/searchableSelect'
+import {
+    SearchableSelect,
+    type SelectOption,
+} from '@/components/form/searchableSelect'
+import { cn } from '@/lib/utils'
 
 interface SelectLocationContentProps {
     handleClose: () => void
@@ -60,15 +53,12 @@ const SelectLocationContent: FC<SelectLocationContentProps> = ({
     const cityIdFromCookie = useCustomerCityId()
 
     const t = useTranslations()
-    const [search, setSearch] = useState('')
-    const [searchText, setSearchText] = useState('')
-    const [showSuggestion, setShowSuggestion] = useState<boolean>(false)
     const [selection, setSelection] = useState<LocationSelection | null>(null)
     const [useCurrentLocationLoading, setUseCurrentLocationLoading] =
         useState(false)
     const didInitSelectionRef = useRef(false)
 
-    const { data: cities = [], isPending: isCitiesLoading } = useCitiesCache()
+    const { data: cities = [] } = useCitiesCache()
 
     const addressList = useMemo(
         () => addressesResponse?.result ?? [],
@@ -86,12 +76,6 @@ const SelectLocationContent: FC<SelectLocationContentProps> = ({
     }, [addressList])
 
     const showSavedAddresses = Boolean(user && sortedAddresses.length > 0)
-
-    const filteredCities = useMemo(() => {
-        const q = searchText.trim().toLowerCase()
-        if (!q || q?.length == 0) return cities
-        return cities.filter((c) => c.name.toLowerCase().includes(q))
-    }, [cities, searchText])
 
     /** Once: prime selection from default address or cookie city (typing clears selection without re-init). */
     useEffect(() => {
@@ -116,7 +100,6 @@ const SelectLocationContent: FC<SelectLocationContentProps> = ({
         const city = cities.find((c) => c.id === cityIdFromCookie)
         if (city) {
             setSelection({ type: 'city', city })
-            setSearch(city.name)
         }
         didInitSelectionRef.current = true
     }, [
@@ -148,7 +131,6 @@ const SelectLocationContent: FC<SelectLocationContentProps> = ({
                     const city = response.result.resolvedLocation.city
                     const item: CityCacheItem = { id: city.id, name: city.name }
                     setSelection({ type: 'city', city: item })
-                    setSearch(city.name)
                 }
             } finally {
                 setUseCurrentLocationLoading(false)
@@ -194,107 +176,18 @@ const SelectLocationContent: FC<SelectLocationContentProps> = ({
             ? sortedAddresses.find((a) => a.id === selection.id)?.city?.id
             : selection?.type === 'city' && selection.city.id
     )
+    const selectedCityId =
+        selection?.type === 'city' ? selection.city.id : cityIdFromCookie
 
-    const onSearchChange = (value: string) => {
-        console.log({ value })
-        setSearchText(value)
-        setSearch(value)
-        // setSelection(null)
-    }
-
-    const onPickCity = (city: CityCacheItem) => {
-        setShowSuggestion(false)
+    const onSelectCity = (option: SelectOption) => {
+        const city = cities.find((item) => item.id === option.value)
+        if (!city) return
         setSelection({ type: 'city', city })
-        setSearch(city.name)
     }
 
     const onAddressRadioChange = (addressId: string) => {
         setSelection({ type: 'address', id: addressId })
     }
-
-    const citySearchBlock = (
-        <>
-            <div className="flex flex-col gap-2">
-                <Label htmlFor="location-search">
-                    {t('choose-location-field-label')}
-                </Label>
-                <Combobox
-                    items={filteredCities}
-                    value={search}
-                    onValueChange={onSearchChange}
-                    isLoading={isCitiesLoading}
-                    className="rounded-xl border border-grayscale-300 bg-white text-grayscale-900"
-                >
-                    {showSuggestion ? (
-                        <ComboboxInput
-                            id="location-search"
-                            placeholder={t('province-city-placeholder')}
-                            onFocus={() => {
-                                setShowSuggestion(true)
-                            }}
-                            value={searchText}
-                            onBlur={() => {
-                                setTimeout(() => {
-                                    setSearchText('')
-                                    setShowSuggestion(false)
-                                }, 120)
-                            }}
-                            className="h-11 bg-white text-sm text-grayscale-900 placeholder:text-grayscale-500"
-                        />
-                    ) : (
-                        <ComboboxInput
-                            id="location-search"
-                            placeholder={t('province-city-placeholder')}
-                            onFocus={() => setShowSuggestion(true)}
-                            value={search}
-                            onBlur={() => {
-                                setTimeout(() => setShowSuggestion(false), 120)
-                            }}
-                            className="h-11 bg-white text-sm text-grayscale-900 placeholder:text-grayscale-500"
-                        />
-                    )}
-                    {showSuggestion && (
-                        <ComboboxContent className="mt-3 rounded-2xl border-0 p-3">
-                            <ComboboxEmpty className="text-sm text-grayscale-500">
-                                {t('province-city-placeholder')}
-                            </ComboboxEmpty>
-                            <ComboboxList className="max-h-48 bg-white">
-                                {(city: CityCacheItem) => (
-                                    <ComboboxItem
-                                        key={city.id}
-                                        value={city.name}
-                                        onSelect={() => onPickCity(city)}
-                                        className={cn(
-                                            'rounded-xl bg-white p-1 py-2 text-grayscale-950 data-[selected=true]:bg-white data-[selected=true]:text-grayscale-950',
-                                            selection?.type === 'city' &&
-                                                selection.city.id === city.id &&
-                                                'data-[selected=true]:bg-white'
-                                        )}
-                                    >
-                                        {city.name}
-                                    </ComboboxItem>
-                                )}
-                            </ComboboxList>
-                        </ComboboxContent>
-                    )}
-                </Combobox>
-            </div>
-
-            <button
-                type="button"
-                onClick={handleUseCurrentLocation}
-                disabled={useCurrentLocationLoading}
-                className="flex items-center gap-2 text-primary-600 hover:underline disabled:opacity-60"
-            >
-                {useCurrentLocationLoading ? (
-                    <Loader2 className="h-4 w-4 animate-spin" />
-                ) : (
-                    <Location className="h-4 w-4" />
-                )}
-                {t('use-current-location')}
-            </button>
-        </>
-    )
 
     return (
         <div className="relative flex min-h-[500px] flex-col gap-4 bg-white p-4 pe-8">
@@ -369,12 +262,13 @@ const SelectLocationContent: FC<SelectLocationContentProps> = ({
             )}
             <div className="flex flex-col gap-3">
                 <p className="text-base font-semibold text-grayscale-950">
-                    {t('choose-different-location')}
+                    {showSavedAddresses?t('choose-different-location'):t('choose-location-field-label')}
                 </p>
 
                 <SearchableSelect
-                    value={cityIdFromCookie}
-                    onChange={(city) => onSearchChange(city)}
+                 placeholder={t('city')+', '+t('province')}
+                    value={selectedCityId}
+                    onChange={onSelectCity}
                     options={cities?.map((city) => {
                         return { label: city?.name, value: city?.id }
                     })}
