@@ -55,7 +55,7 @@ export const useDeleteAccount = () => {
                                 queryKey: ['userData'],
                             })
 
-                            router.push('/')
+                            // router.push('/')
                         } else {
                             toast.warn(res?.snackbar?.message)
                         }

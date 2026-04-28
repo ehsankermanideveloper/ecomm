@@ -134,25 +134,27 @@ const GetEmailForm: FC<GetPhoneNumberFormProps> = ({ className }) => {
             <form
                 onSubmit={handleSubmit(onSubmit)}
                 className={cn(
-                    'flex w-full flex-col gap-6 md:max-w-md max-md:h-full',
+                    'flex w-full flex-col gap-6 max-md:h-full md:max-w-md',
                     className
                 )}
             >
-                {isDesktop && (<div>
-                    <p className="text-lg font-semibold text-grayscale-950">
-                        {userEmail ? t('edit-email') : t('add-email')}
-                    </p>
-                    <p className="text-sm font-medium text-grayscale-700">
-                        {t('edit-description')}
-                    </p>
-                </div>)}    
+                {isDesktop && (
+                    <div>
+                        <p className="text-lg font-semibold text-grayscale-950">
+                            {userEmail ? t('edit-email') : t('add-email')}
+                        </p>
+                        <p className="text-sm font-medium text-grayscale-700">
+                            {t('edit-description')}
+                        </p>
+                    </div>
+                )}
 
                 <FormField
                     control={form.control}
                     name="email"
                     render={({ field }) => (
                         <FormItem>
-                            <FormLabel>{t('email')}</FormLabel>
+                            <FormLabel>{t('new-email')}</FormLabel>
                             <div className="relative flex w-full items-center">
                                 <FormControl>
                                     <Input
