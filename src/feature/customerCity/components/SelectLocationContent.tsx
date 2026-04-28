@@ -30,6 +30,7 @@ import { setCustomerCityIdCookie } from '../cookie'
 import { CityCacheItem } from '../types'
 import { useCitiesCache } from '../hooks/useCitiesCache'
 import { useCustomerCityId } from '../hooks/useCustomerCityId'
+import { SearchableSelect } from '@/components/form/searchableSelect'
 
 interface SelectLocationContentProps {
     handleClose: () => void
@@ -195,6 +196,7 @@ const SelectLocationContent: FC<SelectLocationContentProps> = ({
     )
 
     const onSearchChange = (value: string) => {
+        console.log({ value })
         setSearchText(value)
         setSearch(value)
         // setSelection(null)
@@ -256,14 +258,14 @@ const SelectLocationContent: FC<SelectLocationContentProps> = ({
                             <ComboboxEmpty className="text-sm text-grayscale-500">
                                 {t('province-city-placeholder')}
                             </ComboboxEmpty>
-                            <ComboboxList className="max-h-48 bg-white ">
+                            <ComboboxList className="max-h-48 bg-white">
                                 {(city: CityCacheItem) => (
                                     <ComboboxItem
                                         key={city.id}
                                         value={city.name}
                                         onSelect={() => onPickCity(city)}
                                         className={cn(
-                                            'rounded-xl bg-white p-1 text-grayscale-950 py-2 data-[selected=true]:bg-white data-[selected=true]:text-grayscale-950',
+                                            'rounded-xl bg-white p-1 py-2 text-grayscale-950 data-[selected=true]:bg-white data-[selected=true]:text-grayscale-950',
                                             selection?.type === 'city' &&
                                                 selection.city.id === city.id &&
                                                 'data-[selected=true]:bg-white'
@@ -305,7 +307,7 @@ const SelectLocationContent: FC<SelectLocationContentProps> = ({
                 </p>
             </div>
 
-            {showSavedAddresses ? (
+            {showSavedAddresses && (
                 <>
                     <RadioGroup
                         value={
@@ -363,17 +365,21 @@ const SelectLocationContent: FC<SelectLocationContentProps> = ({
                         </span>
                         <span className="h-px flex-1 bg-grayscale-200" />
                     </div>
-
-                    <div className="flex flex-col gap-3">
-                        <p className="text-base font-semibold text-grayscale-950">
-                            {t('choose-different-location')}
-                        </p>
-                        {citySearchBlock}
-                    </div>
                 </>
-            ) : (
-                citySearchBlock
             )}
+            <div className="flex flex-col gap-3">
+                <p className="text-base font-semibold text-grayscale-950">
+                    {t('choose-different-location')}
+                </p>
+
+                <SearchableSelect
+                    value={cityIdFromCookie}
+                    onChange={(city) => onSearchChange(city)}
+                    options={cities?.map((city) => {
+                        return { label: city?.name, value: city?.id }
+                    })}
+                />
+            </div>
 
             <div className="mt-auto flex flex-col pt-4">
                 <Button
