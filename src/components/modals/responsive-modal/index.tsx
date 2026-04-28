@@ -8,7 +8,12 @@ import {
     DialogTitle,
     DialogTrigger,
 } from '@/components/ui/dialog'
-import { Drawer, DrawerTrigger, DrawerContent } from '@/components/ui/drawer'
+import {
+    Drawer,
+    DrawerTrigger,
+    DrawerContent,
+    DrawerHeader,
+} from '@/components/ui/drawer'
 import { ArrowRight } from 'iconsax-react'
 import { cn } from '@/lib/utils'
 import useResponsive from '@/lib/useResponsive'
@@ -119,37 +124,41 @@ export function ResponsiveModal({
 
     // Mobile: Full-screen Drawer
     return (
-        <Drawer open={open} onOpenChange={handleOpenChange} direction={dir==='ltr'?"left":"right"}>
+        <Drawer
+            open={open}
+            onOpenChange={handleOpenChange}
+            direction={dir === 'ltr' ? 'left' : 'right'}
+        >
             {trigger && <DrawerTrigger asChild>{trigger}</DrawerTrigger>}
             <DrawerContent
                 handleClassName="hidden"
                 className={cn(
-                    'fixed inset-x-0 bottom-0 z-50 flex h-screen flex-col rounded-none bg-white',
+                    'fixed inset-x-0 bottom-0 z-50 flex h-full flex-col rounded-none bg-white',
                     className
                 )}
                 dir={dir}
             >
                 {/* Mobile Header: ArrowRight + Title */}
-                <div className="relative w-full flex min-h-[3rem] items-center px-4 py-2 text-grayscale-950 ">
+                <DrawerHeader className="relative flex min-h-[3rem] w-full items-center px-4 py-2 text-grayscale-950">
                     <button
                         type="button"
                         onClick={() => handleOpenChange(false)}
-                        className="relative z-10 flex items-center justify-center "
+                        className="relative z-10 flex items-center justify-center"
                     >
                         <ArrowRight
                             className="h-6 w-6 ltr:rotate-180 rtl:rotate-0"
                             variant="Outline"
                         />
                     </button>
-                    <span className="absolute text-nowrap left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-center text-base font-bold text-grayscale-950">
+                    <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 text-nowrap text-center text-base font-bold text-grayscale-950">
                         {modalName}
                     </span>
-                </div>
+                </DrawerHeader>
 
                 {/* Content */}
                 <div
                     className={cn(
-                        'flex-1 overflow-y-auto px-6 py-6 w-full',
+                        'w-full flex-1 overflow-y-auto px-6 py-6',
                         contentClassName
                     )}
                 >

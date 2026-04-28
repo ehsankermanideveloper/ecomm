@@ -1,14 +1,12 @@
 'use client'
+import SelectLanguage from '@/components/selectLanguage'
+import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
+import { ThemeEnum } from '@/queries/user/getUserData'
+import useUserData from '@/queries/user/useUserData'
+import { useTranslations } from 'next-intl'
 import { FC } from 'react'
 import { SectionDivider } from '../SectionDivider'
-import SelectLanguage from '@/components/selectLanguage'
-import { Label } from '@/components/ui/label'
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
-import { useTranslations } from 'next-intl'
-import useUserData from '@/queries/user/useUserData'
-import { ThemeEnum } from '@/queries/user/getUserData'
-import useResponsive from '@/lib/useResponsive'
 
 interface ISetting {
     className?: string

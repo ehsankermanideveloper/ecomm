@@ -102,7 +102,7 @@ export const Information: FC<IInformation> = ({ className }) => {
                                   )
                                 : t('edit-personal-information')
                         }
-                        className='[&_span[datatype="title"]]:w-48'
+                        className='[&_span[datatype="title"]]:md:w-48'
                     />
                     {/* <ShowField
                     className="col-span-12 lg:col-span-6"
@@ -134,9 +134,11 @@ export const Information: FC<IInformation> = ({ className }) => {
                                       !!sellerPortal,
                                       <Edit size={20} />
                                   )
-                                : t('edit-email')
+                                : userData?.email
+                                  ? t('edit-email')
+                                  : t('add-email')
                         }
-                        className='[&_span[datatype="title"]]:w-48'
+                        className='[&_span[datatype="title"]]:md:w-48'
                     />
 
                     <SellerPortalShowField
@@ -160,7 +162,7 @@ export const Information: FC<IInformation> = ({ className }) => {
                                   )
                                 : t('edit-phone-number')
                         }
-                        className='[&_span[datatype="title"]]:w-48'
+                        className='[&_span[datatype="title"]]:md:w-48'
                     />
                     {/* <SellerPortalShowField
                         Icon={<Calendar1 {...iconProps} />}
@@ -181,7 +183,7 @@ export const Information: FC<IInformation> = ({ className }) => {
                                   )
                                 : t('edit-date-of-birth')
                         }
-                        className='[&_span[datatype="title"]]:w-48'
+                        className='[&_span[datatype="title"]]:md:w-48'
                     /> */}
 
                     <SellerPortalShowField
@@ -207,7 +209,7 @@ export const Information: FC<IInformation> = ({ className }) => {
                                   )
                                 : t('edit-date-of-birth')
                         }
-                        className='[&_span[datatype="title"]]:w-48'
+                        className='[&_span[datatype="title"]]:md:w-48'
                     />
                 </SectionDivider>
             </div>

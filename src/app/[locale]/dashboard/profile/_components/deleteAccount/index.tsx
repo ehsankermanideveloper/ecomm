@@ -80,7 +80,7 @@ export const AccountDelete: FC<IAccountDelete> = ({ className }) => {
                     UserDeletionRequestStatusEnum.CANCELED ? (
                     <Button
                         type="button"
-                        className="bg-error-50 text-sm font-medium text-error-500 max-md:ms-auto"
+                        className="bg-error-50 text-sm font-medium text-error-500"
                         variant={'ghost'}
                         onClick={handleCancelRequest}
                         disabled={cancelDeletion.isPending}
