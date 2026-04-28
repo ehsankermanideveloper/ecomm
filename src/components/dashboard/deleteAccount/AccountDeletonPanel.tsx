@@ -33,7 +33,7 @@ export default function AccountDeletionPanel({
         return () => clearInterval(id)
     }, [endTime])
 
-    const { mm, ss } = formatMs(remaining)
+    const { mm, ss } = formatRemainingTime(remaining)
 
     React.useEffect(() => {
         if (remaining == 0 && status !== 'loading') {
@@ -143,9 +143,8 @@ export default function AccountDeletionPanel({
     )
 }
 
-function formatMs(ms: number) {
-    const clamped = Math.max(0, ms)
-    const totalSec = Math.floor(clamped / 1000)
+export function formatRemainingTime(ms: number) {
+    const totalSec = Math.floor(Math.max(0, ms) / 1000)
     const mm = Math.floor(totalSec / 60)
         .toString()
         .padStart(2, '0')
