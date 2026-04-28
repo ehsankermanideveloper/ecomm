@@ -27,6 +27,7 @@ export default function Card(props: CarouselCategoriesGroupTypeData) {
                             h_={320}
                             w_={320}
                             className="aspect-[136/120] w-full rounded-xl"
+                            unoptimized
                         />
                         <span className="line-clamp-1 text-sm">
                             {item.name}

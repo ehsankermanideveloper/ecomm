@@ -10,6 +10,7 @@ import { RateReview } from './RateReview'
 import { Title } from './Title'
 import { VariantColor } from './VariantColor'
 import ShowCities from '@/components/productList/products/ShowCities'
+import { FormattedPrice } from '@/queries/types'
 
 type Props = ProductPLP & { version?: 'v1.1' | 'v1' }
 
@@ -61,7 +62,8 @@ export default function CardProduct({
                         rate={review?.avg}
                         reviewCount={review?.count}
                     />
-                    <ShowPrice price={formattedPrice} />
+
+                    <ShowPrice price={formattedPrice as FormattedPrice} />
                 </div>
             </Link>
         )

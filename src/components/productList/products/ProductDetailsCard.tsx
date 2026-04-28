@@ -6,6 +6,7 @@ import type { FC, ReactNode } from 'react'
 import { ProductDirection } from './ChangeProductDirectionItem'
 import { useTranslations } from 'next-intl'
 import ShowCities from './ShowCities'
+import { FormattedPrice } from '@/queries/types'
 
 interface ProductDetailsCardProps {
     direction: ProductDirection
@@ -49,7 +50,7 @@ const ProductDetailsCard: FC<ProductDetailsCardProps> = ({
                     <div className="h-6" />
                 </div>
                 <ShowPrice
-                    price={formattedPrice}
+                    price={formattedPrice as FormattedPrice}
                     className={cn(
                         'font-bold text-grayscale-700',
                         formattedPrice?.fixed?.value ? 'text-xl' : 'text-lg'
