@@ -72,7 +72,7 @@ const EditAgeRangeForm: FC<EditAgeRangeFormProps> = ({ handleClose }) => {
                         <Button
                             key={v}
                             className={cn(
-                                '!h-auto rounded-full !px-1.5 !py-0.5 text-xs',
+                                '!h-auto rounded-full !px-3 !py-1 text-sm',
                                 ageRange === v
                                     ? 'border-primary-200 text-primary-500'
                                     : 'bg-grayscale-50 text-grayscale-950'
@@ -81,7 +81,7 @@ const EditAgeRangeForm: FC<EditAgeRangeFormProps> = ({ handleClose }) => {
                             type="button"
                             onClick={() => setAgeRange(v)}
                         >
-                            {v} {t('age')}
+                            {v?.replace('_', ` ${t('to')} `)}
                         </Button>
                     ))}
                 </div>

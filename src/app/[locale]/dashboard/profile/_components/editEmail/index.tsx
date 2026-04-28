@@ -10,13 +10,8 @@ interface EditEmailProps {
     handleClose?: () => void
 }
 
-
-
-
 const EditEmail: FC<EditEmailProps> = ({ handleClose }) => {
     const { param } = useParams()
-
-
 
     if (param(ParamsEnum.formType) === FormType.captchaCode)
         return <CaptchaForm />

@@ -99,7 +99,7 @@ export const AccountDelete: FC<IAccountDelete> = ({ className }) => {
                         )}
                         onClick={() => router.push('/dashboard/profile/delete')}
                     >
-                        {t('close-my-account')}
+                        {t('delete-account')}
                     </Button>
                 )}
             </div>

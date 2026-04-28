@@ -11,12 +11,16 @@ import { FormType } from '@/components/auth/AuthModal'
 import useParamsData, { ParamsEnum } from '@/components/auth/hooks/useParams'
 import convertToEnglishDigits from '@/lib/convertToEnglishDigits'
 import useUserData from '@/queries/user/useUserData'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useParams, useRouter } from 'next/navigation'
 import { toast } from 'react-toastify'
 import CircularTimer from '../CircularTimer'
 import { cn } from '@/lib/utils'
 import useResponsive from '@/lib/useResponsive'
+import { InfoCircle } from 'iconsax-react'
+import useDir from '@/hooks/useDir'
+import { Locale } from '@/i18n/routing'
+import { toastMessage } from '../../_data'
 
 interface GetVerificationCodeFormProps {
     handleClose?: () => void
@@ -30,8 +34,9 @@ interface IFormInput {
 const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     handleClose,
 }) => {
-    const { locale } = useParams()
+    const locale = useLocale() as Locale
     const t = useTranslations()
+    const dir = useDir()
     const { isDesktop } = useResponsive()
     const { refetch: refetchUserData } = useUserData()
     const [otp, setOtp] = useState<string | null>()
@@ -59,7 +64,24 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     const { mutate, data, isPending, isSuccess, isError, error } = useMutation({
         mutationFn: verifyEmailOrPhoneAPI,
         onSuccess: (data) => {
-            if (data?.success) toast.success(data?.snackbar?.message)
+            if (data?.success)
+                toast.success(
+                    <div
+                        dir={dir}
+                        className="flex w-full flex-col items-start justify-start gap-4 p-4 text-success-700 lg:flex-row"
+                    >
+                        <InfoCircle size="32" />
+                        <div className="flex flex-col justify-start gap-2">
+                            <p className="text-lg font-bold">
+                                {toastMessage[locale]?.title}
+                            </p>
+                            <p>{toastMessage[locale]?.description}</p>
+                        </div>
+                    </div>,
+                    {
+                        position: 'top-center',
+                    }
+                )
             else toast.error(data?.snackbar?.message)
         },
         onError: (error) => {

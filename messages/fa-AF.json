@@ -28,6 +28,7 @@
     "No-item-found": "هیچ موردی یافت نشد.",
     "language": "زبان",
     "setting": "تنظیمات",
+    "preferences": "ترجیحات",
     "search": "جستجو",
     "total": "مجموع",
     "categories": "دسته‌بندی‌ها",
@@ -170,7 +171,7 @@
     "phone-used": "این شماره قبلاً استفاده شده است!",
     "phone-valid": "لطفا یک شماره تلفن معتبر وارد کنید.",
     "phone-valid-afghanistan": "لطفاً شماره تلفن معتبر وارد کنید که با +93 شروع شود.",
-    "confirmed": "تایید شد",
+    "confirmed": "تایید شده",
     "rejected": "رد شد",
     "order-current": "سفارش جاری",
     "delivered": "تحویل داده شد",
@@ -1134,7 +1135,6 @@
     "profileManagement-description": "اطلاعات شخصی و تنظیمات حساب خود را به‌روزرسانی کنید.",
     "profile-image": "تصویر پروفایل",
     "help-center": "سوالی دارید؟",
-    "age": "سال",
     "select-range": "بازه را انتخاب کنید",
     "age-range": "بازه سنی",
     "confirm-current-phone": "تأیید شماره تلفن فعلی",
@@ -1166,5 +1166,6 @@
     "edit-age-range": "ویرایش بازه سنی",
     "add-age-range": "اضافه کردن بازه سنی",
     "age-range-info": "با ارائه معلومات درست از سن‌تان، ما را در ارائه خدمات بهتر یاری رسانید.",
-    "your-age-range": "بازه سنی شما"
+    "your-age-range": "بازه سنی شما",
+    "to": "تا"
 }

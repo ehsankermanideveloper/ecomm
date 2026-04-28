@@ -98,6 +98,7 @@
     "No-item-found": "No item found.",
     "language": "Language",
     "setting": "Setting",
+    "preferences": "Preferences",
     "search": "Search",
     "total": "Total",
     "categories": "Categories",
@@ -1128,7 +1129,6 @@
     "avatarModal-update-image": "Update Image",
     "help-center": "Have a question?",
     "magazine": "Magazine",
-    "age": "Age",
     "select-range": "Select Range",
     "age-range": "Age Range",
     "confirm-current-phone": "Confirm current phone",
@@ -1167,5 +1167,6 @@
     "edit-age-range": "Edit Age Range",
     "add-age-range": "Add Age Range",
     "age-range-info": "By providing accurate information about your age, you help us deliver better services.",
-    "your-age-range": "Your Age Range"
+    "your-age-range": "Your Age Range",
+    "to": "to"
 }
