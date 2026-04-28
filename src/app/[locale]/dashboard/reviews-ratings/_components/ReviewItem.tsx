@@ -36,7 +36,7 @@ export function ReviewItem({
     const locale = useLocale()
     const [expanded, setExpanded] = useState(false)
 
-    const reviewId = review.id ?? ''
+  
     const reviewText = review.content ?? ''
     const showToggle = reviewText.length > MAX_PREVIEW_LENGTH
     const displayedText =
@@ -44,9 +44,7 @@ export function ReviewItem({
             ? reviewText
             : reviewText.slice(0, MAX_PREVIEW_LENGTH) + '...'
 
-    const productName =
-        review?.productInstance?.title ??
-        `${review?.product?.name}  کد${review?.product?.code}`
+    const productName = `${review?.product?.name}  کد${review?.product?.code}`
     const productImage =
         review.product?.galleries?.[0]?.file?.link ??
         '/images/product/product-2.png'
@@ -108,9 +106,9 @@ export function ReviewItem({
                 <div className="flex w-full flex-1 flex-col gap-2 lg:min-w-[280px]">
                     <div>
                         <Badge
-                         className={getVariantBadgeClassName(
-                            review?.statusMetadata?.variant
-                        )}
+                            className={getVariantBadgeClassName(
+                                review?.statusMetadata?.variant
+                            )}
                         >
                             {review?.statusMetadata?.title}
                         </Badge>
