@@ -68,7 +68,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 toast.success(
                     <div
                         dir={dir}
-                        className="flex w-full flex-col items-start justify-start gap-4 p-4 text-success-700 lg:flex-row"
+                        className="flex w-full flex-col items-start justify-start gap-4 bg-success-50 p-4 text-success-700 lg:flex-row"
                     >
                         <TickCircle size="32" />
                         <div className="flex flex-col justify-start gap-2">
@@ -84,7 +84,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                         icon: false,
                         position: 'top-center',
                         className:
-                            'bg-success-50 w-[90vw] lg:w-[787px] text-success-700 border border-success-300 rounded relative p-0',
+                            '!bg-success-50 w-[90vw] lg:w-[787px] text-success-700 border border-success-300 rounded relative p-0',
                     }
                 )
             else toast.error(data?.snackbar?.message)
@@ -239,14 +239,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                     })}
                 </span>
             </div>
-            <Button
-                type="submit"
-                variant="default"
-                className="w-full rounded-xl max-md:mt-auto"
-                disabled={otp?.length !== 6 || isPending}
-            >
-                {t('verify')}
-            </Button>
+
             <Button
                 type="button"
                 variant="secondary"
@@ -258,6 +251,15 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 {param(ParamsEnum.emailOrPhoneNumber)
                     ? t('change-email')
                     : t('change-phone')}
+            </Button>
+
+            <Button
+                type="submit"
+                variant="default"
+                className="w-full rounded-xl max-md:mt-auto"
+                disabled={otp?.length !== 6 || isPending}
+            >
+                {t('verify')}
             </Button>
 
             {/* {timeLeft === 0 ? (

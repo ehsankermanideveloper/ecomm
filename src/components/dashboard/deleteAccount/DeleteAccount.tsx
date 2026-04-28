@@ -65,6 +65,21 @@ export default function DeleteAccountPage() {
         })
     }
 
+    const ContantUsLink = () => (
+        <p className="text-lg font-semibold text-error-500">
+            {t.rich('account-delete-help', {
+                link: (chunk) => (
+                    <Link
+                        href="/contact-us"
+                        className="text-primary-500 underline"
+                    >
+                        {chunk}
+                    </Link>
+                ),
+            })}
+        </p>
+    )
+
     return (
         <LayoutMobile
             title={largeScreen ? t('profile') : t('delete-account')}
@@ -159,7 +174,7 @@ export default function DeleteAccountPage() {
                         </strong>
 
                         {/* Notes */}
-                        <ul className="list-inside list-disc ps-2 text-sm font-medium text-grayscale-900">
+                        <ul className="list-outside list-disc ps-2 text-sm font-medium text-grayscale-900">
                             <p className="mb-1 text-lg font-semibold">
                                 {t('before-delete-account')}
                             </p>
@@ -169,7 +184,7 @@ export default function DeleteAccountPage() {
                             <li>{t('account-delete-subscriptions')}</li>
                         </ul>
 
-                        <ul className="list-inside list-disc ps-2 text-sm font-medium text-grayscale-900">
+                        <ul className="list-outside list-disc ps-2 text-sm font-medium text-grayscale-900">
                             <p className="mb-1 text-lg font-semibold">
                                 {t('account-delete-alternatives-title')}
                             </p>
@@ -192,7 +207,7 @@ export default function DeleteAccountPage() {
                             </li>
                         </ul>
 
-                        <ul className="list-inside list-disc ps-2 text-sm font-medium text-grayscale-900">
+                        <ul className="list-decimal ps-2 text-sm font-medium text-grayscale-900">
                             <p className="mb-1 text-lg font-semibold">
                                 {t('account-delete-confirmation')}
                             </p>
@@ -204,6 +219,8 @@ export default function DeleteAccountPage() {
                             <li>{t('account-delete-step3')}</li>
                         </ul>
 
+                        {!largeScreen && <ContantUsLink />}
+
                         {/* =========================
                             Confirm Modal
                         ========================== */}
@@ -213,13 +230,13 @@ export default function DeleteAccountPage() {
                             trigger={
                                 <Button
                                     variant="destructive"
-                                    className="bg-error-600"
+                                    className="bg-error-600 max-md:fixed max-md:bottom-5 max-md:left-5 max-md:right-5"
                                     onClick={() => setIsModalOpen(true)}
                                 >
                                     {t('account-delete-request')}
                                 </Button>
                             }
-                            className="max-w-[400px]"
+                            className="md:max-w-[400px]"
                             component={
                                 <ModalConfirmDeleteAccount
                                     loading={isSending}
@@ -245,18 +262,7 @@ export default function DeleteAccountPage() {
                             isLoading={isVerifying}
                         />
 
-                        <p className="text-lg font-semibold text-error-500">
-                            {t.rich('account-delete-help', {
-                                link: (chunk) => (
-                                    <Link
-                                        href="/contact-us"
-                                        className="text-primary-500 underline"
-                                    >
-                                        {chunk}
-                                    </Link>
-                                ),
-                            })}
-                        </p>
+                        {largeScreen && <ContantUsLink />}
                     </>
                 )}
             </div>

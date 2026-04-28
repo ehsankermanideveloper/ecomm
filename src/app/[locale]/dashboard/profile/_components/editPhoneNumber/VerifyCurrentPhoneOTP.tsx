@@ -44,10 +44,6 @@ const VerifyCurrentPhoneOTP: FC<VerifyCurrentPhoneOTPProps> = ({
         formState: { errors },
     } = useForm<IFormInput>()
 
-
-
-
-
     useEffect(() => {
         if (otp && otp.length === 6) {
             setValue('code', otp)
@@ -61,7 +57,6 @@ const VerifyCurrentPhoneOTP: FC<VerifyCurrentPhoneOTPProps> = ({
         }
     }
 
-
     const handleResend = () => {
         if (isResendEnabled) {
             setOtp('')
@@ -73,8 +68,8 @@ const VerifyCurrentPhoneOTP: FC<VerifyCurrentPhoneOTPProps> = ({
 
     const currentContact =
         contactType === 'email'
-            ? (user?.user?.email || '')
-            : (user?.user?.phone || '')
+            ? user?.user?.email || ''
+            : user?.user?.phone || ''
 
     const titleKey =
         contactType === 'email'
@@ -168,7 +163,7 @@ const VerifyCurrentPhoneOTP: FC<VerifyCurrentPhoneOTPProps> = ({
                         className={`font-medium ${
                             isResendEnabled
                                 ? 'cursor-pointer text-primary-600'
-                                : 'text-primary-600/80'
+                                : ''
                         }`}
                     >
                         {t('order-cancel-otp-resend-link')}{' '}
@@ -177,7 +172,7 @@ const VerifyCurrentPhoneOTP: FC<VerifyCurrentPhoneOTPProps> = ({
                 </button>
             </div>
 
-            <div className="flex flex-col gap-3">
+            <div className="mt-auto flex flex-col gap-3">
                 <Button
                     type="submit"
                     variant="default"
