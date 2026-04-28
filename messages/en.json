@@ -1127,7 +1127,6 @@
     "avatarModal-select-file-first": "Please select a file first.",
     "avatarModal-view-profile-image": "View Profile Image",
     "avatarModal-update-image": "Update Image",
-    "help-center": "Have a question?",
     "magazine": "Magazine",
     "select-range": "Select Range",
     "age-range": "Age Range",
@@ -1168,11 +1167,5 @@
     "add-age-range": "Add Age Range",
     "age-range-info": "By providing accurate information about your age, you help us deliver better services.",
     "your-age-range": "Your Age Range",
-    "location": "Location",
-    "store-id": "Store ID",
-    "membership-date": "Membership date",
-    "guest-user": "Guest user",
-    "all-items": "All Items",
-    "comment-list": "Comment List",
     "to": "to"
 }
