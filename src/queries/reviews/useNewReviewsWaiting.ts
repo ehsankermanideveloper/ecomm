@@ -97,7 +97,7 @@ export default function useNewReviewsWaiting(
 ) {
     const page = params?.page ?? 1
     const size = params?.size ?? 10
-    const offset = (page - 1) * size
+    const offset = (page - 1) 
 
     const products = useQuery({
         queryKey: ['new-reviews-waiting', offset, size],

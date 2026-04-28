@@ -28,6 +28,7 @@
     "No-item-found": "هیچ موردی یافت نشد.",
     "language": "زبان",
     "setting": "تنظیمات",
+    "preferences": "ترجیحات",
     "search": "جستجو",
     "total": "مجموع",
     "categories": "دسته‌بندی‌ها",
@@ -170,7 +171,7 @@
     "phone-used": "این شماره قبلاً استفاده شده است!",
     "phone-valid": "لطفا یک شماره تلفن معتبر وارد کنید.",
     "phone-valid-afghanistan": "لطفاً شماره تلفن معتبر وارد کنید که با +93 شروع شود.",
-    "confirmed": "تایید شد",
+    "confirmed": "تایید شده",
     "rejected": "رد شد",
     "order-current": "سفارش جاری",
     "delivered": "تحویل داده شد",
@@ -360,7 +361,7 @@
     "my-comments": "نظرات من",
     "comments-waiting": "منتظر نظر هستیم",
     "write-reviews": "نظرات",
-    "reviews-ratings-title": "نطرات و امتیازها",
+    "reviews-ratings-title": "نظرات و امتیازها",
     "reviews-ratings-tab-new": "ثبت نظر جدید",
     "reviews-ratings-tab-my": "نظرات من",
     "reviews-ratings-new-subtitle": "مدیریت و انتشار نظرات از این بخش انجام میشود.",
@@ -1134,7 +1135,6 @@
     "profileManagement-description": "اطلاعات شخصی و تنظیمات حساب خود را به‌روزرسانی کنید.",
     "profile-image": "تصویر پروفایل",
     "help-center": "سوالی دارید؟",
-    "age": "سال",
     "select-range": "بازه را انتخاب کنید",
     "age-range": "بازه سنی",
     "confirm-current-phone": "تأیید شماره تلفن فعلی",
@@ -1171,5 +1171,7 @@
     "store-id": "شناسه فروشگاه",
     "membership-date": "تاریخ عضویت",
     "guest-user": "کاربر مهمان",
-    "all-items": "همه آیتم‌ها"
+    "all-items": "همه آیتم‌ها",
+    "comment-list": "لیست نظرات",
+    "to": "تا"
 }

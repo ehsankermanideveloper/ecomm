@@ -1,12 +1,12 @@
 import CustomImage from '@/components/image'
 import { Separator } from '@/components/ui/separator'
+import { Locale } from '@/i18n/routing'
 import { formatDate } from '@/lib/formateDate'
 import { cn } from '@/lib/utils'
-import { Calendar, Hashtag, Location } from 'iconsax-react'
+import { Calendar, Location } from 'iconsax-react'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { ReactNode } from 'react'
 import { IStoreAbout } from '../../_api'
-import { Locale } from '@/i18n/routing'
 
 const InfoCard = ({
     Icon,
@@ -75,22 +75,21 @@ export default async function AboutSection({ data }: IAboutSection) {
                         <InfoCard
                             Icon={<Calendar className="size-4 md:size-6" />}
                             title={t('membership-date')}
-                            value={formatDate(
-                                registeredAt,
-                                locale,
-                                'dd MMMM yyyy'
-                            )}
+                            value={formatDate(registeredAt, locale, {
+                                format: 'dd MMMM yyyy',
+                                timeZone: 'Asia/Kabul',
+                            })}
                         />
                     )}
-                    <Separator className="md:hidden" />
-                    <Separator className="md:hidden" />
-                    {code && (
+                    {/* <Separator className="md:hidden" />
+                    <Separator className="md:hidden" /> */}
+                    {/* {code && (
                         <InfoCard
                             Icon={<Hashtag className="size-4 md:size-6" />}
                             title={t('store-id')}
                             value={code}
                         />
-                    )}
+                    )} */}
                     {/* <InfoCard
                         Icon={<Building className='md:size-6 size-4' />}
                         title="کتگوری"

@@ -1,10 +1,11 @@
 'use client'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
-import { ArrowUp, Send2 } from 'iconsax-react'
+import { ArrowUp, Send2, Transmit } from 'iconsax-react'
 import { FC } from 'react'
 import { SectionDivider } from '../SectionDivider'
 import { useTranslations } from 'next-intl'
+import useDir from '@/hooks/useDir'
 
 interface IPrivacy {
     className?: string
@@ -12,10 +13,14 @@ interface IPrivacy {
 
 export const Privacy: FC<IPrivacy> = ({ className }) => {
     const t = useTranslations()
+    const rtl = useDir()
     return (
         <SectionDivider
             title={t('terms-&-conditions')}
-            className={cn('grid gap-2 text-primary-600 max-md:bg-white max-md:rounded-2xl max-md:p-4', className)}
+            className={cn(
+                'grid gap-2 text-primary-600 max-md:rounded-2xl max-md:bg-white max-md:p-4',
+                className
+            )}
         >
             <Link
                 href={'/policy'}
@@ -23,7 +28,11 @@ export const Privacy: FC<IPrivacy> = ({ className }) => {
                 target="_blank"
             >
                 <span>{t('privacy-policy')}</span>
-                <ArrowUp variant="Outline" size={18} className='rotate-45 rtl:-rotate-45' />
+                <Transmit
+                    variant="Outline"
+                    size={20}
+                    className="ltr:scale-x-[-1]"
+                />
             </Link>
             <Link
                 href={'/policy'}
@@ -31,7 +40,11 @@ export const Privacy: FC<IPrivacy> = ({ className }) => {
                 target="_blank"
             >
                 <span>{t('Terms-of-Use')}</span>
-                <ArrowUp variant="Outline" size={18} className='rotate-45 rtl:-rotate-45' />
+                <Transmit
+                    variant="Outline"
+                    size={20}
+                    className="ltr:scale-x-[-1]"
+                />
             </Link>
         </SectionDivider>
     )

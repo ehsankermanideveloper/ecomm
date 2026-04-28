@@ -9,14 +9,18 @@ import OtpInput from 'react-otp-input'
 
 import { FormType } from '@/components/auth/AuthModal'
 import useParamsData, { ParamsEnum } from '@/components/auth/hooks/useParams'
+import useDir from '@/hooks/useDir'
+import { Locale } from '@/i18n/routing'
 import convertToEnglishDigits from '@/lib/convertToEnglishDigits'
-import useUserData from '@/queries/user/useUserData'
-import { useTranslations } from 'next-intl'
-import { useParams, useRouter } from 'next/navigation'
-import { toast } from 'react-toastify'
-import CircularTimer from '../CircularTimer'
-import { cn } from '@/lib/utils'
 import useResponsive from '@/lib/useResponsive'
+import { cn } from '@/lib/utils'
+import useUserData from '@/queries/user/useUserData'
+import { TickCircle } from 'iconsax-react'
+import { useLocale, useTranslations } from 'next-intl'
+import { useRouter } from 'next/navigation'
+import { toast } from 'react-toastify'
+import { toastMessage } from '../../_data'
+import CircularTimer from '../CircularTimer'
 
 interface GetVerificationCodeFormProps {
     handleClose?: () => void
@@ -30,8 +34,9 @@ interface IFormInput {
 const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     handleClose,
 }) => {
-    const { locale } = useParams()
+    const locale = useLocale() as Locale
     const t = useTranslations()
+    const dir = useDir()
     const { isDesktop } = useResponsive()
     const { refetch: refetchUserData } = useUserData()
     const [otp, setOtp] = useState<string | null>()
@@ -59,7 +64,29 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     const { mutate, data, isPending, isSuccess, isError, error } = useMutation({
         mutationFn: verifyEmailOrPhoneAPI,
         onSuccess: (data) => {
-            if (data?.success) toast.success(data?.snackbar?.message)
+            if (data?.success)
+                toast.success(
+                    <div
+                        dir={dir}
+                        className="flex w-full flex-col items-start justify-start gap-4 p-4 text-success-700 lg:flex-row"
+                    >
+                        <TickCircle size="32" />
+                        <div className="flex flex-col justify-start gap-2">
+                            <p className="text-sm font-semibold">
+                                {toastMessage[locale]?.title}
+                            </p>
+                            <p className="text-sm">
+                                {toastMessage[locale]?.description}
+                            </p>
+                        </div>
+                    </div>,
+                    {
+                        icon: false,
+                        position: 'top-center',
+                        className:
+                            'bg-success-50 w-[90vw] lg:w-[787px] text-success-700 border border-success-300 rounded relative p-0',
+                    }
+                )
             else toast.error(data?.snackbar?.message)
         },
         onError: (error) => {

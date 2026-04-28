@@ -10,7 +10,7 @@ interface IAboutPage {
 }
 
 export default async function AboutPage({ data, storeSlug }: IAboutPage) {
-    const { result: reviews } = await storeReviews(storeSlug)
+    const { result: reviews, pagination } = await storeReviews(storeSlug)
 
     return (
         <div className="space-y-6">
@@ -20,7 +20,7 @@ export default async function AboutPage({ data, storeSlug }: IAboutPage) {
 
             <Separator />
 
-            <Comments data={reviews} />
+            <Comments data={reviews} total={pagination?.total ?? 0} />
         </div>
     )
 }
