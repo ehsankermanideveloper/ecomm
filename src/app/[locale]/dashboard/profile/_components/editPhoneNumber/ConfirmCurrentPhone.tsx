@@ -23,8 +23,8 @@ const ConfirmCurrentPhone: FC<ConfirmCurrentPhoneProps> = ({
     const { user } = useUserData()
     const currentContact =
         contactType === 'email'
-            ? (user?.user?.email || '')
-            : (user?.user?.phone || '')
+            ? user?.user?.email || ''
+            : user?.user?.phone || ''
 
     const titleKey =
         contactType === 'email'
@@ -61,7 +61,7 @@ const ConfirmCurrentPhone: FC<ConfirmCurrentPhoneProps> = ({
                 </p>
             </div> */}
 
-            <div className="flex gap-3">
+            <div className="mt-auto grid grid-cols-2 gap-3">
                 <Button
                     onClick={handleClose}
                     variant="outline"
