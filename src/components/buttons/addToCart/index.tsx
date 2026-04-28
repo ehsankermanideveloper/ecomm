@@ -32,7 +32,7 @@ export default function ButtonAddToCart({
 
     const { addToCart, cart, updateCartItemQuantity } = useCartActions()
     const { suggestedInstance, canAddToCart } = useProductData()
-    
+
     const { productSuggestedQuantity } = useProductPrice(slug as string)
 
     const productId = productInstanceId ?? suggestedInstance?.id
@@ -193,35 +193,12 @@ export default function ButtonAddToCart({
         )
     if (quantity > 0)
         return (
-            <ButtonModal
-                onClick={handleAddToCart}
-                data-testid="addToCart"
-                className={cn(
-                    'flex h-12 w-60 flex-row items-center justify-center gap-2 rounded-xl bg-primary-600 px-4 text-sm font-semibold text-white',
-                    className
-                )}
-                aria-label={t('addToCart')}
-            >
-                {minimal ? (
-                    <>{t('addToCart')}</>
-                ) : (
-                    <>
-                        <ShoppingCart /> {t('addToCart')}
-                    </>
-                )}
-            </ButtonModal>
-        )
-
-    return (
-        <p className="flex flex-col items-start gap-4 text-lg font-semibold capitalize text-grayscale-950">
-            {showOutOfStuckText ? (
-                t('out-of-stock')
-            ) : (
-                <Button
+            <>
+                <ButtonModal
                     onClick={handleAddToCart}
                     data-testid="addToCart"
                     className={cn(
-                        'flex h-12 w-60 flex-row items-center justify-center gap-2 rounded-xl text-sm font-semibold lg:w-full',
+                        'flex h-12 w-60 flex-row items-center justify-center gap-2 rounded-xl bg-primary-600 px-4 text-sm font-semibold text-white',
                         className
                     )}
                     aria-label={t('addToCart')}
@@ -233,8 +210,65 @@ export default function ButtonAddToCart({
                             <ShoppingCart /> {t('addToCart')}
                         </>
                     )}
-                </Button>
-            )}
-        </p>
+                </ButtonModal>
+                <Modal2
+                    className="flex-col p-0"
+                    direction={isMdOrLarger ? 'left' : 'bottom'}
+                    open={open}
+                    onClose={() => setOpen(false)}
+                    modalName=""
+                    trigger={''}
+                    component={() => (
+                        <ModalAddToCart
+                            {...cart}
+                            productInstanceId={productId}
+                            setOpen={setOpen}
+                        />
+                    )}
+                />
+            </>
+        )
+
+    return (
+        <>
+            <p className="flex flex-col items-start gap-4 text-lg font-semibold capitalize text-grayscale-950">
+                {showOutOfStuckText ? (
+                    t('out-of-stock')
+                ) : (
+                    <Button
+                        onClick={handleAddToCart}
+                        data-testid="addToCart"
+                        className={cn(
+                            'flex h-12 w-60 flex-row items-center justify-center gap-2 rounded-xl text-sm font-semibold lg:w-full',
+                            className
+                        )}
+                        aria-label={t('addToCart')}
+                    >
+                        {minimal ? (
+                            <>{t('addToCart')}</>
+                        ) : (
+                            <>
+                                <ShoppingCart /> {t('addToCart')}
+                            </>
+                        )}
+                    </Button>
+                )}
+            </p>
+            <Modal2
+                className="flex-col p-0"
+                direction={isMdOrLarger ? 'left' : 'bottom'}
+                open={open}
+                onClose={() => setOpen(false)}
+                modalName=""
+                trigger={''}
+                component={() => (
+                    <ModalAddToCart
+                        {...cart}
+                        productInstanceId={productId}
+                        setOpen={setOpen}
+                    />
+                )}
+            />
+        </>
     )
 }
