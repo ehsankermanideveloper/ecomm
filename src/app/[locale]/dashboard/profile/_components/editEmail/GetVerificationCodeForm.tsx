@@ -9,18 +9,18 @@ import OtpInput from 'react-otp-input'
 
 import { FormType } from '@/components/auth/AuthModal'
 import useParamsData, { ParamsEnum } from '@/components/auth/hooks/useParams'
-import convertToEnglishDigits from '@/lib/convertToEnglishDigits'
-import useUserData from '@/queries/user/useUserData'
-import { useLocale, useTranslations } from 'next-intl'
-import { useParams, useRouter } from 'next/navigation'
-import { toast } from 'react-toastify'
-import CircularTimer from '../CircularTimer'
-import { cn } from '@/lib/utils'
-import useResponsive from '@/lib/useResponsive'
-import { InfoCircle } from 'iconsax-react'
 import useDir from '@/hooks/useDir'
 import { Locale } from '@/i18n/routing'
+import convertToEnglishDigits from '@/lib/convertToEnglishDigits'
+import useResponsive from '@/lib/useResponsive'
+import { cn } from '@/lib/utils'
+import useUserData from '@/queries/user/useUserData'
+import { TickCircle } from 'iconsax-react'
+import { useLocale, useTranslations } from 'next-intl'
+import { useRouter } from 'next/navigation'
+import { toast } from 'react-toastify'
 import { toastMessage } from '../../_data'
+import CircularTimer from '../CircularTimer'
 
 interface GetVerificationCodeFormProps {
     handleClose?: () => void
@@ -70,16 +70,21 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                         dir={dir}
                         className="flex w-full flex-col items-start justify-start gap-4 p-4 text-success-700 lg:flex-row"
                     >
-                        <InfoCircle size="32" />
+                        <TickCircle size="32" />
                         <div className="flex flex-col justify-start gap-2">
-                            <p className="text-lg font-bold">
+                            <p className="text-sm font-semibold">
                                 {toastMessage[locale]?.title}
                             </p>
-                            <p>{toastMessage[locale]?.description}</p>
+                            <p className="text-sm">
+                                {toastMessage[locale]?.description}
+                            </p>
                         </div>
                     </div>,
                     {
+                        icon: false,
                         position: 'top-center',
+                        className:
+                            'bg-success-50 w-[90vw] lg:w-[787px] text-success-700 border border-success-300 rounded relative p-0',
                     }
                 )
             else toast.error(data?.snackbar?.message)
