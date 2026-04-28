@@ -25,7 +25,7 @@ export default async function CommentCart({ className, review }: ICommentCart) {
 
     return (
         <div className={cn('flex gap-4 max-md:flex-col md:gap-16', className)}>
-            <div className="space-y-5 md:max-w-60">
+            <div className="w-full space-y-5 md:max-w-60">
                 {/* user */}
                 <div className="flex items-center gap-2.5">
                     <Avatar
@@ -44,11 +44,10 @@ export default async function CommentCart({ className, review }: ICommentCart) {
                                 : t('guest-user')}
                         </span>
                         <span className="text-xs text-grayscale-700">
-                            {formatDate(
-                                review?.createdAt ?? '',
-                                locale,
-                                'yyyy/MMMM/d'
-                            )}
+                            {formatDate(review?.createdAt ?? '', locale, {
+                                format: 'yyyy/MMMM/dd',
+                                timeZone: 'Asia/Kabul',
+                            })}
                         </span>
                     </div>
                 </div>
@@ -65,7 +64,7 @@ export default async function CommentCart({ className, review }: ICommentCart) {
                     />
 
                     <div className="space-y-2">
-                        <h3 className="text-sm font-semibold text-grayscale-950">
+                        <h3 className="line-clamp-3 text-sm font-semibold text-grayscale-950">
                             {review?.product?.name}
                         </h3>
 
@@ -78,7 +77,7 @@ export default async function CommentCart({ className, review }: ICommentCart) {
                     </div>
                 </div>
             </div>
-            <div className="space-y-5">
+            <div className="flex-1 space-y-5">
                 <ReviewCount rate={Number(review?.rating)} sizeStar={20} />
 
                 <div className="space-y-3">

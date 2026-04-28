@@ -13,6 +13,7 @@
     "No-item-found": "هیڅ توکي ونه موندل شول.",
     "language": "ژبه",
     "setting": "تنظیمات",
+    "preferences": "غوره توبونه",
     "search": "جستجو",
     "total": "مجموع",
     "categories": "کتگورۍ",
@@ -778,7 +779,7 @@
     "add-delivery-instructions": "د توکو د سپارلو لپاره کومه نکته لرئ؟ اضافه یې کړئ",
     "confirmed-amount": "تایید شوی مقدار",
     "order-date": "د فرمایش نېټه",
-    "close-my-account": "زما حساب بند کړئ",
+    "close-my-account": "زما حساب ړنګ کړئ",
     "account-status": "د حساب حالت",
     "account-created": "حساب جوړ شو",
     "at": "په",
@@ -1131,10 +1132,10 @@
     "show-default": "نمایش پیش فرض",
     "system": "سیستم",
     "security": "امنیت",
+    "security-description": "ستاسو د حساب لپاره لا تر اوسه پټنوم نه دی ټاکل شوی.",
     "profileManagement-description": "خپل شخصي معلومات او د حساب تنظیمات تازه کړئ",
     "profile-image": "پروفایل انځور",
     "help-center": "پوښتنه لرئ؟",
-    "age": "عمر",
     "select-range": "حد ټاکنه وکړئ",
     "age-range": "د عمر حد",
     "confirm-current-phone": "اوسنی د تلیفون شمېره تایید کړئ",
@@ -1164,5 +1165,7 @@
     "store-id": "د پلورنځي پېژندنه",
     "membership-date": "د غړيتوب نېټه",
     "guest-user": "میلمه کارن",
-    "all-items": "ټول توکي"
+    "all-items": "ټول توکي",
+    "comment-list": "د تبصرو لړلیک",
+    "to": "تر"
 }

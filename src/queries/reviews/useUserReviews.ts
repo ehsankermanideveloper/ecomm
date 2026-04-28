@@ -128,7 +128,7 @@ type UseUserReviewsParams = {
 export default function useUserReviews(params?: UseUserReviewsParams) {
     const page = params?.page ?? 1
     const size = params?.size ?? 10
-    const offset = (page - 1) * size
+    const offset = (page - 1) 
 
     return useQuery({
         queryKey: ['user-reviews', offset, size],

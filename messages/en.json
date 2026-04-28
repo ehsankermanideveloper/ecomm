@@ -98,6 +98,7 @@
     "No-item-found": "No item found.",
     "language": "Language",
     "setting": "Setting",
+    "preferences": "Preferences",
     "search": "Search",
     "total": "Total",
     "categories": "Categories",
@@ -1128,7 +1129,6 @@
     "avatarModal-update-image": "Update Image",
     "help-center": "Have a question?",
     "magazine": "Magazine",
-    "age": "Age",
     "select-range": "Select Range",
     "age-range": "Age Range",
     "confirm-current-phone": "Confirm current phone",
@@ -1172,5 +1172,7 @@
     "store-id": "Store ID",
     "membership-date": "Membership date",
     "guest-user": "Guest user",
-    "all-items": "All Items"
+    "all-items": "All Items",
+    "comment-list": "Comment List",
+    "to": "to"
 }

@@ -158,7 +158,7 @@ export const useGetProductList = ({
 
         queryFn: async ({ pageParam }): Promise<Response<ResultPLP>> => {
             const response = await fetchWithAuth(
-                `/v1/search/global?storeId=${storeId}&size=${size}&offset=${pageParam}${sort ? '&sort=' + sort : ''}${query ? '&' + query : ''}${q ? '&' + q : ''}`
+                `/v1/search/global?storeId=${storeId}&size=${size}&offset=${pageParam}${sort ? '&sort=' + sort : ''}${query ? '&' + query : ''}${q ? '&q=' + q : ''}`
             )
             return await response.json()
         },

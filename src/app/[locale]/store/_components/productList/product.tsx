@@ -15,6 +15,7 @@ import { useEffect, type FC } from 'react'
 import { useInView } from 'react-intersection-observer'
 import { useSelector } from 'react-redux'
 import { useGetProductList } from '../../_hooks/useProducts'
+import { useDebounceValue } from 'usehooks-ts'
 const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE
 
 export interface ProductsProps {
@@ -27,8 +28,9 @@ export interface ProductsProps {
 const Products: FC<ProductsProps> = ({ className, initialData, storeId }) => {
     const router = useRouter()
     const searchParams = useSearchParams()
-    const q = searchParams.get('search') as string
     const t = useTranslations()
+
+    const [q] = useDebounceValue(searchParams.get('search') as string, 500)
 
     const { ref, inView } = useInView()
     const direction = useSelector(selectProductListCartDirection)

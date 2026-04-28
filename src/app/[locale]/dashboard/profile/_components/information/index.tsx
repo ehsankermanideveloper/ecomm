@@ -189,7 +189,12 @@ export const Information: FC<IInformation> = ({ className }) => {
                         label={t('age-range-optional')}
                         value={
                             userData?.ageRange
-                                ? userData?.ageRange + ' ' + t('age')
+                                ? userData?.ageRange?.replace(
+                                      '_',
+                                      ` ${t('to')} `
+                                  ) +
+                                  ' ' +
+                                  t('year')
                                 : ''
                         }
                         editForm={EditAgeRangeForm}

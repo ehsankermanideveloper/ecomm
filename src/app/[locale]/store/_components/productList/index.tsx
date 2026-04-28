@@ -26,6 +26,7 @@ const ProductsList: FC<ProductsListProps> = ({
     initialFilters,
     titleFilter,
     storeId,
+    search,
 }) => {
     return (
         <div className="grid w-full grid-cols-12 gap-3">

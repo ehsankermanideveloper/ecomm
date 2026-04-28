@@ -22,7 +22,7 @@ interface FilterSidebarProps {
     title?: string
     storeId?: string
     initialFilters?: any
-    searchData?: any
+    searchData?: string
 }
 
 const FilterSidebar: FC<FilterSidebarProps> = ({
@@ -30,7 +30,9 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
     title,
     initialFilters,
     storeId,
+    searchData,
 }) => {
+    const t = useTranslations()
     const { query, sort } = useFilterQuery()
 
     const [uniqueNames, setUniqueNames] = useState<
@@ -44,8 +46,6 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
     })
 
     const filters = initialFilters || data?.pages?.[0]?.result?.filters
-
-    const t = useTranslations()
 
     const {
         setPriceFilter,
