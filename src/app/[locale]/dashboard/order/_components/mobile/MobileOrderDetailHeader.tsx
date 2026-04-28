@@ -12,6 +12,8 @@ interface MobileOrderDetailHeaderProps {
     menuItems: {
         text: string
         onClick: () => void
+        disabled?: boolean
+        className?: string
         icon?: React.ComponentType<{
             size?: number | string
             className?: string
@@ -62,6 +64,8 @@ const MobileOrderDetailHeader = ({
                     menuItems={menuItems.map((item) => ({
                         label: item.text,
                         onClick: item.onClick,
+                        disabled: item.disabled,
+                        className: item.className,
                         icon: item.icon ? <item.icon size={24} /> : undefined,
                     }))}
                     className="flex items-center justify-center p-2"

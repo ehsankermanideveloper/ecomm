@@ -1,33 +1,32 @@
 'use client'
 
-import { useState } from 'react'
-import { useLocale, useTranslations } from 'next-intl'
-import { toast } from 'react-toastify'
-import Image from 'next/image'
-import { Messages2 } from 'iconsax-react'
-import { Button } from '@/components/ui/button'
-import { Rating } from '@/components/ui/rating'
-import { Pagination } from '@/components/ui/pagination'
 import Divider from '@/components/divider'
 import Loading from '@/components/loading/Loading'
-import ShowPrice from '@/components/showPrice'
 import ResponsiveModal from '@/components/modals/responsive-modal'
-import ModalWriteReview from '@/components/modals/writeReview'
 import type {
     ModalWriteReviewInitialProduct,
     ModalWriteReviewInitialReview,
 } from '@/components/modals/writeReview'
+import ModalWriteReview from '@/components/modals/writeReview'
 import type { SuggestedInstanceProps } from '@/components/product/type'
+import ShowPrice from '@/components/showPrice'
+import { Button } from '@/components/ui/button'
+import { Pagination } from '@/components/ui/pagination'
+import { Rating } from '@/components/ui/rating'
+import useResponsive from '@/lib/useResponsive'
+import type { NewReviewWaitingItem } from '@/queries/reviews/useNewReviewsWaiting'
 import useNewReviewsWaiting, {
     mapNewReviewItemToPrice,
 } from '@/queries/reviews/useNewReviewsWaiting'
 import useSubmitReviewRating from '@/queries/reviews/useSubmitReviewRating'
-import type { NewReviewWaitingItem } from '@/queries/reviews/useNewReviewsWaiting'
 import { formatDateSafe } from '@/utils/date'
-import useResponsive from '@/lib/useResponsive'
+import { Messages2 } from 'iconsax-react'
+import { useLocale, useTranslations } from 'next-intl'
+import Image from 'next/image'
+import { useState } from 'react'
+import { toast } from 'react-toastify'
 
 const PAGE_SIZE = 10
-
 
 function itemToInitialProductData(
     item: NewReviewWaitingItem
@@ -106,8 +105,7 @@ function formatAttributes(item: NewReviewWaitingItem): string {
         .join(' — ')
 }
 
-
-export default function NewReviewTab() {
+export default function NewReviewTab({ searchValue = '' }: { searchValue?: string }) {
     const t = useTranslations()
     const { isDesktop } = useResponsive()
     const locale = useLocale()
@@ -117,6 +115,7 @@ export default function NewReviewTab() {
     const { products, size } = useNewReviewsWaiting({
         page: currentPage,
         size: PAGE_SIZE,
+        search: searchValue,
     })
     const { mutateAsync: submitRating } = useSubmitReviewRating()
     const items = (products?.data?.result ?? []) as NewReviewWaitingItem[]
@@ -217,7 +216,8 @@ export default function NewReviewTab() {
                         )}
                         <div className="flex flex-col gap-3 py-3 sm:gap-4 sm:py-4 lg:flex-row lg:items-start lg:justify-between">
                             {/* بلوک محصول */}
-                            <div className="flex min-w-0 flex-1 flex-row gap-3 sm:gap-4">
+                            <div className="flex flex-col gap-3 sm:gap-4">
+                                <div className='flex min-w-0 flex-1 flex-row gap-3 sm:gap-4'>
                                 <div className="h-[80px] w-[80px] flex-shrink-0 overflow-hidden rounded-lg bg-grayscale-100 sm:h-[100px] sm:w-[100px] lg:h-[120px] lg:w-[120px]">
                                     <Image
                                         src={imageSrc}
@@ -248,15 +248,16 @@ export default function NewReviewTab() {
                                             className="text-base font-semibold text-grayscale-950 sm:text-xl"
                                         />
                                     ) : null}
+                                </div>
+                                </div>
                                     <p className="text-xs text-grayscale-600 sm:hidden">
                                         {t('reviews-ratings-purchased-on', {
                                             date: purchasedAt,
                                         })}
                                     </p>
-                                </div>
                             </div>
 
-                            <div className="flex w-full flex-col gap-3 border-t border-grayscale-100 pt-3 sm:gap-4 sm:border-0 sm:pt-0 lg:w-[280px]">
+                            <div className="flex w-full flex-col gap-3 sm:gap-4 sm:pt-0 lg:w-[280px]">
                                 <p className="hidden text-sm text-grayscale-600 sm:block">
                                     {t('reviews-ratings-purchased-on', {
                                         date: purchasedAt,
@@ -277,9 +278,11 @@ export default function NewReviewTab() {
                                                 handleRatingChange(item, value)
                                             }
                                         />
-                                        <span className="text-sm text-grayscale-950">
-                                            {displayRating}/۵
-                                        </span>
+                                        {displayRating > 0 && (
+                                            <span className="text-sm text-grayscale-950">
+                                                {displayRating}/5
+                                            </span>
+                                        )}
                                     </div>
                                 </div>
                                 <ResponsiveModal
@@ -290,7 +293,7 @@ export default function NewReviewTab() {
                                     }
                                     trigger={
                                         <Button
-                                            className="flex w-full items-center justify-center gap-2 bg-primary-600 py-2.5 text-sm text-white hover:bg-primary-700"
+                                            className="flex w-[80%] md:w-full items-center justify-center gap-2 bg-primary-600 py-2.5 text-sm text-white hover:bg-primary-700"
                                             size="sm"
                                         >
                                             <Messages2
@@ -301,7 +304,7 @@ export default function NewReviewTab() {
                                         </Button>
                                     }
                                     className="max-w-2xl p-0"
-                                    contentClassName="flex flex-col h-full min-h-0"
+                                    contentClassName="flex flex-col p-2"
                                     desktopWidth="max-w-2xl"
                                 >
                                     {({ handleClose }) => (

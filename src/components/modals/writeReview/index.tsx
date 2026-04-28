@@ -9,7 +9,6 @@ import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
 import { getProductData } from '@/queries/product/getProductData'
 import addReview, { CreateReviewProps } from '@/queries/reviews/addReview'
-import useReviewUpdate from '@/queries/reviews/useReviewUpdate'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Messages2 } from 'iconsax-react'
 import { useLocale, useTranslations } from 'next-intl'
@@ -73,7 +72,6 @@ export default function ModalWriteReview({
     const t = useTranslations()
     const url = useUrl()
     const queryClient = useQueryClient()
-    const updateReviewMutation = useReviewUpdate()
 
     const { data } = useQuery({
         queryKey: ['product-by-slug', slug],
@@ -110,6 +108,8 @@ export default function ModalWriteReview({
             tags: [],
         },
     })
+    const ratingValue = watch('rating') ?? 0
+    const canSubmitByRating = Number(ratingValue) > 0
 
     const existingGalleryJson = JSON.stringify(
         initialReviewData?.existingGallery ?? []
@@ -161,46 +161,6 @@ export default function ModalWriteReview({
     })
 
     const submitForm = (formData: CreateReviewProps) => {
-        if (mode === 'edit') {
-            if (!initialReviewData?.reviewId) {
-                toast.error(t('message-wrong'))
-                return
-            }
-
-            updateReviewMutation.mutate(
-                {
-                    reviewId: initialReviewData.reviewId,
-                    title: formData.title,
-                    content: formData.content,
-                    rating: formData.rating,
-                    positivePoints: formData.positivePoints,
-                    negativePoints: formData.negativePoints,
-                    tags: formData.tags,
-                    isAnonymous: formData.isAnonymous,
-                },
-                {
-                    onSuccess: (res) => {
-                        if (res.success) {
-                            toast.success(res?.snackbar?.message)
-                            queryClient.invalidateQueries({
-                                queryKey: ['user-reviews'],
-                            })
-                            queryClient.invalidateQueries({
-                                queryKey: ['get-reviews'],
-                            })
-                        } else {
-                            toast.error(res?.snackbar?.message)
-                        }
-                        onClose()
-                    },
-                    onError: () => {
-                        toast.error(t('message-wrong'))
-                    },
-                }
-            )
-            return
-        }
-
         if (reviewTarget === 'orderItem') {
             if (!orderItemId) {
                 toast.error(t('message-wrong'))
@@ -229,7 +189,7 @@ export default function ModalWriteReview({
         <div
             className={cn(
                 'relative w-full overflow-y-auto py-4 lg:h-full',
-                !isDesktop && 'flex h-full flex-col'
+                !isDesktop && 'flex h-full flex-col py-0'
             )}
         >
             {isDesktop && (
@@ -241,14 +201,10 @@ export default function ModalWriteReview({
                     </div>
                     <div className="flex flex-col gap-1">
                         <p className="text-lg font-semibold text-grayscale-950">
-                            {mode === 'edit'
-                                ? t('comment-edit')
-                                : t('writeAReview')}
+                            {t('writeAReview')}
                         </p>
-                        <p className="hidden text-sm text-grayscale-700 md:block">
-                            {mode === 'edit'
-                                ? t('add-review-description')
-                                : t('add-review-description')}
+                        <p className="text-sm text-grayscale-700">
+                            {t('add-review-description')}
                         </p>
                     </div>
                 </div>
@@ -260,7 +216,10 @@ export default function ModalWriteReview({
                     !isDesktop && 'flex-1 overflow-y-auto'
                 )}
             >
-                <div className="flex flex-col gap-4 px-6">
+                <div className="flex flex-col gap-4 px-2 md:px-6">
+                    {!isDesktop && <p className="text-sm text-grayscale-700">
+                        {t('add-review-description')}
+                    </p>}
                     {!!suggestedInstance && (
                         <ProductPreview
                             product={suggestedInstance}
@@ -282,15 +241,17 @@ export default function ModalWriteReview({
                                 })}
                                 className="gap-5"
                                 setCount={(e) =>
-                                    setValue('rating', e as number)
+                                    setValue('rating', e as number, {
+                                        shouldValidate: true,
+                                    })
                                 }
                                 size="1.5rem"
-                                count={watch('rating')}
+                                count={ratingValue}
                                 error={errors?.rating?.message}
                             />
-                            {watch('rating') > 0 && (
+                            {ratingValue > 0 && (
                                 <span className="text-sm text-grayscale-600">
-                                    {watch('rating') || 0} {t('star')}
+                                    {ratingValue} {t('star')}
                                 </span>
                             )}
                         </div>
@@ -369,13 +330,10 @@ export default function ModalWriteReview({
                     {t('cancel')}
                 </Button>
                 <Button
-                    loading={
-                        mode === 'edit'
-                            ? updateReviewMutation.isPending
-                            : addReviewMutation.isPending
-                    }
+                    loading={addReviewMutation.isPending}
                     type="submit"
                     onClick={handleSubmit(submitForm)}
+                    disabled={!canSubmitByRating || addReviewMutation.isPending}
                     className={cn(isDesktop ? 'flex-none px-6' : 'flex-1')}
                 >
                     {mode === 'edit' ? t('comment-edit') : t('review-register')}

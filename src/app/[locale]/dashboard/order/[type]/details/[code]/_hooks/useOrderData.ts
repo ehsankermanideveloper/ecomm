@@ -8,6 +8,10 @@ import { formatDateStandard } from '@/lib/utils'
 import useOrderDetails from '@/queries/order/useOrderDetails'
 import useBankTransfer from '@/queries/order/useBankTransfer'
 import { PaymentStatusEnum, ResultOrder } from '@/queries/order/type'
+import {
+    isCancelActionDisabled,
+    shouldShowCancelAction,
+} from '@/app/[locale]/dashboard/order/_utils/payment-state'
 import type { OrderStepperType } from '@/app/[locale]/dashboard/order/_components/shared'
 import {
     BankDetails,
@@ -215,17 +219,21 @@ export const useOrderMenuItems = (
         )
 
         // Only show cancel button if order is not cancelled, rejected, or delivered
-        const canCancel =
-            orderData?.instanceStatusType !== 3 && // CANCELLED
-            orderData?.instanceStatusType !== 4 && // REJECTED
-            orderData?.instanceStatusType !== 6 && // DELIVERED
-            orderData?.instanceStatusType !== 7 // RETURNED
+        const canCancel = shouldShowCancelAction(orderData)
+        const isCancelDisabled = isCancelActionDisabled(orderData)
 
         if (canCancel) {
             items.push({
                 text: t('order-cancel-order'),
-                onClick: () => handleMenuAction('cancel'),
+                onClick: () => {
+                    if (isCancelDisabled) return
+                    handleMenuAction('cancel')
+                },
                 icon: ACTION_ICONS.cancel,
+                disabled: isCancelDisabled,
+                className: isCancelDisabled
+                    ? 'cursor-not-allowed text-grayscale-400 hover:bg-transparent'
+                    : undefined,
             })
         }
 
