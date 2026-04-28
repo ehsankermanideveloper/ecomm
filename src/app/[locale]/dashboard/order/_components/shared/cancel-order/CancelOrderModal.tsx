@@ -24,7 +24,7 @@ import { Textarea } from '@/components/ui/textarea'
 import useDir from '@/hooks/useDir'
 import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
-import { FormattedPrice } from '@/queries/order/type'
+import { FormattedPrice, PaymentStatusEnum } from '@/queries/order/type'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { BoxRemove } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
@@ -48,6 +48,7 @@ interface CancelOrderModalProps {
     orderCode: string
     createdAt: string
     paymentType?: string
+    paymentStatus?: PaymentStatusEnum
     paymentMethod?: { name?: string }
     total?: FormattedPrice
     open?: boolean
@@ -81,6 +82,7 @@ function CancelOrderModalContent({
     onBankDetailsSubmit,
     onCancelSuccess,
     paymentType,
+    paymentStatus,
 }: CancelOrderModalProps) {
     const dir = useDir()
     const { isDesktop: responsiveIsDesktop } = useResponsive()
@@ -110,6 +112,7 @@ function CancelOrderModalContent({
     } = useCancelOrderFlow({
         orderCode,
         paymentType,
+        paymentStatus,
         open,
         onOpenChange,
         onBankDetailsSubmit,
@@ -148,7 +151,7 @@ function CancelOrderModalContent({
                     <form
                         onSubmit={handleSubmit(submitCancelOrder)}
                         className={cn(
-                            'relative w-full',
+                            'relative w-full z-0',
                             !isDesktop && 'flex h-full flex-col'
                         )}
                     >
@@ -173,15 +176,11 @@ function CancelOrderModalContent({
                         <div
                             className={cn(
                                 'flex flex-1 flex-col gap-4 overflow-y-auto',
-                                !isDesktop && 'pt-4'
                             )}
                         >
                             {/* Mobile: Title */}
                             {!isDesktop && (
                                 <div className="flex flex-col gap-1">
-                                    <p className="text-lg font-semibold text-grayscale-950">
-                                        {t('order-cancel-modal-title')}
-                                    </p>
                                     <p className="text-sm text-grayscale-700">
                                         {t('order-cancel-modal-description')}
                                     </p>
@@ -246,7 +245,7 @@ function CancelOrderModalContent({
                             </div>
 
                             {/* Form */}
-                            <div className="space-y-4">
+                            <div className="space-y-4 relative z-10">
                                 {/* Reason Field */}
                                 <FormField
                                     control={control}
@@ -324,7 +323,7 @@ function CancelOrderModalContent({
                                         control={control}
                                         name="refundMethod"
                                         render={({ field }) => (
-                                            <FormItem className="space-y-1">
+                                            <FormItem className="space-y-1 relative">
                                                 <FormLabel className="text-sm text-grayscale-700">
                                                     {t(
                                                         'order-cancel-refund-method-label'
@@ -349,7 +348,12 @@ function CancelOrderModalContent({
                                                             />
                                                         </SelectTrigger>
                                                     </FormControl>
-                                                    <SelectContent className="text-grayscale-950">
+                                                    <SelectContent
+                                                        className="text-grayscale-950 relative"
+                                                        position="popper"
+                                                        side={isDesktop ? 'bottom' : 'top'}
+                                                        sideOffset={8}
+                                                    >
                                                         {paymentMethodsList.map(
                                                             (pm) => (
                                                                 <SelectItem
@@ -375,7 +379,7 @@ function CancelOrderModalContent({
                         {/* Actions */}
                         <div
                             className={cn(
-                                'flex flex-col gap-2 py-4',
+                                'flex flex-col gap-2 py-4 z-1',
                                 !isDesktop && 'border-t border-grayscale-100'
                             )}
                         >

@@ -124,16 +124,12 @@ export function ResponsiveModal({
 
     // Mobile: Full-screen Drawer
     return (
-        <Drawer
-            open={open}
-            onOpenChange={handleOpenChange}
-            direction={dir === 'ltr' ? 'left' : 'right'}
-        >
+        <Drawer open={open} onOpenChange={handleOpenChange} direction={dir==='ltr'?"left":"right"} dismissible={false}>
             {trigger && <DrawerTrigger asChild>{trigger}</DrawerTrigger>}
             <DrawerContent
                 handleClassName="hidden"
                 className={cn(
-                    'fixed inset-x-0 bottom-0 z-50 flex h-full flex-col rounded-none bg-white',
+                    'fixed inset-x-0 bottom-0 z-50 flex !h-[100dvh] flex-col rounded-none bg-white',
                     className
                 )}
                 dir={dir}

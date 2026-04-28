@@ -83,18 +83,21 @@ export default function ButtonAddToCart({
         }
 
         if (!productId) return
-        addToCart.mutate({
-            productInstanceId: productId,
-            qty,
-        })
+        addToCart.mutate(
+            {
+                productInstanceId: productId,
+                qty,
+            },
+            {
+                onSuccess: (response) => {
+                    if (response?.success) {
+                        setOpen(true)
+                        setQty(1)
+                    }
+                },
+            }
+        )
     }
-
-    useEffect(() => {
-        if (addToCart.isSuccess && addToCart.data?.success) {
-            setOpen(addToCart.isSuccess)
-            setQty(1)
-        }
-    }, [addToCart.isSuccess])
 
     useEffect(() => {
         const timer = setTimeout(() => {

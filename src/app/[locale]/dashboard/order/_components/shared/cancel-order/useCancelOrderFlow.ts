@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'react-toastify'
 import { useQueryClient } from '@tanstack/react-query'
+import { shouldRequireRefundMethod } from '@/app/[locale]/dashboard/order/_utils/payment-state'
 
 import useCancelOrder, {
     CancelOrderRequest,
@@ -29,6 +30,7 @@ export type CancelOrderFormValues = z.infer<typeof cancelOrderSchema>
 interface UseCancelOrderFlowProps {
     orderCode: string
     paymentType?: string
+    paymentStatus?: string
     open?: boolean
     onOpenChange?: (open: boolean) => void
     onBankDetailsSubmit?: (bankDetails: BankDetailsData) => void
@@ -71,6 +73,7 @@ interface UseCancelOrderFlowReturn {
 export const useCancelOrderFlow = ({
     orderCode,
     paymentType,
+    paymentStatus,
     open,
     onOpenChange,
     onBankDetailsSubmit,
@@ -118,10 +121,10 @@ export const useCancelOrderFlow = ({
     )
 
     // hasRefundMethods: true if paymentMethodsList has items
-    const hasRefundMethods = useMemo(
-        () => paymentMethodsList.length > 0,
-        [paymentMethodsList]
-    )
+    const hasRefundMethods = useMemo(() => {
+        if (!shouldRequireRefundMethod(paymentStatus)) return false
+        return paymentMethodsList.length > 0
+    }, [paymentMethodsList, paymentStatus])
 
     const isSubmitting = cancelOrderMutation.isPending
     const isVerifyingOTP = verifyOTPMutation.isPending

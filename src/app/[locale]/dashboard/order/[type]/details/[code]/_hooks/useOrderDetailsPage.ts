@@ -3,6 +3,10 @@
 import { formatDateStandard } from '@/lib/utils'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import { showTicket } from '@/redux/ticket/ticketSlice'
+import {
+    canRetryStripePayment,
+    isPaymentPendingTab,
+} from '@/app/[locale]/dashboard/order/_utils/payment-state'
 import { useTranslations } from 'next-intl'
 import { useParams, useRouter } from 'next/navigation'
 import { useCallback, useMemo, useState } from 'react'
@@ -49,7 +53,13 @@ export const useOrderDetailsPage = () => {
     const isActiveOrder = !isRefunded && !isDelivered
 
     const canChangePaymentMethod = orderData?.canChangePaymentMethod === true
+    const canRetryOnlinePayment = canRetryStripePayment(orderData, {
+        requireActiveOrder: true,
+        isActiveOrder,
+    })
+
     const canShowSendReceipt =
+        isPaymentPendingTab(orderData) &&
         isBankTransfer &&
         isActiveOrder &&
         !!orderData?.paymentDue?.remaining?.paymentDue?.fixed?.value &&
@@ -188,6 +198,7 @@ export const useOrderDetailsPage = () => {
             hasRefundData,
             canChangePaymentMethod,
             canShowSendReceipt,
+            canRetryOnlinePayment,
             canShowViewInvoice,
             canShowCreateTicket: canTrackRefund,
         },
@@ -207,6 +218,7 @@ export const useOrderDetailsPage = () => {
             handleStripePaymentSuccess,
             openRefundPaymentDetails: () => openPaymentDetailsModal('refund'),
             openBankTransferModal: () => setIsBankTransferModalOpen(true),
+            openStripePaymentModal: () => setIsStripePaymentModalOpen(true),
             openChangePaymentModal: () => setIsChangePaymentModalOpen(true),
         },
         modals: {

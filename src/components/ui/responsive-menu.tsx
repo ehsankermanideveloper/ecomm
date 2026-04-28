@@ -14,6 +14,7 @@ interface MenuItem {
     onClick?: () => void
     icon?: React.ReactNode
     className?: string
+    disabled?: boolean
 }
 
 interface ResponsiveMenuProps {
@@ -67,10 +68,14 @@ export function ResponsiveMenu({
                             <li
                                 key={index}
                                 className={cn(
-                                    'flex cursor-pointer items-center gap-2 p-3 text-sm text-grayscale-950 hover:bg-primary-50',
+                                    'flex items-center gap-2 p-3 text-sm text-grayscale-950',
+                                    item.disabled
+                                        ? 'cursor-not-allowed opacity-50'
+                                        : 'cursor-pointer hover:bg-primary-50',
                                     item.className
                                 )}
                                 onClick={() => {
+                                    if (item.disabled) return
                                     item.onClick?.()
                                     setIsOpen(false)
                                 }}
@@ -125,10 +130,14 @@ export function ResponsiveMenu({
                             <li
                                 key={index}
                                 className={cn(
-                                    'flex cursor-pointer items-center gap-3 border-b border-grayscale-100 p-4 text-base font-semibold text-grayscale-950 last:border-none hover:bg-primary-50',
+                                    'flex items-center gap-3 border-b border-grayscale-100 p-4 text-base font-semibold text-grayscale-950 last:border-none',
+                                    item.disabled
+                                        ? 'cursor-not-allowed opacity-50'
+                                        : 'cursor-pointer hover:bg-primary-50',
                                     item.className
                                 )}
                                 onClick={() => {
+                                    if (item.disabled) return
                                     item.onClick?.()
                                     setIsOpen(false)
                                 }}
