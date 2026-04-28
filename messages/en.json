@@ -1167,5 +1167,10 @@
     "edit-age-range": "Edit Age Range",
     "add-age-range": "Add Age Range",
     "age-range-info": "By providing accurate information about your age, you help us deliver better services.",
-    "your-age-range": "Your Age Range"
+    "your-age-range": "Your Age Range",
+    "location": "Location",
+    "store-id": "Store ID",
+    "membership-date": "Membership date",
+    "guest-user": "Guest user",
+    "all-items": "All Items"
 }

@@ -2,7 +2,7 @@ import { usePathname, useSearchParams, useRouter } from 'next/navigation'
 import { useMemo, useCallback } from 'react'
 import { useDebounceValue } from 'usehooks-ts'
 
-interface AttributeProps {
+export interface AttributeProps {
     f: string
     v: string
 }
@@ -65,6 +65,7 @@ const parseBrandsFromQuery = (searchParams: URLSearchParams): string[] =>
         .filter((key) => key.startsWith('brands'))
         .map((key) => searchParams.get(key) || '')
         .filter(Boolean)
+
 const parseCitiesFromQuery = (searchParams: URLSearchParams): string[] =>
     Array.from(searchParams.keys())
         .filter((key) => key.startsWith('cityIds'))
@@ -151,7 +152,7 @@ export default function useFilterQuery() {
 
             router.push(url, { scroll: false })
         },
-        [constructQueryString, filters, pathname, searchKey, router]
+        [constructQueryString, filters, pathname, searchKey, keyword, router]
     )
 
     const clearFilter = useCallback(
@@ -189,7 +190,25 @@ export default function useFilterQuery() {
                 cityIds: filters?.cityIds,
             })
         },
-        [filters.attributes, filters.brands, setFiltersOnUrl]
+        [filters.attributes, filters.brands, filters.cityIds, setFiltersOnUrl]
+    )
+
+    // تابع جدید برای حذف چندین ویژگی با هم
+    const clearAttributesFilter = useCallback(
+        (attributesToRemove: AttributeProps[]) => {
+            setFiltersOnUrl({
+                ...filters,
+                attributes: filters.attributes.filter(
+                    (currentAttr) =>
+                        !attributesToRemove.some(
+                            (toRemove) =>
+                                toRemove.f === currentAttr.f &&
+                                toRemove.v === currentAttr.v
+                        )
+                ),
+            })
+        },
+        [filters, setFiltersOnUrl]
     )
 
     const immediateQuery = useMemo(
@@ -219,6 +238,7 @@ export default function useFilterQuery() {
                     (a) => a.f !== attribute.f || a.v !== attribute.v
                 ),
             }),
+        clearAttributesFilter, // تابع جدید برای حذف آرایه‌ای
         setBrandFilter: (brand: string) => addFilter('brands', brand),
         setCityFilter: (city: string) => addFilter('cityIds', city),
         clearBrandFilter: (brand: string) =>
@@ -233,6 +253,7 @@ export default function useFilterQuery() {
             }),
         clearAllAttributeFilter: () => clearFilter('attributes'),
         clearAllBrandFilter: () => clearFilter('brands'),
+        clearAllCityFilter: () => clearFilter('cityIds'),
         clearAllFilters: () =>
             setFiltersOnUrl({
                 attributes: [],

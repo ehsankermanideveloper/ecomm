@@ -16,7 +16,7 @@ export default function CustomImage({
         : `&x-oss-process=image%2Fresize&h_=${h_}&w_=${w_}`
     return (
         <Image
-            src={src ? `${src}` : '/images/placeholder.webp'}
+            src={src ? src + q : '/images/placeholder.webp'}
             priority={false}
             {...props}
             alt=""
