@@ -32,6 +32,8 @@ export default function Search() {
     const keyword = searchParams.get('keyword')
     const { query, sort, filters } = useFilterQuery()
     const t = useTranslations()
+
+    const isBrands = isBrandsOnlyPage(searchParams, filters.brands)
     const {
         data: searchData,
         fetchNextPage,
@@ -42,12 +44,11 @@ export default function Search() {
         url,
         keyword,
         sort,
-        enabled: !!q || !!keyword || !!url,
+        enabled: !!q || !!keyword || !!url || !!isBrands,
     })
     const hasProducts =
         (searchData?.pages?.[0]?.result?.products?.length ?? 0) > 0
 
-    const isBrands = isBrandsOnlyPage(searchParams, filters.brands)
     const brandTitle = isBrands
         ? searchData?.pages?.[0]?.result?.filters?.brands?.[0]?.title ?? null
         : null
