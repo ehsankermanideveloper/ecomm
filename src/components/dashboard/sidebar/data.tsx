@@ -21,7 +21,7 @@ export const menuData = [
     },
     {
         icon: <Personalcard size="1.5rem" variant="Outline" />,
-        name: 'Profile management',
+        name: 'Profile',
         link: '/dashboard/profile',
     },
     {
@@ -69,7 +69,7 @@ export const menuData_ps = [
     },
     {
         icon: <Personalcard size="1.5rem" variant="Outline" />,
-        name: 'د پروفایل مدیریت',
+        name: 'پروفایل',
         link: '/dashboard/profile',
     },
     {
@@ -116,7 +116,7 @@ export const menuData_fa = [
     },
     {
         icon: <Personalcard size="1.5rem" variant="Outline" />,
-        name: 'مدیریت پروفایل',
+        name: 'پروفایل',
         link: '/dashboard/profile',
     },
     {
@@ -146,7 +146,7 @@ export const menuData_fa = [
     },
     {
         icon: <TaskSquare size="1.5rem" variant="Outline" />,
-        name: 'تیکت‌ها', 
+        name: 'تیکت‌ها',
         link: '/dashboard/tickets',
     },
     {

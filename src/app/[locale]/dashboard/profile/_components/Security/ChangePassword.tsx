@@ -43,7 +43,10 @@ export const ChangePassword: FC<IChangePassword> = ({ className }) => {
                                     userData?.passwordUpdatedAt ??
                                         userData?.createdAt,
                                     locale,
-                                    'dd MMMM yyyy'
+                                    {
+                                        timeZone: 'Asia/Kabul',
+                                        format: 'dd MMMM yyyy',
+                                    }
                                 ),
                             })}
                 </p>

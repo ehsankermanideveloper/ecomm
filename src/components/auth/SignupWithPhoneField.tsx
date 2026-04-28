@@ -198,7 +198,7 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
                                                 value={v}
                                                 className="text-grayscale-950"
                                             >
-                                                {v} {t('age')}
+                                                {v} {t('year')}
                                             </SelectItem>
                                         )
                                     )}
