@@ -222,10 +222,10 @@ const InvoiceModal = ({
                                             {item.quantity}
                                         </TableCell>
                                         <TableCell className="px-4 py-4 text-right text-foreground">
-                                            ${item.unitPrice.toFixed(2)}
+                                            {item.unitPrice.toFixed(2)}
                                         </TableCell>
                                         <TableCell className="px-4 py-4 text-right font-medium text-foreground">
-                                            ${item.amount.toFixed(2)}
+                                            {item.amount.toFixed(2)}
                                         </TableCell>
                                     </TableRow>
                                 ))}
@@ -237,11 +237,11 @@ const InvoiceModal = ({
                     <div className="mb-8 w-3/5">
                         <div className="flex h-11 items-center justify-between rounded-t-2xl border px-4 py-2 font-semibold text-grayscale-900">
                             <span>TOTAL</span>
-                            <span>${invoice.total.toFixed(2)}</span>
+                            <span>{invoice.total.toFixed(2)}</span>
                         </div>
                         <div className="flex h-11 items-center justify-between rounded-b-2xl bg-grayscale-950 px-4 py-2 text-sm text-grayscale-500">
                             <span>TOTAL DUE</span>
-                            <span>${invoice.totalDue.toFixed(2)}</span>
+                            <span>{invoice.totalDue.toFixed(2)}</span>
                         </div>
                     </div>
 
