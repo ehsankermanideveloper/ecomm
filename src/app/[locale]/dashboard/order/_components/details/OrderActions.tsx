@@ -7,6 +7,8 @@ interface OrderActionsProps {
     menuItems: {
         text: string
         onClick: () => void
+        disabled?: boolean
+        className?: string
     }[]
 }
 
@@ -26,6 +28,8 @@ const OrderActions = ({ onSupportClick, menuItems }: OrderActionsProps) => {
                 menuItems={menuItems.map((item) => ({
                     label: item.text,
                     onClick: item.onClick,
+                    disabled: item.disabled,
+                    className: item.className,
                 }))}
                 className="flex items-center gap-2 rounded-lg bg-grayscale-100 p-2 hover:bg-grayscale-50"
                 menuClassName='w-[150px]'

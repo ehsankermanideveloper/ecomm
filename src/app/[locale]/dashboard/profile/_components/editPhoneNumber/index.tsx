@@ -64,9 +64,9 @@ const EditPhoneNumber: FC<EditPhoneNumberProps> = ({
                         setCurrentPhoneTTL(data?.result?.ttl || 120)
                         setCurrentStep(PhoneChangeStep.verifyCurrentOTP)
                     } else {
-                        toast.error(
-                            data?.snackbar?.message || 'Failed to send code'
-                        )
+                        // toast.error(
+                        //     data?.snackbar?.message || 'Failed to send code'
+                        // )
                         if (data?.error?.message === 'Captcha is Required') {
                             setCurrentStep(PhoneChangeStep.captcha)
                         }
@@ -190,10 +190,10 @@ const EditPhoneNumber: FC<EditPhoneNumberProps> = ({
                         setNewPhoneTTL(data?.result?.ttl ?? 120)
                         setCurrentStep(PhoneChangeStep.verifyNewOTP)
                     } else {
-                        toast.error(
-                            data?.snackbar?.message ??
-                                'Failed to send code to new phone'
-                        )
+                        // toast.error(
+                        //     data?.snackbar?.message ??
+                        //         'Failed to send code to new phone'
+                        // )
                     }
                 },
                 onError: () => {

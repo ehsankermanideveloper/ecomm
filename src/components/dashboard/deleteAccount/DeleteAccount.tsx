@@ -9,7 +9,7 @@ import useLocaleDateFNS from '@/hooks/useLocaleDateFNS'
 import { Link, useRouter } from '@/navigation'
 import useProfile from '@/queries/profile/useProfile'
 import useUserData from '@/queries/user/useUserData'
-import { ArrowLeft, Danger } from 'iconsax-react'
+import { ArrowLeft, Clock, Danger } from 'iconsax-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { toast } from 'react-toastify'
@@ -17,6 +17,7 @@ import { toast } from 'react-toastify'
 import ModalConfirmDeleteAccount from '@/app/[locale]/dashboard/profile/_components/deleteAccount/ModalConfirmDeleteAccount'
 import { useDeleteAccount } from '@/app/[locale]/dashboard/profile/_hooks/useDeleteAccount'
 import CancelOrderOTPModal from '@/app/[locale]/dashboard/order/_components/shared/cancel-order/CancelOrderOTPModal'
+import { formatRemainingTime } from './AccountDeletonPanel'
 
 export default function DeleteAccountPage() {
     const router = useRouter()
@@ -42,6 +43,10 @@ export default function DeleteAccountPage() {
 
     const isJalali = locale === 'fa-AF' || locale === 'ps'
 
+    const { mm, ss } = formatRemainingTime(
+        userData?.deletionRequestRemaining || 0
+    )
+
     const { date } = useLocaleDateFNS(
         userData?.deletionRequestCreatedAt
             ? new Date(userData.deletionRequestCreatedAt)
@@ -56,7 +61,7 @@ export default function DeleteAccountPage() {
         cancelDeletion.mutateAsync(undefined, {
             onSuccess: (res) => {
                 if (res.success) {
-                    router.push('/')
+                    // router.push('/')
                     refetch()
                 }
 
@@ -111,7 +116,7 @@ export default function DeleteAccountPage() {
                             {t('delete-account-request')}
                         </p>
 
-                        <div>
+                        {/* <div>
                             <p className="text-grayscale-950">
                                 <strong className="text-lg capitalize">
                                     ⌛ {t('status')}:
@@ -124,7 +129,25 @@ export default function DeleteAccountPage() {
                                 </strong>{' '}
                                 {date}
                             </p>
-                        </div>
+                        </div> */}
+
+                        {Number(mm) === 0 && Number(ss) === 0 ? (
+                            ''
+                        ) : (
+                            <div className="da flex items-center gap-2 pt-2 text-sm font-medium text-amber-900">
+                                <Clock className="h-4 w-4" aria-hidden />
+                                <span className="font-semibold text-warning-600">
+                                    {t('Time-remaining')}
+                                </span>
+                                <span
+                                    aria-live="polite"
+                                    aria-atomic="true"
+                                    className="tabular-nums"
+                                >
+                                    {mm}:{ss}
+                                </span>
+                            </div>
+                        )}
 
                         <div className="flex items-start gap-2.5 rounded-xl border border-yellow-500 bg-yellow-50 p-4 text-sm text-yellow-700">
                             <Danger size={24} />
@@ -145,6 +168,7 @@ export default function DeleteAccountPage() {
                         <Button
                             onClick={handleCancelRequest}
                             disabled={cancelDeletion.isPending}
+                            className="max-md:fixed max-md:bottom-5 max-md:left-4 max-md:right-4"
                         >
                             {t('cancel-delete-request')}{' '}
                             {cancelDeletion.isPending ? '...' : ''}
@@ -228,13 +252,15 @@ export default function DeleteAccountPage() {
                             open={isModalOpen}
                             onClose={() => setIsModalOpen(false)}
                             trigger={
-                                <Button
-                                    variant="destructive"
-                                    className="bg-error-600 max-md:fixed max-md:bottom-5 max-md:left-5 max-md:right-5"
-                                    onClick={() => setIsModalOpen(true)}
-                                >
-                                    {t('account-delete-request')}
-                                </Button>
+                                <div className="p-5 max-md:fixed max-md:bottom-0 max-md:left-0 max-md:right-0 max-md:bg-white">
+                                    <Button
+                                        variant="destructive"
+                                        className="bg-error-600 max-md:w-full"
+                                        onClick={() => setIsModalOpen(true)}
+                                    >
+                                        {t('account-delete-request')}
+                                    </Button>
+                                </div>
                             }
                             className="md:max-w-[400px]"
                             component={

@@ -14,7 +14,7 @@ const ProductPreview: FC<IProps> = ({ product, showAffectPrice }) => {
     const t = useTranslations()
 
     return (
-        <div className="flex gap-3 rounded-2xl border border-grayscale-200 p-2">
+        <div className="flex gap-3 rounded-2xl md:border border-grayscale-200 p-2">
             <Image
                 className="h-[120px] w-[120px] rounded-2xl"
                 src={product?.gallery?.[0]?.file?.link ?? ''}
@@ -28,14 +28,14 @@ const ProductPreview: FC<IProps> = ({ product, showAffectPrice }) => {
                     {product?.title}
                 </span>
 
-                <div className="flex items-center gap-2">
+                {/* <div className="flex items-center gap-2">
                     <span className="text-sm text-grayscale-600">
                         {t('store')}:
                     </span>
                     <span className="text-sm text-warning-600 underline">
                         {product?.store?.name}
                     </span>
-                </div>
+                </div> */}
 
                 <ul className="flex flex-wrap gap-x-6 gap-y-2">
                     {product?.fieldsValue?.slice(0, 4)?.map(

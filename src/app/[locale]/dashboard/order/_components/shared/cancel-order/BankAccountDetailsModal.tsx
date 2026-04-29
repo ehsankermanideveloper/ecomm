@@ -139,7 +139,7 @@ function BankAccountDetailsModalContent({
             modalName={isDesktop ? undefined : t('title')}
             desktopWidth="max-w-[480px]"
             desktopHeight="max-h-[85vh]"
-            contentClassName="flex flex-col h-full"
+            contentClassName="flex flex-col h-[100dvh] overflow-y-auto"
         >
             {({ handleClose }) => (
                 <form
@@ -176,9 +176,6 @@ function BankAccountDetailsModalContent({
                         {/* Mobile: Title */}
                         {!isDesktop && (
                             <div className="flex flex-col gap-1">
-                                <p className="text-lg font-semibold text-grayscale-950">
-                                    {t('title')}
-                                </p>
                                 <p className="text-sm text-grayscale-700">
                                     {t('description')}
                                 </p>

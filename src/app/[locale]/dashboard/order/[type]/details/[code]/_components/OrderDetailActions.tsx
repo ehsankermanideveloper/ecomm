@@ -6,6 +6,7 @@ import { FC } from 'react'
 
 export type OrderDetailActionsProps = {
     showSendReceipt?: boolean
+    primaryActionLabel?: string
     showChangePaymentMethod?: boolean
     showViewInvoice?: boolean
     showCreateTicket?: boolean
@@ -24,6 +25,7 @@ const VIEW_INVOICE_BTN_CLASS =
  */
 export const OrderDetailActionsDesktop: FC<OrderDetailActionsProps> = ({
     showSendReceipt,
+    primaryActionLabel,
     showChangePaymentMethod,
     showViewInvoice,
     showCreateTicket,
@@ -55,7 +57,7 @@ export const OrderDetailActionsDesktop: FC<OrderDetailActionsProps> = ({
                     className={PRIMARY_BTN_CLASS}
                     onClick={onOpenSendReceipt}
                 >
-                    {t('order-send-receipt')}
+                    {primaryActionLabel || t('order-send-receipt')}
                 </Button>
             )}
             {showCreateTicket && (
@@ -82,6 +84,7 @@ export const OrderDetailActionsDesktop: FC<OrderDetailActionsProps> = ({
  */
 export const OrderDetailActionsMobile: FC<OrderDetailActionsProps> = ({
     showSendReceipt,
+    primaryActionLabel,
     showChangePaymentMethod,
     showViewInvoice,
     showCreateTicket,
@@ -113,7 +116,7 @@ export const OrderDetailActionsMobile: FC<OrderDetailActionsProps> = ({
                         className={`w-full ${PRIMARY_BTN_CLASS}`}
                         onClick={onOpenSendReceipt}
                     >
-                        {t('order-send-receipt')}
+                        {primaryActionLabel || t('order-send-receipt')}
                     </Button>
                 )}
                 {/* {showChangePaymentMethod && (

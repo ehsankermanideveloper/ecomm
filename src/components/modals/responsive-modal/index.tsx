@@ -128,6 +128,7 @@ export function ResponsiveModal({
             open={open}
             onOpenChange={handleOpenChange}
             direction={dir === 'ltr' ? 'left' : 'right'}
+            dismissible={false}
         >
             {trigger && <DrawerTrigger asChild>{trigger}</DrawerTrigger>}
             <DrawerContent

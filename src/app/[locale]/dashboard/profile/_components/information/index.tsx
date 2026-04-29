@@ -194,9 +194,7 @@ export const Information: FC<IInformation> = ({ className }) => {
                                 ? userData?.ageRange?.replace(
                                       '_',
                                       ` ${t('to')} `
-                                  ) +
-                                  ' ' +
-                                  t('year')
+                                  )
                                 : ''
                         }
                         editForm={EditAgeRangeForm}
@@ -207,7 +205,7 @@ export const Information: FC<IInformation> = ({ className }) => {
                                       !!sellerPortal,
                                       <Edit size={20} />
                                   )
-                                : t('edit-date-of-birth')
+                                : t('age-range')
                         }
                         className='[&_span[datatype="title"]]:md:w-48'
                     />

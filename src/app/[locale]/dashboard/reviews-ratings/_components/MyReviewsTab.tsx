@@ -1,31 +1,25 @@
 'use client'
 
-import { useMemo, useState } from 'react'
-import { useTranslations } from 'next-intl'
-import { toast } from 'react-toastify'
-import { useMutation, useQueryClient } from '@tanstack/react-query'
-import { Trash } from 'iconsax-react'
 import ReviewsEmptyIcon from '@/components/icons/reviewsEmpty'
+import { Lightbox } from '@/components/lightbox'
+import { useLightbox } from '@/components/lightbox/useLightbox'
 import Loading from '@/components/loading/Loading'
 import ConfirmModal from '@/components/modals/confirm-modal'
-import ResponsiveModal from '@/components/modals/responsive-modal'
-import ModalWriteReview from '@/components/modals/writeReview'
 import { Pagination } from '@/components/ui/pagination'
-import useUserReviews from '@/queries/reviews/useUserReviews'
-import type { UserReviewsResultType } from '@/queries/reviews/useUserReviews'
-import deleteReview from '@/queries/reviews/deleteReview'
 import useResponsive from '@/lib/useResponsive'
+import deleteReview from '@/queries/reviews/deleteReview'
+import type { UserReviewsResultType } from '@/queries/reviews/useUserReviews'
+import useUserReviews from '@/queries/reviews/useUserReviews'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { Trash } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
+import { useState } from 'react'
+import { toast } from 'react-toastify'
 import { ReviewItem } from './ReviewItem'
-import {
-    mapReviewToInitialProductData,
-    mapReviewToInitialReviewData,
-} from '../_utils/ReviewMappers'
-import { useLightbox } from '@/components/lightbox/useLightbox'
-import { Lightbox } from '@/components/lightbox'
 
 const PAGE_SIZE = 10
 
-export default function MyReviewsTab() {
+export default function MyReviewsTab({ searchValue = '' }: { searchValue?: string }) {
     const t = useTranslations()
     const { isDesktop } = useResponsive()
     const queryClient = useQueryClient()
@@ -36,6 +30,7 @@ export default function MyReviewsTab() {
     const { data, isPending } = useUserReviews({
         page: currentPage,
         size: PAGE_SIZE,
+        search: searchValue,
     })
     const deleteMutation = useMutation({
         mutationKey: ['delete-review'],
