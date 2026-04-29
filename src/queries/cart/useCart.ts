@@ -1,6 +1,7 @@
 'use client'
 import useLoading from '@/hooks/useLoading'
 import { CartData, selectCart, setCart } from '@/redux/cart/cartSlice'
+import { openAddToCartSuccessModal } from '@/redux/modal/modalSlice'
 import { useAppDispatch, useAppSelector } from '@/redux/store'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { toast } from 'react-toastify'
@@ -450,8 +451,8 @@ export const useCartActions = () => {
     }, [getData?.data?.result])
 
     const setCartData = async (cart: CartData) => {
-        getData?.mutate()
-        // dispatchFunc(setCart(cart))
+        // getData?.mutate()
+        dispatchFunc(setCart(cart))
     }
 
     const refetch = () => {
@@ -463,9 +464,13 @@ export const useCartActions = () => {
         onMutate: () => {
             setLoading(true)
         },
-        onSuccess: async (data) => {
+        onSuccess: async (data, variables) => {
             if (data?.success && data?.result) {
-                setCartData(data.result)
+                dispatchFunc(setCart(data.result))
+                // setCartData(data.result)
+                dispatchFunc(
+                    openAddToCartSuccessModal(variables.productInstanceId)
+                )
             } else toast.error(data?.snackbar?.message)
             setLoading(false)
         },

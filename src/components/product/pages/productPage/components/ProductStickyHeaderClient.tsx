@@ -65,7 +65,15 @@ const ProductStickyHeaderClient: FC<IProps> = ({ isVisible, productSSR }) => {
                         price={selectedInstance?.formattedPrice}
                         className="text-xl font-bold text-grayscale-950"
                     />
-                    <ButtonAddToCart className="" />
+                    <ButtonAddToCart
+                        className=""
+                        showOutOfStuckText={
+                            !(
+                                productSSR?.suggestedProductInstances?.[0]
+                                    ?.amount > 0
+                            )
+                        }
+                    />
                 </div>
             </div>
         </section>
