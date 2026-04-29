@@ -3,18 +3,14 @@ import FilterSidebar from '@/components/productList/filters'
 import { MobileFilterLayout } from '@/components/productList/filters/mobileFilterLayout'
 import { FilterSearch } from 'iconsax-react'
 
+import useFilterQuery from '@/hooks/useFilterQuery'
+import useProductSearch from '@/queries/search/useProductSearch'
+import { useTranslations } from 'next-intl'
+import { useSearchParams } from 'next/navigation'
 import RowFilterSection from '../productList/filters/rowFilterSection'
 import ChangeProductDirectionItem from '../productList/products/ChangeProductDirectionItem'
 import ShowProductsOnSearchPage from './ShowProductsOnSearchPage'
 import ShowTitle from './ShowTitle'
-import { Suspense } from 'react'
-import ContainerPrimary from '../containers/primary'
-import { useSearchParams } from 'next/navigation'
-import useProductSearch from '@/queries/search/useProductSearch'
-import useFilterQuery from '@/hooks/useFilterQuery'
-import { useTranslations } from 'next-intl'
-import { Response } from '@/queries/types'
-import { ResultPLP } from '@/queries/productList/getProductList'
 
 /** True when URL is like search?brands[0]=19 and no q (only brands filter). */
 function isBrandsOnlyPage(
