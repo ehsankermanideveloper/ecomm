@@ -75,9 +75,6 @@ const ProductInfoClient: FC<IProps> = ({ productSSR }) => {
             )}
 
             <ButtonAddToCart
-                productInstanceId={
-                    productSSR?.suggestedProductInstances?.[0]?.id
-                }
                 showOutOfStuckText={
                     !(productSSR?.suggestedProductInstances?.[0]?.amount > 0)
                 }

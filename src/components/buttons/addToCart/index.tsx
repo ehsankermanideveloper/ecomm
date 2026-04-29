@@ -23,7 +23,7 @@ export default function ButtonAddToCart({
     const t = useTranslations()
     const { locale } = useLocale()
     const { slug } = useParams()
-    
+
     const [qty, setQty] = useState<number>(1)
 
     const { addToCart, cart, updateCartItemQuantity } = useCartActions()
