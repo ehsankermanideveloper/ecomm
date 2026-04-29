@@ -1,6 +1,4 @@
 'use client'
-import ModalAddToCart from '@/components/checkout/addTocartModal'
-import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
 import useLocale from '@/hooks/useLocale'
 import { cn } from '@/lib/utils'
@@ -11,7 +9,6 @@ import { InfoCircle, ShoppingCart } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
 import { toast } from 'react-toastify'
-import { useMediaQuery } from 'usehooks-ts'
 import ButtonModal from '../modal'
 import { type ButtonAddToCart } from './type'
 import useProductPrice from '@/queries/product/useProductPrice'
@@ -27,7 +24,6 @@ export default function ButtonAddToCart({
     const { locale } = useLocale()
     const { slug } = useParams()
 
-    const [open, setOpen] = useState<boolean>(false)
     const [qty, setQty] = useState<number>(1)
 
     const { addToCart, cart, updateCartItemQuantity } = useCartActions()
@@ -41,8 +37,6 @@ export default function ButtonAddToCart({
     const productOnCart = cart?.cartItems?.filter(
         (item) => item.productInstanceId === productId
     )?.[0]
-
-    const isMdOrLarger = useMediaQuery('(min-width: 768px)')
 
     useEffect(() => {
         if (productOnCart?.qty && productOnCart?.qty !== qty)
@@ -91,7 +85,6 @@ export default function ButtonAddToCart({
             {
                 onSuccess: (response) => {
                     if (response?.success) {
-                        setOpen(true)
                         setQty(1)
                     }
                 },
@@ -165,22 +158,6 @@ export default function ButtonAddToCart({
                     </Button>
                 </div>
 
-                <Modal2
-                    className="flex-col p-0"
-                    direction={isMdOrLarger ? 'left' : 'bottom'}
-                    open={open}
-                    onClose={() => setOpen(false)}
-                    modalName=""
-                    trigger={''}
-                    component={() => (
-                        <ModalAddToCart
-                            {...cart}
-                            productInstanceId={productId}
-                            setOpen={setOpen}
-                        />
-                    )}
-                />
-
                 <Link href={'/cart'} className="hidden px-5 py-3 lg:block">
                     <span className="text-md font-semibold text-primary-600 underline">
                         {t('cart-view')}
@@ -214,21 +191,6 @@ export default function ButtonAddToCart({
                         </>
                     )}
                 </ButtonModal>
-                <Modal2
-                    className="flex-col p-0"
-                    direction={isMdOrLarger ? 'left' : 'bottom'}
-                    open={open}
-                    onClose={() => setOpen(false)}
-                    modalName=""
-                    trigger={''}
-                    component={() => (
-                        <ModalAddToCart
-                            {...cart}
-                            productInstanceId={productId}
-                            setOpen={setOpen}
-                        />
-                    )}
-                />
             </>
         )
 
@@ -257,21 +219,6 @@ export default function ButtonAddToCart({
                     </Button>
                 )}
             </p>
-            <Modal2
-                className="flex-col p-0"
-                direction={isMdOrLarger ? 'left' : 'bottom'}
-                open={open}
-                onClose={() => setOpen(false)}
-                modalName=""
-                trigger={''}
-                component={() => (
-                    <ModalAddToCart
-                        {...cart}
-                        productInstanceId={productId}
-                        setOpen={setOpen}
-                    />
-                )}
-            />
         </>
     )
 }
