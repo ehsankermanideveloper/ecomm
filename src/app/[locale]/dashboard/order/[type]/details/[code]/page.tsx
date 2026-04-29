@@ -118,7 +118,14 @@ export default function OrderDetailsPage() {
                         {/* Desktop action buttons */}
                         <OrderDetailActionsDesktop
                             showSendReceipt={
-                                flags.isActiveOrder && flags.canShowSendReceipt
+                                flags.isActiveOrder &&
+                                (flags.canShowSendReceipt ||
+                                    flags.canRetryOnlinePayment)
+                            }
+                            primaryActionLabel={
+                                flags.canRetryOnlinePayment
+                                    ? page.t('pay')
+                                    : undefined
                             }
                             showChangePaymentMethod={
                                 flags.isActiveOrder &&
@@ -127,7 +134,11 @@ export default function OrderDetailsPage() {
                             showViewInvoice={flags.canShowViewInvoice}
                             showCreateTicket={flags.canShowCreateTicket}
                             onViewInvoice={actions.handleViewInvoice}
-                            onOpenSendReceipt={actions.openBankTransferModal}
+                            onOpenSendReceipt={
+                                flags.canRetryOnlinePayment
+                                    ? actions.openStripePaymentModal
+                                    : actions.openBankTransferModal
+                            }
                             onOpenChangePayment={actions.openChangePaymentModal}
                             onOpenCreateTicket={actions.handleOpenCreateTicket}
                         />
@@ -164,7 +175,14 @@ export default function OrderDetailsPage() {
                     {/* Mobile sticky action buttons */}
                     <OrderDetailActionsMobile
                         showSendReceipt={
-                            flags.isActiveOrder && flags.canShowSendReceipt
+                            flags.isActiveOrder &&
+                            (flags.canShowSendReceipt ||
+                                flags.canRetryOnlinePayment)
+                        }
+                        primaryActionLabel={
+                            flags.canRetryOnlinePayment
+                                ? page.t('pay')
+                                : undefined
                         }
                         showChangePaymentMethod={
                             flags.isActiveOrder &&
@@ -173,7 +191,11 @@ export default function OrderDetailsPage() {
                         showViewInvoice={flags.canShowViewInvoice}
                         showCreateTicket={flags.canShowCreateTicket}
                         onViewInvoice={actions.handleViewInvoice}
-                        onOpenSendReceipt={actions.openBankTransferModal}
+                        onOpenSendReceipt={
+                            flags.canRetryOnlinePayment
+                                ? actions.openStripePaymentModal
+                                : actions.openBankTransferModal
+                        }
                         onOpenChangePayment={actions.openChangePaymentModal}
                         onOpenCreateTicket={actions.handleOpenCreateTicket}
                     />
@@ -222,6 +244,7 @@ export default function OrderDetailsPage() {
                     createdAt={order.data.createdAt}
                     paymentMethod={order.data.paymentMethod}
                     paymentType={order.data.paymentType}
+                    paymentStatus={order.data.paymentStatus}
                     total={order.data.cart?.invoice?.total}
                     onCancelSuccess={order.refetch}
                 />

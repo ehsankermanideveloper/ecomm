@@ -123,16 +123,21 @@ export type UserReviewsResultType = {
 type UseUserReviewsParams = {
     page?: number
     size?: number
+    search?: string
 }
 
 export default function useUserReviews(params?: UseUserReviewsParams) {
     const page = params?.page ?? 1
     const size = params?.size ?? 10
-    const offset = (page - 1) 
+    const search = params?.search?.trim() ?? ''
+    const offset = (page - 1) * size
 
     return useQuery({
-        queryKey: ['user-reviews', offset, size],
-        queryFn: () => getUserReviewsFetch({ offset, size }),
+        queryKey: ['user-reviews', offset, size, search],
+        queryFn: () => getUserReviewsFetch({ offset, size, search }),
         placeholderData: keepPreviousData,
+        staleTime: 0,
+        gcTime: 0,
+        refetchOnMount: 'always',
     })
 }

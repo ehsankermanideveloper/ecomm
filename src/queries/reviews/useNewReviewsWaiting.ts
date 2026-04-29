@@ -60,16 +60,21 @@ type NewReviewsWaitingResponse = Response<NewReviewWaitingItem[]>
 export type UseNewReviewsWaitingParams = {
     page?: number
     size?: number
+    search?: string
 }
 
 async function getNewReviewsWaiting(
     offset: number = 0,
-    size: number = 10
+    size: number = 10,
+    search: string = ''
 ): Promise<NewReviewsWaitingResponse> {
     const params = new URLSearchParams({
         size: String(size),
         offset: String(offset),
     })
+    if (search.trim()) {
+        params.set('q', search.trim())
+    }
     const res = await fetchWithAuth(
         `/v1/reviews/order-items?${params.toString()}`
     )
@@ -97,12 +102,16 @@ export default function useNewReviewsWaiting(
 ) {
     const page = params?.page ?? 1
     const size = params?.size ?? 10
-    const offset = (page - 1) 
+    const search = params?.search?.trim() ?? ''
+    const offset = (page - 1) * size
 
     const products = useQuery({
-        queryKey: ['new-reviews-waiting', offset, size],
-        queryFn: () => getNewReviewsWaiting(offset, size),
+        queryKey: ['new-reviews-waiting', offset, size, search],
+        queryFn: () => getNewReviewsWaiting(offset, size, search),
         placeholderData: keepPreviousData,
+        staleTime: 0,
+        gcTime: 0,
+        refetchOnMount: 'always',
     })
     return { products, page, size }
 }

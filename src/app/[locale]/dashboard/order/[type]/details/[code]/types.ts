@@ -25,6 +25,8 @@ export interface MenuItem {
     text: string
     onClick: () => void
     icon?: React.ComponentType<{ size?: number | string; className?: string }>
+    disabled?: boolean
+    className?: string
 }
 
 // ============================================================================

@@ -36,7 +36,7 @@ export const AccountDelete: FC<IAccountDelete> = ({ className }) => {
         cancelDeletion.mutateAsync(undefined, {
             onSuccess: (res) => {
                 if (res.success) {
-                    router.push('/')
+                    // router.push('/')
                     refetch()
                 }
 
