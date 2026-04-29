@@ -134,7 +134,7 @@ export function ResponsiveModal({
             <DrawerContent
                 handleClassName="hidden"
                 className={cn(
-                    'fixed inset-x-0 bottom-0 z-50 flex h-full flex-col rounded-none bg-white',
+                    'fixed inset-x-0 bottom-0 z-50 flex h-full flex-col overflow-y-auto rounded-none bg-white',
                     className
                 )}
                 dir={dir}
