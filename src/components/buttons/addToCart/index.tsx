@@ -17,7 +17,7 @@ import { useParams } from 'next/navigation'
 export default function ButtonAddToCart({
     className,
     productInstanceId,
-    showOutOfStuckText = true,
+    showOutOfStuckText = false,
     minimal = false,
 }: ButtonAddToCart) {
     const t = useTranslations()
@@ -29,7 +29,9 @@ export default function ButtonAddToCart({
     const { addToCart, cart, updateCartItemQuantity } = useCartActions()
     const { suggestedInstance, canAddToCart } = useProductData()
 
-    const { productSuggestedQuantity } = useProductPrice(slug as string)
+    const { productSuggestedQuantity, isLoading } = useProductPrice(
+        slug as string
+    )
 
     const productId = productInstanceId ?? suggestedInstance?.id
     const quantity = productSuggestedQuantity(productId)
@@ -138,7 +140,7 @@ export default function ButtonAddToCart({
             <div className="flex w-full flex-row items-center gap-4">
                 <div className="flex h-12 flex-row items-center justify-center rounded-lg border border-grayscale-300 bg-base-white">
                     <Button
-                        disabled={qty >= quantity}
+                        disabled={qty >= quantity || isLoading}
                         onClick={handleAddQty}
                         variant="outline"
                         className="w-12 border-none bg-base-white p-3 text-xl text-grayscale-950"
@@ -175,6 +177,7 @@ export default function ButtonAddToCart({
         return (
             <>
                 <ButtonModal
+                    disabled={isLoading}
                     onClick={handleAddToCart}
                     data-testid="addToCart"
                     className={cn(
