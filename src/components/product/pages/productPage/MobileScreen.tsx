@@ -127,7 +127,15 @@ export default function MobileScreen({
                     className="text-base font-bold text-grayscale-950"
                 />
 
-                <ButtonAddToCart className="w-fit px-4" />
+                <ButtonAddToCart
+                    showOutOfStuckText={
+                        !(
+                            productSSR?.suggestedProductInstances?.[0]?.amount >
+                            0
+                        )
+                    }
+                    className="w-fit px-4"
+                />
             </div>
         </section>
     )
