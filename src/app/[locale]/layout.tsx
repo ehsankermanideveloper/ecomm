@@ -3,6 +3,7 @@ import Providers from '@/appProviders/Providers'
 import CopyRight from '@/components/footer/copyRight'
 import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google'
 import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
+import AddToCartSuccessModalHost from '@/components/checkout/addTocartModal/AddToCartSuccessModalHost'
 import ShowModalWithRedux from '@/components/ShowModalWithRedux/ShowModalWithRedux'
 
 import { Locale, routing } from '@/i18n/routing'
@@ -170,6 +171,7 @@ export default async function LocaleLayout({
                             <CreateTicketWithRedux />
                             <SpinnerMainPage />
                             <ShowModalWithRedux />
+                            <AddToCartSuccessModalHost />
                             {children}
                         </MainLayout>
                         <div className="hidden lg:block">
