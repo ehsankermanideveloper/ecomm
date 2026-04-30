@@ -10,7 +10,8 @@ import ShowPrice from '@/components/showPrice'
 import { PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { formatDateByLocale } from '@/lib/formatDate'
 import { Link } from '@/navigation'
-import { PaymentStatusEnum, ResultOrder } from '@/queries/order/type'
+import { ResultOrder } from '@/queries/order/type'
+import { buildInvoiceFromOrder } from '../../[type]/details/[code]/_hooks/useOrderData'
 import { getDefaultBankTransferAmount } from '../../_utils/getDefaultBankTransferAmount'
 import {
     canRetryStripePayment,
@@ -70,71 +71,12 @@ const OrderCardHeaderActions = (props: OrderCardHeaderActionsProps) => {
         isAwaitingPaymentTab && isBankTransferPayment(props)
     const canShowCancelAction = shouldShowCancelAction(props)
 
-    // Build invoice data from order props
     const invoiceData: InvoiceData | undefined = useMemo(() => {
-        // Determine payment status
-        let status: 'paid' | 'pending' | 'overdue' = 'pending'
-        if (paymentStatus === PaymentStatusEnum.PAID) {
-            status = 'paid'
-        } else if (paymentStatus === PaymentStatusEnum.NOT_PAID) {
-            status = 'overdue'
-        }
-
-        // Calculate due date (7 days from issue date)
-        const issueDate = new Date(createdAt)
-        const dueDate = new Date(issueDate)
-        dueDate.setDate(dueDate.getDate() + 7)
-
-        // Build customer address
-        const customerAddress = destination
-            ? `${destination.postalAddress}, ${destination.city.name}, ${destination.state.name}`
-            : ''
-
-        // Build invoice items
-        const invoiceItems = (items || []).map((item) => ({
-            description:
-                item.productInstance?.title || item.product?.modelName || '',
-            subText:
-                item.productInstance?.fieldsValue
-                    ?.map((f) => `${f.field?.name}: ${f.value}`)
-                    .join(', ') || '',
-            quantity: item.qty || 1,
-            unitPrice: item.productInstance?.price || 0,
-            amount: (item.productInstance?.price || 0) * (item.qty || 1),
-        }))
-
-        // Calculate totals
-        const total = cart?.invoice?.total?.fixed?.value
-            ? Number(cart.invoice.total.fixed.value)
-            : 0
-        const totalDue = paymentDue?.remaining?.paymentDue?.fixed?.value
-            ? Number(paymentDue.remaining.paymentDue.fixed.value)
-            : total
-
-        return {
-            invoiceNumber: orderCode || '',
-            status,
-            issueDate: formatDateByLocale(createdAt, locale),
-            dueDate: formatDateByLocale(dueDate.toISOString(), locale),
-            customerName: `${user?.firstName || ''} ${user?.lastName || ''}`,
-            customerAddress,
-            customerPhone: user?.phone || '',
-            items: invoiceItems,
-            total,
-            totalDue,
-            email: user?.email || undefined,
-        }
-    }, [
-        createdAt,
-        paymentStatus,
-        destination,
-        items,
-        cart,
-        paymentDue,
-        orderCode,
-        user,
-        locale,
-    ])
+        const { onCancelSuccess: _omit, ...order } = props
+        return buildInvoiceFromOrder(order, (dateString) =>
+            formatDateByLocale(dateString || '', locale)
+        )
+    }, [props, locale])
 
     const menu = useMemo(() => {
         const isCancelDisabled = isCancelActionDisabled(props)
