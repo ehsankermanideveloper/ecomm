@@ -1162,5 +1162,26 @@
     "age-range-info-ps": "د خپل عمر په اړه د درست معلوماتو ورکولو سره، تاسو موږ سره د ښه خدمت وړاندې کولو کې مرسته کوئ.",
     "your-age-range-ps": "ستاسې د عمر حد",
     "to": "تر",
-    "4Sough-user":"د چهارسوق کاروونکی"
+    "4Sough-user":"د چهارسوق کاروونکی",
+    "invoiceModal": {
+        "invoiceNumber": "د بل شمېره",
+        "shipTo": "لېږدول کېږي",
+        "recipientName": "د ترلاسه کوونکي نوم",
+        "shippingAddress": "د لېږد پته",
+        "phoneNumber": "د تلیفون شمېره",
+        "paymentStatus": "د تادیې حالت",
+        "issueDate": "د صدور نېټه",
+        "dueDate": "د سررسید نېټه",
+        "reference": "مرجع",
+        "description": "تشریح",
+        "quantity": "مقدار",
+        "unitPrice": "د واحد قیمت",
+        "amount": "مبلغ",
+        "total": "ټولټال",
+        "totalDue": "ټول پاتې",
+        "currencySymbol": "؋",
+        "print": "چاپ",
+        "downloadPdf": "PDF ډاونلوډ",
+        "close": "بندول"
+    }
 }

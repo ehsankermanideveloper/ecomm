@@ -1168,5 +1168,26 @@
     "age-range-info": "با ارائه معلومات درست از سن‌تان، ما را در ارائه خدمات بهتر یاری رسانید.",
     "your-age-range": "بازه سنی شما",
     "to": "تا",
-    "4Sough-user":"کاربر چهارسوق"
+    "4Sough-user":"کاربر چهارسوق",
+    "invoiceModal": {
+        "invoiceNumber": "شماره سفارش",
+        "shipTo": "تحویل به",
+        "recipientName": "نام گیرنده",
+        "shippingAddress": "آدرس گیرنده",
+        "phoneNumber": "شماره تماس",
+        "paymentStatus": "وضعیت پرداخت",
+        "issueDate": "تاریخ صدور",
+        "dueDate": "تاریخ سررسید",
+        "reference": "شماره مرجع",
+        "description": "توضیحات",
+        "quantity": "مقدار",
+        "unitPrice": "قیمت واحد (؋)",
+        "amount": "مبلغ (؋)",
+        "total": "مجموع",
+        "totalDue": "کل بدهی",
+        "currencySymbol": "؋",
+        "print": "چاپ",
+        "downloadPdf": "دانلود PDF",
+        "close": "بستن"
+    }
 }
