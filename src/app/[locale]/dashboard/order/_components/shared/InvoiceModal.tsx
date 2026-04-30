@@ -52,7 +52,7 @@ const InvoiceModal = ({
     const INVOICE_FOOTER = {
 phone: data?.result?.phone,
 email: data?.result?.email,
-website: data?.result?.name,
+website: '4Sough.com',
 } as const
     const printPageStyle = useMemo(
         () => `
