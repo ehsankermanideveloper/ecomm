@@ -9,10 +9,12 @@ import { Picture } from './Picture'
 import { RateReview } from './RateReview'
 import { Title } from './Title'
 import { VariantColor } from './VariantColor'
+import ShowCities from '@/components/productList/products/ShowCities'
 
 type Props = ProductPLP & { version?: 'v1.1' | 'v1' }
 
 export default function CardProduct({
+    cities,
     gallery,
     colorOptions,
     formattedPrice,
@@ -20,6 +22,7 @@ export default function CardProduct({
     version,
     slug,
     productName,
+    productCode,
     title,
 }: Props) {
     if (version === 'v1.1') {
@@ -32,7 +35,12 @@ export default function CardProduct({
                 className="flex h-full flex-col gap-4"
             >
                 <Picture
-                    src={gallery?.[0]?.url?gallery?.[0]?.url+'&x-oss-process=image%2Fresize&h_=250&w_=250' : ''}
+                    src={
+                        gallery?.[0]?.url
+                            ? gallery?.[0]?.url +
+                              '&x-oss-process=image%2Fresize&h_=250&w_=250'
+                            : ''
+                    }
                     alt=""
                     className="max-w-80 bg-[#F2F2F2]"
                 >
@@ -45,13 +53,11 @@ export default function CardProduct({
                     />
                 </Picture>
                 <div className="flex flex-1 flex-col gap-2">
-                    <Title title={productName} className="max-w-max truncate" />
-                    {/* <Title
-                        title={productName}
-                        className="mb-auto max-w-max truncate text-xs lg:text-sm"
-                    /> */}
+                    <Title title={`${productName} کد ${productCode}`} className="max-w-max truncate" />
+                    <ShowCities cities={cities ?? []} />
+
                     <RateReview
-                        className="max-md:hidden"
+                        className="mt-auto max-md:hidden"
                         rate={review?.avg}
                         reviewCount={review?.count}
                     />
@@ -69,9 +75,13 @@ export default function CardProduct({
             className="grid w-full grid-cols-12 gap-3 rounded-md border-[1px] border-gray-300 p-5 hover:shadow-2xl"
         >
             <div className="col-span-12 max-w-64 overflow-hidden rounded-2xl lg:w-full">
-              
                 <Image
-                    src={gallery?.[0]?.url?gallery?.[0]?.url +'&x-oss-process=image%2Fresize&h_=250&w_=250': ''}
+                    src={
+                        gallery?.[0]?.url
+                            ? gallery?.[0]?.url +
+                              '&x-oss-process=image%2Fresize&h_=250&w_=250'
+                            : ''
+                    }
                     alt=""
                     priority={false}
                     width={360}
@@ -82,13 +92,14 @@ export default function CardProduct({
                 />
                 <ColorBullets colors={colorOptions || []} />
             </div>
-  3333333333333333333
-            {/* <ProductDetailsCard
+
+            <ProductDetailsCard
+                cities={cities}
                 direction="horizontal"
                 formattedPrice={formattedPrice}
                 review={review}
-                title={productName}
-            /> */}
+                title={`${productName} کد ${productCode}`}
+            />
         </Link>
     )
 }

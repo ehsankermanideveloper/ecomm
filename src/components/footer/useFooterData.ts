@@ -1,5 +1,4 @@
 import { useTranslations } from 'next-intl'
-import { Span } from 'next/dist/trace'
 
 const useFooterData = () => {
     const t = useTranslations()

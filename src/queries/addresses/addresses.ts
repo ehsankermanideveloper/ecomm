@@ -189,7 +189,11 @@ const getAddressWithLocationApi = async (
 
 export const useAddresses = () => {
     const { user } = useUserData()
-    const { data: addresses, refetch } = useQuery({
+    const {
+        data: addresses,
+        refetch,
+        isPending: isAddressesPending,
+    } = useQuery({
         queryKey: ['AddressList', user],
         enabled: !!user,
         refetchOnMount: false,
@@ -241,7 +245,7 @@ export const useAddresses = () => {
         refetchOnMount: false,
         refetchOnWindowFocus: false,
         queryFn: async (): Promise<Response<CountryType[]>> => {
-            const response = await fetchWithAuth('/v1/locations/countries')
+            const response = await fetchWithAuth('/v1/locations/countries/in-address')
             return await response.json()
         },
     })
@@ -250,7 +254,7 @@ export const useAddresses = () => {
             countryId: string
         ): Promise<Response<StateType[]>> => {
             const response = await fetchWithAuth(
-                `/v1/locations/states?countryId=${countryId}`
+                `/v1/locations/states/in-address?countryId=${countryId}`
             )
             return await response.json()
         },
@@ -258,7 +262,7 @@ export const useAddresses = () => {
     const { data: cities, mutate: getCities } = useMutation({
         mutationFn: async (stateId: string): Promise<Response<CityType[]>> => {
             const response = await fetchWithAuth(
-                `/v1/locations/cities?stateId=${stateId}`
+                `/v1/locations/cities/in-address?stateId=${stateId}`
             )
             return await response.json()
         },
@@ -280,7 +284,7 @@ export const useAddresses = () => {
         newAddress,
         countries:
             countries?.result?.filter(
-                (cuntry) => cuntry?.countryCode === 'AFN'
+                (country) => country?.countryCode === 'AFN'||country?.countryCode === 'AF'
             ) ?? [],
 
         states,
@@ -288,6 +292,7 @@ export const useAddresses = () => {
         getCities,
         cities,
         addresses,
+        isAddressesPending,
         getAddressWithLocation,
         deleteAddress,
         updateAddress,

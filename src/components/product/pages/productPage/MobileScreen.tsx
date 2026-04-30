@@ -65,7 +65,7 @@ export default function MobileScreen({
         <section className="flex flex-col gap-5 px-4 pb-16 lg:hidden">
             <ProductGallery
                 productSSR={productSSR}
-                productName={productSSR?.product?.name ?? ''}
+                productName={`${productSSR?.product?.name}  کد${productSSR?.product?.code}`}
                 galleries={
                     selectedInstance?.gallery ??
                     productSSR?.product?.galleries ??
@@ -85,6 +85,7 @@ export default function MobileScreen({
             <ProductInfoClient productSSR={productSSR} />
 
             <ProductData
+                productCode={product?.code || ''}
                 productName={product?.name || ''}
                 highlights={highlights}
                 description={description}
@@ -126,7 +127,15 @@ export default function MobileScreen({
                     className="text-base font-bold text-grayscale-950"
                 />
 
-                <ButtonAddToCart className="w-fit px-4" />
+                <ButtonAddToCart
+                    showOutOfStuckText={
+                        !(
+                            productSSR?.suggestedProductInstances?.[0]?.amount >
+                            0
+                        )
+                    }
+                    className="w-fit px-4"
+                />
             </div>
         </section>
     )

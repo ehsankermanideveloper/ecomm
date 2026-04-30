@@ -1,13 +1,14 @@
+'use client'
 import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
-import { type FC } from 'react'
+import { useEffect, type FC } from 'react'
 import { Controller, SubmitHandler, useForm } from 'react-hook-form'
 import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
 import useParams, { ParamsEnum } from './hooks/useParams'
 
 import { emailRegex } from '@/lib/regex'
-import { TypeOfAction } from '@/queries/auth'
+import { TypeOfAction, UserAgeRangeEnum } from '@/queries/auth'
 import { signupAPI } from '@/queries/auth/SignUp'
 import { Response } from '@/queries/types'
 import { login } from '@/redux/auth/authSlice'
@@ -23,6 +24,17 @@ import Description from './components/Description'
 import TitlePage from './components/TitlePage'
 import { useTokenRedirect } from './components/useTokenredirect'
 import { InputType } from './VerifyEmailOrMobile'
+import { Label } from '../ui/label'
+import {
+    Select,
+    SelectContent,
+    SelectGroup,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '../ui/select'
+import useDir from '@/hooks/useDir'
+import { jwtDecode } from 'jwt-decode'
 
 interface SignupWithEmailFieldProps {
     className?: string
@@ -31,17 +43,19 @@ interface IFormInput {
     email?: string
     firstName: string
     lastName: string
-    birthDate: string
+    birthDate?: string
+    ageRange?: string
     type: TypeOfAction
 }
 
 const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
-    const { locale } = useParamsNext()
     const t = useTranslations()
     const { setModal } = useShowModal()
+    const dir = useDir()
     const dispatch = useAppDispatch()
     const { param, setParamsFn, clearParams } = useParams()
-    const token = param(ParamsEnum.token)
+    const token = param(ParamsEnum.token) as string
+    const requestTime = param(ParamsEnum.requestTime) as string
 
     const today = new Date()
     const minAge = today.getFullYear() - 100
@@ -55,7 +69,7 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
         formState: { errors },
     } = useForm<IFormInput>()
 
-    useTokenRedirect(token)
+    // useTokenRedirect(token)
 
     const { data, mutate, isPending } = useMutation({
         mutationFn: signupAPI,
@@ -97,11 +111,12 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
         lastName,
         type,
         email,
+        ageRange,
     }) => {
         if (token && (!email || email?.length === 0))
-            mutate({ birthDate, firstName, lastName, token })
+            mutate({ birthDate, firstName, lastName, token, ageRange })
         else if (token && email)
-            mutate({ birthDate, firstName, lastName, email, token })
+            mutate({ birthDate, firstName, lastName, email, token, ageRange })
     }
 
     const validateInput = (value?: string) => {
@@ -162,7 +177,7 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
                 error={errors?.email?.message}
             />
 
-            <Controller
+            {/* <Controller
                 rules={{
                     required: {
                         message: t('ThisFieldIsRequired'),
@@ -185,6 +200,40 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
                     />
                 )}
                 name="birthDate"
+            /> */}
+
+            <Controller
+                name="ageRange"
+                control={control}
+                render={({ field: { onChange, value } }) => (
+                    <div className="-mt-1 w-full text-grayscale-950">
+                        <Label>{t('age-range')}</Label>
+                        <Select
+                            value={value}
+                            onValueChange={onChange}
+                            dir={dir}
+                        >
+                            <SelectTrigger className="w-full">
+                                <SelectValue placeholder={t('select-range')} />
+                            </SelectTrigger>
+                            <SelectContent className="!z-[100]">
+                                <SelectGroup>
+                                    {Object.values(UserAgeRangeEnum).map(
+                                        (v) => (
+                                            <SelectItem
+                                                key={v}
+                                                value={v}
+                                                className="text-grayscale-950"
+                                            >
+                                                {v} {t('year')}
+                                            </SelectItem>
+                                        )
+                                    )}
+                                </SelectGroup>
+                            </SelectContent>
+                        </Select>
+                    </div>
+                )}
             />
 
             <Button

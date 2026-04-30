@@ -59,8 +59,8 @@ const ProductReviews: FC<ProductReviewsProps> = ({
 
     const imagesList = useMemo(() => {
         return (customersImagesData?.result ?? [])
-            .map((item) => item.files.map((file) => file))
-            .flat()
+            .map((item) => item?.files?.map((file) => file))
+            ?.flat()
     }, [customersImagesData])
 
     if (isFetching) {

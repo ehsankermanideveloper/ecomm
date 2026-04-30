@@ -4,6 +4,13 @@ import { InitUserDataType } from '@/_types/user'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
 
+export enum UserAgeRangeEnum {
+    AGE_13_24 = '13_24',
+    AGE_25_34 = '25_34',
+    AGE_35_44 = '35_44',
+    AGE_45_PLUS = '45+',
+}
+
 export enum TypeOfAction {
     FORGOTPASSWORD = 'FORGOTPASSWORD',
     SIGNIN = 'SIGNIN',
@@ -18,6 +25,8 @@ type Props = {
     firstName?: string
     lastName?: string
     birthDate?: string
+    email?: string
+    ageRange?: UserAgeRangeEnum | string
 }
 export enum AuthUserNameInputType {
     'PHONE' = 'PHONE',

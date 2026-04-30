@@ -116,7 +116,11 @@ export default function ProductPage({ productSSR }: IProps) {
                 <div className="col-span-12 lg:col-span-7">
                     <ProductGallery
                         productSSR={productSSR}
-                        productName={productSSR?.product?.name ?? ''}
+                        productName={
+                            productSSR?.product?.name
+                                ? `${productSSR?.product?.name}  کد${productSSR?.product?.code}`
+                                : ''
+                        }
                         galleries={
                             productSSR?.suggestedProductInstances?.[0]
                                 .gallery ?? []
@@ -130,7 +134,8 @@ export default function ProductPage({ productSSR }: IProps) {
 
                 <div className="col-span-12 lg:col-span-7">
                     <ProductData
-                        productName={product?.name || ''}
+                        productCode={product?.code}
+                        productName={product?.name}
                         highlights={highlights}
                         description={description}
                         fieldsValue={fieldsValue}
@@ -166,8 +171,16 @@ export default function ProductPage({ productSSR }: IProps) {
             <LastViewedProducts categorySlug={product?.category?.slug} />
 
             <div className="fixed bottom-0 end-0 start-0 z-10 flex flex-col items-start gap-2 bg-base-white p-4 shadow-sm lg:hidden">
-                <ShowPriceOnMobile  />
-                <ButtonAddToCart className="w-fit px-4" />
+                <ShowPriceOnMobile productSSR={productSSR} />
+                <ButtonAddToCart
+                    className="w-fit px-4"
+                    showOutOfStuckText={
+                        !(
+                            productSSR?.suggestedProductInstances?.[0]?.amount >
+                            0
+                        )
+                    }
+                />
             </div>
         </section>
     )

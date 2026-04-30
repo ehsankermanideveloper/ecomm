@@ -1,11 +1,11 @@
-import { NextRequest, NextResponse, userAgent } from 'next/server'
 import createMiddleware from 'next-intl/middleware'
-import { routing } from './i18n/routing'
-import type { Locale } from './i18n/routing'
-import { defaultLocale, locales, protectedRoutes } from './config'
+import { NextRequest, NextResponse, userAgent } from 'next/server'
 import enMessages from '../messages/en.json'
 import faAFMessages from '../messages/fa-AF.json'
 import psMessages from '../messages/ps.json'
+import { defaultLocale, locales, protectedRoutes } from './config'
+import type { Locale } from './i18n/routing'
+import { routing } from './i18n/routing'
 
 const intlMiddleware = createMiddleware(routing)
 const apiBase = process.env.NEXT_PUBLIC_API_URL
@@ -88,7 +88,7 @@ export default async function middleware(req: NextRequest) {
             if (res.status === 410 || res.status === 404) {
                 const is410 = res.status === 410
                 const prefix = is410 ? 'product-deleted' : 'product-not-found'
-                const color = is410 ? '#DF5D54' : '#3C44FF'
+                const color = is410 ? '#F25046' : '#3C44FF'
 
                 return new NextResponse(
                     `<!DOCTYPE html>
@@ -101,7 +101,7 @@ export default async function middleware(req: NextRequest) {
                             body { font-family: system-ui, -apple-system, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #f9fafb; color: #1f2937; }
                             h1 { font-size: 4rem; margin: 0; font-weight: 800; color: ${color}; }
                             h2 { font-size: 1.5rem; margin: 1rem 0; }
-                            p { color: #2F3237; margin-bottom: 2rem; }
+                            p { color: #0B0B0B; margin-bottom: 2rem; }
                             a { background: #3C44FF; color: white; text-decoration: none; padding: 0.75rem 1.5rem; border-radius: 0.5rem; font-weight: 500; transition: background 0.2s; }
                             a:hover { background: #2563eb; }
                         </style>

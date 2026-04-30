@@ -10,7 +10,8 @@ export type CreateReviewProps = {
     tags: string[]
     isAnonymous: boolean
     gallery: { fileId: string }[]
-    productInstanceId: string
+    productId?: string
+    orderItemId?: string
 }
 
 export default async function (

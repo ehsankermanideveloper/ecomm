@@ -12,12 +12,12 @@ export const setSession = async ({
     await Cookies.set('refreshToken', refreshToken, { expires: 7, path: '/' })
 }
 
-export const getSession = async (): Promise<{
+export const getSession =  (): {
     accessToken?: string
     refreshToken?: string
-}> => {
-    const accessToken = await Cookies.get('accessToken')
-    const refreshToken = await Cookies.get('refreshToken')
+} => {
+    const accessToken =  Cookies.get('accessToken')
+    const refreshToken =  Cookies.get('refreshToken')
 
     return { accessToken, refreshToken }
 }

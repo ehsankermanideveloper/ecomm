@@ -20,7 +20,14 @@ const TrendProductItem: FC<ProductItemProps> = ({
     className,
     direction = 'horizontal',
 }) => {
-    const { gallery, formattedPrice, slug, colorOptions, productName } = product
+    const {
+        gallery,
+        formattedPrice,
+        slug,
+        colorOptions,
+        productName,
+        productCode,
+    } = product
 
     return (
         <Link
@@ -72,7 +79,7 @@ const TrendProductItem: FC<ProductItemProps> = ({
                     )}
                 />
                 <span className="line-clamp-2 h-[2.6em] text-start text-xs font-normal text-grayscale-700 md:text-sm">
-                    {productName}
+                    {` ${productName} کد ${productCode}`}
                 </span>
             </div>
         </Link>

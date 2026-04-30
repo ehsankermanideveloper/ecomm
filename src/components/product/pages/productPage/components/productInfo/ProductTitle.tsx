@@ -1,26 +1,25 @@
 'use client'
 
-import { FC } from 'react'
 import Link from 'next/link'
-import { useLocale } from 'next-intl'
+import { FC } from 'react'
 
+import ButtonFavorite from '@/components/buttons/favorite'
+import ModalShareLinkSocial from '@/components/modals/shareLinkSocial'
 import { Product, SuggestedInstanceProps } from '@/components/product/type'
-import ShowRate from '@/components/showRate'
-import useReviewRating from '@/hooks/useReviewRating'
 import ShowPrice from '@/components/showPrice'
+import ShowRate from '@/components/showRate'
 import { CreateTicket } from '@/components/ticketing'
 import { Button } from '@/components/ui/button'
-import { NoteRemove } from 'iconsax-react'
-import ModalShareLinkSocial from '@/components/modals/shareLinkSocial'
-import ButtonFavorite from '@/components/buttons/favorite'
-import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
-import useProductData from '@/queries/product/useProductData'
 import { defaultLocale } from '@/config'
+import useReviewRating from '@/hooks/useReviewRating'
 import useProductPrice from '@/queries/product/useProductPrice'
+import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
+import { NoteRemove } from 'iconsax-react'
+import { useLocale } from 'next-intl'
 
 interface IProps {
     brand: Product['brand']['title']
-    brandCode?: string | null
+    brandCode?: Product['brand']['code']
     name: Product['name']
     productId: Product['id']
     selectedInstance: SuggestedInstanceProps
@@ -28,9 +27,9 @@ interface IProps {
 }
 
 const ProductTitle: FC<IProps> = ({
-    name,
     brand,
     brandCode,
+    name,
     selectedInstance,
     suggestedInstance,
 }) => {

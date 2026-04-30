@@ -69,7 +69,7 @@ const WishlistHeader = () => {
                                                 <section className="mt-4 flex w-full flex-col gap-2">
                                                     <div className="flex flex-wrap justify-between text-base font-bold text-grayscale-950">
                                                         <span className="line-clamp-1">
-                                                            {product?.name}
+                                                            {`${product?.name}  کد${product?.code}`}
                                                         </span>
                                                         <span>
                                                             <ShowPrice
@@ -80,7 +80,7 @@ const WishlistHeader = () => {
                                                         </span>
                                                     </div>
                                                     <div className="flex flex-row justify-between">
-                                                        <span className="text-[0.8125rem] font-normal text-[#c69b08] underline">
+                                                        <span className="text-[0.8125rem] font-normal text-warning-600 underline">
                                                             {
                                                                 productInstance
                                                                     ?.store

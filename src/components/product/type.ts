@@ -4,6 +4,7 @@ export type FieldsValueProduct = {
     type: 'select' | 'color' | 'multi_select' | 'text'
     id: string
     fieldId: string
+    value?: string
     field: {
         name: string
         fieldName: string
@@ -13,6 +14,10 @@ export type FieldsValueProduct = {
         name: string
         value: string
     }[]
+    option: {
+        name: string
+        value: string
+    }
 }
 
 export type InstancesProps = {
@@ -52,6 +57,7 @@ export type Product = {
     updatedAt: string
     deletedAt: null
     name: string
+    code:string
     nameSearch: string
     keywords: string
     sku: string | number | null
@@ -111,6 +117,7 @@ export type SuggestedInstanceProps = {
     id: string
     title: string
     name: string
+    code:string
     slug: string
     uniqueSlug: string
     price: number

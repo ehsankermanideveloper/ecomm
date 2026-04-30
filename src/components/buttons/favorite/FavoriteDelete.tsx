@@ -72,7 +72,7 @@ export default function FavoriteDelete({ slug }: Props) {
             open={isOpen}
             trigger={
                 <button
-                    className="flex aspect-square w-10 items-center justify-center rounded-xl border border-[#DF5D54] text-[#DF5D54]"
+                    className="flex aspect-square w-10 items-center justify-center rounded-xl border border-error-500 text-error-500"
                     onClick={() => setIsOpen(true)}
                     title="Delete this product to your wish list"
                 >

@@ -12,10 +12,15 @@ import { Button } from '@/components/ui/button'
 interface CheckoutFormByNameProps {
     showButton?: boolean
     orderCode?: string
+    onPaymentSuccess?: () => void
 }
 
-const CheckoutForm = ({ showButton, orderCode }: CheckoutFormByNameProps) => {
-    const { placeOrder, refetch, getData } = useCartActions()
+const CheckoutForm = ({
+    showButton,
+    orderCode,
+    onPaymentSuccess,
+}: CheckoutFormByNameProps) => {
+    const { placeOrder, refetch } = useCartActions()
     const renderCount = useRef(0)
 
     const stripe = useStripe()
@@ -53,8 +58,8 @@ const CheckoutForm = ({ showButton, orderCode }: CheckoutFormByNameProps) => {
 
         setLoading(true)
 
-        await stripe
-            .confirmPayment({
+        try {
+            const { error } = await stripe.confirmPayment({
                 elements,
                 confirmParams: {
                     payment_method_data: {
@@ -65,13 +70,21 @@ const CheckoutForm = ({ showButton, orderCode }: CheckoutFormByNameProps) => {
                 },
                 redirect: 'if_required',
             })
-            .finally(() => {
+            if (error) {
                 router.push(
                     `/${locale}/checkout/paymentStatus/${placeOrder?.data?.orderCode ?? orderCode}`
                 )
-                refetch()
-                setLoading(false)
-            })
+            } else if (onPaymentSuccess) {
+                onPaymentSuccess()
+            } else {
+                router.push(
+                    `/${locale}/checkout/paymentStatus/${placeOrder?.data?.orderCode ?? orderCode}`
+                )
+            }
+        } finally {
+            refetch()
+            setLoading(false)
+        }
     }
 
     const placeOrderCart = async () => {

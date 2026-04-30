@@ -1,0 +1,106 @@
+{
+    // ----------------------------------------------------------------------
+    // React Component (Pascal Case)
+    // ----------------------------------------------------------------------
+    "React Component (Pascal Case)": {
+        "prefix": "trc",
+        "scope": "typescript,typescriptreact",
+        "description": "Standardized React component using PascalCase (from filename)",
+        "body": [
+            "import { cn } from '@/lib/utils';",
+            "import { FC } from 'react';",
+            "",
+            "interface I${1:${TM_FILENAME_BASE/(?:-|_)(.)|^(.)/${2:/upcase}/g}} {",
+            "  className?: string;",
+            "}",
+            "",
+            "export const ${1:${TM_FILENAME_BASE/(?:-|_)(.)|^(.)/${2:/upcase}/g}}:FC<I${1:${TM_FILENAME_BASE/(?:-|_)(.)|^(.)/${2:/upcase}/g}}> = ({ className }) => {",
+            "  return (",
+            "    <div className={cn('',className)}>",
+            "      ${1:${TM_FILENAME_BASE/(?:-|_)(.)|^(.)/${2:/upcase}/g}}",
+            "    </div>",
+            "  );",
+            "};",
+            "",
+            // "export default ${1}"
+        ],
+    },
+
+    // ----------------------------------------------------------------------
+    // React Custom Hook (Pascal/Camel Case - Manual Adjustment Needed)
+    // ----------------------------------------------------------------------
+    "React Custom Hook": {
+        "prefix": "trh",
+        "scope": "typescript,typescriptreact",
+        "description": "Create a standardized custom hook (useSomething)",
+        "body": [
+            "import { useState, useCallback } from 'react';",
+            "",
+            "export const use${1:${TM_FILENAME_BASE/(?:-|_)(.)|^(.)/${2:/upcase}/g}} = () => {",
+            "  const [state, setState] = useState<$2>(null);",
+            "",
+            "  const doSomething = useCallback(() => {",
+            "    // Logic here",
+            "  }, []);",
+            "",
+            "  return { state, doSomething };",
+            "};",
+        ],
+    },
+
+    // ----------------------------------------------------------------------
+    // React Test Boilerplate (Jest/Testing Library)
+    // ----------------------------------------------------------------------
+    "React Test Boilerplate": {
+        "prefix": "trt",
+        "scope": "typescript,typescriptreact",
+        "description": "Jest/Testing Library boilerplate for components (PascalCase)",
+        "body": [
+            "import { render, screen } from '@testing-library/react';",
+            // نام کامپوننت بدون پسوندهای تست (.test یا .spec)
+            "import { ${1:${TM_FILENAME_BASE/(?:-|_)(.)|^(.)/${2:/upcase}/g}} } from '../${1/(\\.test$)|(\\.spec$)//g}';",
+            "",
+            "describe('${1:${TM_FILENAME_BASE/(?:-|_)(.)|^(.)/${2:/upcase}/g}}', () => {",
+            "  it('should render the component', () => {",
+            "    render(<${1:${TM_FILENAME_BASE/(?:-|_)(.)|^(.)/${2:/upcase}/g}} />);",
+            "    const element = screen.getByTestId('$2');",
+            "    expect(element).toBeInTheDocument();",
+            "  });",
+            "",
+            "  it('$3', () => {",
+            "    // Add more tests here",
+            "  });",
+            "});",
+        ],
+    },
+
+    // ----------------------------------------------------------------------
+    // React Query Hook (Generic Structure)
+    // ----------------------------------------------------------------------
+    "React Query Hook": {
+        "prefix": "trq",
+        "scope": "typescript,typescriptreact",
+        "description": "Standard useQuery hook setup",
+        "body": [
+            "import { useQuery, UseQueryOptions } from '@tanstack/react-query';",
+            "",
+            "export interface ${1:Data} {",
+            "  // Data structure",
+            "}",
+            "",
+            "const fetch${2:Entity} = async (): Promise<${1:Data}> => {",
+            "  const response = await fetch('$3');",
+            "  if (!response.ok) throw new Error('Network response was not ok');",
+            "  return response.json();",
+            "};",
+            "",
+            "export const use${2:Entity}Query = (options?: UseQueryOptions<${1:Data}>) => {",
+            "  return useQuery<${1:Data}>({",
+            "    queryKey: ['${4:query_key}', $5],",
+            "    queryFn: fetch${2:Entity},",
+            "    ...options,",
+            "  });",
+            "};",
+        ],
+    },
+}

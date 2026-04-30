@@ -1,10 +1,8 @@
 'use client'
-import OrderReceipt from '@/components/dashboard/order/OrderReceipt'
-import CardOrderShipping from '@/components/dashboard/order/shipping'
+import { OrderReceipt } from '@/app/[locale]/dashboard/order/_components/shared'
+import { ShippingInfo as CardOrderShipping } from '@/app/[locale]/dashboard/order/_components/shared'
 import { useRouter } from '@/navigation'
-import {
-    ResultOrderDetails
-} from '@/queries/order/type'
+import { ResultOrderDetails } from '@/queries/order/type'
 import { OrderTabEnum } from '@/queries/order/useOrderCount'
 import { useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'

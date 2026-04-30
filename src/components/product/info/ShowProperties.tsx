@@ -15,6 +15,9 @@ export default function ShowProperties({ productSSR }: ShowPropertiesProps) {
         suggestedInstance?.fieldsValue ??
         productSSR?.suggestedProductInstances?.[0]?.fieldsValue
 
+
+   
+
     if (fieldsValue?.length > 0)
         return (
             <div className="flex flex-col justify-start gap-3">
@@ -36,7 +39,8 @@ export default function ShowProperties({ productSSR }: ShowPropertiesProps) {
                                         ['ندارد', 'خیر'].includes(
                                             option?.value.trim()
                                         )
-                                ).length == 0
+                                ).length == 0 &&
+                                item?.field?.affectPrice !== true
                         )
                         ?.slice(0, 4)
                         ?.map(({ id, field, type, options }) => (

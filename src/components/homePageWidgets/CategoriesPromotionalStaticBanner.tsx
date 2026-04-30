@@ -42,15 +42,15 @@ export default function CategoriesPromotionalStaticBanner({
                         key={image?.id}
                         //@ts-ignore
                         href={image?.data?.href}
-                        className="col-span-12 overflow-hidden rounded-2xl lg:col-span-6"
+                        className="relative col-span-12 overflow-hidden lg:col-span-6"
                     >
                         <Image
-                            className=""
                             width={1000}
                             height={500}
                             alt={`Categories Promotional Banner ${index}`}
                             src={image?.data?.img?.desktop?.file?.link}
                             unoptimized
+                            className="rounded-2xl"
                         />
                     </Link>
                 ))}
@@ -75,17 +75,14 @@ export default function CategoriesPromotionalStaticBanner({
     return (
         <ContainerPrimary className="">
             {title && <Title title={title} className="-mb-6 mt-8" />}
-            <div
-                className={`hero-carousel ${className}`}
-                style={{
-                    aspectRatio: isDesktop ? '24/5' : '12/8',
-                }}
-            >
+
+            <div className={className}>
                 <Swiper
                     {...swiperProps}
                     pagination={{
                         type: 'bullets',
                     }}
+                    className="[&_.swiper-slide]:w-[646px] ltr:[&_.swiper-slide]:mr-[12px] rtl:[&_.swiper-slide]:ml-[12px]"
                 >
                     {data?.map((s, idx) => {
                         const image = (

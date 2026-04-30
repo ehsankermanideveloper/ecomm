@@ -9,40 +9,59 @@ import useLocaleDateFNS from '@/hooks/useLocaleDateFNS'
 import { Link, useRouter } from '@/navigation'
 import useProfile from '@/queries/profile/useProfile'
 import useUserData from '@/queries/user/useUserData'
-import { ArrowLeft, Danger } from 'iconsax-react'
+import { ArrowLeft, Clock, Danger } from 'iconsax-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useState } from 'react'
 import { toast } from 'react-toastify'
-import ModalConfirmDeleteAccount from '../CustomerProfile/component/deleteAccount/ModalConfirmDeleteAccount'
+
+import ModalConfirmDeleteAccount from '@/app/[locale]/dashboard/profile/_components/deleteAccount/ModalConfirmDeleteAccount'
+import { useDeleteAccount } from '@/app/[locale]/dashboard/profile/_hooks/useDeleteAccount'
+import CancelOrderOTPModal from '@/app/[locale]/dashboard/order/_components/shared/cancel-order/CancelOrderOTPModal'
+import { formatRemainingTime } from './AccountDeletonPanel'
 
 export default function DeleteAccountPage() {
     const router = useRouter()
     const locale = useLocale()
     const t = useTranslations()
     const largeScreen = useLargeScreen()
+
     const { user, refetch } = useUserData()
     const userData = user?.user
 
-    const [isModalOpen, setIsModalOpen] = useState<boolean>(false)
+    const { cancelDeletion } = useProfile()
+
+    const [isModalOpen, setIsModalOpen] = useState(false)
+
+    const {
+        showOTPModal,
+        setShowOTPModal,
+        sendOTP,
+        verifyOTP,
+        isSending,
+        isVerifying,
+    } = useDeleteAccount()
 
     const isJalali = locale === 'fa-AF' || locale === 'ps'
 
+    const { mm, ss } = formatRemainingTime(
+        userData?.deletionRequestRemaining || 0
+    )
+
     const { date } = useLocaleDateFNS(
         userData?.deletionRequestCreatedAt
-        ? new Date(userData.deletionRequestCreatedAt)
-        : new Date(),
+            ? new Date(userData.deletionRequestCreatedAt)
+            : new Date(),
         {
             dateFormat: isJalali ? 'MMMM d, yyyy' : 'MMM d, yyyy',
             timeFormat: 'HH:mm',
         }
     )
-    const { cancelDeletion } = useProfile()
 
     const handleCancelRequest = () => {
         cancelDeletion.mutateAsync(undefined, {
             onSuccess: (res) => {
                 if (res.success) {
-                    router.push('/')
+                    // router.push('/')
                     refetch()
                 }
 
@@ -51,20 +70,45 @@ export default function DeleteAccountPage() {
         })
     }
 
+    const ContantUsLink = () => (
+        <p className="text-lg font-semibold text-error-500">
+            {t.rich('account-delete-help', {
+                link: (chunk) => (
+                    <Link
+                        href="/contact-us"
+                        className="text-primary-500 underline"
+                    >
+                        {chunk}
+                    </Link>
+                ),
+            })}
+        </p>
+    )
+
     return (
-        <LayoutMobile title={t('profile')} backUrl="/dashboard/overview">
-            {/* Back Button to profile page */}
+        <LayoutMobile
+            title={largeScreen ? t('profile') : t('delete-account')}
+            backUrl="/dashboard/overview"
+        >
+            {/* Desktop Back */}
             {largeScreen && (
-                <button
-                    onClick={() => router.back()}
-                    className="flex items-center gap-2 font-semibold text-grayscale-950"
-                >
-                    <ArrowLeft size={20} className="rtl:rotate-180" />
-                    {t('delete-account')}
-                </button>
+                <div className="flex items-center gap-2 font-semibold text-grayscale-950">
+                    <button onClick={() => router.back()}>
+                        <ArrowLeft size={24} className="rtl:rotate-180" />
+                    </button>
+                    <div>
+                        <p className="text-2xl">{t('delete-account')}</p>
+                        {/* <span className="font-semibold text-grayscale-700">
+                            اطلاعات و فعالیت‌های ملک شما در لحظه
+                        </span> */}
+                    </div>
+                </div>
             )}
 
             <div className="space-y-5 py-5">
+                {/* =========================
+                    حالت درخواست در حال بررسی
+                ========================== */}
                 {userData?.deletionRequestStatus ===
                 UserDeletionRequestStatusEnum.PENDING_CONFIRMATION ? (
                     <>
@@ -72,7 +116,7 @@ export default function DeleteAccountPage() {
                             {t('delete-account-request')}
                         </p>
 
-                        <div>
+                        {/* <div>
                             <p className="text-grayscale-950">
                                 <strong className="text-lg capitalize">
                                     ⌛ {t('status')}:
@@ -85,13 +129,28 @@ export default function DeleteAccountPage() {
                                 </strong>{' '}
                                 {date}
                             </p>
-                        </div>
-                        {/* Warning Note */}
-                        <div className="flex items-start gap-2.5 rounded-xl border border-yellow-500 bg-yellow-50 p-4 text-sm font-normal text-yellow-700">
-                            <div>
-                                <Danger size={24} />
-                            </div>
+                        </div> */}
 
+                        {Number(mm) === 0 && Number(ss) === 0 ? (
+                            ''
+                        ) : (
+                            <div className="da flex items-center gap-2 pt-2 text-sm font-medium text-amber-900">
+                                <Clock className="h-4 w-4" aria-hidden />
+                                <span className="font-semibold text-warning-600">
+                                    {t('Time-remaining')}
+                                </span>
+                                <span
+                                    aria-live="polite"
+                                    aria-atomic="true"
+                                    className="tabular-nums"
+                                >
+                                    {mm}:{ss}
+                                </span>
+                            </div>
+                        )}
+
+                        <div className="flex items-start gap-2.5 rounded-xl border border-yellow-500 bg-yellow-50 p-4 text-sm text-yellow-700">
+                            <Danger size={24} />
                             <p>
                                 {t.rich('unauthorized-access', {
                                     link: (chunk) => (
@@ -105,11 +164,11 @@ export default function DeleteAccountPage() {
                                 })}
                             </p>
                         </div>
+
                         <Button
-                            type="button"
-                            variant={'default'}
                             onClick={handleCancelRequest}
                             disabled={cancelDeletion.isPending}
+                            className="max-md:fixed max-md:bottom-5 max-md:left-4 max-md:right-4"
                         >
                             {t('cancel-delete-request')}{' '}
                             {cancelDeletion.isPending ? '...' : ''}
@@ -117,12 +176,12 @@ export default function DeleteAccountPage() {
                     </>
                 ) : (
                     <>
-                        {/* Warning Note */}
-                        <div className="flex items-start gap-2.5 rounded-xl border border-yellow-500 bg-yellow-50 p-4 text-sm font-normal text-yellow-700">
-                            <div>
-                                <Danger size={24} />
-                            </div>
+                        {/* =========================
+                            حالت عادی (قبل از درخواست)
+                        ========================== */}
 
+                        <div className="flex items-start gap-2.5 rounded-xl border border-yellow-500 bg-yellow-50 p-4 text-sm text-yellow-700">
+                            <Danger size={24} />
                             <p>
                                 {t.rich('delete-account-message', {
                                     email: () => (
@@ -133,9 +192,14 @@ export default function DeleteAccountPage() {
                                 })}
                             </p>
                         </div>
+
+                        <strong className="mt-6 block text-xl text-primary-600">
+                            {t('sorry-go')}
+                        </strong>
+
                         {/* Notes */}
-                        <ul className="list-inside list-disc ps-2 text-sm font-medium text-grayscale-900">
-                            <p className="mb-1 text-lg font-semibold text-grayscale-900">
+                        <ul className="list-outside list-disc ps-2 text-sm font-medium text-grayscale-900">
+                            <p className="mb-1 text-lg font-semibold">
                                 {t('before-delete-account')}
                             </p>
                             <li>{t('account-delete-warning')}</li>
@@ -144,8 +208,8 @@ export default function DeleteAccountPage() {
                             <li>{t('account-delete-subscriptions')}</li>
                         </ul>
 
-                        <ul className="list-inside list-disc ps-2 text-sm font-medium text-grayscale-900">
-                            <p className="mb-1 text-lg font-semibold text-grayscale-900">
+                        <ul className="list-outside list-disc ps-2 text-sm font-medium text-grayscale-900">
+                            <p className="mb-1 text-lg font-semibold">
                                 {t('account-delete-alternatives-title')}
                             </p>
                             <p className="text-lg font-semibold text-error-500">
@@ -154,18 +218,21 @@ export default function DeleteAccountPage() {
                             <li>{t('account-update-credentials')}</li>
                             <li>{t('communication-preferences')}</li>
                             <li>
-                                <Link
-                                    href={'/contact-us'}
-                                    className="text-primary-500 hover:underline"
-                                >
-                                    {t('contact-support')}
-                                </Link>{' '}
-                                {t('account-resolve-issue')}
+                                {t.rich('account-resolve-issue', {
+                                    link: (value) => (
+                                        <Link
+                                            href="/contact-us"
+                                            className="text-primary-600 underline"
+                                        >
+                                            {value}
+                                        </Link>
+                                    ),
+                                })}
                             </li>
                         </ul>
 
-                        <ul className="list-inside list-disc ps-2 text-sm font-medium text-grayscale-900">
-                            <p className="mb-1 text-lg font-semibold text-grayscale-900">
+                        <ul className="list-decimal ps-2 text-sm font-medium text-grayscale-900">
+                            <p className="mb-1 text-lg font-semibold">
                                 {t('account-delete-confirmation')}
                             </p>
                             <p className="text-lg font-semibold text-error-500">
@@ -176,39 +243,52 @@ export default function DeleteAccountPage() {
                             <li>{t('account-delete-step3')}</li>
                         </ul>
 
+                        {!largeScreen && <ContantUsLink />}
+
+                        {/* =========================
+                            Confirm Modal
+                        ========================== */}
                         <Modal2
                             open={isModalOpen}
                             onClose={() => setIsModalOpen(false)}
                             trigger={
-                                <Button
-                                    type="button"
-                                    variant="destructive"
-                                    className="bg-error-800"
-                                    onClick={() => setIsModalOpen(true)}
-                                >
-                                    {t('account-delete-request')}
-                                </Button>
+                                <div className="p-5 max-md:fixed max-md:bottom-0 max-md:left-0 max-md:right-0 max-md:bg-white">
+                                    <Button
+                                        variant="destructive"
+                                        className="bg-error-600 max-md:w-full"
+                                        onClick={() => setIsModalOpen(true)}
+                                    >
+                                        {t('account-delete-request')}
+                                    </Button>
+                                </div>
                             }
-                            className="max-w-[600px]"
+                            className="md:max-w-[400px]"
                             component={
                                 <ModalConfirmDeleteAccount
+                                    loading={isSending}
                                     onClose={() => setIsModalOpen(false)}
+                                    onConfirm={() => {
+                                        sendOTP()
+                                        setIsModalOpen(false)
+                                    }}
                                 />
                             }
                         />
 
-                        <p className="text-lg font-semibold text-error-500">
-                            {t.rich('account-delete-help', {
-                                link: (chunk) => (
-                                    <Link
-                                        href={'/contact-us'}
-                                        className="text-primary-500 underline"
-                                    >
-                                        {chunk}
-                                    </Link>
-                                ),
-                            })}
-                        </p>
+                        {/* =========================
+                            OTP Modal
+                        ========================== */}
+                        <CancelOrderOTPModal
+                            open={showOTPModal}
+                            onClose={() => setShowOTPModal(false)}
+                            onOpenChange={(open) =>
+                                !open && setShowOTPModal(false)
+                            }
+                            onSubmit={verifyOTP}
+                            isLoading={isVerifying}
+                        />
+
+                        {largeScreen && <ContantUsLink />}
                     </>
                 )}
             </div>

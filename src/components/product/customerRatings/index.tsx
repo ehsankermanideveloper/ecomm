@@ -41,7 +41,7 @@ export default function CustomerRatings({ total }: { total: number }) {
     }
 
     return (
-        <section className="flex flex-col gap-4 md:gap-8 max-w-[600px]">
+        <section className="flex max-w-[600px] flex-col gap-4 md:gap-8">
             <h3 className="text-lg font-bold text-grayscale-950 lg:text-2xl lg:leading-tight">
                 {t('customer-review')}
             </h3>
@@ -72,8 +72,8 @@ export default function CustomerRatings({ total }: { total: number }) {
                             </p>
 
                             <ReviewCount
-                                rate={Number(data?.result?.avg)}
-                                number={data?.result?.total}
+                                rate={Number(data?.result?.avg ?? 0)}
+                                number={data?.result?.total ?? 0}
                                 sizeStar={20}
                                 instanceSlug={productInstanceSlug ?? ''}
                             />
@@ -121,7 +121,7 @@ export default function CustomerRatings({ total }: { total: number }) {
                         >
                             {t('writeAReview')}
                         </Button>
-                        {!isReviewPage && data?.result?.avg && (
+                        {!isReviewPage && data?.result?.avg ? (
                             <Button
                                 type="button"
                                 variant="outline"
@@ -130,7 +130,7 @@ export default function CustomerRatings({ total }: { total: number }) {
                             >
                                 {t('see-all-reviews')} ({total})
                             </Button>
-                        )}
+                        ):null}
                     </div>
                 </div>
 
@@ -147,6 +147,8 @@ export default function CustomerRatings({ total }: { total: number }) {
                             <ModalWriteReview
                                 slug={productInstanceSlug}
                                 onClose={props.handleClose}
+                                showAffectPrice={false}
+                                maxImages={3}
                             />
                         )}
                         className="w-full p-0 md:max-w-[640px]"

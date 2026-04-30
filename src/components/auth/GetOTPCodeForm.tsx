@@ -1,15 +1,25 @@
 'use client'
-import { AuthUserNameInputType, TypeOfAction, verifyOTP } from '@/queries/auth'
+import {
+    AuthUserNameInputType,
+    OTPResponse,
+    TypeOfAction,
+    UserAgeRangeEnum,
+    verifyOTP,
+} from '@/queries/auth'
 import { login } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
 
+import useLoading from '@/hooks/useLoading'
 import { cn } from '@/lib/utils'
+import useUserData from '@/queries/user/useUserData'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
-import OtpInput from 'react-otp-input'
 import CountdownTimer from '../downTimer'
+import { ShowTimeToMinutes } from '../downTimer/ShowTimeToMinutes'
+import OtpField from '../form/otpInput'
+import useShowModal from '../ShowModalWithRedux/useShowModal'
 import { Button } from '../ui/button'
 import { FormType } from './AuthModal'
 import Description from './components/Description'
@@ -17,12 +27,7 @@ import TitlePage from './components/TitlePage'
 import useParams, { ParamsEnum } from './hooks/useParams'
 import { useCountdown } from './hooks/useTimeLeft'
 import { InputType } from './VerifyEmailOrMobile'
-import useShowModal from '../ShowModalWithRedux/useShowModal'
-import useLoading from '@/hooks/useLoading'
-import convertToEnglishDigits from '@/lib/convertToEnglishDigits'
-import { ShowTimeToMinutes } from '../downTimer/ShowTimeToMinutes'
-import useUserData from '@/queries/user/useUserData'
-import OtpField from '../form/otpInput'
+import useQueryParamsNoReload from '@/hooks/useQueryParams'
 
 interface GetVerificationCodeFormProps {
     redirect?: boolean
@@ -35,6 +40,7 @@ interface IFormInput {
     birthDate: string
     code: string
     type: TypeOfAction
+    ageRange: UserAgeRangeEnum
 }
 
 const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
@@ -50,6 +56,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     const dispatch = useAppDispatch()
 
     const { param, setParamsFn, clearParams } = useParams()
+    const { setParam } = useQueryParamsNoReload()
     const type =
         (param(ParamsEnum.type) as TypeOfAction) ?? TypeOfAction.SIGNUP_V2
     const typeOfUserName = param(ParamsEnum.typeOfUserName)
@@ -59,6 +66,8 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     const birthDate = param(ParamsEnum.birthDate) ?? undefined
     const firstName = param(ParamsEnum.firstName) ?? undefined
     const lastName = param(ParamsEnum.lastName) ?? undefined
+    const email = param(ParamsEnum.email) ?? undefined
+    const ageRange = param(ParamsEnum.ageRange) ?? undefined
 
     const { secondsLeft } = useCountdown({ seconds: Number(ttl ?? 120) })
 
@@ -74,54 +83,67 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
     const { mutate, isError, isPending } = useMutation({
         mutationFn: verifyOTP,
         onSuccess: ({ success, result, snackbar }) => {
-            if (success === false) {
+            if (success) {
+                const { type, inputType, token } = result as OTPResponse
+                setLoading(false)
+
+                if (token?.available) {
+                    setTimeout(() => {
+                        dispatch(login(token))
+                        clearParams()
+                        hideModal()
+                        setLoading(false)
+                        hideModal()
+                    }, 200)
+                    return
+                } else {
+                    if (type === TypeOfAction.SIGNUP_V2) {
+                        if (inputType === AuthUserNameInputType.PHONE) {
+                            setParam([
+                                {
+                                    name: 'formType',
+                                    value: FormType.signupWithEmailField,
+                                },
+                                {
+                                    name: 'token',
+                                    value: token?.accessToken,
+                                },
+                            ])
+                            return
+                        }
+                        if (inputType === AuthUserNameInputType.EMAIL) {
+                            setParam([
+                                {
+                                    name: 'formType',
+                                    value: FormType.signupWithMobileField,
+                                },
+                                {
+                                    name: 'token',
+                                    value: token?.accessToken,
+                                },
+                            ])
+                            return
+                        }
+                    }
+
+                    if (type === TypeOfAction.SIGNUP) {
+                        if (inputType === AuthUserNameInputType.PHONE) {
+                            dispatch(login(token))
+                            setParam([
+                                {
+                                    name: 'formType',
+                                    value: FormType.AddEmailAddress,
+                                },
+                            ])
+                            return
+                        }
+                    }
+                }
+            } else {
                 setError('code', {
                     type: 'manual',
                     message: snackbar?.message,
                 })
-                setLoading(false)
-                return
-            }
-            if (result?.token?.available === true) {
-                setTimeout(() => {
-                    dispatch(login(result?.token))
-                    clearParams()
-                    hideModal()
-                    setLoading(false)
-                    hideModal()
-                }, 200)
-            } else if (
-                result?.token?.available === false &&
-                result?.inputType === AuthUserNameInputType.PHONE &&
-                result?.type === TypeOfAction.SIGNUP_V2
-            ) {
-                setParamsFn({
-                    formType: FormType.signupWithEmailField,
-                    token: result?.token.accessToken,
-                })
-                setLoading(false)
-            } else if (
-                result?.token?.available === false &&
-                result?.inputType === AuthUserNameInputType.EMAIL &&
-                result?.type === TypeOfAction.SIGNUP_V2
-            ) {
-                setLoading(false)
-                setParamsFn({
-                    formType: FormType.signupWithMobileField,
-                    token: result?.token.accessToken,
-                })
-            } else if (
-                result?.token &&
-                result.type === TypeOfAction.SIGNUP &&
-                result?.inputType === AuthUserNameInputType.PHONE
-            ) {
-                dispatch(login(result?.token))
-                setParamsFn({
-                    formType: FormType.AddEmailAddress,
-                })
-                 setLoading(false)
-            } else if (result?.token && type === TypeOfAction.SIGNIN) {
-                setLoading(false)
             }
         },
         onError: (err: any) => {
@@ -143,6 +165,8 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                 birthDate,
                 lastName,
                 firstName,
+                email,
+                ageRange,
             })
         }
     }
@@ -177,9 +201,12 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                                 onClick={() => {
                                     if (userData?.phone || userData?.email)
                                         return
-                                    setParamsFn({
-                                        formType: FormType.getUserName,
-                                    })
+                                    setParam([
+                                        {
+                                            name: 'formType',
+                                            value: FormType.getUserName,
+                                        },
+                                    ])
                                 }}
                             >
                                 {` ${emailOrPhoneNumber} `}
@@ -191,7 +218,6 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                     }
                 />
             </div>
-
             <div className="mx-auto w-full justify-center">
                 <OtpField
                     value={code}
@@ -202,13 +228,11 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                     error={errors?.code?.message}
                 />
             </div>
-
             <CountdownTimer
                 timeLeft={secondsLeft}
                 seconds={Number(ttl ?? 120)}
                 className="mx-auto"
             />
-
             {
                 <span className="mx-auto text-[#6D6D6D]">
                     {t('Didn’t-get-the-code')}
@@ -217,7 +241,12 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                         onClick={() => {
                             if (secondsLeft === 0) {
                                 setShowMessage(false)
-                                setParamsFn({ formType: FormType.captchaCode })
+                                setParam([
+                                    {
+                                        name: 'formType',
+                                        value: FormType.captchaCode,
+                                    },
+                                ])
                             } else {
                                 setShowMessage(true)
                             }
@@ -229,7 +258,6 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                     </strong>
                 </span>
             }
-
             <Button
                 loading={isPending}
                 disabled={code?.length !== 6}

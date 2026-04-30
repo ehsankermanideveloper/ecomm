@@ -2,7 +2,6 @@ import ButtonAddToCart from '@/components/buttons/addToCart'
 import ButtonFavorite from '@/components/buttons/favorite'
 import ColorBullets from '@/components/color__bullets'
 import Image from '@/components/image'
-import ReviewCount from '@/components/product/reviewCount'
 import ShowPrice from '@/components/showPrice'
 import { Rating } from '@/components/ui/rating'
 import { Link } from '@/navigation'
@@ -21,7 +20,7 @@ export default function MyListCard({
 
     const image = product?.galleries?.[0]?.file?.link ?? ''
 
-    const title = productInstance?.title
+    const title = `${product?.name} کد ${product?.code}`
 
     const review = productInstance?.review
 

@@ -85,10 +85,7 @@ const CartHeader: FC<CartHeaderProps> = ({ initialCart }) => {
                                                     // @ts-expect-error
                                                     href={`/product/${product.productInstance.slug}`}
                                                 >
-                                                    {
-                                                        product?.productInstance
-                                                            ?.product?.name
-                                                    }
+                                                    {`${product?.productInstance?.product?.name}  کد${product?.productInstance?.product?.code}`}
                                                     {/* <span className="text-base font-light text-[#101622]">
                                                                 {
                                                                     product
@@ -127,7 +124,7 @@ const CartHeader: FC<CartHeaderProps> = ({ initialCart }) => {
                                             variant="outline"
                                             size="icon"
                                         >
-                                            <Trash className="h-5 w-5 text-[#df5d54]" />
+                                            <Trash className="h-5 w-5 text-error-500" />
                                         </Button>
                                     </div>
                                 </div>

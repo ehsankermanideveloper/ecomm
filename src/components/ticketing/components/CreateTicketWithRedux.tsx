@@ -22,7 +22,7 @@ const CreateTicketWithRedux: FC<CreateTicketWithReduxProps> = ({}) => {
     if (isVisible)
         return (
             <CustomModal
-                className="z-[61] pb-10"
+                className="z-[61] pb-6 lg:h-auto lg:max-h-[85vh] lg:w-[42rem] lg:max-w-[92vw]"
                 modalName={t('createTicket')}
                 trigger={''}
                 open={isVisible}

@@ -63,7 +63,7 @@ export function InputPoints({ label, onChange }: InputPoints) {
 
                     <button
                         type="button"
-                        className="text-[#DF5D54]"
+                        className="text-error-500"
                         onClick={() => handleRemove(index)}
                     >
                         <Trash variant="Outline" size="16" />
