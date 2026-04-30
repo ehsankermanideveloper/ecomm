@@ -1172,5 +1172,26 @@
     "guest-user": "Guest user",
     "all-items": "All Items",
     "comment-list": "Comment List",
-    "to": "to"
+    "to": "to",
+    "invoiceModal": {
+        "invoiceNumber": "Invoice No.",
+        "shipTo": "Ship To",
+        "recipientName": "Recipient Name",
+        "shippingAddress": "Shipping Address",
+        "phoneNumber": "Phone Number",
+        "paymentStatus": "Payment Status",
+        "issueDate": "Issue Date",
+        "dueDate": "Due Date",
+        "reference": "Reference",
+        "description": "Description",
+        "quantity": "Quantity",
+        "unitPrice": "Unit Price",
+        "amount": "Amount",
+        "total": "Total",
+        "totalDue": "Total Due",
+        "currencySymbol": "؋",
+        "print": "Print",
+        "downloadPdf": "Download PDF",
+        "close": "Close"
+    }
 }
