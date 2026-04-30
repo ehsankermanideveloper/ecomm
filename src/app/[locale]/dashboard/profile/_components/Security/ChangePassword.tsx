@@ -75,7 +75,7 @@ export const ChangePassword: FC<IChangePassword> = ({ className }) => {
                 }
                 className="max-w-md"
             >
-                {userData?.hasPassword
+                {!userData?.hasPassword
                     ? ChangePasswordForm
                     : CreatePasswordForm}
             </ResponsiveModal>

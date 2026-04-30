@@ -3,6 +3,7 @@
 import * as React from 'react'
 import * as DialogPrimitive from '@radix-ui/react-dialog'
 import {
+    Dialog,
     DialogContent,
     DialogHeader,
     DialogTitle,
@@ -85,8 +86,7 @@ export function ResponsiveModal({
         return children
     }
 
-    // Desktop: Dialog (like Modal2)
-    if (isDesktop) {
+    if (isDesktop)
         return (
             <DialogPrimitive.Root open={open} onOpenChange={handleOpenChange}>
                 {trigger && <DialogTrigger asChild>{trigger}</DialogTrigger>}
@@ -120,9 +120,18 @@ export function ResponsiveModal({
                 </DialogPrimitive.Portal>
             </DialogPrimitive.Root>
         )
-    }
 
-    // Mobile: Full-screen Drawer
+    return (
+        <DialogPrimitive.Root open={open} onOpenChange={handleOpenChange}>
+            {trigger && <DialogTrigger asChild>{trigger}</DialogTrigger>}
+            <DialogPrimitive.Portal>
+                <DialogContent className="rounded-10 h-full max-w-[460px] overflow-y-auto border border-grayscale-200 bg-base-white p-6 lg:h-fit">
+                    {renderContent()}
+                </DialogContent>
+            </DialogPrimitive.Portal>
+        </DialogPrimitive.Root>
+    )
+
     return (
         <Drawer
             open={open}
