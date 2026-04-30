@@ -1,27 +1,23 @@
 'use client'
-import FilterSidebar from '@/components/productList/filters'
-import { MobileFilterLayout } from '@/components/productList/filters/mobileFilterLayout'
+
 import { FilterSearch } from 'iconsax-react'
 
-import { useParams, useSearchParams } from 'next/navigation'
-import useProductSearch from '@/queries/search/useProductSearch'
 import useFilterQuery from '@/hooks/useFilterQuery'
 import { useTranslations } from 'next-intl'
-import RowFilterSection from '@/components/productList/filters/rowFilterSection'
+import { useParams } from 'next/navigation'
+import useBrandSearch from '../api'
+import { MobileFilterLayout } from '@/components/productList/filters/mobileFilterLayout'
+import FilterSidebar from '../productList/filters'
+import RowFilterSection from '../productList/filters/rowFilterSection'
 import ChangeProductDirectionItem from '@/components/productList/products/ChangeProductDirectionItem'
-import ShowTitle from '@/components/searchPage/ShowTitle'
-import ShowProductsOnSearchPage from '@/components/searchPage/ShowProductsOnSearchPage'
-import useBrandSearch from './api'
+import ShowTitle from './ShowTitle'
+import ShowProductsOnSearchPage from './ShowProductsOnSearchPage'
 
-function isBrandsOnlyPage(
-    searchParams: URLSearchParams,
-    brandsFromQuery: string[]
-): boolean {
-    const hasQ = !!searchParams.get('q')?.trim()
-    return !hasQ && brandsFromQuery.length > 0
+type BrandPageProps = {
+    title: string
 }
 
-export default function BrandPage() {
+export default function BrandPage({ title }: BrandPageProps) {
     const { slug } = useParams()
 
     const { sort } = useFilterQuery()
@@ -31,11 +27,10 @@ export default function BrandPage() {
         data: searchData,
         fetchNextPage,
         isLoading,
-    } = useBrandSearch({
-        slug,
-        sort,
-        sortCityId,
-    })
+    } = useBrandSearch({ slug: slug as string, sort })
+
+    const hasProducts =
+        (searchData?.pages?.[0]?.result?.products?.length ?? 0) > 0
 
     return (
         <div className="grid w-full grid-cols-12 gap-2 lg:gap-6">
@@ -71,9 +66,9 @@ export default function BrandPage() {
                 className={`col-span-12 ${hasProducts ? 'lg:col-span-9' : 'lg:col-span-12'}`}
             >
                 <div className="hidden w-full flex-row items-center justify-between gap-3 pb-4 lg:flex">
-                    {hasProducts && (
+                    {
                         <>
-                            <ShowTitle brandTitle={brandTitle} />
+                            <ShowTitle brandTitle={title} />
 
                             <div className="flex flex-row justify-start gap-4">
                                 <RowFilterSection
@@ -83,12 +78,12 @@ export default function BrandPage() {
                                 <ChangeProductDirectionItem />
                             </div>
                         </>
-                    )}
+                    }
                 </div>
 
                 <ShowProductsOnSearchPage
                     className="col-span-12 pb-20 lg:col-span-9"
-                    title={t('no-results-found') + (q ? `: ${q}` : '')}
+                    title={title}
                     description={t('no-results-found-description')}
                     searchData={searchData}
                     fetchNextPage={fetchNextPage}

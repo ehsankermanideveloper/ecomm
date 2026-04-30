@@ -10,15 +10,17 @@ import { getCustomerCityIdFromCookie } from '@/feature/customerCity'
 import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
 
 type Props = {
-    slug: string
-    offset: number
+    slug?: string
+    offset?: number
     size?: string
     sort?: string
     sortCityId?: string
+    query?: string
 }
 
 export const getProductsByBrandSlug = async ({
     offset,
+    query,
     size,
     sort,
     sortCityId,
@@ -33,7 +35,7 @@ export const getProductsByBrandSlug = async ({
 
     const sor = sort ? '&sort=' + sort : ''
 
-    let searchUrl = `/v1/search/global?${o}${s}${sortCityParam}${sor}${slug}`
+    let searchUrl = `/v1/brands/products/slug/${slug}?${query}${o}${s}${sortCityParam}${sor}${slug}`
 
     return fetchWithAuth(searchUrl).then((r) => r.json())
 }
@@ -42,11 +44,12 @@ export default function useBrandSearch({
     slug,
     sort,
     offset,
+    query,
     size,
     sortCityId,
 }: Props) {
     return useInfiniteQuery<ProductListDataType>({
-        queryKey: ['brand by slug', { sort, slug }],
+        queryKey: ['brand by slug', { sort, slug, query }],
         queryFn: async ({ pageParam }): Promise<ProductListDataType> => {
             const offset = Number(pageParam ?? 0)
             return await getProductsByBrandSlug({
@@ -55,6 +58,7 @@ export default function useBrandSearch({
                 size,
                 sort,
                 sortCityId,
+                query,
             })
         },
 
