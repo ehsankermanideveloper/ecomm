@@ -44,7 +44,7 @@ const ProductItem: FC<ProductItemProps> = ({
                 params: { slug },
             }}
             className={cn(
-                'w-full overflow-hidden rounded-md border border-grayscale-300 hover:shadow-sm',
+                'w-full overflow-hidden rounded-2xl',
                 className,
                 direction == 'horizontal'
                     ? 'flex flex-col justify-between gap-2'
@@ -53,7 +53,7 @@ const ProductItem: FC<ProductItemProps> = ({
         >
             <div
                 className={cn(
-                    'relative rounded-md bg-white p-2 md:p-5',
+                    'relative rounded-md bg-white',
                     direction == 'horizontal'
                         ? 'w-full rounded-b-none'
                         : 'col-span-6 rounded-e-none'
@@ -70,11 +70,11 @@ const ProductItem: FC<ProductItemProps> = ({
                     alt={
                         gallery?.[0]?.altText || productName || 'Product Image'
                     }
-                    className="aspect-square w-full overflow-hidden"
+                    className="aspect-square w-full overflow-hidden rounded-2xl bg-[#F2F2F2]"
                 />
                 <ButtonFavorite
                     place="card"
-                    className="absolute bottom-3 start-3 rounded-full bg-white p-1"
+                    className={cn('absolute end-3 top-3 rounded-full bg-white')}
                     slug={slug}
                 />
                 <ColorBullets colors={colorOptions ?? []} />
