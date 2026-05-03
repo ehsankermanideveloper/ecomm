@@ -173,7 +173,15 @@ export default function ProductPage({ productSSR }: IProps) {
 
             <div className="fixed bottom-0 end-0 start-0 z-10 flex flex-col items-start gap-2 bg-base-white p-4 shadow-sm lg:hidden">
                 <ShowPriceOnMobile productSSR={productSSR} />
-                <ButtonAddToCart className="w-fit px-4" />
+                <ButtonAddToCart
+                    className="w-fit px-4"
+                    showOutOfStuckText={
+                        !(
+                            productSSR?.suggestedProductInstances?.[0]?.amount >
+                            0
+                        )
+                    }
+                />
             </div>
         </section>
     )

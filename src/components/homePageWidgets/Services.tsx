@@ -31,7 +31,7 @@ export default function ServicesWidget({
     return (
         <ContainerPrimary>
             {title && <Title title={title} subTitle={subTitle} />}
-            <div className="grid grid-cols-4 items-start justify-between">
+            <div className="grid grid-cols-4 items-start justify-between md:gap-6">
                 {data?.map((item) => (
                     <div
                         key={item?.id}
@@ -46,7 +46,7 @@ export default function ServicesWidget({
                                 unoptimized
                             />
                         </div>
-                        <span className="text-xs font-semibold text-grayscale-900 lg:text-base text-center">
+                        <span className="text-center text-xs font-semibold text-grayscale-900 lg:text-base">
                             {item.data?.img?.desktop?.caption}
                         </span>
                     </div>

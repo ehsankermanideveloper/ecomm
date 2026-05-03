@@ -139,12 +139,12 @@ const ProductReviews: FC<ProductReviewsProps> = ({
                         </Select>
                     </div>
 
-                    {/* <ShowReviews
+                    <ShowReviews
                         key={sortValue}
                         reviews={reviewsData?.result}
                         showAllReviews={showAllReviews}
                         onShowAllReviewsChange={setShowAllReviews}
-                    /> */}
+                    />
                 </ContainerProduct>
             </ContainerPrimary>
         )

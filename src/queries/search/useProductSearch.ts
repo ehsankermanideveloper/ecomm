@@ -1,7 +1,7 @@
 const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE
 
 import { searchProduct } from '@/queries/search/searchProduct'
-import { useInfiniteQuery } from '@tanstack/react-query'
+import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query'
 import { ResultPLP } from '../productList/getProductList'
 import { Response } from '../types'
 
@@ -47,6 +47,7 @@ export default function useProductSearch({
         initialPageParam: 0,
         getPreviousPageParam: (firstPage) =>
             (firstPage?.pagination?.currentPage ?? 1) - 1,
+        placeholderData: keepPreviousData,
         getNextPageParam: (lastPage) =>
             lastPage &&
             lastPage.pagination &&

@@ -24,7 +24,6 @@ interface IFormInput {
     confirmPassword: string
 }
 
-
 const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
     const t = useTranslations()
     const {
@@ -37,7 +36,7 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
     const router = useRouter()
     const { refetch: refetchUserData, userData } = useUserData()
     const { setModal, hideModal } = useShowModal()
-    const { refreshToken } =  getSession();
+    const { refreshToken } = getSession()
 
     const { data, isError, isSuccess, error, mutate } = useMutation({
         mutationFn: changePasswordAPI,
@@ -50,11 +49,11 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
     })
 
     const onSubmit: SubmitHandler<IFormInput> = (data) => {
-        if(refreshToken){
+        if (refreshToken) {
             mutate({
                 password: data.password,
                 newPassword: data.newPassword,
-                refreshToken
+                refreshToken,
             })
         }
     }
@@ -84,11 +83,11 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="z-20 flex w-full flex-col items-start justify-center gap-4 md:max-w-md"
+            className="flex h-full w-full flex-col items-start justify-start gap-4 md:max-w-md"
         >
             <div>
                 <p className="text-lg font-semibold text-grayscale-950">
-                    {t('password-change')} {requiredSign}
+                    {t('password-change')}
                 </p>
                 <p className="text-sm font-medium text-grayscale-700">
                     {t('edit-description')}
@@ -136,7 +135,12 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
             <InputPassword
                 autoFocus
                 placeholder={t('password-placeholder')}
-                label={t('password-create')}
+                label={
+                    <>
+                        {t('password-create')}
+                        {requiredSign}
+                    </>
+                }
                 {...register('newPassword', {
                     required: t('password-required'),
                     validate: {
@@ -212,7 +216,12 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
 
             <InputPassword
                 placeholder={t('password-placeholder')}
-                label={t('password-repeat')}
+                label={
+                    <>
+                        {t('password-repeat')}
+                        {requiredSign}
+                    </>
+                }
                 {...register('confirmPassword', {
                     required: t('password-required'),
                     validate: (value) =>
