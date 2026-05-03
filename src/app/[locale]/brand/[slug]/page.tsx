@@ -195,7 +195,7 @@ export default async function Page({
               : undefined
 
     const brandData = await fetchBrand(params)
-    const initialProducts = await fetchInitialProducts({ ...params, sort })
+    // const initialProducts = await fetchInitialProducts({ ...params, sort })
 
     // if (!brandData?.result || !initialProducts?.result) {
     //     return notFound()
@@ -250,7 +250,7 @@ export default async function Page({
             <ContainerPrimary className="relative flex flex-col lg:gap-8">
                 <BrandPage
                     title={brandData?.result?.title ?? ''}
-                    initialData={initialProducts}
+                    // initialData={initialProducts}
                     initialFetchSort={sort ?? ''}
                 />
             </ContainerPrimary>

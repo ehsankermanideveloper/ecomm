@@ -14,6 +14,7 @@ import RowFilterSection from '../productList/filters/rowFilterSection'
 import ChangeProductDirectionItem from '@/components/productList/products/ChangeProductDirectionItem'
 import ShowTitle from './ShowTitle'
 import ShowProductsOnSearchPage from './ShowProductsOnSearchPage'
+import LoadingFilter from '../productList/filters/Loadingfilter'
 
 type BrandPageProps = {
     title: string
@@ -50,52 +51,51 @@ export default function BrandPage({
         (searchData?.pages?.[0]?.result?.products?.length ?? 0) > 0
 
     return (
-        <div className="grid w-full grid-cols-12 gap-2 lg:gap-6">
-            {hasProducts && (
-                <>
-                    <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
-                        <div className="flex w-full flex-row items-center justify-between lg:hidden">
-                            <div className="flex flex-row items-center justify-start gap-2">
-                                <MobileFilterLayout
-                                    className="flex flex-row justify-start lg:hidden"
-                                    Arrow={true}
-                                    icon={<FilterSearch className="ms-2" />}
-                                >
-                                    <FilterSidebar searchData={searchData} />
-                                </MobileFilterLayout>
-                                <RowFilterSection
-                                    className="my-5 lg:flex"
-                                    searchData={searchData}
-                                />
-                            </div>
-                            <ChangeProductDirectionItem />
+        <div className="my-4 grid w-full grid-cols-12 gap-2 lg:gap-6">
+            <>
+                <div className="scroll-0 col-span-12 flex w-full flex-col items-start justify-start gap-1 overflow-auto lg:hidden">
+                    <div className="flex w-full flex-row items-center justify-between lg:hidden">
+                        <div className="flex flex-row items-center justify-start gap-2">
+                            <MobileFilterLayout
+                                className="flex flex-row justify-start lg:hidden"
+                                Arrow={true}
+                                icon={<FilterSearch className="ms-2" />}
+                            >
+                                <FilterSidebar searchData={searchData} />
+                            </MobileFilterLayout>
+                            <RowFilterSection
+                                className="my-0  lg:flex"
+                                searchData={searchData}
+                            />
                         </div>
+                        <ChangeProductDirectionItem />
                     </div>
+                    <ShowTitle brandTitle={title} />
+                </div>
 
+                {isLoading ? (
+                    <section className="col-span-3 mt-10 hidden lg:flex">
+                        <LoadingFilter />
+                    </section>
+                ) : (
                     <FilterSidebar
                         className="col-span-3 hidden lg:flex"
                         searchData={searchData}
                     />
-                </>
-            )}
+                )}
+            </>
 
-            <div
-                className={`col-span-12 ${hasProducts ? 'lg:col-span-9' : 'lg:col-span-12'}`}
-            >
+            <div className={`col-span-12 lg:col-span-9`}>
                 <div className="hidden w-full flex-row items-center justify-between gap-3 pb-4 lg:flex">
-                    {
-                        <>
-                            <ShowTitle brandTitle={title} />
+                    <ShowTitle brandTitle={title} />
 
-                            <div className="flex flex-row justify-start gap-4">
-                                <RowFilterSection
-                                    className="w-min lg:flex"
-                                    searchData={searchData}
-                                />
-                                <ChangeProductDirectionItem />
-                            </div>
-                        </>
-                    }
+                    <div className="flex flex-row justify-start gap-4 my-5">
+                        <RowFilterSection
+                            className="w-min lg:flex"
+                            searchData={searchData}
+                        />
+                        <ChangeProductDirectionItem />
+                    </div>
                 </div>
 
                 <ShowProductsOnSearchPage
