@@ -21,7 +21,7 @@ interface FooterLinksProps {
 
 const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
     const t = useTranslations()
-    const { data } = useSupport()
+
     const supportPhone = supportData?.phone
     const supportEmail = supportData?.email
 
@@ -30,6 +30,7 @@ const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
     const { status } = useUserData()
     const { setModal } = useShowModal()
 
+    
     return (
         <div className="bg-grayscale-100 py-20">
             <ContainerPrimary>
