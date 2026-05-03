@@ -1160,7 +1160,6 @@
     "placeholder-email": "ایمیل خود را وارد کنید",
     "placeholder-phone-number": "شماره تلفن خود را وارد کنید",
     "verify-new-email": "تأیید ایمیل جدید",
-    "help-center": "سوالی دارید؟",
     "age-range-optional": "بازه سنی (اختیاری)",
     "not-specified": "مشخص نشده",
     "edit-age-range": "ویرایش بازه سنی",
@@ -1188,5 +1187,12 @@
         "print": "چاپ",
         "downloadPdf": "دانلود PDF",
         "close": "بستن"
-    }
+    },
+    "location": "موقعیت",
+    "store-id": "شناسه فروشگاه",
+    "membership-date": "تاریخ عضویت",
+    "guest-user": "کاربر مهمان",
+    "all-items": "همه آیتم‌ها",
+    "comment-list": "لیست نظرات",
+    "to": "تا"
 }

@@ -11,9 +11,14 @@ import { cn } from '@/lib/utils'
 interface IProps {
     label?: string
     className?: string
+    triggerClassName?: string
 }
 
-export default function ModalShareLinkSocial({ label, className }: IProps) {
+export default function ModalShareLinkSocial({
+    label,
+    className,
+    triggerClassName,
+}: IProps) {
     const isMdLower = useMediaQuery('(max-width: 768px)')
 
     return (
@@ -24,7 +29,12 @@ export default function ModalShareLinkSocial({ label, className }: IProps) {
                 component={<SocialModalData />}
                 trigger={
                     !!label ? (
-                        <Button className="justify-start gap-2 bg-base-white p-3 text-grayscale-950">
+                        <Button
+                            className={cn(
+                                'justify-start gap-2 bg-base-white p-3 text-grayscale-950',
+                                triggerClassName
+                            )}
+                        >
                             <Share size="20" />
                             <span className="text-sm font-semibold">
                                 {label}
@@ -32,7 +42,10 @@ export default function ModalShareLinkSocial({ label, className }: IProps) {
                         </Button>
                     ) : (
                         <Button
-                            className="h-11 w-11 rounded-full bg-base-white p-0 text-grayscale-700 shadow-sm"
+                            className={cn(
+                                'h-11 w-11 rounded-full bg-base-white p-0 text-grayscale-700 shadow-sm',
+                                triggerClassName
+                            )}
                             type="button"
                             title="Share This Product"
                         >

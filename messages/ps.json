@@ -1154,7 +1154,6 @@
     "verify-new-email-description": "هغه ۶ عددي کوډ داخل کړئ چې ستاسو نوې برېښنالیک <phone></phone> ته لېږل شوی دی.",
     "suspend": "ځنډول",
     "sorry-go": "موږ خواشیني یو چې تاسو ځئ.",
-    "help-center": "پوښتنه لرئ؟",
     "age-range-optional": "د عمر حد (اختیاري)",
     "not-specified": "نه ټاکل شوی",
     "edit-age-range-ps": "د عمر حد سمول",
@@ -1182,5 +1181,12 @@
         "print": "چاپ",
         "downloadPdf": "PDF ډاونلوډ",
         "close": "بندول"
-    }
+    },
+    "location": "ځای",
+    "store-id": "د پلورنځي پېژندنه",
+    "membership-date": "د غړيتوب نېټه",
+    "guest-user": "میلمه کارن",
+    "all-items": "ټول توکي",
+    "comment-list": "د تبصرو لړلیک",
+    "to": "تر"
 }
