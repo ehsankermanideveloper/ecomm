@@ -1,6 +1,5 @@
 'use client'
 
-import Link from 'next/link'
 import { FC } from 'react'
 
 import ButtonFavorite from '@/components/buttons/favorite'
@@ -10,16 +9,16 @@ import ShowPrice from '@/components/showPrice'
 import ShowRate from '@/components/showRate'
 import { CreateTicket } from '@/components/ticketing'
 import { Button } from '@/components/ui/button'
-import { defaultLocale } from '@/config'
 import useReviewRating from '@/hooks/useReviewRating'
 import useProductPrice from '@/queries/product/useProductPrice'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import { NoteRemove } from 'iconsax-react'
 import { useLocale } from 'next-intl'
+import { Link } from '@/navigation'
 
 interface IProps {
-    brand: Product['brand']['title']
-    brandCode?: Product['brand']['code']
+    productBrandSlug: Product['brand']['slug']
+    brandTitle?: Product['brand']['title']
     name: Product['name']
     productId: Product['id']
     selectedInstance: SuggestedInstanceProps
@@ -27,48 +26,32 @@ interface IProps {
 }
 
 const ProductTitle: FC<IProps> = ({
-    brand,
-    brandCode,
+    brandTitle,
+    productBrandSlug,
     name,
     selectedInstance,
     suggestedInstance,
 }) => {
     const productInstanceId = suggestedInstance?.id
     const productInstanceSlug = suggestedInstance?.slug
-
     const locale = useLocale()
     const dataReview = useReviewRating(selectedInstance?.slug)
     const { productSuggestedPrice } = useProductPrice(productInstanceSlug)
     const price = productSuggestedPrice(productInstanceId)
 
-    const searchBase =
-        locale === defaultLocale ? '/search' : `/${locale}/search`
-    const brandHref =
-        brandCode != null && String(brandCode).trim() !== ''
-            ? `${searchBase}?brands[0]=${encodeURIComponent(String(brandCode))}`
-            : undefined
-
-    const brandEl = (
-        <span className="text-base font-semibold text-warning-600 underline">
-            {brand}
-        </span>
-    )
-
     return (
         <section className="flex gap-4">
             <div className="flex flex-1 flex-col gap-4">
                 <div className="flex flex-1 flex-col gap-2">
-                    {brandHref ? (
-                        <Link
-                            href={brandHref}
-                            className="text-base font-semibold text-warning-600 underline hover:opacity-90"
-                            aria-label={brand}
-                        >
-                            {brand}
-                        </Link>
-                    ) : (
-                        brandEl
-                    )}
+                    <Link
+                        //@ts-ignore
+                        href={`/brand/${productBrandSlug}`}
+                        className="text-base font-semibold text-warning-600 underline hover:opacity-90"
+                        aria-label={brandTitle}
+                    >
+                        {brandTitle}
+                    </Link>
+
                     <h1 className="line-clamp-2 text-lg font-semibold text-grayscale-950 md:text-xl">
                         {name}
                     </h1>

@@ -127,7 +127,7 @@ export const Information: FC<IInformation> = ({ className }) => {
                                 <EditEmail handleClose={handleClose} />
                             )
                         }
-                        sellerPortal={sellerPortal}
+                        // sellerPortal={sellerPortal}
                         modalName={
                             isDesktop
                                 ? getModalIcon(
@@ -153,7 +153,7 @@ export const Information: FC<IInformation> = ({ className }) => {
                                 mode="phone"
                             />
                         )}
-                        sellerPortal={sellerPortal}
+                        // sellerPortal={sellerPortal}
                         modalName={
                             isDesktop
                                 ? getModalIcon(
