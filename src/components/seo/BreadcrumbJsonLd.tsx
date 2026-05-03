@@ -1,11 +1,12 @@
 import { getPathname } from '@/navigation'
 import { getLocale } from 'next-intl/server'
+import { JSXElementConstructor, ReactElement, ReactNodeArray } from 'react'
 import type { WithContext, BreadcrumbList } from 'schema-dts'
 
 const baseUrl = 'https://4sough.com'
 
 interface BreadcrumbItem {
-    name: string
+    name: string | ReactElement<any, string | JSXElementConstructor<any>> | ReactNodeArray
     path: string
 }
 

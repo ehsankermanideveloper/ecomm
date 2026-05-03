@@ -41,7 +41,7 @@
     "your-orders": "Your Orders",
     "return-&-replacements": "Return & Replacements",
     "company": "Company",
-    "about-us": "About 4Sough",
+    "about-us": "About <num>{count}</num>Sough",
     "help-&-support": "Help & Support",
     "seller-center": "Seller Center",
     "need-help": "Need Help",

@@ -486,7 +486,7 @@
     "your-orders": "سفارش‌های شما",
     "return-&-replacements": "بازگشت و تعویض",
     "company": "شرکت",
-    "about-us": "درباره 4Sough",
+    "about-us": "درباره <num>{count}</num>Sough",
     "help-&-support": "راهنما و پشتیبانی",
     "seller-center": "مرکز فروشندگان",
     "need-help": "نیاز به کمک",

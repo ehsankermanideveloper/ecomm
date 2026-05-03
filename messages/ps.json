@@ -457,7 +457,7 @@
     "your-orders": "ستاسو فرمایشونه",
     "return-&-replacements": "بېرته راستنیدنه او بدلونونه",
     "company": "شرکت",
-    "about-us": " د 4Sough په اړه",
+    "about-us": " د <num>{count}</num>Sough په اړه",
     "help-&-support": "مرسته او ملاتړ",
     "seller-center": "د پلورونکي مرکز",
     "need-help": "مرستې ته اړتیا لرئ",
