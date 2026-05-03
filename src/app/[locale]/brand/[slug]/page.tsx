@@ -23,7 +23,7 @@ interface IBrandData {
 const apiBase = process.env.NEXT_PUBLIC_API_URL
 const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE || 12
 
-export async function fetchBrand({
+async function fetchBrand({
     locale,
     slug,
 }: {
@@ -36,7 +36,7 @@ export async function fetchBrand({
     }).then((r) => r.json())
 }
 
-export async function fetchInitialProducts({
+async function fetchInitialProducts({
     locale,
     slug,
     sortCityId,
@@ -53,9 +53,7 @@ export async function fetchInitialProducts({
     const sortCityParam = effectiveSortCityId
         ? `&sortCityId=${encodeURIComponent(effectiveSortCityId)}`
         : ''
-    const sortParam = sort
-        ? `&sort=${encodeURIComponent(sort)}`
-        : ''
+    const sortParam = sort ? `&sort=${encodeURIComponent(sort)}` : ''
 
     return fetch(
         `${apiBase}/v1/brands/products/slug/${slug}?size=${size}&offset=0${sortCityParam}${sortParam}`,
