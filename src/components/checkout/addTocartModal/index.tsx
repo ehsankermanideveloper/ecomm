@@ -28,13 +28,9 @@ export default function ModalAddToCart({
 
     return (
         <section className="flex flex-col gap-5 pb-20 lg:pb-0">
-            <div className="flex flex-col gap-4 px-6">
-                <div className="flex w-fit items-center justify-center rounded-full bg-success-50 p-3">
-                    <TickCircle
-                        size="2.5rem"
-                        variant="Outline"
-                        className="rounded-full bg-success-100 p-2 text-success-500"
-                    />
+            <div className="flex flex-col gap-4 px-6 pt-2">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full border-8 border-success-50 bg-success-100 text-success-500">
+                    <TickCircle size="20" variant="Outline" />
                 </div>
 
                 <div className="flex flex-col gap-1">
@@ -57,6 +53,7 @@ export default function ModalAddToCart({
                         <Button
                             variant="outline"
                             className="w-full border-grayscale-300 text-sm font-semibold text-grayscale-700"
+                            onClick={() => setOpen(false)}
                         >
                             {t('cart-view')}
                         </Button>
@@ -72,7 +69,10 @@ export default function ModalAddToCart({
 
                 <div className="hidden flex-col gap-5 lg:flex">
                     <Link href={{ pathname: '/cart' }}>
-                        <Button className="w-full text-sm font-semibold">
+                        <Button
+                            className="w-full text-sm font-semibold"
+                            onClick={() => setOpen(false)}
+                        >
                             {t('checkout')} ({cartItems?.length})
                         </Button>
                     </Link>
@@ -81,6 +81,7 @@ export default function ModalAddToCart({
                         <Button
                             variant="outline"
                             className="w-full border-grayscale-300 text-sm font-semibold text-grayscale-700"
+                            onClick={() => setOpen(false)}
                         >
                             {t('cart-view')}
                         </Button>

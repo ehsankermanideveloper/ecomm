@@ -19,7 +19,10 @@ import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { ReactNode, useMemo, useRef } from 'react'
 import { useReactToPrint } from 'react-to-print'
-import type { InvoiceData, InvoiceItem } from '../../[type]/details/[code]/types'
+import type {
+    InvoiceData,
+    InvoiceItem,
+} from '../../[type]/details/[code]/types'
 import { getVariantBadgeClassName } from '../../_utils/variantUtils'
 
 export type { InvoiceData, InvoiceItem }
@@ -30,7 +33,6 @@ const INVOICE_FOOTER = {
     email: 'Orders@4sough.com',
     website: 'www.4sough.com',
 } as const
-
 
 interface InvoiceModalProps {
     open: boolean
@@ -251,7 +253,7 @@ const InvoiceModal = ({
                                 <p className="text-xs font-normal text-grayscale-700">
                                     {t('shippingAddress')}:
                                 </p>
-                                <p className="text-sm font-semibold text-wrap text-grayscale-950">
+                                <p className="text-wrap text-sm font-semibold text-grayscale-950">
                                     {invoice.customerAddress || '—'}
                                 </p>
                                 <p className="text-xs font-normal text-grayscale-700">
@@ -333,7 +335,10 @@ const InvoiceModal = ({
                                     </TableRow>
                                 ) : (
                                     invoice.items.map((item, index) => (
-                                        <TableRow key={index} className="border-b">
+                                        <TableRow
+                                            key={index}
+                                            className="border-b"
+                                        >
                                             <TableCell className="px-4 py-4">
                                                 <div>
                                                     <p className="text-sm font-normal text-grayscale-950">

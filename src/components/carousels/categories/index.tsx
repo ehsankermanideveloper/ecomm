@@ -27,8 +27,8 @@ export default function CarouselCategories({
                 prevID={'category-widget-prev'}
                 responsive={{
                     320: {
-                        slidesPerView: 4.3,
-                        spaceBetween: 6,
+                        slidesPerView: 3.5,
+                        spaceBetween: 20,
                     },
                     760: {
                         slidesPerView: 5.5,
@@ -39,7 +39,7 @@ export default function CarouselCategories({
                         spaceBetween: 20,
                     },
                 }}
-                unmountClassName="[&_.swiper-slide]:w-[157.6px] ltr:[&_.swiper-slide]:mr-5 rtl:[&_.swiper-slide]:ml-5"
+                unmountClassName="[&_.swiper-slide]:w-[83.7px] md:[&_.swiper-slide]:w-[157.6px] ltr:[&_.swiper-slide]:mr-5 rtl:[&_.swiper-slide]:ml-5"
             >
                 {data?.data?.map((category: any) => {
                     const slug = category?.slug
