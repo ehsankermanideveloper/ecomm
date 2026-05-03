@@ -55,6 +55,7 @@ export default function ModalAddToCart({
                 <div className="fixed bottom-0 end-0 start-0 flex gap-2 bg-base-white p-4 shadow-sm lg:hidden">
                     <Link className="w-full" href={'/cart'}>
                         <Button
+                            onClick={() => setOpen(false)}
                             variant="outline"
                             className="w-full border-grayscale-300 text-sm font-semibold text-grayscale-700"
                         >
@@ -72,13 +73,17 @@ export default function ModalAddToCart({
 
                 <div className="hidden flex-col gap-5 lg:flex">
                     <Link href={{ pathname: '/cart' }}>
-                        <Button className="w-full text-sm font-semibold">
+                        <Button
+                            onClick={() => setOpen(false)}
+                            className="w-full text-sm font-semibold"
+                        >
                             {t('checkout')} ({cartItems?.length})
                         </Button>
                     </Link>
 
                     <Link href={'/cart'}>
                         <Button
+                            onClick={() => setOpen(false)}
                             variant="outline"
                             className="w-full border-grayscale-300 text-sm font-semibold text-grayscale-700"
                         >
