@@ -6,6 +6,8 @@ import useFilterQuery from '@/hooks/useFilterQuery'
 import { useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'
 import useBrandSearch from '../api'
+import type { Response } from '@/queries/types'
+import type { ResultPLP } from '@/queries/productList/getProductList'
 import { MobileFilterLayout } from '@/components/productList/filters/mobileFilterLayout'
 import FilterSidebar from '../productList/filters'
 import RowFilterSection from '../productList/filters/rowFilterSection'
@@ -15,19 +17,34 @@ import ShowProductsOnSearchPage from './ShowProductsOnSearchPage'
 
 type BrandPageProps = {
     title: string
+    initialData?: Response<ResultPLP>
+    initialFetchSort?: string
 }
 
-export default function BrandPage({ title }: BrandPageProps) {
+export default function BrandPage({
+    title,
+    initialData,
+    initialFetchSort = '',
+}: BrandPageProps) {
     const { slug } = useParams()
 
-    const { sort } = useFilterQuery()
+    const { sort, query } = useFilterQuery()
     const t = useTranslations()
+
+    const canUseServerFirstPage =
+        Boolean(initialData?.result) &&
+        (sort || '') === (initialFetchSort || '')
 
     const {
         data: searchData,
         fetchNextPage,
         isLoading,
-    } = useBrandSearch({ slug: slug as string, sort })
+    } = useBrandSearch({
+        query,
+        slug: slug as string,
+        sort,
+        initialData: canUseServerFirstPage ? initialData : undefined,
+    })
 
     const hasProducts =
         (searchData?.pages?.[0]?.result?.products?.length ?? 0) > 0

@@ -3,7 +3,6 @@
 import { getCustomerCityIdFromServerCookies } from '@/feature/customerCity/cookie.server'
 import { ResultPLP } from '@/queries/productList/getProductList'
 import { Response } from '@/queries/types'
-import { getTranslations } from 'next-intl/server'
 import BrandPage from '../_components/brandPage/index'
 import ContainerPrimary from '@/components/containers/primary'
 
@@ -41,10 +40,12 @@ export async function fetchInitialProducts({
     locale,
     slug,
     sortCityId,
+    sort,
 }: {
     slug: string
     locale: string
     sortCityId?: string
+    sort?: string
 }): Promise<Response<ResultPLP> | undefined> {
     if (!slug) return
     const effectiveSortCityId =
@@ -52,9 +53,12 @@ export async function fetchInitialProducts({
     const sortCityParam = effectiveSortCityId
         ? `&sortCityId=${encodeURIComponent(effectiveSortCityId)}`
         : ''
+    const sortParam = sort
+        ? `&sort=${encodeURIComponent(sort)}`
+        : ''
 
     return fetch(
-        `${apiBase}/v1/brands/products/slug/${slug}?size=${size}&offset=0${sortCityParam}`,
+        `${apiBase}/v1/brands/products/slug/${slug}?size=${size}&offset=0${sortCityParam}${sortParam}`,
         {
             headers: { 'Accept-Language': locale },
             next: { revalidate: 24 * 60 * 60 },
@@ -178,14 +182,22 @@ export async function fetchInitialProducts({
 
 export default async function Page({
     params,
+    searchParams,
 }: {
     params: { slug: string; locale: string }
+    searchParams?: { sort?: string | string[] }
 }) {
-    const t = await getTranslations()
     const { slug, locale } = params
+    const sortParam = searchParams?.sort
+    const sort =
+        typeof sortParam === 'string'
+            ? sortParam
+            : Array.isArray(sortParam)
+              ? sortParam[0]
+              : undefined
 
     const brandData = await fetchBrand(params)
-    const initialProducts = await fetchInitialProducts(params)
+    const initialProducts = await fetchInitialProducts({ ...params, sort })
 
     // if (!brandData?.result || !initialProducts?.result) {
     //     return notFound()
@@ -240,8 +252,8 @@ export default async function Page({
             <ContainerPrimary className="relative flex flex-col lg:gap-8">
                 <BrandPage
                     title={brandData?.result?.title ?? ''}
-                    // initialData={initialProducts?.result}
-                    // breadcrumbData={breadcrumbData}
+                    initialData={initialProducts}
+                    initialFetchSort={sort ?? ''}
                 />
             </ContainerPrimary>
         </>

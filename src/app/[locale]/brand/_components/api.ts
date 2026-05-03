@@ -16,6 +16,7 @@ type Props = {
     sort?: string
     sortCityId?: string
     query?: string
+    initialData?: Response<ResultPLP>
 }
 
 export const getProductsByBrandSlug = async ({
@@ -25,20 +26,24 @@ export const getProductsByBrandSlug = async ({
     sort,
     sortCityId,
     slug,
-}: Props): Promise<Response<ResultPLP>> => {
+}: Omit<Props, 'initialData'>): Promise<Response<ResultPLP>> => {
     const effectiveSortCityId = sortCityId ?? getCustomerCityIdFromCookie()
     const sortCityParam = effectiveSortCityId
         ? `&sortCityId=${encodeURIComponent(effectiveSortCityId)}`
         : ''
-    const o = `offset=${offset ?? 0}`
-    const s = `&size=${size ?? 20}`
-
-    const sor = sort ? '&sort=' + sort : ''
-
-    let searchUrl = `/v1/brands/products/slug/${slug}?${query}${o}${s}${sortCityParam}${sor}${slug}`
+    const listSize = size ?? process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE ?? '20'
+    const baseParams = new URLSearchParams({
+        offset: String(offset ?? 0),
+        size: String(listSize),
+    })
+    if (sort) baseParams.set('sort', sort)
+    const queryPrefix = query ? `${query}&` : ''
+    const searchUrl = `/v1/brands/products/slug/${slug}?${queryPrefix}${baseParams.toString()}${sortCityParam}`
 
     return fetchWithAuth(searchUrl).then((r) => r.json())
 }
+
+const ONE_DAY_MS = 24 * 60 * 60 * 1000
 
 export default function useBrandSearch({
     slug,
@@ -47,9 +52,12 @@ export default function useBrandSearch({
     query,
     size,
     sortCityId,
+    initialData,
 }: Props) {
+    const hasServerFirstPage = Boolean(initialData?.result)
+
     return useInfiniteQuery<ProductListDataType>({
-        queryKey: ['brand by slug', { sort, slug, query }],
+        queryKey: ['brand by slug', { sort, slug, query,sortCityId,size }],
         queryFn: async ({ pageParam }): Promise<ProductListDataType> => {
             const offset = Number(pageParam ?? 0)
             return await getProductsByBrandSlug({
@@ -63,6 +71,12 @@ export default function useBrandSearch({
         },
 
         initialPageParam: 0,
+        initialData: hasServerFirstPage
+            ? { pages: [initialData!], pageParams: [0] }
+            : undefined,
+        staleTime: hasServerFirstPage ? ONE_DAY_MS : 0,
+        refetchOnMount: !hasServerFirstPage,
+        refetchOnWindowFocus: false,
         getPreviousPageParam: (firstPage) =>
             (firstPage?.pagination?.currentPage ?? 1) - 1,
         getNextPageParam: (lastPage) =>
