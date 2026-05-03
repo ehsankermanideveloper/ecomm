@@ -4,16 +4,16 @@ import { type FC } from 'react'
 import { Locale } from '@/i18n/routing'
 import formatAfghanPhoneNumber from '@/lib/formatAfghanPhoneNumber'
 import { Link } from '@/navigation'
+import { SupportResult } from '@/queries/settings/useSupport'
+import useUserData from '@/queries/user/useUserData'
 import { Apple, Call, Clock, Sms, Whatsapp } from 'iconsax-react'
 import { useLocale, useTranslations } from 'next-intl'
+import Image from 'next/image'
+import useShowModal from '../ShowModalWithRedux/useShowModal'
 import ContainerPrimary from '../containers/primary'
+import Android from '../icons/android'
 import { Button } from '../ui/button'
 import useFooterData from './useFooterData'
-import useSupport, { SupportResult } from '@/queries/settings/useSupport'
-import useUserData from '@/queries/user/useUserData'
-import useShowModal from '../ShowModalWithRedux/useShowModal'
-import Android from '../icons/android'
-import Image from 'next/image'
 
 interface FooterLinksProps {
     supportData?: SupportResult
@@ -21,7 +21,7 @@ interface FooterLinksProps {
 
 const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
     const t = useTranslations()
-    const { data } = useSupport()
+
     const supportPhone = supportData?.phone
     const supportEmail = supportData?.email
 
@@ -93,24 +93,28 @@ const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
                     <div className="md:col-span-1 lg:col-span-1">
                         <TitleList title={company.title} />
                         <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
-                            {company.items?.map(
-                                (
-                                    item: { link: string; name: string },
-                                    index: number
-                                ) => (
-                                    <li key={`company-item-${index}`}>
-                                        <Link
-                                            style={{
-                                                fontFamily:
-                                                    'DM Sans, sans-serif',
-                                            }}
-                                            href={item.link as any}
-                                        >
-                                            {item.name}
-                                        </Link>
-                                    </li>
-                                )
-                            )}
+                           
+                            <li>
+                                <Link href={'/about-us'}>
+                                    {t.rich('about-us', {
+                                        count: 4,
+                                        num: (chunks) => (
+                                            <span
+                                                style={{
+                                                    fontFamily: 'DM Sans',
+                                                }}
+                                            >
+                                                {chunks}
+                                            </span>
+                                        ),
+                                    })}
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href={'/contact-us'}>
+                                    {t('contact-us')}
+                                </Link>
+                            </li>
                         </ul>
                     </div>
 

@@ -41,7 +41,7 @@ async function fetchCategory({
     locale: string
 }): Promise<Response<ICategoryData> | undefined> {
     return fetch(`${apiBase}/v1/categories/by-slug/${slug}`, {
-        headers: { 'Accept-Language': locale },
+        // headers: { 'Accept-Language': locale },
         next: { revalidate: 24 * 60 * 60 },
     }).then((r) => r.json())
 }

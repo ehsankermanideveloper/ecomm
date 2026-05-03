@@ -329,3 +329,6 @@ a[href^='tel:*'] {
     right: 9px;
     top:5px
 }
+.toEnDigits {
+  font-family: Yekan, 'DM Sans', sans-serif;
+}

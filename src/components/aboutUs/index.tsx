@@ -17,11 +17,36 @@ export default function AboutUs({ locale }: { locale: LocaleCode }) {
     const t = useTranslations()
 
     return (
-        <LayoutMobile backUrl="/" title={t('about-us')}>
+        <LayoutMobile
+            backUrl="/"
+            title={t.rich('about-us', {
+                count: 4,
+                num: (chunks) => (
+                    <span
+                        style={{
+                            fontFamily: 'DM Sans',
+                        }}
+                    >
+                        {chunks}
+                    </span>
+                ),
+            })}
+        >
             <div className="mx-auto max-w-screen-lg">
                 <div className="flex flex-col items-center justify-center gap-2 py-10">
                     <h1 className="text-2xl font-bold text-grayscale-950 lg:text-[32px]">
-                        {t('about-us')}
+                        {t.rich('about-us', {
+                            count: 4,
+                            num: (chunks) => (
+                                <span
+                                    style={{
+                                        fontFamily: 'DM Sans',
+                                    }}
+                                >
+                                    {chunks}
+                                </span>
+                            ),
+                        })}
                     </h1>
                     <p className="max-w-2xl text-center text-base font-medium text-grayscale-800 lg:text-lg">
                         {t('about-subtitle')}
