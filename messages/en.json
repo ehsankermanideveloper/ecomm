@@ -1193,5 +1193,8 @@
         "print": "Print",
         "downloadPdf": "Download PDF",
         "close": "Close"
-    }
+    },
+    "no-comment-product": "No comments have been posted for the products yet!",
+    "no-comment-description": "We look forward to sharing your opinions about our products.",
+    "without-comment": "No Comment"
 }
