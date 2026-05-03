@@ -3,7 +3,7 @@ import React from 'react'
 
 export default function LoadingFilter() {
     return (
-        <div className="space-y-6">
+        <div className="space-y-6 w-full">
             {/* بخش قیمت */}
             <div className="space-y-4">
                 <Skeleton className="h-5 w-16" /> {/* عنوان قیمت */}
