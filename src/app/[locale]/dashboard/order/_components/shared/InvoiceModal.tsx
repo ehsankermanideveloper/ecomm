@@ -20,13 +20,15 @@ import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { ReactNode, useMemo, useRef } from 'react'
 import { useReactToPrint } from 'react-to-print'
-import type { InvoiceData, InvoiceItem } from '../../[type]/details/[code]/types'
+import type {
+    InvoiceData,
+    InvoiceItem,
+} from '../../[type]/details/[code]/types'
 import { getVariantBadgeClassName } from '../../_utils/variantUtils'
 
 export type { InvoiceData, InvoiceItem }
 
 /** Fixed company footer (not from order API) */
-
 
 
 interface InvoiceModalProps {
@@ -253,7 +255,7 @@ website: '4Sough.com',
                                 <p className="text-xs font-normal text-grayscale-700">
                                     {t('shippingAddress')}:
                                 </p>
-                                <p className="text-sm font-semibold text-wrap text-grayscale-950">
+                                <p className="text-wrap text-sm font-semibold text-grayscale-950">
                                     {invoice.customerAddress || '—'}
                                 </p>
                                 <p className="text-xs font-normal text-grayscale-700">
@@ -335,7 +337,10 @@ website: '4Sough.com',
                                     </TableRow>
                                 ) : (
                                     invoice.items.map((item, index) => (
-                                        <TableRow key={index} className="border-b">
+                                        <TableRow
+                                            key={index}
+                                            className="border-b"
+                                        >
                                             <TableCell className="px-4 py-4">
                                                 <div>
                                                     <p className="text-sm font-normal text-grayscale-950">
