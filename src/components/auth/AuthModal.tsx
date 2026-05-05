@@ -17,8 +17,8 @@ import useParams, { ParamsEnum } from './hooks/useParams'
 import SignUp from './SignUp'
 import SignupWithEmailField from './SignupWithEmailField'
 import SignupWithPhoneField from './SignupWithPhoneField'
-import VerifyEmailOrMobile, { InputType } from './VerifyEmailOrMobile'
 import VerifyCodeForgotPassword from './VerifyCodeForgotPassword'
+import VerifyEmailOrMobile, { InputType } from './VerifyEmailOrMobile'
 
 export enum FormType {
     getUserName = 'getUserName',
@@ -46,7 +46,7 @@ export function AuthModal({
     className?: string
     onClose?: () => void
 }) {
-    const { param, clearParams } = useParams()
+    const { param } = useParams()
     const formType = param(ParamsEnum.formType)
 
     const ShowForm = () => {

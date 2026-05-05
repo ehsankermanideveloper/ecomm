@@ -10,10 +10,11 @@ import Modal from '../modals/modal'
 import NotificationModal from './modal'
 import LayoutMobile from '../mobileLayout'
 import { useTranslations } from 'next-intl'
+import Loading from '../loading'
 
 export default function Notifications() {
     const t = useTranslations()
-    const { data } = useNotifications()
+    const { data, isPending } = useNotifications()
 
     const menuData = data?.result?.types
     const notificationData = data?.result?.notifications
@@ -39,6 +40,19 @@ export default function Notifications() {
             )
         }
     }, [notificationData, dataType])
+
+    if (isPending)
+        return (
+            <LayoutMobile
+                title={t('notifications')}
+                backUrl="/dashboard/overview"
+                className="bg-white !px-4 !py-2"
+            >
+                <div className="flex h-full min-h-96 items-center justify-center">
+                    <Loading type="circle" className="h-12 w-12" />
+                </div>
+            </LayoutMobile>
+        )
 
     return (
         <LayoutMobile title={t('notifications')} backUrl="/dashboard/overview">
