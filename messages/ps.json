@@ -420,6 +420,7 @@
     "copy": "کاپي",
     "store": "پلورنځی",
     "store-in-city": "پلورنځی کې <city></city>",
+    "stuck-on-cities": "په <count></count> ښار کې شتون لري",
     "otherCitiesLabel": "نور ښارونه",
     "cart": "کارټ",
     "favorites": "خوښې",

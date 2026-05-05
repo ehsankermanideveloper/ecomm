@@ -462,6 +462,7 @@
     "tickets": "تیکت‌ها",
     "store": "فروشگاه",
     "store-in-city": "فروشگاه در <city></city>",
+    "stuck-on-cities": "موجود در <count></count> شهر",
     "otherCitiesLabel": "شهر دیگر",
     "copied": "کپی شد!",
     "copy": "کپی",

@@ -1,19 +1,14 @@
 'use client'
 
+import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
-import {
-    Popover,
-    PopoverContent,
-    PopoverTrigger,
-} from '@/components/ui/popover'
+import useResponsive from '@/lib/useResponsive'
 import { usePathname } from '@/navigation'
 import { Location } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState, type FC } from 'react'
-import SelectLocationContent from './SelectLocationContent'
 import useSelectedCity from '../hooks/useSelectedCity'
-import Modal2 from '@/components/modals/modal2'
-import useResponsive from '@/lib/useResponsive'
+import SelectLocationContent from './SelectLocationContent'
 
 const ShowLocation: FC = () => {
     const { city } = useSelectedCity()
@@ -59,8 +54,6 @@ const ShowLocation: FC = () => {
             )}
         />
     )
-
-   
 }
 
 export default ShowLocation
