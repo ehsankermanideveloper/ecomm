@@ -70,11 +70,13 @@ const ProductItem: FC<ProductItemProps> = ({
                     alt={
                         gallery?.[0]?.altText || productName || 'Product Image'
                     }
-                    className="aspect-square w-full overflow-hidden rounded-2xl bg-[#F2F2F2]"
+                    className="aspect-square w-full overflow-hidden rounded-2xl bg-grayscale-100"
                 />
                 <ButtonFavorite
                     place="card"
-                    className={cn('absolute end-3 top-3 rounded-full bg-white')}
+                    className={cn(
+                        'absolute end-3 top-3 rounded-full bg-white shadow-[0_4px_24px_0_rgba(0,0,0,0.10)]'
+                    )}
                     slug={slug}
                 />
                 <ColorBullets colors={colorOptions ?? []} />
