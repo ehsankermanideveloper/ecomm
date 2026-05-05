@@ -21,7 +21,7 @@
     "checkout": "چیک آوټ",
     "from": "څخه",
     "now": "اوس",
-    "review": "کتنه",
+    "review": "سړی",
     "reviews": "کتنې",
     "showing-reviews": "ښودل {from} تر {to} څخه {total} نظرونه",
     "details": "تفصیلات",
@@ -1191,5 +1191,5 @@
     "to": "تر",
     "no-comment-product": "تراوسه د محصول بیاکتنې نشته!",
     "no-comment-description": "موږ د خپلو محصولاتو په اړه ستاسو د نظرونو شریکولو ته سترګې په لار یو.",
-    "without-comment": "بدون نظر"
+    "without-comment": "تر اوسه هیڅ نمرې نه دي ثبت شوي."
 }

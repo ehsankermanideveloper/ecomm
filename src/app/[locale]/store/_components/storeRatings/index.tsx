@@ -14,13 +14,13 @@ export default function StoreRatings({ storeSlug }: { storeSlug?: string }) {
     })
 
     return (
-        <section className="flex max-w-[600px] flex-col gap-4 md:gap-8">
+        <section className="flex flex-col gap-4 md:gap-8">
             <h3 className="text-lg font-bold text-grayscale-950 lg:text-2xl lg:leading-tight">
                 {t('customer-review')}
             </h3>
 
             <div className="flex items-start max-md:flex-col">
-                <div className="flex w-full flex-col items-start gap-4 lg:w-auto">
+                <div className="flex flex-1 flex-col items-start gap-4">
                     <p className="text-[2rem] font-bold leading-tight lg:text-5xl">
                         {data?.result?.avg} {t('outOf')} 5
                     </p>
@@ -28,7 +28,11 @@ export default function StoreRatings({ storeSlug }: { storeSlug?: string }) {
                     <ReviewCount
                         rate={Number(data?.result?.avg)}
                         number={data?.result?.total}
-                        sizeStar={20}
+                        title={
+                            Number(data?.result?.total) > 0
+                                ? undefined
+                                : `(${t('without-comment')})`
+                        }
                     />
                 </div>
 
@@ -40,7 +44,7 @@ export default function StoreRatings({ storeSlug }: { storeSlug?: string }) {
                                     key={`percent-${index}`}
                                     title={`${rate} ${t('star')}`}
                                     percent={percent}
-                                    classNameBar=""
+                                    classNameBar="max-w-80 min-w-none"
                                 />
                             )
                         )}
