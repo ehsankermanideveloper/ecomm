@@ -106,7 +106,7 @@
     "checkout": "Checkout",
     "from": "From",
     "now": "Now",
-    "review": "Review",
+    "review": "Person",
     "reviews": "Review",
     "showing-reviews": "Showing {from} to {to} of {total} reviews",
     "details": "Details",
@@ -1197,5 +1197,5 @@
     },
     "no-comment-product": "No comments have been posted for the products yet!",
     "no-comment-description": "We look forward to sharing your opinions about our products.",
-    "without-comment": "No Comment"
+    "without-comment": "No points recorded yet."
 }

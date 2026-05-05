@@ -32,11 +32,21 @@ export default function ReviewCount({
         >
             <Rating value={rate ?? 0} max={5} readOnly size={sizeStar} />
             <span className="mt-1 flex items-center gap-2">
-                <span className="whitespace-nowrap text-base text-grayscale-700">
-                    {title ?? Number(number) > 0
-                        ? `${number} (${t('review')})`
-                        : `0.0 (${t('without-comment')})`}
-                </span>
+                {!!rate && (
+                    <span className="whitespace-nowrap text-base text-grayscale-700">
+                        {rate}
+                    </span>
+                )}
+                {number && number > 0 ? (
+                    <span className="whitespace-nowrap text-base text-grayscale-700">
+                        ({number} {t('review')})
+                    </span>
+                ) : null}
+                {title && (
+                    <span className="text-nowrap text-base text-grayscale-700">
+                        {title ?? number}
+                    </span>
+                )}
             </span>
         </div>
     )

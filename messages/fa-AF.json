@@ -36,7 +36,7 @@
     "checkout": "تسویه حساب",
     "from": "از",
     "now": "اکنون",
-    "review": "نظر",
+    "review": "نفر",
     "reviews": "نظر",
     "showing-reviews": "نمایش {from} تا {to} از {total} نظر",
     "review-title": "نظر خود را بیان کنید",
@@ -1198,5 +1198,5 @@
     "to": "تا",
     "no-comment-product": "هنوز هیچ نظری برای محصولات ثبت نشده است!",
     "no-comment-description": "منتظر هستیم تا نظرات شما درباره محصولات ما به اشتراک گذاشته شود.",
-    "without-comment": "بدون نظر"
+    "without-comment": "هنوز امتیازی ثبت نشده"
 }
