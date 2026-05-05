@@ -65,7 +65,7 @@ export default async function AboutSection({ data }: IAboutSection) {
                     />
                 )}
 
-                <div className="relative grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-3 lg:!mt-20">
+                <div className="relative grid grid-cols-2 gap-4 pb-8 md:grid-cols-4 md:gap-3 lg:!mt-6">
                     <InfoCard
                         Icon={<Location className="size-4 md:size-6" />}
                         title={t('location')}

@@ -105,12 +105,12 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
     return (
         <ul
             className={cn(
-                'flex h-[80vh] w-full flex-col overflow-y-auto overflow-x-hidden rounded-2xl p-3 lg:h-max lg:p-6',
+                'flex h-[80vh] w-full flex-col overflow-y-auto overflow-x-hidden rounded-2xl p-3 lg:h-max lg:p-0',
                 className
             )}
         >
             {title && (
-                <p className="pb-4 text-xl font-bold text-grayscale-950">
+                <p className="mb-2 text-xl font-bold text-grayscale-950">
                     {title}
                 </p>
             )}
@@ -182,7 +182,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
                         </CollapsibleLayoutItem>
                     </li>
 
-                    <div className="h-px w-full bg-[#E0E0E0] md:my-4" />
+                    <div className="h-px w-full bg-[#E0E0E0] md:my-2" />
                 </>
             )}
 
@@ -198,7 +198,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
                         </CollapsibleLayoutItem>
                     </li>
 
-                    <div className="h-px w-full bg-[#E0E0E0] md:my-4" />
+                    <div className="h-px w-full bg-[#E0E0E0] md:my-2" />
                 </>
             )}
 
@@ -214,7 +214,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
                         </CollapsibleLayoutItem>
                     </li>
 
-                    <div className="h-px w-full bg-[#E0E0E0] md:my-4" />
+                    <div className="h-px w-full bg-[#E0E0E0] md:my-2" />
                 </>
             )}
 
@@ -228,7 +228,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
                     return (
                         <Fragment key={attribute?.id}>
                             {index !== 0 && (
-                                <div className="h-px w-full bg-[#E0E0E0] md:my-4" />
+                                <div className="h-px w-full bg-[#E0E0E0] md:my-2" />
                             )}
 
                             <li>

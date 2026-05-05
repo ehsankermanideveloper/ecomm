@@ -59,15 +59,15 @@ const ProductsList: FC<ProductsListProps> = ({
                     </div>
                 </div>
 
-                <div className="col-span-3">
-                    <div className="hidden flex-col p-3 lg:flex">
+                <div className="col-span-3 hidden pe-6 lg:block">
+                    <div className="mb-6 flex-col lg:flex">
                         <Search
                             queryName="search"
                             className="overflow-hidden rounded-lg bg-grayscale-50 [&_section]:w-full [&_section]:border-none"
                         />
                     </div>
                     <FilterSidebar
-                        className="hidden lg:flex"
+                        className=""
                         initialFilters={initialFilters}
                         title={titleFilter}
                         storeId={storeId}
