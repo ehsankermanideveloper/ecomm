@@ -205,7 +205,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                 control={control}
                 render={({ field: { onChange, value } }) => (
                     <div className="-mt-1 w-full text-grayscale-950">
-                        <Label>{t('age-range')}</Label>
+                        <Label>{t('age-range-optional')}</Label>
                         <Select
                             value={value}
                             onValueChange={onChange}

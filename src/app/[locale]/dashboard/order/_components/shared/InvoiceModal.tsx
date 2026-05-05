@@ -2,6 +2,7 @@
 
 import ResponsiveModal from '@/components/modals/responsive-modal'
 import { Badge } from '@/components/ui/badge'
+import useSupport from '@/queries/settings/useSupport'
 import { Button } from '@/components/ui/button'
 import {
     Table,
@@ -19,17 +20,15 @@ import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { ReactNode, useMemo, useRef } from 'react'
 import { useReactToPrint } from 'react-to-print'
-import type { InvoiceData, InvoiceItem } from '../../[type]/details/[code]/types'
+import type {
+    InvoiceData,
+    InvoiceItem,
+} from '../../[type]/details/[code]/types'
 import { getVariantBadgeClassName } from '../../_utils/variantUtils'
 
 export type { InvoiceData, InvoiceItem }
 
 /** Fixed company footer (not from order API) */
-const INVOICE_FOOTER = {
-    phone: '+1628269041',
-    email: 'Orders@4sough.com',
-    website: 'www.4sough.com',
-} as const
 
 
 interface InvoiceModalProps {
@@ -51,7 +50,12 @@ const InvoiceModal = ({
     const dir = useDir()
     const t = useTranslations('invoiceModal')
     const contentRef = useRef<HTMLDivElement>(null)
-
+    const { data } = useSupport()
+    const INVOICE_FOOTER = {
+phone: data?.result?.phone,
+email: data?.result?.email,
+website: '4Sough.com',
+} as const
     const printPageStyle = useMemo(
         () => `
             @page {
@@ -251,7 +255,7 @@ const InvoiceModal = ({
                                 <p className="text-xs font-normal text-grayscale-700">
                                     {t('shippingAddress')}:
                                 </p>
-                                <p className="text-sm font-semibold text-wrap text-grayscale-950">
+                                <p className="text-wrap text-sm font-semibold text-grayscale-950">
                                     {invoice.customerAddress || '—'}
                                 </p>
                                 <p className="text-xs font-normal text-grayscale-700">
@@ -333,7 +337,10 @@ const InvoiceModal = ({
                                     </TableRow>
                                 ) : (
                                     invoice.items.map((item, index) => (
-                                        <TableRow key={index} className="border-b">
+                                        <TableRow
+                                            key={index}
+                                            className="border-b"
+                                        >
                                             <TableCell className="px-4 py-4">
                                                 <div>
                                                     <p className="text-sm font-normal text-grayscale-950">
