@@ -23,7 +23,7 @@ const CustomerImagesMobile: FC<IProps> = ({ imagesList, productSSR }) => {
     return (
         <section className="flex flex-col gap-4 md:hidden md:gap-6">
             <ShowAllDialog
-                productSSR={productSSR}
+                productName={productSSR?.product?.name}
                 open={isDialogOpen}
                 galleries={imagesList}
                 onOpenChange={setIsDialogOpen}
@@ -48,8 +48,13 @@ const CustomerImagesMobile: FC<IProps> = ({ imagesList, productSSR }) => {
                 }}
             >
                 {imagesList?.map((file, idx) => (
-                    <SwiperSlide key={idx}>
-                        <div className="group relative flex h-[116px] w-[116px] flex-shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-[#F2F2F2]">
+                    <SwiperSlide
+                        key={idx}
+                        onClick={() => {
+                            setIsDialogOpen(true)
+                        }}
+                    >
+                        <div className="group relative flex h-[116px] w-[116px] flex-shrink-0 cursor-pointer items-center justify-center overflow-hidden rounded-2xl bg-[#F2F2F2]">
                             <Image
                                 src={file.link}
                                 alt={`Thumbnail ${idx}`}

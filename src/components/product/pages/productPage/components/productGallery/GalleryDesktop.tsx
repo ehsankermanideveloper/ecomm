@@ -294,11 +294,12 @@ const GalleryDesktop: FC<IProps> = ({ galleries, productName,productSSR }) => {
                     className="absolute left-3 top-3 z-10 rounded-full bg-base-white p-3 text-grayscale-950 shadow-sm hover:bg-gray-50"
                 >
                     <Maximize4 size="20" />
+                    
                 </button>
             </div>
 
             <ShowAllDialog
-                productSSR={productSSR}
+                productName={productName}
                 open={isDialogOpen}
                 galleries={galleries.map((item) => item.file)}
                 onOpenChange={setIsDialogOpen}

@@ -44,10 +44,10 @@ export type Galleries = {
     priority?: number
     file: {
         id?: string
-        mimeType: 'image/jpeg' | 'image/png'
+        mimeType: string
         link: string
-        type: 'IMAGE' | 'VIDEO'
-        altText: null | string
+        type?: 'IMAGE' | 'VIDEO'
+        altText?: null | string
     }
 }
 
