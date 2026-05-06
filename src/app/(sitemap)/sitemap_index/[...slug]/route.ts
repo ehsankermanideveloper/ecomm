@@ -1,5 +1,5 @@
 import { getPathname, Pathnames, routing } from '@/i18n/routing'
-import { getWeeklyLastMod } from '@/lib/sitemap-utils'
+import { getDailyLastMod } from '@/lib/sitemap-utils'
 import { NextResponse } from 'next/server'
 import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
 import { Response } from '@/queries/types'
@@ -56,7 +56,7 @@ function generateSitemapIndex(locale: string) {
     const sitemapEntries = sitemapTypes
         .map((type) => {
             const loc = `${host}/sitemap_index/${locale}-sitemap/${type}.xml`
-            const lastmod = getWeeklyLastMod()
+            const lastmod = getDailyLastMod()
             return `<sitemap><loc>${loc}</loc><lastmod>${lastmod}</lastmod></sitemap>`
         })
         .join('\n')
@@ -109,7 +109,7 @@ async function generatePageSitemap() {
             return `
   <url>
     <loc>${defaultLoc}</loc>
-    <lastmod>${getWeeklyLastMod()}</lastmod>
+    <lastmod>${getDailyLastMod()}</lastmod>
     ${alternates}
     ${xDefault}
   </url>`
@@ -126,61 +126,61 @@ async function generateProductSitemap() {
             next: { revalidate },
         })
         const data = (await res.json()) as Response<
-        {
-            slug: string
-            createdAt?: string
-            updatedAt?: string
-            active?: boolean
-        }[]
-    >
+            {
+                slug: string
+                createdAt?: string
+                updatedAt?: string
+                active?: boolean
+            }[]
+        >
 
-    const products = data?.result ?? []
+        const products = data?.result ?? []
 
-    const urls = products
-        .map((product) => {
-            const defaultPath = getPathname({
-                locale: defaultLocale,
-                href: {
-                    pathname: `/product/[slug]`,
-                    params: { slug: product.slug },
-                },
-            })
-            const defaultLoc = `${host}${defaultPath}`
-
-            const alternates = locales
-                .map((loc) => {
-                    const altPath = getPathname({
-                        locale: prefix(loc),
-                        href: {
-                            pathname: `/product/[slug]`,
-                            params: { slug: product.slug },
-                        },
-                    })
-                    const href = `${host}${altPath}`
-
-                    return `<xhtml:link rel="alternate" hreflang="${loc}" href="${href}" />`
+        const urls = products
+            .map((product) => {
+                const defaultPath = getPathname({
+                    locale: defaultLocale,
+                    href: {
+                        pathname: `/product/[slug]`,
+                        params: { slug: product.slug },
+                    },
                 })
-                .join('\n')
+                const defaultLoc = `${host}${defaultPath}`
 
-            const xDefault = `<xhtml:link rel="alternate" hreflang="x-default" href="${defaultLoc}" />`
+                const alternates = locales
+                    .map((loc) => {
+                        const altPath = getPathname({
+                            locale: prefix(loc),
+                            href: {
+                                pathname: `/product/[slug]`,
+                                params: { slug: product.slug },
+                            },
+                        })
+                        const href = `${host}${altPath}`
 
-            return `<url>
+                        return `<xhtml:link rel="alternate" hreflang="${loc}" href="${href}" />`
+                    })
+                    .join('\n')
+
+                const xDefault = `<xhtml:link rel="alternate" hreflang="x-default" href="${defaultLoc}" />`
+
+                return `<url>
     <loc>${defaultLoc}</loc>
     <lastmod>${format((product.updatedAt ?? product.createdAt)!, "yyyy-MM-dd'T'HH:mm:ssxxx", { timeZone: 'Asia/Kabul' })}</lastmod>
     ${alternates}
     ${xDefault}
   </url>`
-        })
-        .join('\n')
+            })
+            .join('\n')
 
-    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+        const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset
   xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml"
 >
 ${urls}
 </urlset>`
-    return xml
+        return xml
     } catch (error) {
         console.error('Error generating product sitemap:', error)
         return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"></urlset>`
@@ -237,7 +237,7 @@ async function generateSearchSitemap() {
                 return `
   <url>
     <loc>${defaultLoc}</loc>
-    <lastmod>${category.updatedAt ?? category.createdAt ? format((category.updatedAt ?? category.createdAt)!, "yyyy-MM-dd'T'HH:mm:ssxxx", { timeZone: 'Asia/Kabul' }) : getWeeklyLastMod()}</lastmod>
+    <lastmod>${category.updatedAt ?? category.createdAt ? format((category.updatedAt ?? category.createdAt)!, "yyyy-MM-dd'T'HH:mm:ssxxx", { timeZone: 'Asia/Kabul' }) : getDailyLastMod()}</lastmod>
     ${alternates}
     ${xDefault}
   </url>`
