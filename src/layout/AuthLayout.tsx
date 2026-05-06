@@ -1,9 +1,7 @@
 'use client'
-import { AuthModal, FormType } from '@/components/auth/AuthModal'
 import useParams, { ParamsEnum } from '@/components/auth/hooks/useParams'
-import CustomModal from '@/components/modals/CustomModal'
 import useLoading from '@/hooks/useLoading'
-import { useRouter } from '@/navigation'
+import { redirect, useRouter } from '@/navigation'
 import useUserData from '@/queries/user/useUserData'
 import { useTranslations } from 'next-intl'
 
@@ -16,7 +14,7 @@ interface AuthLayoutProps {
 const AuthLayout: FC<AuthLayoutProps> = ({ children, directUrl }) => {
     const t = useTranslations()
     const { setLoading } = useLoading()
-    const { status } = useUserData()
+    const { userData } = useUserData()
     const btnRef = useRef<HTMLButtonElement>(null)
     const { push, back } = useRouter()
     const { param } = useParams()
