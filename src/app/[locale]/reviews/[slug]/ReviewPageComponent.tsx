@@ -10,9 +10,7 @@ import ShowPrice from '@/components/showPrice'
 import ShowRate from '@/components/showRate'
 import { Button } from '@/components/ui/button'
 import useReviewRating from '@/hooks/useReviewRating'
-import useProductData, {
-    GetProductBySlugResult,
-} from '@/queries/product/useProductData'
+import { GetProductBySlugResult } from '@/queries/product/useProductData'
 
 export default function ReviewPageComponent({
     slug,
@@ -24,20 +22,21 @@ export default function ReviewPageComponent({
     const t = useTranslations()
     const router = useRouter()
 
-    const { selectedInstance } = useProductData()
     const dataReview = useReviewRating(slug)
-     const selectedInstanceSSR=productSSR?.suggestedProductInstances?.filter(item=>item?.id===selectedInstance?.id)?.[0]
-
+    const selectedInstanceSSR = productSSR?.suggestedProductInstances?.[0]
 
     return (
         <>
             <ContainerPrimary className="hidden lg:block">
-                <div className="flex gap-4 rounded-3xl bg-grayscale-50 p-4">
+                <div className="mt-4 flex gap-4 rounded-3xl bg-grayscale-50 p-4">
                     <Image
                         className="rounded-2xl border border-grayscale-200 bg-[#F2F2F2]"
-                        src={selectedInstanceSSR?.gallery?.[0]?.file?.link ?? ''}
+                        src={
+                            selectedInstanceSSR?.gallery?.[0]?.file?.link ?? ''
+                        }
                         alt={
-                            selectedInstanceSSR?.gallery?.[0]?.file?.altText ?? ''
+                            selectedInstanceSSR?.gallery?.[0]?.file?.altText ??
+                            ''
                         }
                         width={160}
                         height={160}
@@ -68,7 +67,7 @@ export default function ReviewPageComponent({
 
                         <ShowPrice
                             className="text-lg font-bold"
-                            price={selectedInstance?.formattedPrice}
+                            price={selectedInstanceSSR?.formattedPrice}
                         />
                     </div>
 

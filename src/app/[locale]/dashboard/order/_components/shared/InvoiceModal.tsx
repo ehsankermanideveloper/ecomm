@@ -30,7 +30,6 @@ export type { InvoiceData, InvoiceItem }
 
 /** Fixed company footer (not from order API) */
 
-
 interface InvoiceModalProps {
     open: boolean
     onClose?: () => void

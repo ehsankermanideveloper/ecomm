@@ -9,11 +9,10 @@ import {
     clearOptions,
     setError,
     setOption,
-    setProduct,
 } from '@/redux/product/productOptionsSlice'
 import { RootState } from '@/redux/store'
 import { useParams } from 'next/navigation'
-import { useEffect, useMemo } from 'react'
+import { useMemo } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import fetchWithAuthWithoutTranslate from '../fetchWithAuth/fetchWithAuth&WithoutTranslate'
 import { Response } from '../types'

@@ -1,4 +1,4 @@
-import { getWeeklyLastMod } from '@/lib/sitemap-utils'
+import { getDailyLastMod } from '@/lib/sitemap-utils'
 import { NextResponse } from 'next/server'
 
 const host = process.env.NEXT_PUBLIC_SITE_URL!
@@ -8,7 +8,7 @@ export async function GET() {
     const sitemapEntries = locales
         .map((locale) => {
             const loc = `${host}/sitemap_index/${locale}-sitemap.xml`
-            const lastmod = getWeeklyLastMod()
+            const lastmod = getDailyLastMod()
             return `
         <sitemap>
           <loc>${loc}</loc>
