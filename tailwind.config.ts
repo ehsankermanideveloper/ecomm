@@ -10,11 +10,15 @@ const config = {
     ],
     future: {
         hoverOnlyWhenSupported: true,
-      },
+    },
     prefix: '',
     theme: {
         fontFamily: {
             sans: ['DM Sans', 'sans-serif'],
+            yakanEnNum: ['var(--YekanEnNum)'],
+            yakan: ['var(--Yekan)'],
+            vazir: ['var(--Vazirmatn)'],
+
             mono: [
                 'Monaco',
                 'ui-monospace',

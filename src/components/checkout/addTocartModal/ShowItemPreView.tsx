@@ -48,8 +48,8 @@ const ShowItemPreView: FC<ShowItemPreViewProps> = ({
             <section className="col-span-10 mt-4 flex w-full flex-col gap-2">
                 <div className="flex flex-col justify-between gap-1 text-base font-bold text-base-black lg:text-lg">
                     <span className="flex flex-col">
-                        <span className="max-w-[200px] truncate lg:max-w-[300px]">
-                            {product?.productInstance?.title}
+                        <span className="max-w-[200px] truncate lg:max-w-[300px] font-yakanEnNum ">
+                            {`${product?.productInstance?.product?.name}  کد${product?.productInstance?.product?.code}`}
                         </span>
                         {/* <span className="text-base font-light text-[#101622]">
                             {product?.productInstance?.product?.modelName}

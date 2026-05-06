@@ -20,7 +20,7 @@ import CreateTicketWithRedux from '@/components/ticketing/components/CreateTicke
 import { altLang } from '@/lib/altLang'
 import { getCategoryTree } from '@/queries/categories/useMegaCategories'
 import { notFound } from 'next/navigation'
-import { DM_Sans, Vazirmatn, Yekan } from '../fonts'
+import { DM_Sans, Vazirmatn, Yekan, YekanEnNum } from '../fonts'
 
 type Props = {
     params: { locale: Locale }
@@ -147,7 +147,7 @@ export default async function LocaleLayout({
         <html
             lang={locale}
             dir={isRTL ? 'rtl' : 'ltr'}
-            className={` ${DM_Sans.variable} ${Yekan.variable} ${Vazirmatn.variable} font-`}
+            className={` ${DM_Sans.variable} ${Yekan.variable} ${Vazirmatn.variable} ${YekanEnNum.variable} font-`}
         >
             <body style={{ position: 'relative' }}>
                 {process.env.NEXT_PUBLIC_TAGMANAGER_ID && (

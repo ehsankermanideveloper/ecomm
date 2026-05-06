@@ -98,23 +98,7 @@ const ItemActionButtons: FC<{
 
     if (!showActions) return null
 
-    const menuItems = [
-        {
-            label: t('order-need-help'),
-            icon: <MessageQuestion size={24} className="text-grayscale-950" />,
-            onClick: () => {
-                // TODO: Implement need help action
-            },
-        },
-        // {
-        //     label: t('order-reorder'),
-        //     icon: <ShoppingCart size={24} className="text-grayscale-950" />,
-        //     onClick: () => {
-        //         // TODO: Implement reorder action
-        //     },
-        // },
-    ]
-
+ 
     return (
         <>
             <div className="mt-2 flex items-center justify-end gap-2">
@@ -246,7 +230,7 @@ const OrderItemsCard: FC<Props> = ({
                                                     />
                                                 </div>
                                                 <div className="flex min-w-0 flex-1 flex-col gap-2">
-                                                    <span className="text-brand-600 line-clamp-2 max-w-[330px] text-sm font-semibold">
+                                                    <span className="text-brand-600 font-yakanEnNum line-clamp-2 max-w-[330px] text-sm font-semibold">
                                                         {getProductName(item)}
                                                     </span>
                                                     <div className="flex gap-2">

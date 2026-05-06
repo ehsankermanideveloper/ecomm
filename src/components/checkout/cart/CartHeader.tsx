@@ -84,6 +84,7 @@ const CartHeader: FC<CartHeaderProps> = ({ initialCart }) => {
                                                 <Link
                                                     // @ts-expect-error
                                                     href={`/product/${product.productInstance.slug}`}
+                                                    className='font-yakanEnNum'
                                                 >
                                                     {`${product?.productInstance?.product?.name}  کد${product?.productInstance?.product?.code}`}
                                                     {/* <span className="text-base font-light text-[#101622]">

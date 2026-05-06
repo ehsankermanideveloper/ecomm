@@ -81,7 +81,7 @@ export default function OrderSummaryView({ orderCode }: Props) {
                                         className="aspect-square w-20 rounded-lg bg-grayscale-300"
                                     />
                                     <div className="relative flex w-full flex-col items-start gap-2">
-                                        <p className="relative max-w-44 overflow-hidden truncate text-xs font-semibold text-grayscale-950 lg:text-sm print:max-w-none">
+                                        <p className="relative max-w-44 font-yakanEnNum overflow-hidden truncate text-xs font-semibold text-grayscale-950 lg:text-sm print:max-w-none">
                                             {`${item?.product?.name}  کد${item?.product?.code}`}
                                         </p>
                                         <ShowItemProperties
