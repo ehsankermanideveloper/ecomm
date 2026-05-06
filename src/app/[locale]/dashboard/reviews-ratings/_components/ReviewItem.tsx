@@ -79,7 +79,7 @@ export function ReviewItem({
                         />
                     </div>
                     <div className="flex min-w-0 flex-1 flex-col gap-2">
-                        <p className="line-clamp-2 text-base font-normal text-grayscale-950">
+                        <p className="line-clamp-2 font-yakanEnNum text-base font-normal text-grayscale-950">
                             {productName}
                         </p>
                         <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-grayscale-700">

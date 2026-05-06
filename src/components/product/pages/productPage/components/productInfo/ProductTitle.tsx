@@ -52,7 +52,7 @@ const ProductTitle: FC<IProps> = ({
                         {brandTitle}
                     </Link>
 
-                    <h1 className="line-clamp-2 text-lg font-semibold text-grayscale-950 md:text-xl">
+                    <h1 className="line-clamp-2 text-lg font-semibold text-grayscale-950 md:text-xl font-yakanEnNum">
                         {name}
                     </h1>
                 </div>

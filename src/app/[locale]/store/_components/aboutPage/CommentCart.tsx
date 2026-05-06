@@ -64,7 +64,7 @@ export default async function CommentCart({ className, review }: ICommentCart) {
                     />
 
                     <div className="space-y-2">
-                        <h3 className="line-clamp-3 text-sm font-semibold text-grayscale-950">
+                        <h3 className="line-clamp-3 font-yakanEnNum text-sm font-semibold text-grayscale-950">
                             {review?.product?.name}
                         </h3>
 
