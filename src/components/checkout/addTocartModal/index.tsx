@@ -51,6 +51,7 @@ export default function ModalAddToCart({
                 <div className="fixed bottom-0 end-0 start-0 flex gap-2 bg-base-white p-4 shadow-sm lg:hidden">
                     <Link className="w-full" href={'/cart'}>
                         <Button
+                            onClick={() => setOpen(false)}
                             variant="outline"
                             className="w-full border-grayscale-300 text-sm font-semibold text-grayscale-700"
                             onClick={() => setOpen(false)}
@@ -79,6 +80,7 @@ export default function ModalAddToCart({
 
                     <Link href={'/cart'}>
                         <Button
+                            onClick={() => setOpen(false)}
                             variant="outline"
                             className="w-full border-grayscale-300 text-sm font-semibold text-grayscale-700"
                             onClick={() => setOpen(false)}

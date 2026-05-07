@@ -78,7 +78,7 @@ export default async function middleware(req: NextRequest) {
                 {
                     method: 'GET',
                     headers: {
-                        'accept-language': 'fa-AF',
+                        // 'accept-language': 'fa-AF',
                         'content-type': 'application/json',
                     },
                     cache: 'no-store',

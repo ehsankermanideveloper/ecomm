@@ -47,7 +47,7 @@ export default function MyListCard({
                             pathname: `/product/[slug]`,
                             params: { slug: productInstance?.slug },
                         }}
-                        className="line-clamp-1 font-medium text-[#666465] lg:text-lg"
+                        className="line-clamp-1 font-medium text-[#666465] lg:text-lg font-yakanEnNum"
                     >
                         {title}
                     </Link>

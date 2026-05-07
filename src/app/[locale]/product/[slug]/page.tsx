@@ -19,7 +19,7 @@ export const revalidate = REVALIDATE_12H
 export async function generateStaticParams() {
     try {
         const res = await fetch(`${apiBase}/v1/market/cache`, {
-            headers: { 'accept-language': 'fa-AF' },
+            // headers: { 'accept-language': 'fa-AF' },
             next: { revalidate: REVALIDATE_12H, tags: ['products'] },
         })
 

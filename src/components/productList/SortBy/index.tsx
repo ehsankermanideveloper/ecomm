@@ -38,7 +38,7 @@ const SortBy: FC<SortByProps> = ({ value, sortOptions, onSelect }) => {
         return (
             <div className="flex flex-row items-center justify-start gap-2 lg:min-w-[20rem]">
                 {isDesktop && (
-                    <span className="inline text-sm font-medium text-black">
+                    <span className="inline text-sm font-medium text-grayscale-950">
                         {t('sortBy')}:
                     </span>
                 )}

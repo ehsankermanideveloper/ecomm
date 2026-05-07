@@ -4,6 +4,7 @@ import type { FC } from 'react'
 import { useEffect, useRef, useState } from 'react'
 
 import Slider from 'react-range-slider-input'
+// @ts-ignore
 import 'react-range-slider-input/dist/style.css'
 
 export type Range = {
@@ -90,7 +91,7 @@ const RangeSlider: FC<RangeSliderProps> = ({
     return (
         <div
             className={cn(
-                'relative my-8 h-full w-full text-sm font-normal text-[#000]',
+                'relative my-8 h-full w-full text-sm font-normal text-grayscale-950',
                 className
             )}
         >
@@ -109,17 +110,17 @@ const RangeSlider: FC<RangeSliderProps> = ({
             <span
                 ref={price1}
                 className={cn(
-                    'absolute -top-9 z-10 -translate-x-1/2 transform rounded-md bg-primary-600 p-1 text-white',
+                    'absolute -top-9 z-10 -transform rounded-md bg-primary-600 p-1 text-white',
                     showButtonMinValue() && 'top-3'
                 )}
             >
-                {`${prefix}${value[0]}${suffix}`}
+                {`${prefix}${value[0]} ${suffix}`}
             </span>
             <span
                 ref={price2}
-                className="absolute -top-9 z-10 -translate-x-1/2 transform rounded-md bg-primary-600 p-1 text-white"
+                className="absolute -top-9 z-10 -translate-x-full transform rounded-md bg-primary-600 p-1 text-white"
             >
-                {`${prefix}${value[1]}${suffix}`}
+                {`${prefix}${value[1]} ${suffix}`}
             </span>
         </div>
     )

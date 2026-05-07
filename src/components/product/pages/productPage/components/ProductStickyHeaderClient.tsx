@@ -10,6 +10,7 @@ import ShowPrice from '@/components/showPrice'
 import useProductData, {
     GetProductBySlugResult,
 } from '@/queries/product/useProductData'
+import { Link } from '@/navigation'
 
 interface IProps {
     isVisible: boolean
@@ -46,10 +47,14 @@ const ProductStickyHeaderClient: FC<IProps> = ({ isVisible, productSSR }) => {
                     />
 
                     <div className="flex flex-col gap-1">
-                        <span className="text-xs font-semibold text-warning-600 underline">
+                        <Link
+                            //@ts-ignore
+                            href={`/brand/${product?.brand?.slug}`}
+                            className="text-xs font-semibold text-warning-600 underline"
+                        >
                             {product?.brand?.title}
-                        </span>
-                        <span className="text-base font-semibold text-grayscale-950">
+                        </Link>
+                        <span className="text-base font-semibold text-grayscale-950 font-yakanEnNum">
                             {`${product?.name}  کد${product?.code}`}
                         </span>
                         <ReviewCount

@@ -100,6 +100,7 @@ export default function ProductPage({ productSSR }: IProps) {
             />
 
             <ContainerPrimary className="grid grid-cols-12 gap-6">
+                
                 <div className="col-span-12 pt-6">
                     <Breadcrumb
                         data={

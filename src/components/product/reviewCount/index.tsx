@@ -43,7 +43,7 @@ export default function ReviewCount({
                     </span>
                 ) : null}
                 {title && (
-                    <span className="text-base text-grayscale-700">
+                    <span className="text-nowrap text-base text-grayscale-700">
                         {title ?? number}
                     </span>
                 )}

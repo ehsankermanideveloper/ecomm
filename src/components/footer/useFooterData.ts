@@ -31,7 +31,12 @@ const useFooterData = () => {
     const company = {
         title: t('company'),
         items: [
-            { name: t('about-us'), link: '/about-us' },
+            {
+                name: t('about-us', {
+                    count: `<span class="toEnDigits"> 5 </span>`,
+                }),
+                link: '/about-us',
+            },
             { name: t('contact-us'), link: '/contact-us' },
         ],
     }

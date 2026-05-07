@@ -12,7 +12,6 @@ import ChangeProductDirectionItem from '../productList/products/ChangeProductDir
 import ShowProductsOnSearchPage from './ShowProductsOnSearchPage'
 import ShowTitle from './ShowTitle'
 
-/** True when URL is like search?brands[0]=19 and no q (only brands filter). */
 function isBrandsOnlyPage(
     searchParams: URLSearchParams,
     brandsFromQuery: string[]

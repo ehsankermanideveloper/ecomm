@@ -22,7 +22,7 @@ const CustomerImages: FC<IProps> = ({ imagesList, productSSR }) => {
     return (
         <section className="hidden flex-col gap-4 md:flex md:gap-6">
             <ShowAllDialog
-                productSSR={productSSR}
+                productName={productSSR?.product?.name}
                 open={isDialogOpen}
                 galleries={imagesList}
                 onOpenChange={setIsDialogOpen}
@@ -35,6 +35,9 @@ const CustomerImages: FC<IProps> = ({ imagesList, productSSR }) => {
             <div className="flex w-full items-center gap-4">
                 {imagesList?.slice(0, thumbnailLimit)?.map((file, idx) => (
                     <div
+                        onClick={() => {
+                            setIsDialogOpen(true)
+                        }}
                         key={idx}
                         className="group relative flex h-[139px] w-[139px] flex-shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-transparent bg-[#F2F2F2]"
                     >

@@ -340,6 +340,7 @@ export enum TypeOfPlaceOrder {
     STRIPE = 'STRIPE',
     ON_DELIVERY = 'ON_DELIVERY',
     BANK_TRANSFER = 'BANK_TRANSFER',
+    NAQD_PAY = 'NAQD_PAY',
 }
 
 export enum PaymentIntentStatusEnum {
@@ -365,7 +366,8 @@ export type GetResponsePlaceOrderDataType = {
         status: PaymentIntentStatusEnum
         amount: number
         currency: string
-        error?: Record<string, any>
+        error?: Record<string, any>,
+        paymentUrl?: string
     }
 }
 type PlaceOrderResponseOffline = {
@@ -378,7 +380,8 @@ type PlaceOrderResponseOffline = {
     data: {
         message?: string
         clientSecret?: string
-        orderId?: string
+        orderId?: string,
+        paymentUrl?: string
     }
     type: TypeOfPlaceOrder
     orderCode: string
