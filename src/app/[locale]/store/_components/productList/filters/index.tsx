@@ -14,6 +14,7 @@ import CollapsibleLayoutItem from './components/CollapsibleLayoutItem'
 import PriceRangSlider from './components/priceRangSlider'
 import ShowFilterItem from './components/showFilterItem'
 import { useGetProductList } from '../../../_hooks/useProducts'
+import CategoryFilters from './components/CategoryCheckBoxField'
 
 type groupedType = Record<string, { name: string; selected: AttributeProps[] }>
 
@@ -54,6 +55,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
         clearAllBrandFilter,
         clearPriceFilter,
         clearAttributesFilter,
+        clearAllCategoryFilter,
     } = useFilterQuery()
 
     const { price } = selectedFilters
@@ -61,6 +63,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
     const priceRangeData = filters?.priceRange
     const brandsData = filters?.brands
     const citiesData = filters?.cities
+    const categoriesData = filters?.categories
 
     const onchange = ({ from, to }: { from: number; to: number }) => {
         setPriceFilter({ max: to, min: from })
@@ -70,6 +73,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
         selectedFilters.attributes.length ||
         selectedFilters.brands.length ||
         selectedFilters.cityIds.length ||
+        selectedFilters.categoryIds.length ||
         selectedFilters.price ||
         selectedFilters.sort
 
@@ -154,6 +158,19 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
                         </div>
                     )}
 
+                    {/* CATEGORIES */}
+                    {selectedFilters.categoryIds.length > 0 && (
+                        <div className="flex h-[30px] items-center gap-1 rounded-full border px-2 text-sm text-grayscale-700">
+                            <button
+                                type="button"
+                                onClick={clearAllCategoryFilter}
+                            >
+                                <X size={12} />
+                            </button>
+                            {t('category')}
+                        </div>
+                    )}
+
                     {/* PRICE */}
                     {selectedFilters.price && (
                         <div className="flex h-[30px] items-center gap-1 rounded-full border px-2 text-sm text-grayscale-700">
@@ -166,11 +183,27 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
                 </li>
             )}
 
+            {/* CATEGORIES */}
+            {categoriesData?.length > 0 && (
+                <>
+                    <li className="w-full">
+                        <CollapsibleLayoutItem
+                            name={t('category')}
+                            open={selectedFilters?.categoryIds?.length > 0}
+                        >
+                            <CategoryFilters categories={categoriesData} />
+                        </CollapsibleLayoutItem>
+                    </li>
+
+                    <div className="h-px w-full bg-[#E0E0E0] md:my-2" />
+                </>
+            )}
+
             {/* PRICE FILTER */}
             {priceRangeData && (
                 <>
                     <li className="w-full">
-                        <CollapsibleLayoutItem name={t('price')} open>
+                        <CollapsibleLayoutItem name={t('price')}>
                             <PriceRangSlider
                                 from={price?.min}
                                 to={price?.max}
