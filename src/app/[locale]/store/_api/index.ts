@@ -136,7 +136,11 @@ export const storeRating = async (
 
 export const storeReviews = async (
     storeSlug?: string
-): Promise<Response<IReviews[]>> =>
-    await fetchWithAuth(`/v1/reviews/by-store/${storeSlug}`).then((r) =>
-        r.json()
-    )
+): Promise<Response<IReviews[]>> => {
+    const search = new URLSearchParams()
+    const sort = search.get('sort')
+
+    return await fetchWithAuth(
+        `/v1/reviews/by-store/${storeSlug}${sort ? `?sort=${sort}` : ''}`
+    ).then((r) => r.json())
+}

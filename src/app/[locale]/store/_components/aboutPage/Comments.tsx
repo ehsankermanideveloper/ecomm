@@ -3,6 +3,16 @@ import { IReviews } from '../../_api'
 import CommentCart from './CommentCart'
 import EmptyImage from '../../_assets/empty-comment.svg'
 import Image from 'next/image'
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '@/components/ui/select'
+import { EnumFilterNames, filtersApi } from '@/queries/fitlers'
+import { Sort } from 'iconsax-react'
+import SortComment from './Sort'
 
 interface IComments {
     data?: IReviews[]
@@ -11,11 +21,16 @@ interface IComments {
 
 export default async function Comments({ data, total }: IComments) {
     const t = await getTranslations()
+
     return (
         <>
-            <div className="text-lx font-bold text-grayscale-950">
-                <span>{t('comment-list')}</span>{' '}
-                {Number(total) > 0 && `(${total})`}
+            <div className="flex items-center justify-between">
+                <div className="text-lx font-bold text-grayscale-950">
+                    <span>{t('comment-list')}</span>{' '}
+                    {Number(total) > 0 && `(${total})`}
+                </div>
+
+                <SortComment />
             </div>
             <div className="space-y-6">
                 {/* List */}
