@@ -165,6 +165,7 @@ export default function Cart() {
 
             const orderRoutes: Record<TypeOfPlaceOrder, string> = {
                 [TypeOfPlaceOrder.STRIPE]: `/${locale}/checkout/gateway/${placeOrderData?.data?.clientSecret}/${placeOrderData?.orderCode}`,
+                [TypeOfPlaceOrder.NAQD_PAY]: `${placeOrderData?.data?.paymentUrl}`,
                 [TypeOfPlaceOrder.ON_DELIVERY]: `/${locale}/checkout/paymentStatus/${placeOrderData?.orderCode}`,
                 [TypeOfPlaceOrder.BANK_TRANSFER]: `/${locale}/checkout/paymentPending/${placeOrderData?.orderCode}`,
             }
