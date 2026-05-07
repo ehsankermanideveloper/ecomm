@@ -936,7 +936,7 @@
     "last-viewed-product-subtitle": "Based on your most recent browsing history.",
     "show-all-reviews": "View all reviews",
     "product-detail": "product details",
-    "send-with": "sold and shipped by",
+    "sold-by": "sold by",
     "qased": "Qased",
     "is-useful": "Was it useful?",
     "customer-images": "Customer Images",
@@ -1173,6 +1173,7 @@
     "all-items": "All Items",
     "comment-list": "Comment List",
     "to": "to",
+    "4Sough-user":"4Sough user",
     "invoiceModal": {
         "invoiceNumber": "Invoice No.",
         "shipTo": "Ship To",
