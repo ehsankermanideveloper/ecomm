@@ -1,26 +1,28 @@
-import { getTranslations } from 'next-intl/server'
-import { IReviews } from '../../_api'
-import CommentCart from './CommentCart'
-import EmptyImage from '../../_assets/empty-comment.svg'
+'use client'
+import { keepPreviousData, useQuery } from '@tanstack/react-query'
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from '@/components/ui/select'
-import { EnumFilterNames, filtersApi } from '@/queries/fitlers'
-import { Sort } from 'iconsax-react'
+import { useSearchParams } from 'next/navigation'
+import { storeReviews } from '../../_api'
+import EmptyImage from '../../_assets/empty-comment.svg'
+import CommentCart from './CommentCart'
 import SortComment from './Sort'
 
 interface IComments {
-    data?: IReviews[]
+    storeSlug?: string
     total?: number
 }
 
-export default async function Comments({ data, total }: IComments) {
-    const t = await getTranslations()
+export default function Comments({ storeSlug, total }: IComments) {
+    const t = useTranslations()
+    const sort = useSearchParams()?.get('sort') as string
+
+    const { data } = useQuery({
+        queryKey: ['store-reviews', storeSlug, sort],
+        queryFn: async () => await storeReviews({ storeSlug, sort }),
+        enabled: !!storeSlug,
+        placeholderData: keepPreviousData,
+    })
 
     return (
         <>
@@ -34,8 +36,8 @@ export default async function Comments({ data, total }: IComments) {
             </div>
             <div className="space-y-6">
                 {/* List */}
-                {data?.length ? (
-                    data?.map((review, index: number) => (
+                {data?.result?.length ? (
+                    data?.result?.map((review, index: number) => (
                         <CommentCart
                             key={`shop-comment-${index}`}
                             className="border-b pb-6 last:border-none"

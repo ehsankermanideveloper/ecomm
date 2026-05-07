@@ -1,3 +1,4 @@
+'use client'
 import { Avatar } from '@/components/avatar'
 import ShowItemProperties from '@/components/checkout/cart/components/ShowItemProperties'
 import Image from '@/components/image'
@@ -6,7 +7,7 @@ import { Locale } from '@/i18n/routing'
 import { formatDate } from '@/lib/formateDate'
 import { cn } from '@/lib/utils'
 import { User } from 'iconsax-react'
-import { getLocale, getTranslations } from 'next-intl/server'
+import { useLocale, useTranslations } from 'next-intl'
 import dynamic from 'next/dynamic'
 import { IReviews } from '../../_api'
 
@@ -19,9 +20,9 @@ interface ICommentCart {
     review?: IReviews
 }
 
-export default async function CommentCart({ className, review }: ICommentCart) {
-    const locale = (await getLocale()) as Locale
-    const t = await getTranslations()
+export default function CommentCart({ className, review }: ICommentCart) {
+    const locale = useLocale() as Locale
+    const t = useTranslations()
 
     return (
         <div className={cn('flex gap-4 max-md:flex-col md:gap-16', className)}>

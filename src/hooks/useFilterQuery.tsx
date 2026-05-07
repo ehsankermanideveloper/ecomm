@@ -21,26 +21,38 @@ type Filters = {
     sort?: string
 }
 
-// Reusable query-building functions
+// -------------------- helpers --------------------
+
 const buildQuery = (params: string[]) => params.filter(Boolean).join('&')
 
 const attributesToQuery = (attributes: AttributeProps[]) =>
     buildQuery(
         attributes.map(
             (attr, index) =>
-                `attributes[${index}][f]=${attr.f}&attributes[${index}][v]=${encodeURIComponent(attr.v)}`
+                `attributes[${index}][f]=${encodeURIComponent(attr.f)}&attributes[${index}][v]=${encodeURIComponent(attr.v)}`
         )
     )
 
 const brandToQuery = (brands: string[]) =>
-    buildQuery(brands.map((brand, index) => `brands[${index}]=${brand}`))
+    buildQuery(
+        brands.map(
+            (brand, index) => `brands[${index}]=${encodeURIComponent(brand)}`
+        )
+    )
 
 const cityToQuery = (cities: string[]) =>
-    buildQuery(cities.map((city, index) => `cityIds[${index}]=${city}`))
+    buildQuery(
+        cities.map(
+            (city, index) => `cityIds[${index}]=${encodeURIComponent(city)}`
+        )
+    )
 
 const categoryToQuery = (categories: string[]) =>
     buildQuery(
-        categories.map((category, index) => `categoryIds[${index}]=${category}`)
+        categories.map(
+            (category, index) =>
+                `categoryIds[${index}]=${encodeURIComponent(category)}`
+        )
     )
 
 const priceToQuery = (price: PriceProps | null) =>
@@ -48,7 +60,8 @@ const priceToQuery = (price: PriceProps | null) =>
         ? `price[min]=${price.min}&price[max]=${price.max}`
         : ''
 
-// Extracting values from searchParams
+// -------------------- parsers --------------------
+
 const parseAttributesFromQuery = (
     searchParams: URLSearchParams
 ): AttributeProps[] =>
@@ -71,6 +84,7 @@ const parseAttributesFromQuery = (
 
             return attributes
         }, [])
+        .filter(Boolean)
 
 const parseBrandsFromQuery = (searchParams: URLSearchParams): string[] =>
     Array.from(searchParams.keys())
@@ -101,11 +115,18 @@ const usePriceFromUrl = (): PriceProps | null => {
     }, [searchParams])
 }
 
-export default function useFilterQuery() {
+// -------------------- hook --------------------
+
+export default function useFilterQuery(searchName?: string | null) {
     const pathname = usePathname()
     const searchParams = useSearchParams()
     const router = useRouter()
 
+    // current params
+    const searchKey = searchParams.get(searchName ?? 'q')
+    const keyword = searchParams.get('keyword') || ''
+
+    // parsed filters
     const attributes = useMemo(
         () => parseAttributesFromQuery(searchParams),
         [searchParams]
@@ -128,9 +149,6 @@ export default function useFilterQuery() {
 
     const price = usePriceFromUrl()
 
-    const searchKey = searchParams.get('q')
-    const keyword = searchParams.get('keyword') as string
-
     const sort = searchParams.get('sort') || ''
 
     const filters: Filters = useMemo(
@@ -144,6 +162,8 @@ export default function useFilterQuery() {
         }),
         [attributes, price, brands, sort, cityIds, categoryIds]
     )
+
+    // -------------------- query builder --------------------
 
     const constructQueryString = useCallback(
         ({
@@ -166,14 +186,13 @@ export default function useFilterQuery() {
                 attributesToQuery(newAttributes),
                 brandToQuery(newBrands),
                 cityToQuery(newCities),
-
-                // fixed category
                 categoryToQuery(newCategories),
-
-                sort ? `sort=${sort}` : '',
+                sort ? `sort=${encodeURIComponent(sort)}` : '',
             ]),
         []
     )
+
+    // -------------------- url updater --------------------
 
     const setFiltersOnUrl = useCallback(
         ({
@@ -193,14 +212,43 @@ export default function useFilterQuery() {
                 sort,
             })
 
-            const url = `${pathname}?${
-                searchKey ? `q=${searchKey}&` : ''
-            }${keyword ? `keyword=${keyword}&` : ''}${queryString}`
+            const params = new URLSearchParams()
 
-            router.push(url, { scroll: false })
+            // keep q always
+            if (searchKey) {
+                params.set(searchName ?? 'q', searchKey)
+            }
+
+            // keep keyword
+            if (keyword) {
+                params.set('keyword', keyword)
+            }
+
+            // append filters
+            if (queryString) {
+                const filterParams = new URLSearchParams(queryString)
+
+                filterParams.forEach((value, key) => {
+                    params.append(key, value)
+                })
+            }
+
+            router.push(`${pathname}?${params.toString()}`, {
+                scroll: false,
+            })
         },
-        [constructQueryString, filters, pathname, searchKey, keyword, router]
+        [
+            constructQueryString,
+            filters,
+            keyword,
+            pathname,
+            router,
+            searchKey,
+            searchName,
+        ]
     )
+
+    // -------------------- actions --------------------
 
     const clearFilter = useCallback(
         (filter: keyof Filters) => {
@@ -231,23 +279,13 @@ export default function useFilterQuery() {
     const setPriceFilter = useCallback(
         (newPrice: PriceProps) => {
             setFiltersOnUrl({
+                ...filters,
                 price: newPrice,
-                attributes: filters.attributes,
-                brands: filters.brands,
-                cityIds: filters.cityIds,
-                categoryIds: filters.categoryIds,
             })
         },
-        [
-            filters.attributes,
-            filters.brands,
-            filters.cityIds,
-            filters.categoryIds,
-            setFiltersOnUrl,
-        ]
+        [filters, setFiltersOnUrl]
     )
 
-    // remove multiple attributes
     const clearAttributesFilter = useCallback(
         (attributesToRemove: AttributeProps[]) => {
             setFiltersOnUrl({
@@ -265,6 +303,8 @@ export default function useFilterQuery() {
         [filters, setFiltersOnUrl]
     )
 
+    // -------------------- debounced query --------------------
+
     const immediateQuery = useMemo(
         () =>
             constructQueryString({
@@ -273,11 +313,22 @@ export default function useFilterQuery() {
                 newPrice: price,
                 newCities: cityIds,
                 newCategories: categoryIds,
+                sort,
             }),
-        [attributes, brands, price, cityIds, categoryIds, constructQueryString]
+        [
+            attributes,
+            brands,
+            price,
+            cityIds,
+            categoryIds,
+            sort,
+            constructQueryString,
+        ]
     )
 
     const [debouncedQuery] = useDebounceValue(immediateQuery, 800)
+
+    // -------------------- return --------------------
 
     return {
         sort,
