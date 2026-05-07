@@ -34,7 +34,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
     searchData,
 }) => {
     const t = useTranslations()
-    const { query, sort } = useFilterQuery()
+    const { query, sort } = useFilterQuery('search')
 
     const [uniqueNames, setUniqueNames] = useState<
         { name: string; selected: AttributeProps[] }[]
@@ -56,7 +56,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
         clearPriceFilter,
         clearAttributesFilter,
         clearAllCategoryFilter,
-    } = useFilterQuery()
+    } = useFilterQuery('search')
 
     const { price } = selectedFilters
 
