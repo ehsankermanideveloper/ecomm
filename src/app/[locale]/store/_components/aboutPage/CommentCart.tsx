@@ -10,6 +10,7 @@ import { User } from 'iconsax-react'
 import { useLocale, useTranslations } from 'next-intl'
 import dynamic from 'next/dynamic'
 import { IReviews } from '../../_api'
+import LikeDislike from '@/components/product/pages/productReviews/LikeDislike'
 
 const MoreLessContent = dynamic(() =>
     import('@/components/more-less-content').then((mod) => mod.MoreLessContent)
@@ -18,9 +19,14 @@ const MoreLessContent = dynamic(() =>
 interface ICommentCart {
     className?: string
     review?: IReviews
+    onSuccess?: () => void
 }
 
-export default function CommentCart({ className, review }: ICommentCart) {
+export default function CommentCart({
+    className,
+    review,
+    onSuccess,
+}: ICommentCart) {
     const locale = useLocale() as Locale
     const t = useTranslations()
 
@@ -87,6 +93,18 @@ export default function CommentCart({ className, review }: ICommentCart) {
                     </strong>
 
                     <MoreLessContent content={review?.content} />
+                </div>
+                <div className="flex items-center gap-6">
+                    <span className="text-sm font-normal text-grayscale-700">
+                        {t('is-useful')}
+                    </span>
+                    <LikeDislike
+                        likeCount={review?.likeCount ?? 0}
+                        dislikeCount={review?.dislikeCount ?? 0}
+                        reviewId={review?.id ?? ''}
+                        userReaction={review?.userReaction ?? null}
+                        onSuccess={onSuccess}
+                    />
                 </div>
             </div>
         </div>

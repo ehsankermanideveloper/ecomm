@@ -17,7 +17,7 @@ export default function Comments({ storeSlug, total }: IComments) {
     const t = useTranslations()
     const sort = useSearchParams()?.get('sort') as string
 
-    const { data } = useQuery({
+    const { data, refetch } = useQuery({
         queryKey: ['store-reviews', storeSlug, sort],
         queryFn: async () => await storeReviews({ storeSlug, sort }),
         enabled: !!storeSlug,
@@ -42,6 +42,7 @@ export default function Comments({ storeSlug, total }: IComments) {
                             key={`shop-comment-${index}`}
                             className="border-b pb-6 last:border-none"
                             review={review}
+                            onSuccess={refetch}
                         />
                     ))
                 ) : (
