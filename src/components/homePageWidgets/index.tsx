@@ -129,19 +129,19 @@ export default function HomePageWidgets({
 
             <AccountDeletionPanel />
 
-            {carouselHeroSection?.data && (
+            {/* {carouselHeroSection?.data && (
                 <HeroCarousel
                     slides={carouselHeroSection?.data ?? []}
                     showNav={false}
                 />
-            )}
+            )} */}
 
             <ServicesWidget data={serviceBanners?.data ?? []} />
 
             {/* -------------------------------- */}
             {/* Categories */}
             {/* -------------------------------- */}
-
+{/* 
             <LazyRender fallback={<CarouselLoadingSsr />}>
                 {productCategoryWidget && (
                     <CarouselCategories
@@ -149,7 +149,7 @@ export default function HomePageWidgets({
                         data={productCategoryWidget}
                     />
                 )}
-            </LazyRender>
+            </LazyRender> */}
 
             {/* -------------------------------- */}
             {/* Special Products */}
@@ -163,7 +163,7 @@ export default function HomePageWidgets({
             {/* Latest Discounts */}
             {/* -------------------------------- */}
 
-            <LazyRender fallback={<CarouselLoadingSsr />}>
+            {/* <LazyRender fallback={<CarouselLoadingSsr />}>
                 {latestInChaharSough?.data &&
                     latestInChaharSough?.data?.length > 0 && (
                         <SpacialDiscounts
@@ -172,7 +172,7 @@ export default function HomePageWidgets({
                             data={latestInChaharSough?.data ?? []}
                         />
                     )}
-            </LazyRender>
+            </LazyRender> */}
 
             {/* -------------------------------- */}
             {/* Hot Products Today */}
@@ -191,7 +191,7 @@ export default function HomePageWidgets({
             {/* Banner */}
             {/* -------------------------------- */}
 
-            <LazyRender
+            {/* <LazyRender
                 fallback={
                     <div className="h-[220px] animate-pulse rounded-2xl bg-muted" />
                 }
@@ -209,13 +209,13 @@ export default function HomePageWidgets({
                         }
                     />
                 )}
-            </LazyRender>
+            </LazyRender> */}
 
             {/* -------------------------------- */}
             {/* Promotional Banners */}
             {/* -------------------------------- */}
 
-            <LazyRender
+            {/* <LazyRender
                 fallback={
                     <div className="grid grid-cols-2 gap-4">
                         <div className="h-[180px] animate-pulse rounded-2xl bg-muted" />
@@ -228,13 +228,13 @@ export default function HomePageWidgets({
                         data={mostPopularCategories?.data?.slice(0, 2) ?? []}
                     />
                 )}
-            </LazyRender>
+            </LazyRender> */}
 
             {/* -------------------------------- */}
             {/* New Arrival Products */}
             {/* -------------------------------- */}
 
-            <LazyRender fallback={<CarouselLoadingSsr />}>
+            {/* <LazyRender fallback={<CarouselLoadingSsr />}>
                 {newArrivalProducts?.data && (
                     <CarouselProducts
                         title={newArrivalProducts?.title}
@@ -244,12 +244,12 @@ export default function HomePageWidgets({
                         unmountClassName="[&_.swiper-slide]:w-[268.22px] rtl:[&_.swiper-slide]:ml-[30px] ltr:[&_.swiper-slide]:mr-[30px]"
                     />
                 )}
-            </LazyRender>
+            </LazyRender> */}
 
             {/* -------------------------------- */}
             {/* Categories Group */}
             {/* -------------------------------- */}
-
+{/* 
             <LazyRender
                 fallback={
                     <div className="h-[250px] animate-pulse rounded-2xl bg-muted" />
@@ -260,25 +260,25 @@ export default function HomePageWidgets({
                         data={firstFourCategoryBanners?.data}
                     />
                 )}
-            </LazyRender>
+            </LazyRender> */}
 
             {/* -------------------------------- */}
             {/* Brands */}
             {/* -------------------------------- */}
 
-            <LazyRender fallback={<CarouselLoadingSsr />}>
+            {/* <LazyRender fallback={<CarouselLoadingSsr />}>
                 {shopByBrand && (
                     <ShopByBrand
                         title={shopByBrand.title}
                         data={shopByBrand?.data ?? []}
                     />
                 )}
-            </LazyRender>
+            </LazyRender> */}
 
             {/* -------------------------------- */}
             {/* Customer Favorites */}
             {/* -------------------------------- */}
-
+{/* 
             <LazyRender fallback={<CarouselLoadingSsr />}>
                 {firstThreeBanners?.data && (
                     <CarouselProducts
@@ -290,21 +290,21 @@ export default function HomePageWidgets({
                         unmountClassName="[&_.swiper-slide]:w-[268.22px] rtl:[&_.swiper-slide]:ml-[30px] ltr:[&_.swiper-slide]:mr-[30px]"
                     />
                 )}
-            </LazyRender>
+            </LazyRender> */}
 
             {/* -------------------------------- */}
             {/* Recently Viewed */}
             {/* -------------------------------- */}
 
-            <LazyRender fallback={<CarouselLoadingSsr />}>
+            {/* <LazyRender fallback={<CarouselLoadingSsr />}>
                 <LastViewProducts />
-            </LazyRender>
+            </LazyRender> */}
 
             {/* -------------------------------- */}
             {/* Blog Banner */}
             {/* -------------------------------- */}
 
-            <LazyRender
+            {/* <LazyRender
                 fallback={
                     <div className="h-[400px] animate-pulse rounded-2xl bg-muted" />
                 }
@@ -312,13 +312,13 @@ export default function HomePageWidgets({
                 {blogPostBanner?.data && (
                     <BannerGrid style="1" {...blogPostBanner} />
                 )}
-            </LazyRender>
+            </LazyRender> */}
 
             {/* -------------------------------- */}
             {/* Become Seller */}
             {/* -------------------------------- */}
 
-            <LazyRender
+            {/* <LazyRender
                 fallback={
                     <div className="h-[240px] animate-pulse rounded-2xl bg-muted" />
                 }
@@ -341,7 +341,7 @@ export default function HomePageWidgets({
                         }
                     />
                 )}
-            </LazyRender>
+            </LazyRender> */}
 
             {/* -------------------------------- */}
             {/* Support Section */}
