@@ -27,16 +27,19 @@ export type ShopByBrandProps = {
     autoplay?: boolean | { delay: number; pauseOnMouseEnter?: boolean }
     breakpoints?: Record<number, { slidesPerView: number }>
     title?: string
+    subTitle?: string
 }
 
-export default function ShopByBrand({ data, title }: ShopByBrandProps) {
-    const locale = useLocale()
-
+export default function ShopByBrand({
+    data,
+    title,
+    subTitle,
+}: ShopByBrandProps) {
     return (
         <div className="pb-8 pt-4">
             <CarouselProducts
                 title={title}
-                subTitle="برندهای محبوب و مجموعه‌های انحصاری فقط در چهارسوق."
+                subTitle={subTitle}
                 responsive={{
                     0: { slidesPerView: 2.5, spaceBetween: 16 },
                     320: { slidesPerView: 4.2, spaceBetween: 16 },

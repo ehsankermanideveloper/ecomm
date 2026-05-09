@@ -24,7 +24,13 @@ export type Cities = {
 }
 
 export type ProductPLP = {
+    name?: string
     title?: string
+    image?: {
+        id: string
+        link: string
+        altText?: string | null
+    }
     productName?: string
     productCode?: string
     cities?: Cities[]
@@ -59,6 +65,10 @@ export type ProductPLP = {
     rn?: string
     wishList: {
         favorite: boolean
+    }
+    maxDiscount?: {
+        amount: string
+        precent: number
     }
 }
 

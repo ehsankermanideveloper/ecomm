@@ -5,7 +5,6 @@ import { Locale, routing } from '@/i18n/routing'
 import getWidgetsData from '@/queries/widgets/getWidgetsData'
 import { getTrendingProduct } from '@/queries/widgets/useTrendingProduct'
 
-
 export const revalidate = 5 * 60
 
 export function generateStaticParams() {

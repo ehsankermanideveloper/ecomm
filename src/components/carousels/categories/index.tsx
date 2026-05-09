@@ -7,6 +7,8 @@ import { Link } from '@/navigation'
 import { WidgetsDataType } from '@/queries/widgets/getWidgetsData'
 import { SwiperSlide } from 'swiper/react'
 import Card from './card'
+import { useTranslations } from 'next-intl'
+import { ProductPLP } from '@/queries/productList/getProductList'
 
 export default function CarouselCategories({
     data,
@@ -17,6 +19,7 @@ export default function CarouselCategories({
     className?: string
     title?: string
 }) {
+    const t = useTranslations()
     if (data?.data?.length === 0) return null
 
     return (
@@ -41,7 +44,7 @@ export default function CarouselCategories({
                 }}
                 unmountClassName="[&_.swiper-slide]:w-[83.7px] md:[&_.swiper-slide]:w-[157.6px] ltr:[&_.swiper-slide]:mr-5 rtl:[&_.swiper-slide]:ml-5"
             >
-                {data?.data?.map((category: any) => {
+                {data?.data?.map((category: ProductPLP) => {
                     const slug = category?.slug
                     const image =
                         category?.image?.link ??
@@ -49,7 +52,15 @@ export default function CarouselCategories({
                     const title = category?.name
 
                     return (
-                        <SwiperSlide key={slug}>
+                        <SwiperSlide key={slug} className="relative">
+                            {category?.maxDiscount?.precent && (
+                                <div className="absolute left-1/2 top-0 z-10 flex h-[27px] min-w-[79px] -translate-x-1/2 items-center justify-center text-nowrap rounded-lg bg-error-600 px-2 text-xs text-white">
+                                    {t('max-discount', {
+                                        discount:
+                                            category?.maxDiscount?.precent,
+                                    })}
+                                </div>
+                            )}
                             {slug && (
                                 <Link
                                     href={{
