@@ -17,15 +17,15 @@ export default async function IndexPage({
 }: {
     params: { locale: Locale }
 }) {
-    const widgets = await getWidgetsData({ locale })
-    const trendingData = await getTrendingProduct({ locale })
+    // const widgets = await getWidgetsData({ locale })
+    // const trendingData = await getTrendingProduct({ locale })
 
     return (
         <div className="space-y-4 lg:space-y-6">
-            <HomePageWidgets
+            {/* <HomePageWidgets
                 trendingData={trendingData?.result}
                 widgetsData={widgets}
-            />
+            /> */}
 
             <AboutHome params={Promise.resolve({ locale })} />
 
