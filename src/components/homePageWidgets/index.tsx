@@ -1,4 +1,9 @@
+'use client'
+
+import dynamic from 'next/dynamic'
+
 import { WidgetsDataType, WidgetsType } from '@/queries/widgets/getWidgetsData'
+import { ProductPLP } from '@/queries/productList/getProductList'
 
 import CarouselCategories from '../carousels/categories'
 import CarouselCategoriesGroup from '../carousels/categories-bottom'
@@ -6,120 +11,159 @@ import CarouselCategoriesGroup from '../carousels/categories-bottom'
 import CategoriesPromotionalStaticBanner from './CategoriesPromotionalStaticBanner'
 
 import { ProductGrid } from './ProductsGrid'
-import { ServicesWidgetSkeleton } from './Services'
+
 import ShopByBrand from './ShopByBrand'
-import { ShowStaticBannerLoading } from './ShowStaticBanner'
 import SpacialDiscounts from './SpacialDiscounts'
 
-import { ProductPLP } from '@/queries/productList/getProductList'
-import dynamic from 'next/dynamic'
 import CarouselLoadingSsr from '../carousels/products/CarouselLoadingSsr'
-import SpecialProducts from '../carousels/special-products'
 import HeroCarouselLoading from './heroCarousel/HeroCarouselLoading'
-import AccountDeletionPanel from '../dashboard/deleteAccount/AccountDeletonPanel'
-import SupportSection from './SupportSection'
+
+import LazyRender from './LazyRender'
+
+/* ------------------------------ */
+/* Dynamic Imports */
+/* ------------------------------ */
+
+const HeroCarousel = dynamic(
+    () => import('./heroCarousel/HeroCarousel'),
+    {
+        ssr: true,
+        loading: () => <HeroCarouselLoading slides={[]} />,
+    }
+)
+
+const ServicesWidget = dynamic(() => import('./Services'), {
+    ssr: true,
+})
+
+const CarouselProducts = dynamic(
+    () => import('../carousels/products'),
+    {
+        ssr: false,
+        loading: () => <CarouselLoadingSsr />,
+    }
+)
+
+const ShowStaticBanner = dynamic(
+    () => import('./ShowStaticBanner'),
+    {
+        ssr: false,
+        loading: () => <div className="h-[200px] animate-pulse rounded-2xl bg-muted" />,
+    }
+)
+
+const SpecialProducts = dynamic(
+    () => import('../carousels/special-products'),
+    {
+        ssr: false,
+        loading: () => <CarouselLoadingSsr />,
+    }
+)
+
+const LastViewProducts = dynamic(
+    () => import('../carousels/last-view-products'),
+    {
+        ssr: false,
+    }
+)
+
+const BannerGrid = dynamic(() => import('./BannerGrid'), {
+    ssr: false,
+})
+
+const SupportSection = dynamic(() => import('./SupportSection'), {
+    ssr: false,
+})
+
+const AccountDeletionPanel = dynamic(
+    () => import('../dashboard/deleteAccount/AccountDeletonPanel'),
+    {
+        ssr: false,
+    }
+)
+
+/* ------------------------------ */
+/* Types */
+/* ------------------------------ */
 
 type HomePageWidgetsProps = {
     widgetsData: WidgetsDataType
     trendingData?: WidgetsType<ProductPLP>
-
     className?: string
 }
 
+/* ------------------------------ */
+/* Component */
+/* ------------------------------ */
+
 export default function HomePageWidgets({
     widgetsData,
-    trendingData,
     className,
 }: HomePageWidgetsProps) {
     const {
-        alwaysNeededInHome,
-        // featuredThisWeek,
         latestInChaharSough,
         productCategoryWidget,
         hotProductTorToday,
-        hotProductsOfTheWeek,
         shopByBrand,
         carouselHeroSection,
         mostPopularCategories,
         boldCategory,
         serviceBanners,
-        carouselFaqSection,
         firstThreeBanners,
         secondThreeBanners,
         newArrivalProducts,
-        winterChoices,
         customerFavorites,
-        fiveBanners,
-        superMarketBanners,
-        digitalProductBanners,
-        firstFourBanners,
-        secondFourCategoryBanners,
         firstFourCategoryBanners,
         blogPostBanner,
         becomeSellerBanner,
     } = widgetsData
 
-    const CarouselProducts = dynamic(() => import('../carousels/products'), {
-        ssr: true,
-        loading: () => <CarouselLoadingSsr />,
-    })
-
-    const ShowStaticBanner = dynamic(() => import('./ShowStaticBanner'), {
-        ssr: true,
-        loading: () => <ShowStaticBannerLoading />,
-    })
-    const ServicesWidget = dynamic(() => import('./Services'), {
-        ssr: true,
-        loading: () => <ServicesWidgetSkeleton />,
-    })
-    const HeroCarousel = dynamic(() => import('./heroCarousel/HeroCarousel'), {
-        ssr: true,
-        loading: () => (
-            <HeroCarouselLoading slides={carouselHeroSection?.data ?? []} />
-        ),
-    })
-    const BannersMiddle = dynamic(() => import('../banners/middle'), {
-        ssr: true,
-    })
-    const LastViewProducts = dynamic(
-        () => import('../carousels/last-view-products'),
-        { ssr: false }
-    )
-    const BannerGrid = dynamic(() => import('./BannerGrid'), {
-        ssr: true,
-    })
-
     return (
-        <>
-            <div
-                id="landing-main"
-                className={`mt-5 space-y-5 lg:mt-8 lg:space-y-10 ${className}`}
-            >
-                <AccountDeletionPanel />
+        <div
+            id="landing-main"
+            className={`mt-5 space-y-5 lg:mt-8 lg:space-y-10 ${className}`}
+        >
+            {/* -------------------------------- */}
+            {/* Above The Fold */}
+            {/* -------------------------------- */}
 
-                {carouselHeroSection?.data && (
-                    <HeroCarousel
-                        slides={carouselHeroSection?.data ?? []}
-                        showNav={false}
-                    />
-                )}
+            <AccountDeletionPanel />
 
-                {/* سوالات  */}
-                {/* <FaqSection slides={carouselFaqSection?.data ?? []} /> */}
+            {carouselHeroSection?.data && (
+                <HeroCarousel
+                    slides={carouselHeroSection?.data ?? []}
+                    showNav={false}
+                />
+            )}
 
-                <ServicesWidget data={serviceBanners?.data ?? []} />
+            <ServicesWidget data={serviceBanners?.data ?? []} />
 
-                {/* دسته بندی‌‌ها */}
+            {/* -------------------------------- */}
+            {/* Categories */}
+            {/* -------------------------------- */}
+
+            <LazyRender fallback={<CarouselLoadingSsr />}>
                 {productCategoryWidget && (
                     <CarouselCategories
                         title={productCategoryWidget?.title}
                         data={productCategoryWidget}
                     />
                 )}
+            </LazyRender>
 
-                {/* پیشنهادات ویژه */}
+            {/* -------------------------------- */}
+            {/* Special Products */}
+            {/* -------------------------------- */}
+
+            <LazyRender fallback={<CarouselLoadingSsr />}>
                 <SpecialProducts />
+            </LazyRender>
 
+            {/* -------------------------------- */}
+            {/* Latest Discounts */}
+            {/* -------------------------------- */}
+
+            <LazyRender fallback={<CarouselLoadingSsr />}>
                 {latestInChaharSough?.data &&
                     latestInChaharSough?.data?.length > 0 && (
                         <SpacialDiscounts
@@ -128,16 +172,30 @@ export default function HomePageWidgets({
                             data={latestInChaharSough?.data ?? []}
                         />
                     )}
+            </LazyRender>
 
-                {/* پرفروش‌ترین‌های امروز */}
+            {/* -------------------------------- */}
+            {/* Hot Products Today */}
+            {/* -------------------------------- */}
+
+            <LazyRender fallback={<CarouselLoadingSsr />}>
                 {hotProductTorToday && (
                     <ProductGrid
                         {...hotProductTorToday}
                         subTitle={hotProductTorToday?.description}
                     />
                 )}
+            </LazyRender>
 
-                {/* بنر۱ */}
+            {/* -------------------------------- */}
+            {/* Banner */}
+            {/* -------------------------------- */}
+
+            <LazyRender
+                fallback={
+                    <div className="h-[220px] animate-pulse rounded-2xl bg-muted" />
+                }
+            >
                 {boldCategory?.data?.[0]?.data?.img?.desktop?.file?.link && (
                     <ShowStaticBanner
                         href={boldCategory?.data?.[0]?.data?.href}
@@ -151,33 +209,32 @@ export default function HomePageWidgets({
                         }
                     />
                 )}
+            </LazyRender>
 
-                {/* ۱ بنر دوتایی */}
+            {/* -------------------------------- */}
+            {/* Promotional Banners */}
+            {/* -------------------------------- */}
+
+            <LazyRender
+                fallback={
+                    <div className="grid grid-cols-2 gap-4">
+                        <div className="h-[180px] animate-pulse rounded-2xl bg-muted" />
+                        <div className="h-[180px] animate-pulse rounded-2xl bg-muted" />
+                    </div>
+                }
+            >
                 {mostPopularCategories?.data && (
                     <CategoriesPromotionalStaticBanner
                         data={mostPopularCategories?.data?.slice(0, 2) ?? []}
                     />
                 )}
+            </LazyRender>
 
-                {/* بنر شبکه‌ای */}
-                {/* <BannersMiddle {...fiveBanners} /> */}
+            {/* -------------------------------- */}
+            {/* New Arrival Products */}
+            {/* -------------------------------- */}
 
-                {/* پرفروش‌ترین‌های هفته */}
-                {/* {hotProductsOfTheWeek && (
-                    <ProductGrid
-                        {...hotProductsOfTheWeek}
-                        subTitle={hotProductsOfTheWeek?.description}
-                    />
-                )} */}
-
-                {/* ۲ بنر دوتایی */}
-                {/* {mostPopularCategories?.data && (
-                    <CategoriesPromotionalStaticBanner
-                        data={mostPopularCategories?.data?.slice(2, 4) ?? []}
-                    />
-                )} */}
-
-                {/* جدیدترین محصولات چهارسوق */}
+            <LazyRender fallback={<CarouselLoadingSsr />}>
                 {newArrivalProducts?.data && (
                     <CarouselProducts
                         title={newArrivalProducts?.title}
@@ -187,64 +244,42 @@ export default function HomePageWidgets({
                         unmountClassName="[&_.swiper-slide]:w-[268.22px] rtl:[&_.swiper-slide]:ml-[30px] ltr:[&_.swiper-slide]:mr-[30px]"
                     />
                 )}
+            </LazyRender>
 
-                {/* انتخاب‌های گرم زمستانه */}
-                {/* {winterChoices?.data && (
-                    <CarouselProducts
-                        title={winterChoices?.title}
-                        subTitle={winterChoices?.description}
-                        viewAll={winterChoices?.viewAll}
-                        data={winterChoices?.data}
-                        unmountClassName="[&_.swiper-slide]:w-[268.22px] rtl:[&_.swiper-slide]:ml-[30px] ltr:[&_.swiper-slide]:mr-[30px]"
-                    />
-                )} */}
+            {/* -------------------------------- */}
+            {/* Categories Group */}
+            {/* -------------------------------- */}
 
-                {/* ۲ بنر */}
-                {/* {superMarketBanners?.data?.[0]?.data?.img?.desktop?.file
-                    ?.link && (
-                    <ShowStaticBanner
-                        href={superMarketBanners?.data?.[0]?.data?.href}
-                        img={
-                            superMarketBanners?.data?.[0]?.data?.img?.desktop
-                                ?.file?.link
-                        }
-                        imgMobile={
-                            superMarketBanners?.data?.[0]?.data?.img?.mobile
-                                ?.file?.link
-                        }
-                    />
-                )} */}
-
-                {/* دسته بندی کروسل ۱ */}
+            <LazyRender
+                fallback={
+                    <div className="h-[250px] animate-pulse rounded-2xl bg-muted" />
+                }
+            >
                 {firstFourCategoryBanners?.data && (
                     <CarouselCategoriesGroup
                         data={firstFourCategoryBanners?.data}
                     />
                 )}
+            </LazyRender>
 
-                {/* بنر ۳ */}
-                {/* <ShowStaticBanner
-                    href={digitalProductBanners?.data?.[0]?.data?.href}
-                    img={
-                        digitalProductBanners?.data?.[0]?.data?.img?.desktop
-                            ?.file?.link
-                    }
-                    imgMobile={
-                        digitalProductBanners?.data?.[0]?.data?.img?.mobile
-                            ?.file?.link
-                    }
-                /> */}
+            {/* -------------------------------- */}
+            {/* Brands */}
+            {/* -------------------------------- */}
 
-                {/* برندها */}
+            <LazyRender fallback={<CarouselLoadingSsr />}>
                 {shopByBrand && (
                     <ShopByBrand
                         title={shopByBrand.title}
                         data={shopByBrand?.data ?? []}
                     />
                 )}
+            </LazyRender>
 
-                {/* پرطرفدار */}
+            {/* -------------------------------- */}
+            {/* Customer Favorites */}
+            {/* -------------------------------- */}
 
+            <LazyRender fallback={<CarouselLoadingSsr />}>
                 {firstThreeBanners?.data && (
                     <CarouselProducts
                         title={customerFavorites?.title}
@@ -255,63 +290,39 @@ export default function HomePageWidgets({
                         unmountClassName="[&_.swiper-slide]:w-[268.22px] rtl:[&_.swiper-slide]:ml-[30px] ltr:[&_.swiper-slide]:mr-[30px]"
                     />
                 )}
+            </LazyRender>
 
-                {/* بنر شبکه‌ایی ۲ */}
-                {/* {firstFourBanners?.data?.length && (
-                    <ContainerPrimary className="grid grid-cols-2 gap-2 lg:grid-cols-4 lg:gap-4">
-                        {firstFourBanners?.data?.map((banner) => (
-                            <ShowStaticBanner
-                                key={banner?.brandId}
-                                href={banner?.data?.href}
-                                img={banner?.data?.img?.desktop?.file?.link}
-                                imgMobile={
-                                    banner?.data?.img?.mobile?.file?.link
-                                }
-                                className="max-lg:!px-0"
-                            />
-                        ))}
-                    </ContainerPrimary>
-                )} */}
+            {/* -------------------------------- */}
+            {/* Recently Viewed */}
+            {/* -------------------------------- */}
 
-                {/* دسته بندی کروسل ۲ */}
-                {/* <CarouselCategoriesGroup
-                    data={secondFourCategoryBanners?.data}
-                /> */}
-
-                {/* آیتم‌های اخیراً دیده‌شده */}
+            <LazyRender fallback={<CarouselLoadingSsr />}>
                 <LastViewProducts />
+            </LazyRender>
 
-                {/* ترندها */}
-                {/* <CarouselProducts
-                    title={trendingData?.title}
-                    subTitle={trendingData?.description}
-                    viewAll={trendingData?.viewAll}
-                    data={trendingData?.data}
-                    unmountClassName="[&_.swiper-slide]:w-[268.22px] rtl:[&_.swiper-slide]:ml-[30px] ltr:[&_.swiper-slide]:mr-[30px]"
-                /> */}
+            {/* -------------------------------- */}
+            {/* Blog Banner */}
+            {/* -------------------------------- */}
 
-                {/* بنر شبکه‌ایی ۳*/}
+            <LazyRender
+                fallback={
+                    <div className="h-[400px] animate-pulse rounded-2xl bg-muted" />
+                }
+            >
                 {blogPostBanner?.data && (
                     <BannerGrid style="1" {...blogPostBanner} />
                 )}
+            </LazyRender>
 
-                {/* نیاز همیشگی خانه */}
-                {/* {alwaysNeededInHome && (
-                    <CarouselProducts
-                        {...alwaysNeededInHome}
-                        unmountClassName="[&_.swiper-slide]:w-[268.22px] rtl:[&_.swiper-slide]:ml-[30px] ltr:[&_.swiper-slide]:mr-[30px]"
-                    />
-                )} */}
+            {/* -------------------------------- */}
+            {/* Become Seller */}
+            {/* -------------------------------- */}
 
-                {/* خدمات */}
-                {/* {serviceBanners?.data && (
-                    <ServicesWidget
-                        data={serviceBanners?.data}
-                        title={serviceBanners?.title}
-                    />
-                )} */}
-
-                {/* بنر ۴ */}
+            <LazyRender
+                fallback={
+                    <div className="h-[240px] animate-pulse rounded-2xl bg-muted" />
+                }
+            >
                 {becomeSellerBanner?.data?.[0]?.data?.img?.desktop?.file
                     ?.link && (
                     <ShowStaticBanner
@@ -330,11 +341,21 @@ export default function HomePageWidgets({
                         }
                     />
                 )}
+            </LazyRender>
 
+            {/* -------------------------------- */}
+            {/* Support Section */}
+            {/* -------------------------------- */}
+
+            <LazyRender
+                fallback={
+                    <div className="h-[300px] animate-pulse rounded-2xl bg-muted" />
+                }
+            >
                 {secondThreeBanners?.data && (
                     <SupportSection data={secondThreeBanners?.data ?? []} />
                 )}
-            </div>
-        </>
+            </LazyRender>
+        </div>
     )
 }
