@@ -171,7 +171,8 @@ const ProductCard = ({
             //@ts-ignore
             href={`/product/${product?.slug}`}
         >
-            <Image
+             <Image
+                   loading="lazy"
                 className="h-[80px]"
                 width={80}
                 height={80}

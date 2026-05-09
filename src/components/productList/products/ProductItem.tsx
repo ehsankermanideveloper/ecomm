@@ -58,7 +58,8 @@ const ProductItem: FC<ProductItemProps> = ({
                         : 'col-span-6 rounded-e-none'
                 )}
             >
-                <Image
+                 <Image
+                   loading="lazy"
                     src={
                         gallery?.[0]?.url
                             ? `${gallery?.[0]?.url}&x-oss-process=image%2Fresize&h_=250&w_=250`

@@ -67,7 +67,8 @@ const CartHeader: FC<CartHeaderProps> = ({ initialCart }) => {
                                     className="flex flex-col items-center justify-start gap-2"
                                 >
                                     <div className="flex w-full justify-start gap-2">
-                                        <Image
+                                         <Image
+                   loading="lazy"
                                             priority={false}
                                             className="h-20 w-20 rounded-lg bg-[#F2F2F2]"
                                             src={

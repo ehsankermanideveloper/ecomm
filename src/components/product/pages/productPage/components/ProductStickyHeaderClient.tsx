@@ -31,7 +31,8 @@ const ProductStickyHeaderClient: FC<IProps> = ({ isVisible, productSSR }) => {
         >
             <div className="flex w-full max-w-[82rem] items-center justify-between">
                 <div className="flex items-center gap-4">
-                    <Image
+                     <Image
+                   loading="lazy"
                         className="h-[64px] w-[64px] rounded-lg border border-grayscale-200 bg-[#F2F2F2]"
                         src={
                             selectedInstanceSSR?.gallery?.[0]?.file?.link || ''

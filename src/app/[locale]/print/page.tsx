@@ -173,7 +173,8 @@ export default function Page() {
                                         key={item.id}
                                         className="flex gap-3"
                                     >
-                                        <Image
+                                         <Image
+                   loading="lazy"
                                             width={100}
                                             height={100}
                                             src={

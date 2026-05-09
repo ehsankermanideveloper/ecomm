@@ -33,7 +33,8 @@ export default function ReviewWaitingCard({
             )}
         >
             <div>
-                <Image
+                 <Image
+                   loading="lazy"
                     src={product?.product?.galleries?.[0]?.file?.link}
                     priority={false}
                     alt=""

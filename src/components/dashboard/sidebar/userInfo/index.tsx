@@ -5,7 +5,8 @@ type Props = { user: any }
 export default function UserInfo({ user }: Props) {
     return (
         <div className="flex items-center gap-2 rounded-xl bg-primary-50 p-6 lg:bg-white lg:p-0">
-            <Image
+             <Image
+                   loading="lazy"
                 src={'/images/dashboard/user.jpg'}
                 priority={false}
                 alt={''}

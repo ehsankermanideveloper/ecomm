@@ -38,7 +38,8 @@ export default function Wishlist() {
 
             {!data?.result?.length ? (
                 <div className="flex h-[60vh] flex-col items-center justify-center gap-6">
-                    <Image
+                     <Image
+                   loading="lazy"
                         src="/images/dashboard/no-mylist.svg"
                         alt=""
                         width={250}

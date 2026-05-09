@@ -190,7 +190,8 @@ export function UploadImage({
                                     '-'
                                 )}
                             </Button>
-                            <Image
+                             <Image
+                   loading="lazy"
                                 src={image.link}
                                 priority={false}
                                 alt=""

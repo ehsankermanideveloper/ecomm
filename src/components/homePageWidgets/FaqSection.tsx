@@ -77,11 +77,12 @@ export default function FaqSection({
                             '?'
                         )
                         const image = (
-                            <Image
+                             <Image
+                   loading="lazy"
                                 className="w-full rounded-xl"
                                 src={s.data?.img?.desktop?.file?.link}
                                 alt={`slide-${idx + 1}`}
-                                loading="lazy"
+                                
                                 width={200}
                                 height={100}
                                 unoptimized

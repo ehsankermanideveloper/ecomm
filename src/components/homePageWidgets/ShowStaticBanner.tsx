@@ -30,7 +30,8 @@ export default function ShowStaticBanner({
                 className="relative inline-block h-full w-full"
             >
                 {title && <Title title={title} />}
-                <Image
+                 <Image
+                   loading="lazy"
                     alt={`${alt ?? title}`}
                     src={img as string | StaticImport}
                     width={1400}
@@ -40,7 +41,8 @@ export default function ShowStaticBanner({
                         typeof img === 'string' && img.includes('.svg')
                     }
                 />
-                <Image
+                 <Image
+                   loading="lazy"
                     alt={`${alt ?? title}`}
                     src={(imgMobile ?? img) as string | StaticImport}
                     width={1200}

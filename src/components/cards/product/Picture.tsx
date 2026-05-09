@@ -17,7 +17,8 @@ export const Picture: FC<IPictureProps> = (props) => {
                 props.className
             )}
         >
-            <Image
+             <Image
+                   loading="lazy"
                 src={props?.src as string}
                 alt={props?.alt as string}
                 width={360}

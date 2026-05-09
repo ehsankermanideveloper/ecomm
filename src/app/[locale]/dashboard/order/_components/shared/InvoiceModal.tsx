@@ -222,7 +222,8 @@ website: '4Sough.com',
                     className="invoice-print-area space-y-6 rounded-2xl border border-grayscale-100 p-4 shadow-none"
                 >
                     <div className="flex items-center justify-between border-b border-grayscale-200 pb-4">
-                        <Image
+                         <Image
+                   loading="lazy"
                             src="/Logo-dark.svg"
                             alt="4sough"
                             width={150}

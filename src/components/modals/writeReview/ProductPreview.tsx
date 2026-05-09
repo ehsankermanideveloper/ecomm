@@ -15,7 +15,8 @@ const ProductPreview: FC<IProps> = ({ product, showAffectPrice }) => {
 
     return (
         <div className="flex gap-3 rounded-2xl md:border border-grayscale-200 p-2">
-            <Image
+             <Image
+                   loading="lazy"
                 className="h-[120px] w-[120px] rounded-2xl"
                 src={product?.gallery?.[0]?.file?.link ?? ''}
                 alt={`${product?.name}  کد${product?.code}` || ''}

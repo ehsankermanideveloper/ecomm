@@ -16,7 +16,8 @@ export default async function ContactUs() {
         <LayoutMobile title={t('contact-us')} backUrl="/">
             <ContainerPrimary className="lg:py-20">
                 <div className="relative flex items-center justify-center md:mx-auto md:max-w-[39rem]">
-                    <Image
+                     <Image
+                   loading="lazy"
                         src={'/images/map-pattern.png'}
                         priority={false}
                         width={613}

@@ -174,7 +174,8 @@ const CategoryMenu: FC<CategoryMenuProps> = ({ categoryTree }) => {
                                                         handleCategory(item)
                                                     }}
                                                 >
-                                                    <Image
+                                                     <Image
+                   loading="lazy"
                                                         className={
                                                             activeCategory?.category ===
                                                             item?.id
@@ -283,7 +284,8 @@ const CategoryMenu: FC<CategoryMenuProps> = ({ categoryTree }) => {
                                                                 )
                                                             }
                                                         >
-                                                            <Image
+                                                             <Image
+                   loading="lazy"
                                                                 unoptimized
                                                                 src={
                                                                     item?.image

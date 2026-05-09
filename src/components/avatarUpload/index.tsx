@@ -26,7 +26,8 @@ const AvatarUpload: FC<AvatarUploadProps> = ({
                         className="relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-grayscale-200 bg-grayscale-100 transition-colors hover:border-primary-300"
                     >
                         {url ? (
-                            <Image
+                             <Image
+                   loading="lazy"
                                 src={url}
                                 alt={t('avatar')}
                                 className="h-full w-full object-cover"

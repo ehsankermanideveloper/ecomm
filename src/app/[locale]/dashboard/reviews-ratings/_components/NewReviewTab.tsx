@@ -219,7 +219,8 @@ export default function NewReviewTab({ searchValue = '' }: { searchValue?: strin
                             <div className="flex flex-col gap-3 sm:gap-4">
                                 <div className='flex min-w-0 flex-1 flex-row gap-3 sm:gap-4'>
                                 <div className="h-[80px] w-[80px] flex-shrink-0 overflow-hidden rounded-lg bg-grayscale-100 sm:h-[100px] sm:w-[100px] lg:h-[120px] lg:w-[120px]">
-                                    <Image
+                                     <Image
+                   loading="lazy"
                                         src={imageSrc}
                                         alt={productName}
                                         width={120}

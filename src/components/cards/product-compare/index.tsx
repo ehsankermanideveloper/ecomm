@@ -32,7 +32,8 @@ export default function CardProductCompare(props: CardProductCompare) {
                 href={`/product/${id}/${title}`}
                 className="relative flex-1 overflow-hidden rounded-2xl"
             >
-                <Image
+                 <Image
+                   loading="lazy"
                     width={360}
                     height={360}
                     src={image}

@@ -19,7 +19,8 @@ const ShopSection: FC<IProps> = ({ store }) => {
             </span>
 
             <div className="flex items-center gap-4">
-                <Image
+                 <Image
+                   loading="lazy"
                     className="size-[56px] md:size-[72px]"
                     src="/images/product/seller-default.png"
                     alt="shop"

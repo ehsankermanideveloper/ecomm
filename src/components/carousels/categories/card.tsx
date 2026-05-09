@@ -10,7 +10,8 @@ export default function Card({ image, title }: Props) {
         <div className="flex flex-col items-center justify-center gap-2">
         
             <div className="relative flex aspect-square items-center justify-center overflow-hidden rounded-full border-[2px] border-grayscale-100 p-1 duration-200">
-                <Image
+                 <Image
+                   loading="lazy"
                     src={image}
                     alt={title ?? ''}
                     priority={false}

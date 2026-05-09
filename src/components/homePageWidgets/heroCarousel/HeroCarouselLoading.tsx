@@ -26,10 +26,10 @@ export default function HeroCarouselLoading({
                         />
                     )}
                     <Image
+                        loading="lazy"
                         src={mobileSrc || desktopSrc}
                         alt="slide"
                         className="absolute inset-0 h-full w-full object-cover"
-                        loading="eager"
                         fill
                     />
                 </picture>

@@ -14,7 +14,8 @@ export default function Base64File({ mimeType, link, type }: Props) {
 
     if (type == 'IMAGE')
         return (
-            <Image
+             <Image
+                   loading="lazy"
                 src={`data:${mimeType};base64,${data}`}
                 alt=""
                 width={200}
