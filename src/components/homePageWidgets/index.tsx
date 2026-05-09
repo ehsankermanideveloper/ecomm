@@ -2,21 +2,12 @@
 
 import dynamic from 'next/dynamic'
 
-import { WidgetsDataType, WidgetsType } from '@/queries/widgets/getWidgetsData'
 import { ProductPLP } from '@/queries/productList/getProductList'
-
-import CarouselCategories from '../carousels/categories'
-import CarouselCategoriesGroup from '../carousels/categories-bottom'
-
-import CategoriesPromotionalStaticBanner from './CategoriesPromotionalStaticBanner'
+import { WidgetsDataType, WidgetsType } from '@/queries/widgets/getWidgetsData'
 
 import { ProductGrid } from './ProductsGrid'
 
-import ShopByBrand from './ShopByBrand'
-import SpacialDiscounts from './SpacialDiscounts'
-
 import CarouselLoadingSsr from '../carousels/products/CarouselLoadingSsr'
-import HeroCarouselLoading from './heroCarousel/HeroCarouselLoading'
 
 import LazyRender from './LazyRender'
 
@@ -24,52 +15,49 @@ import LazyRender from './LazyRender'
 /* Dynamic Imports */
 /* ------------------------------ */
 
-const HeroCarousel = dynamic(
-    () => import('./heroCarousel/HeroCarousel'),
-    {
-        ssr: true,
-        loading: () => <HeroCarouselLoading slides={[]} />,
-    }
-)
+// const HeroCarousel = dynamic(
+//     () => import('./heroCarousel/HeroCarousel'),
+//     {
+//         ssr: true,
+//         loading: () => <HeroCarouselLoading slides={[]} />,
+//     }
+// )
 
 const ServicesWidget = dynamic(() => import('./Services'), {
     ssr: true,
 })
 
-const CarouselProducts = dynamic(
-    () => import('../carousels/products'),
-    {
-        ssr: false,
-        loading: () => <CarouselLoadingSsr />,
-    }
-)
+// const CarouselProducts = dynamic(
+//     () => import('../carousels/products'),
+//     {
+//         ssr: false,
+//         loading: () => <CarouselLoadingSsr />,
+//     }
+// )
 
-const ShowStaticBanner = dynamic(
-    () => import('./ShowStaticBanner'),
-    {
-        ssr: false,
-        loading: () => <div className="h-[200px] animate-pulse rounded-2xl bg-muted" />,
-    }
-)
+// const ShowStaticBanner = dynamic(
+//     () => import('./ShowStaticBanner'),
+//     {
+//         ssr: false,
+//         loading: () => <div className="h-[200px] animate-pulse rounded-2xl bg-muted" />,
+//     }
+// )
 
-const SpecialProducts = dynamic(
-    () => import('../carousels/special-products'),
-    {
-        ssr: false,
-        loading: () => <CarouselLoadingSsr />,
-    }
-)
-
-const LastViewProducts = dynamic(
-    () => import('../carousels/last-view-products'),
-    {
-        ssr: false,
-    }
-)
-
-const BannerGrid = dynamic(() => import('./BannerGrid'), {
+const SpecialProducts = dynamic(() => import('../carousels/special-products'), {
     ssr: false,
+    loading: () => <CarouselLoadingSsr />,
 })
+
+// const LastViewProducts = dynamic(
+//     () => import('../carousels/last-view-products'),
+//     {
+//         ssr: false,
+//     }
+// )
+
+// const BannerGrid = dynamic(() => import('./BannerGrid'), {
+//     ssr: false,
+// })
 
 const SupportSection = dynamic(() => import('./SupportSection'), {
     ssr: false,
@@ -141,7 +129,7 @@ export default function HomePageWidgets({
             {/* -------------------------------- */}
             {/* Categories */}
             {/* -------------------------------- */}
-{/* 
+            {/* 
             <LazyRender fallback={<CarouselLoadingSsr />}>
                 {productCategoryWidget && (
                     <CarouselCategories
@@ -249,7 +237,7 @@ export default function HomePageWidgets({
             {/* -------------------------------- */}
             {/* Categories Group */}
             {/* -------------------------------- */}
-{/* 
+            {/* 
             <LazyRender
                 fallback={
                     <div className="h-[250px] animate-pulse rounded-2xl bg-muted" />
@@ -278,7 +266,7 @@ export default function HomePageWidgets({
             {/* -------------------------------- */}
             {/* Customer Favorites */}
             {/* -------------------------------- */}
-{/* 
+            {/* 
             <LazyRender fallback={<CarouselLoadingSsr />}>
                 {firstThreeBanners?.data && (
                     <CarouselProducts
