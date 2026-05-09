@@ -122,7 +122,9 @@ export default function useFilterQuery(searchName?: string | null) {
     const searchParams = useSearchParams()
     const router = useRouter()
 
-    // current params
+    // PLP store uses `search`; default hook reads `q`; keep both when rewriting URL
+    const qParam = searchParams.get('q')
+    const searchParam = searchParams.get('search')
     const searchKey = searchParams.get(searchName ?? 'q')
     const keyword = searchParams.get('keyword') || ''
 
@@ -214,9 +216,21 @@ export default function useFilterQuery(searchName?: string | null) {
 
             const params = new URLSearchParams()
 
-            // keep q always
-            if (searchKey) {
-                params.set(searchName ?? 'q', searchKey)
+            // keep search text (store uses `search`, other pages often use `q`)
+            if (qParam) {
+                params.set('q', qParam)
+            }
+            if (searchParam) {
+                params.set('search', searchParam)
+            }
+            // custom param name when caller passes searchName not covered above
+            if (
+                searchName &&
+                searchName !== 'q' &&
+                searchName !== 'search' &&
+                searchKey
+            ) {
+                params.set(searchName, searchKey)
             }
 
             // keep keyword
@@ -242,9 +256,11 @@ export default function useFilterQuery(searchName?: string | null) {
             filters,
             keyword,
             pathname,
+            qParam,
             router,
             searchKey,
             searchName,
+            searchParam,
         ]
     )
 
