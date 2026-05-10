@@ -54,7 +54,7 @@ export default function ModalAddToCart({
                             onClick={() => setOpen(false)}
                             variant="outline"
                             className="w-full border-grayscale-300 text-sm font-semibold text-grayscale-700"
-                            onClick={() => setOpen(false)}
+                          
                         >
                             {t('cart-view')}
                         </Button>
@@ -83,7 +83,7 @@ export default function ModalAddToCart({
                             onClick={() => setOpen(false)}
                             variant="outline"
                             className="w-full border-grayscale-300 text-sm font-semibold text-grayscale-700"
-                            onClick={() => setOpen(false)}
+                           
                         >
                             {t('cart-view')}
                         </Button>
