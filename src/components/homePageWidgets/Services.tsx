@@ -1,7 +1,7 @@
 'use client'
 import { cn } from '@/lib/utils'
 import { BannerData } from '@/queries/widgets/getWidgetsData'
-import Image from 'next/image'
+import Image from '@/components/image'
 import Title from '../carousels/carousel/Title'
 import ContainerPrimary from '../containers/primary'
 import { Skeleton } from '../ui/skeleton'
@@ -41,9 +41,14 @@ export default function ServicesWidget({
                             <Image
                                 width={56}
                                 height={56}
+                                w_={112}
+                                h_={112}
+                                sizes="56px"
                                 src={item?.data?.img?.desktop?.file?.link}
-                                alt={item.data?.img?.desktop?.caption as string}
-                                unoptimized
+                                alt={
+                                    (item.data?.img?.desktop?.caption as string) ||
+                                    ''
+                                }
                             />
                         </div>
                         <span className="text-center text-xs font-semibold text-grayscale-900 lg:text-base">

@@ -1,7 +1,7 @@
 'use client'
 import useResponsive from '@/lib/useResponsive'
 import { BannerData, WidgetsType } from '@/queries/widgets/getWidgetsData'
-import Image from 'next/image'
+import Image from '@/components/image'
 import { SwiperSlide } from 'swiper/react'
 import Carousel from '../carousels/carousel'
 import ContainerPrimary from '../containers/primary'
@@ -46,9 +46,11 @@ export default function SupportSection({
                                             : data?.img?.mobile?.file?.link
                                     }
                                     alt=""
-                                    unoptimized
                                     width={32}
                                     height={32}
+                                    w_={64}
+                                    h_={64}
+                                    sizes="32px"
                                 />
                             </div>
                             {isDesktop

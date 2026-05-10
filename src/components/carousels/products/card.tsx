@@ -8,7 +8,7 @@ import { Link } from '@/navigation'
 import { FormattedPrice } from '@/queries/types'
 import { Star1, TruckFast } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import Image from 'next/image'
+import Image from '@/components/image'
 
 type Props = {
     id: string
@@ -61,6 +61,9 @@ export default function Card({
                     width={200}
                     priority={false}
                     height={200}
+                    w_={400}
+                    h_={400}
+                    sizes="(min-width: 1024px) min(268px, 25vw), (min-width: 420px) 45vw, 55vw"
                     src={image}
                     alt=""
                     className="aspect-square w-full"
