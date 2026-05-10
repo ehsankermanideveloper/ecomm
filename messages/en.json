@@ -122,6 +122,7 @@
     "upload-title-1": "Upload image (Optional)",
     "upload-limits": "Accepted formats: SVG, PNG, JPG, or GIF (maximum size 800×400 pixels)",
     "upload-button": "Click to upload",
+    "upload-failed": "Could not upload the file. Please try again or choose a smaller image.",
     "upload-title-3": "Add image",
     "rate-it": "What rating would you give this product?",
     "addToCart": "Add to Cart",
