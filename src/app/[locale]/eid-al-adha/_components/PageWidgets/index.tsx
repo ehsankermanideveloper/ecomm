@@ -6,7 +6,13 @@ import { ServicesWidgetSkeleton } from '@/components/homePageWidgets/Services'
 import SpacialDiscounts from '@/components/homePageWidgets/SpacialDiscounts'
 import type { ProductPLP } from '@/queries/productList/getProductList'
 import dynamic from 'next/dynamic'
-import type { DiscountedProduct, FestivalWidgets } from '../../_api/type'
+import type {
+    DiscountedProduct,
+    FestivalWidgetTypeName,
+    FestivalWidgets,
+    FestivalWidgetsList,
+    ViewAll,
+} from '../../_api/type'
 import {
     catsWidget,
     dealToPLP,
@@ -38,7 +44,7 @@ const ShowStaticBanner = dynamic(
 
 type PageWidgetsProps = {
     /** ویجت‌های صفحه فستیوال از API (`result`). */
-    data: readonly FestivalWidgets[]
+    data: FestivalWidgetsList
     className?: string
 }
 
@@ -46,11 +52,11 @@ function dealsToPLP(products: readonly DiscountedProduct[]): ProductPLP[] {
     return products.map(dealToPLP)
 }
 
-function viewAllHref(viewAll: { exist: boolean; url: string | null }) {
+function viewAllHref(viewAll: ViewAll) {
     return viewAll.exist && viewAll.url ? viewAll.url : undefined
 }
 
-function widgetKey(typeName: FestivalWidgets['typeName'], index: number) {
+function widgetKey(typeName: FestivalWidgetTypeName, index: number) {
     return `${typeName}-${index}`
 }
 
@@ -80,8 +86,8 @@ function renderDealCarousel(
             key={widgetKey(widget.typeName, index)}
             title={widget.title}
             viewAll={{
-                url: widget.viewAll?.url ?? '',
-                exist: widget.viewAll?.exist ?? false,
+                url: widget.viewAll.url ?? '',
+                exist: widget.viewAll.exist,
             }}
             data={dealsToPLP(widget.data)}
         />
