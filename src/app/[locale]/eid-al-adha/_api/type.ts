@@ -17,39 +17,70 @@ interface Review {
     count: number
 }
 
-interface ViewAll {
+export interface ViewAll {
     exist: boolean
     url: string | null
 }
 
-// ==================== Product (for DISCOUNTED_PRODUCTS) ====================
+/** قیمت‌های بازگشتی از ویجت‌های محصول فستیوال (`data.json` / API واقعی). */
+export interface FestivalMoneyBucket {
+    value: number
+    currency: {
+        symbol: string
+        name: string
+    }
+}
+
+export interface FestivalProductDiscount {
+    amount: number
+    id: string
+    precent: number
+    maxUsagePerUser: number
+}
+
+export interface FestivalFormattedPrice {
+    min: FestivalMoneyBucket
+    max: FestivalMoneyBucket
+    fixed: FestivalMoneyBucket
+    afterDiscount?: FestivalMoneyBucket
+    discount?: FestivalProductDiscount
+}
+
+// ==================== Product (DISCOUNTED_* widgets) ====================
 
 export interface DiscountedProduct {
     title: string
     productId: string
     slug: string
-    currencySymbol: string
-    currencyName: string
-    instanceCount: string // numeric string
-    minPrice: number
-    maxPrice: number
-    totalPrice: string // numeric string
-    salesCount: string // numeric string
-    colorOptions: string[] // hex color codes or empty
+    instanceCount: string
+    totalPrice: string
+    salesCount: string
+    colorOptions: string[]
     gallery: GalleryImage[]
-    viewsCount: string // numeric string
-    createdAt: string // ISO datetime
+    viewsCount: string
+    createdAt: string
     productName: string
     productModel: string
     productCode: string
     categoryId: string
     productInstanceIds: string[]
-    rn: string // numeric string
+    rn: string
     cities: City[]
     review: Review
+    /** شکل اصلی قیمت در پاسخ فستیوال */
+    formattedPrice?: FestivalFormattedPrice
+    currency?: {
+        symbol: string
+        name: string
+    }
+    /** در صورت ارسال فیلدهای تخت از API */
+    currencySymbol?: string
+    currencyName?: string
+    minPrice?: number
+    maxPrice?: number
 }
 
-// ==================== Category (for DISCOUNTED_CATEGORIES) ====================
+// ==================== Category (DISCOUNTED_CATEGORIES) ====================
 
 interface CategoryImage {
     id: string
@@ -66,8 +97,8 @@ interface DiscountedCategory {
     id: string
     name: string
     slug: string
-    description: string // HTML content
-    type: string // e.g., 'GROUP'
+    description?: string
+    type: string
     priority: number
     parentId: string | null
     image: CategoryImage | null
@@ -75,37 +106,32 @@ interface DiscountedCategory {
     maxDiscount: MaxDiscount | null
 }
 
-// ==================== Banner Types (for SERVICE_BANNERS, HERO, MIDDLE) ====================
+// ==================== Banners ====================
 
 interface BannerFile {
     link: string
     mimeType: string
 }
 
-interface BaseBannerImage {
+interface HeroMiddleBannerSide {
     file: BannerFile
-    lang: string // e.g., 'en', 'fa-AF', 'ps'
+    lang: string
     device: 'desktop' | 'mobile'
+    id?: string
 }
 
-interface ServiceBannerImage extends BaseBannerImage {
-    caption: string // service banners have caption
+interface ServiceBannerSide extends HeroMiddleBannerSide {
+    caption: string
 }
 
-interface HeroBannerImage extends BaseBannerImage {
-    // No caption field in hero banners
-}
-
-interface MiddleBannerImage extends BaseBannerImage {
-    // No caption field in middle banners (based on example)
-}
+export type NestedDesktopMobile<T> = { desktop: T; mobile: T }
 
 interface ServiceBanner {
     id: string
     priority: number
     data: {
-        img: ServiceBannerImage[]
-        href: null // always null in given data
+        img: NestedDesktopMobile<ServiceBannerSide>
+        href: string | null
     }
 }
 
@@ -113,13 +139,9 @@ interface HeroBanner {
     id: string
     priority: number
     data: {
-        /** Either a list of device rows or a single `{ desktop, mobile }` pair from the festival API. */
         img:
-            | HeroBannerImage[]
-            | {
-                  desktop: HeroBannerImage
-                  mobile: HeroBannerImage
-              }
+            | HeroMiddleBannerSide[]
+            | NestedDesktopMobile<HeroMiddleBannerSide>
         href: string | null
     }
 }
@@ -129,64 +151,32 @@ interface MiddleBanner {
     priority: number
     data: {
         img:
-            | MiddleBannerImage[]
-            | {
-                  desktop: MiddleBannerImage
-                  mobile: MiddleBannerImage
-              }
-        href: string | null // example has a URL for middle banner
+            | HeroMiddleBannerSide[]
+            | NestedDesktopMobile<HeroMiddleBannerSide>
+        href: string | null
     }
 }
 
-// ==================== Widget Union ====================
+// ==================== Widget union ====================
+
+type FestivalWidgetCommon<Type extends string, Payload> = {
+    typeName: Type
+    title: string
+    subTitle?: string
+    priority: number
+    viewAll: ViewAll
+    data: Payload
+}
 
 export type FestivalWidgets =
-    | {
-          typeName: 'DISCOUNTED_PRODUCTS'
-          title: string
-          subTitle?: string
-          viewAll: ViewAll
-          data: DiscountedProduct[]
-      }
-    | {
-          typeName: 'DISCOUNTED_CATEGORY_PRODUCTS'
-          title: string
-          subTitle?: string
-          viewAll: ViewAll
-          data: DiscountedProduct[]
-      }
-    | {
-          typeName: 'DISCOUNTED_CATEGORIES'
-          title: string
-          subTitle?: string
-          viewAll: ViewAll
-          data: DiscountedCategory[]
-      }
-    | {
-          typeName: 'SERVICE_BANNERS'
-          title: string
-          subTitle?: string
-          viewAll: ViewAll
-          data: ServiceBanner[]
-      }
-    | {
-          typeName: 'FESTIVAL_HERO_BANNERS'
-          title: string
-          subTitle?: string
-          viewAll: ViewAll
-          data: HeroBanner[]
-      }
-    | {
-          typeName: 'FESTIVAL_MIDDLE_BANNERS'
-          title: string
-          subTitle?: string
-          viewAll: ViewAll
-          data: MiddleBanner[]
-      }
+    | FestivalWidgetCommon<'DISCOUNTED_PRODUCTS', DiscountedProduct[]>
+    | FestivalWidgetCommon<'DISCOUNTED_CATEGORY_PRODUCTS', DiscountedProduct[]>
+    | FestivalWidgetCommon<'DISCOUNTED_CATEGORIES', DiscountedCategory[]>
+    | FestivalWidgetCommon<'SERVICE_BANNERS', ServiceBanner[]>
+    | FestivalWidgetCommon<'FESTIVAL_HERO_BANNERS', HeroBanner[]>
+    | FestivalWidgetCommon<'FESTIVAL_MIDDLE_BANNERS', MiddleBanner[]>
 
-// ==================== Root Object ====================
+export type FestivalWidgetTypeName = FestivalWidgets['typeName']
 
-// export interface FestivalWidgets {
-//     success: boolean
-//     result: Widget[]
-// }
+/** آرایهٔ `result` از پاسخ `/v1/market/widgets/festival`. */
+export type FestivalWidgetsList = readonly FestivalWidgets[]

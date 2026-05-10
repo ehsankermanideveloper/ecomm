@@ -1,4 +1,8 @@
-import type { DiscountedProduct, FestivalWidgets } from '../_api/type'
+import type {
+    DiscountedProduct,
+    FestivalFormattedPrice,
+    FestivalWidgets,
+} from '../_api/type'
 import {
     BannerData,
     Device,
@@ -82,6 +86,85 @@ function bannerFromRow(
     }
 }
 
+function toNum(v: number | string | undefined): number | undefined {
+    if (v === undefined) return undefined
+    return typeof v === 'number' ? v : Number(v)
+}
+
+function resolvedFlatPrice(product: DiscountedProduct): {
+    minPrice: number
+    maxPrice: number
+    currencyName: string
+    currencySymbol: string
+} {
+    const fp = product.formattedPrice
+    const curFromFp = fp?.min?.currency ?? fp?.fixed?.currency
+    const minPrice =
+        product.minPrice ??
+        toNum(fp?.min?.value) ??
+        toNum(fp?.fixed?.value) ??
+        toNum(product.totalPrice)
+    const maxPrice = product.maxPrice ?? toNum(fp?.max?.value) ?? minPrice
+    const currencyName =
+        product.currencyName ??
+        product.currency?.name ??
+        curFromFp?.name ??
+        ''
+    const currencySymbol =
+        product.currencySymbol ??
+        product.currency?.symbol ??
+        curFromFp?.symbol ??
+        ''
+
+    return {
+        minPrice: minPrice ?? 0,
+        maxPrice: maxPrice ?? minPrice ?? 0,
+        currencyName,
+        currencySymbol,
+    }
+}
+
+function formattedPriceForPLP(
+    product: DiscountedProduct
+): NonNullable<ProductPLP['formattedPrice']> {
+    const fp = product.formattedPrice
+    if (fp) {
+        return festivalFormattedToPLP(fp)
+    }
+    const r = resolvedFlatPrice(product)
+    const currency = { name: r.currencyName, symbol: r.currencySymbol }
+    return {
+        fixed: { value: r.minPrice, currency },
+        min: { value: r.minPrice, currency },
+        max: { value: r.maxPrice, currency },
+    }
+}
+
+function festivalFormattedToPLP(
+    fp: FestivalFormattedPrice
+): NonNullable<ProductPLP['formattedPrice']> {
+    const base = {
+        min: fp.min,
+        max: fp.max,
+        fixed: fp.fixed,
+        ...(fp.afterDiscount !== undefined
+            ? { afterDiscount: fp.afterDiscount }
+            : {}),
+    }
+    if (!fp.discount) {
+        return base
+    }
+    return {
+        ...base,
+        discount: {
+            amount: String(fp.discount.amount),
+            id: fp.discount.id,
+            precent: fp.discount.precent,
+            maxUsagePerUser: fp.discount.maxUsagePerUser,
+        },
+    }
+}
+
 export function dealToPLP(product: DiscountedProduct): ProductPLP {
     return {
         title: product.title,
@@ -109,29 +192,7 @@ export function dealToPLP(product: DiscountedProduct): ProductPLP {
         rn: product.rn,
         wishList: { favorite: false },
 
-        formattedPrice: {
-            fixed: {
-                value: product.minPrice,
-                currency: {
-                    name: product.currencyName,
-                    symbol: product.currencySymbol,
-                },
-            },
-            min: {
-                value: product.minPrice,
-                currency: {
-                    name: product.currencyName,
-                    symbol: product.currencySymbol,
-                },
-            },
-            max: {
-                value: product.maxPrice,
-                currency: {
-                    name: product.currencyName,
-                    symbol: product.currencySymbol,
-                },
-            },
-        },
+        formattedPrice: formattedPriceForPLP(product),
     }
 }
 

@@ -56,8 +56,22 @@ export type ProductPLP = {
         min: Price
         max: Price
         fixed: Price
-        afterDiscount?: null | string
-        discount?: null | string
+        afterDiscount?:
+            | null
+            | string
+            | {
+                  value: number | string
+                  currency: { symbol: string; name: string }
+              }
+        discount?:
+            | null
+            | string
+            | {
+                  amount: string | number
+                  id: string
+                  precent: number
+                  maxUsagePerUser: number
+              }
     }
     totalPrice?: string
     createdAt?: string
