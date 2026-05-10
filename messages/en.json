@@ -533,6 +533,7 @@
     "tickets": "Tickets",
     "store": "Store",
     "store-in-city": "Store in <city></city>",
+    "stuck-on-cities": "Available in <count></count> city",
     "otherCitiesLabel": "Other Cities",
     "menu": "Menu",
     "welcome": "Welcome to 4sough",

@@ -420,6 +420,7 @@
     "copy": "کاپي",
     "store": "پلورنځی",
     "store-in-city": "پلورنځی کې <city></city>",
+    "stuck-on-cities": "په <count></count> ښار کې شتون لري",
     "otherCitiesLabel": "نور ښارونه",
     "cart": "کارټ",
     "favorites": "خوښې",
@@ -1162,7 +1163,7 @@
     "age-range-info-ps": "د خپل عمر په اړه د درست معلوماتو ورکولو سره، تاسو موږ سره د ښه خدمت وړاندې کولو کې مرسته کوئ.",
     "your-age-range-ps": "ستاسې د عمر حد",
     "to": "تر",
-    "4Sough-user":"د چهارسوق کاروونکی",
+    "4Sough-user": "د چهارسوق کاروونکی",
     "invoiceModal": {
         "invoiceNumber": "د بل شمېره",
         "shipTo": "لېږدول کېږي",
