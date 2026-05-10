@@ -39,8 +39,9 @@ export default function SupportSection({
                             className="line-clamp-1 !flex !h-auto items-center justify-center gap-2 rounded-lg bg-grayscale-50 p-3 text-xl font-semibold text-grayscale-950 max-lg:flex-col max-lg:text-center max-lg:text-xs"
                         >
                             <div>
-                                 <Image
-                   loading="lazy"
+                                <Image
+                                    loading="lazy"
+                                    unoptimized
                                     src={
                                         isDesktop
                                             ? data?.img?.desktop?.file?.link
