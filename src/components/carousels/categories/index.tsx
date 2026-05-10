@@ -14,10 +14,12 @@ export default function CarouselCategories({
     data,
     className,
     title,
+    query,
 }: {
     data: WidgetsDataType['productCategoryWidget']
     className?: string
     title?: string
+    query?: string
 }) {
     const t = useTranslations()
     if (data?.data?.length === 0) return null
@@ -66,6 +68,7 @@ export default function CarouselCategories({
                                     href={{
                                         pathname: `/search/[slug]`,
                                         params: { slug },
+                                        query,
                                     }}
                                     className="flex flex-col items-center gap-4"
                                 >

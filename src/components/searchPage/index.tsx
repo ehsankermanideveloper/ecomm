@@ -23,12 +23,16 @@ function isBrandsOnlyPage(
 export default function Search() {
     const searchParams = useSearchParams()
     const q = searchParams.get('q') as string
+    const discounted = searchParams.get('discounted')
     const url = searchParams.get('url')
     const keyword = searchParams.get('keyword')
     const { query, sort, filters } = useFilterQuery()
     const t = useTranslations()
 
     const isBrands = isBrandsOnlyPage(searchParams, filters.brands)
+    const isDiscountedFilter =
+        !!discounted && discounted === 'true'
+
     const {
         data: searchData,
         fetchNextPage,
@@ -39,7 +43,13 @@ export default function Search() {
         url,
         keyword,
         sort,
-        enabled: !!q || !!keyword || !!url || !!isBrands,
+        discounted: isDiscountedFilter ? 'true' : undefined,
+        enabled:
+            !!q ||
+            !!keyword ||
+            !!url ||
+            !!isBrands ||
+            isDiscountedFilter,
     })
     const hasProducts =
         (searchData?.pages?.[0]?.result?.products?.length ?? 0) > 0

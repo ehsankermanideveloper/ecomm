@@ -13,6 +13,7 @@ export default function useProductSearch({
     query,
     sort,
     keyword,
+    discounted,
     enabled = true,
 }: {
     slug?: string
@@ -21,6 +22,7 @@ export default function useProductSearch({
     query: string
     sort?: string
     keyword?: string | null
+    discounted?: string
     enabled?: boolean
 }) {
     const normalizedUrl = url ?? null
@@ -29,7 +31,14 @@ export default function useProductSearch({
     return useInfiniteQuery<ProductListDataType>({
         queryKey: [
             'productSearch',
-            { q, query, url: normalizedUrl, sort, keyword: normalizedKeyword },
+            {
+                q,
+                query,
+                url: normalizedUrl,
+                sort,
+                keyword: normalizedKeyword,
+                discounted,
+            },
         ],
         queryFn: async ({ pageParam }): Promise<ProductListDataType> => {
             const offset = Number(pageParam ?? 0)
@@ -41,6 +50,7 @@ export default function useProductSearch({
                 sort,
                 url: normalizedUrl,
                 keyword: normalizedKeyword ?? undefined,
+                discounted,
             })
         },
 
