@@ -82,10 +82,12 @@ export default function FaqSection({
                                 className="w-full rounded-xl"
                                 src={s.data?.img?.desktop?.file?.link}
                                 alt={`slide-${idx + 1}`}
-                                
                                 width={200}
                                 height={100}
-                                unoptimized
+                                w_={400}
+                                h_={200}
+                                sizes="(min-width: 1024px) 246px, 42vw"
+                                priority={idx === 0}
                             />
                         )
 

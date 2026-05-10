@@ -25,6 +25,7 @@ export const Picture: FC<IPictureProps> = (props) => {
                 height={360}
                 h_={360}
                 w_={360}
+                sizes="(min-width: 1024px) min(268px, 25vw), (min-width: 420px) 45vw, 70vw"
                 className="h-full w-full object-cover"
             />
             {props?.children}

@@ -36,6 +36,7 @@ export default function ShowStaticBanner({
                     src={img as string | StaticImport}
                     width={1400}
                     height={230}
+                    sizes="(min-width: 1024px) min(1312px, 100vw), 0px"
                     className="hidden h-full w-full rounded-xl object-cover lg:block lg:rounded-2xl"
                     unoptimized={
                         typeof img === 'string' && img.includes('.svg')
@@ -47,6 +48,7 @@ export default function ShowStaticBanner({
                     src={(imgMobile ?? img) as string | StaticImport}
                     width={1200}
                     height={900}
+                    sizes="(max-width: 1023px) 100vw, 0px"
                     className="block h-full w-full rounded-xl object-cover lg:hidden lg:rounded-2xl"
                     unoptimized={
                         typeof (imgMobile ?? img) === 'string' &&

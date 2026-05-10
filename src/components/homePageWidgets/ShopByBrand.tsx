@@ -1,5 +1,5 @@
 'use client'
-import Image from 'next/image'
+import Image from '@/components/image'
 import Link from 'next/link'
 import { useLocale } from 'next-intl'
 import { SwiperSlide } from 'swiper/react'
@@ -51,9 +51,12 @@ export default function ShopByBrand({ data, title }: ShopByBrandProps) {
                    loading="lazy"
                             width={200}
                             height={200}
+                            w_={200}
+                            h_={200}
+                            sizes="(min-width: 1024px) 120px, (min-width: 768px) 18vw, 22vw"
                             src={s?.logo?.link}
                             alt={s?.title || `slide-${idx + 1}`}
-
+                            priority={idx < 4}
                         />
                     )
                     const href =

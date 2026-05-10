@@ -54,11 +54,10 @@ export default function SpacialDiscounts({
                      <Image
                    loading="lazy"
                         alt="Popular Product"
-                        className=""
                         width={260}
                         height={320}
-                        src={'/widgets-SpacialDiscounts/2.png'}
-                        unoptimized
+                        sizes="(min-width: 1024px) 260px, 0px"
+                        src="/widgets-SpacialDiscounts/2.png"
                     />
 
                     {/* <DiscountCountdown

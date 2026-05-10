@@ -134,13 +134,14 @@ export default function HeroCarousel({
                                     className="slide-img"
                                     src={!isDesktop ? mobileSrc : desktopSrc}
                                     alt={`slide-${idx + 1}`}
-                                    // width={isDesktop?1400:400}
-                                    // height={isDesktop?300:100}
                                     fill
-                                    // reserve correct responsive behavior
-                                    // sizes="(min-width: 1024px) 1312px, 100vw"
-                                    // reduce “first slide” late paint
-                                    unoptimized
+                                    sizes="(min-width: 1024px) min(1312px, 100vw), 100vw"
+                                    priority={idx === 0}
+                                    {...(idx === 0
+                                        ? { fetchPriority: 'high' as const }
+                                        : {})}
+                                    w_={1920}
+                                    h_={512}
                                 />
                                 <div className="overlay-gradient" />
                             </div>

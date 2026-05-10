@@ -17,6 +17,9 @@ export default function Card({ image, title }: Props) {
                     priority={false}
                     width={96}
                     height={96}
+                    h_={192}
+                    w_={192}
+                    sizes="(min-width: 1024px) 128px, 80px"
                     className="aspect-square w-20 rounded-full bg-grayscale-100 p-4 duration-200 lg:w-32 lg:p-7"
                 />
             </div>

@@ -84,6 +84,7 @@ export const ProductGrid: FC<IProductGridProps> = (props) => {
                                         height={72}
                                         h_={72}
                                         w_={72}
+                                        sizes="72px"
                                         alt=""
                                     />
                                     <h3 className="line-clamp-2 block text-sm text-grayscale-950">

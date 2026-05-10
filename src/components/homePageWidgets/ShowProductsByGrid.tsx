@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import { ProductPLP } from '@/queries/productList/getProductList'
 import { WidgetsType } from '@/queries/widgets/getWidgetsData'
-import Image from 'next/image'
+import Image from '@/components/image'
 import { GiSmallFire } from 'react-icons/gi'
 import {
     A11y,
@@ -171,13 +171,18 @@ const ProductCard = ({
             //@ts-ignore
             href={`/product/${product?.slug}`}
         >
-             <Image
-                   loading="lazy"
-                className="h-[80px]"
+            <Image
+                className="h-[80px] w-[80px] object-cover"
                 width={80}
                 height={80}
+                w_={160}
+                h_={160}
+                sizes="80px"
                 alt={product?.title ?? ''}
-                src={product?.gallery?.[0]?.url ?? ''}
+                src={(product?.gallery?.[0]?.url as string) || ''}
+                priority={
+                    isDesktop ? [1, 2, 7, 8].includes(index) : index <= 3
+                }
             />
             <span className="text-3xl font-bold text-primary-400">{index}</span>
             <h3 className="text-base">{product?.title}</h3>

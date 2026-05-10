@@ -27,6 +27,7 @@ export default function Card(props: CarouselCategoriesGroupTypeData) {
                             height={320}
                             h_={320}
                             w_={320}
+                            sizes="(min-width: 1024px) min(45%, 320px), 45vw"
                             className="aspect-[136/120] w-full rounded-xl"
                         />
                         <span className="line-clamp-1 text-sm">
