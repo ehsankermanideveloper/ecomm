@@ -113,7 +113,10 @@ const ProductDetailsItem: FC<ProductItemProps> = ({
                 </div>
 
                 <Image
-                    src={(gallery?.[0]?.url as string)+'&x-oss-process=image%2Fresize&h_=250&w_=250'}
+                    src={
+                        (gallery?.[0]?.url as string) +
+                        '&x-oss-process=image%2Fresize&h_=250&w_=250'
+                    }
                     width={310}
                     height={310}
                     h_={300}
@@ -148,7 +151,7 @@ const ProductDetailsItem: FC<ProductItemProps> = ({
                     </div>
 
                     <span className="text-xs font-normal text-grayscale-700 md:text-sm">
-                        ({review?.count} {t('reviews')})
+                        ({review?.count} {t('review')})
                     </span>
                 </div>
 
