@@ -38,6 +38,10 @@ type HomePageWidgetsProps = {
     className?: string
 }
 
+/* ------------------------------ */
+/* Component */
+/* ------------------------------ */
+
 export default function HomePageWidgets({
     widgetsData,
     className,

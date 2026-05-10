@@ -255,7 +255,8 @@ export default function AddressCart({
                 </div>
 
                 <div className="relative z-0 flex items-start gap-4">
-                    <Image
+                     <Image
+                   loading="lazy"
                         src={getMapUrl(location?.latitude, location?.longitude)}
                         alt={`${label} map`}
                         width={isSelect ? 128 : isPreview ? 120 : 80}

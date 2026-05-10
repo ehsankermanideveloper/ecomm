@@ -29,7 +29,8 @@ export default function ReviewPageComponent({
         <>
             <ContainerPrimary className="hidden lg:block">
                 <div className="mt-4 flex gap-4 rounded-3xl bg-grayscale-50 p-4">
-                    <Image
+                     <Image
+                   loading="lazy"
                         className="rounded-2xl border border-grayscale-200 bg-[#F2F2F2]"
                         src={
                             selectedInstanceSSR?.gallery?.[0]?.file?.link ?? ''

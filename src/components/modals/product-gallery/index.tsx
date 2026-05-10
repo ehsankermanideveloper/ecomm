@@ -2,7 +2,7 @@
 import CarouselNavigationButton from '@/components/carousels/carousel/NavigationButton'
 import { Product } from '@/components/product/type'
 import { useTranslations } from 'next-intl'
-import ImageNext from 'next/image'
+import Image from 'next/image'
 import { EffectFade, Navigation, Pagination } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
 type ModalProductGalleryProps = {
@@ -61,7 +61,8 @@ export default function ModalProductGallery({
                             className=""
                             key={`modal-product-slide-${file.link}`}
                         >
-                            <ImageNext
+                            <Image
+                                loading="lazy"
                                 src={file?.link}
                                 priority={false}
                                 alt=""

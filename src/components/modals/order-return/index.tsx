@@ -81,7 +81,8 @@ export default function ModalOrderReturn({ id }: { id: string }) {
                         key={item?.id}
                         className="flex items-center gap-4 border-b border-[#DDDDDD] p-4"
                     >
-                        <Image
+                         <Image
+                   loading="lazy"
                             width={200}
                             priority={false}
                             height={200}

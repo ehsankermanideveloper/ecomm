@@ -123,7 +123,8 @@ const SelectLanguage: FC<SelectLanguageProps> = ({
                                 className="flex w-full cursor-pointer items-center justify-between"
                             >
                                 <div className="flex flex-col items-start text-start text-sm">
-                                    {/* <Image
+                                    {/*  <Image
+                   loading="lazy"
                                         height={20}
                                         width={20}
                                         unoptimized
@@ -180,7 +181,8 @@ const SelectLanguage: FC<SelectLanguageProps> = ({
                     )}
                 >
                     {isFlag && variant === 'primary' && (
-                        <Image
+                         <Image
+                   loading="lazy"
                             width={20}
                             height={20}
                             unoptimized
@@ -210,7 +212,8 @@ const SelectLanguage: FC<SelectLanguageProps> = ({
                                 value={language?.localeCode}
                             >
                                 <div className="flex items-center gap-1">
-                                    <Image
+                                     <Image
+                   loading="lazy"
                                         height={20}
                                         width={20}
                                         unoptimized

@@ -45,6 +45,7 @@ export default function CategoriesPromotionalStaticBanner({
                         className="relative col-span-12 overflow-hidden lg:col-span-6"
                     >
                         <Image
+                            loading="lazy"
                             width={1000}
                             height={500}
                             w_={1200}
@@ -90,6 +91,7 @@ export default function CategoriesPromotionalStaticBanner({
                     {data?.map((s, idx) => {
                         const image = (
                             <Image
+                                loading="lazy"
                                 className="mx-1 my-auto flex h-auto w-full rounded-2xl"
                                 src={s?.data?.img?.desktop?.file?.link}
                                 alt={`slide-${idx + 1}`}

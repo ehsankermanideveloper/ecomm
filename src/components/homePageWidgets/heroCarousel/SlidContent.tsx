@@ -16,7 +16,8 @@ export function SlideContent({
 
   return (
     <div className="swiper-slide-content">
-      <Image
+       <Image
+                   loading="lazy"
         className="slide-img"
         src={isDesktop ? desktopSrc : mobileSrc}
         alt={`slide-${idx + 1}`}

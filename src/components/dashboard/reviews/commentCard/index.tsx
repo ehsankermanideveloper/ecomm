@@ -41,7 +41,8 @@ export default function ReviewCommentCard({
 
             <div className="flex gap-5">
                 <div>
-                    <Image
+                     <Image
+                   loading="lazy"
                         src={
                             (product?.galleries?.[0]?.file?.link as string) ||
                             ''

@@ -47,7 +47,8 @@ export default function ShopByBrand({ data, title }: ShopByBrandProps) {
             >
                 {data?.map((s, idx) => {
                     const image = (
-                        <Image
+                         <Image
+                   loading="lazy"
                             width={200}
                             height={200}
                             w_={200}

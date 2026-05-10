@@ -38,7 +38,8 @@ export default function ServicesWidget({
                         className="col-span-1 flex flex-col items-center gap-2 rounded-xl lg:h-20 lg:flex-row lg:bg-[linear-gradient(90deg,#EEF4FF_0%,#FFFFFF_100%)] lg:p-3"
                     >
                         <div className="flex h-14 w-14 items-center justify-center rounded-full border-0 border-primary-50 bg-primary-100">
-                            <Image
+                             <Image
+                   loading="lazy"
                                 width={56}
                                 height={56}
                                 w_={112}

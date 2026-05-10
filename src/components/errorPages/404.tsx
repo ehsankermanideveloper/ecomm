@@ -12,7 +12,8 @@ export default async function Page404() {
 
     return (
         <div className="mx-auto flex w-full max-w-[380px] flex-col items-center justify-center gap-10 lg:max-w-[1340px] lg:flex-row">
-            <Image
+             <Image
+                   loading="lazy"
                 width={480}
                 height={480}
                 alt="404"

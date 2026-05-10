@@ -18,7 +18,8 @@ export default function Card(props: CarouselCategoriesGroupTypeData) {
                         href={item?.href as any}
                         className="relative flex flex-col items-center gap-2 px-2"
                     >
-                        <Image
+                         <Image
+                   loading="lazy"
                             priority={false}
                             src={item?.image?.link as string}
                             alt={item?.image?.alt || item?.name || ''}

@@ -40,7 +40,8 @@ export default function OrderItemOnList({
     const [checked, setChecked] = useState(false)
     const imageSrc = productInstance?.gallery?.[0]?.file?.link ?? ''
     const orderImage = (
-        <Image
+         <Image
+                   loading="lazy"
             src={imageSrc}
             alt={productInstance?.title ?? ''}
             width={200}

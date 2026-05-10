@@ -20,7 +20,8 @@ export default function Banner({ query, className, image, classImage }: Props) {
                 className
             )}
         >
-            <Image
+             <Image
+                   loading="lazy"
                 src={image}
                 alt=""
                 className={cn('h-full w-full', classImage)}

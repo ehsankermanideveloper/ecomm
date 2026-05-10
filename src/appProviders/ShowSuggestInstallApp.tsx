@@ -173,7 +173,8 @@ export default function AppDownloadBanner() {
           }}
         >
           <Button className="w-full gap-2">
-            <Image
+             <Image
+                   loading="lazy"
               src={'/images/icons/app/5.svg'}
               alt="Store icon"
               width={25}

@@ -51,7 +51,8 @@ export default function SpacialDiscounts({
                     )}
                 </section>
                 <div className="relative hidden w-[131px] flex-col items-center justify-center gap-3 bg-transparent py-6 ps-4 lg:flex lg:w-[260px] lg:gap-6">
-                    <Image
+                     <Image
+                   loading="lazy"
                         alt="Popular Product"
                         width={260}
                         height={320}
