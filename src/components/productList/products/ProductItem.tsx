@@ -13,6 +13,8 @@ import { Link } from '@/navigation'
 import { ProductPLP } from '@/queries/productList/getProductList'
 import Image from 'next/image'
 import { FormattedPrice } from '@/queries/types'
+import Star from '@/components/icons/star'
+import { useTranslations } from 'next-intl'
 
 interface ProductItemProps {
     product: ProductPLP
@@ -26,6 +28,7 @@ const ProductItem: FC<ProductItemProps> = ({
     className,
     direction = 'horizontal',
 }) => {
+    const t = useTranslations()
     const {
         review,
         colorOptions,
@@ -97,10 +100,23 @@ const ProductItem: FC<ProductItemProps> = ({
                     </p>
 
                     <ShowCities cities={product.cities ?? []} />
-                    <ShowRate
-                        rate={review?.avg ?? 0}
-                        total={review?.count ?? 0}
-                    />
+
+                    <div className="flex flex-row items-center gap-2">
+                        <div className="flex items-center gap-1.5 text-xs font-normal text-grayscale-950 md:text-sm">
+                            <Star
+                                color="#F36C21"
+                                stroke="#F2581C"
+                                size="1rem"
+                                type="outline-2"
+                            />
+                            {review?.avg}
+                        </div>
+                        {Number(review?.count) > 0 && (
+                            <span className="text-xs font-normal text-grayscale-700 md:text-sm">
+                                ({review?.count} {t('review')})
+                            </span>
+                        )}
+                    </div>
 
                     <ShowPrice
                         price={formattedPrice as FormattedPrice}

@@ -149,10 +149,11 @@ const ProductDetailsItem: FC<ProductItemProps> = ({
                         />
                         {review?.avg}
                     </div>
-
-                    <span className="text-xs font-normal text-grayscale-700 md:text-sm">
-                        ({review?.count} {t('review')})
-                    </span>
+                    {Number(review?.count) > 0 && (
+                        <span className="text-xs font-normal text-grayscale-700 md:text-sm">
+                            ({review?.count} {t('review')})
+                        </span>
+                    )}
                 </div>
 
                 <ShowPrice
