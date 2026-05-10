@@ -11,6 +11,8 @@ import { Title } from './Title'
 import { VariantColor } from './VariantColor'
 import ShowCities from '@/components/productList/products/ShowCities'
 import { FormattedPrice } from '@/queries/types'
+import Star from '@/components/icons/star'
+import { useTranslations } from 'next-intl'
 
 type Props = ProductPLP & { version?: 'v1.1' | 'v1' }
 
@@ -26,6 +28,7 @@ export default function CardProduct({
     productCode,
     title,
 }: Props) {
+    const t = useTranslations()
     if (version === 'v1.1') {
         return (
             <Link
@@ -54,14 +57,28 @@ export default function CardProduct({
                     />
                 </Picture>
                 <div className="flex flex-1 flex-col gap-2">
-                    <Title title={`${productName} کد ${productCode}`} className="max-w-max truncate" />
+                    <Title
+                        title={`${productName} کد ${productCode}`}
+                        className="max-w-max truncate"
+                    />
                     <ShowCities cities={cities ?? []} />
 
-                    <RateReview
-                        className="mt-auto max-md:hidden"
-                        rate={review?.avg}
-                        reviewCount={review?.count}
-                    />
+                    <div className="flex flex-row items-center gap-2">
+                        <div className="flex items-center gap-1.5 text-xs font-normal text-grayscale-950 md:text-sm">
+                            <Star
+                                color="#F36C21"
+                                stroke="#F2581C"
+                                size="1rem"
+                                type="outline-2"
+                            />
+                            {review?.avg}
+                        </div>
+                        {Number(review?.count) > 0 && (
+                            <span className="text-xs font-normal text-grayscale-700 md:text-sm">
+                                ({review?.count} {t('review')})
+                            </span>
+                        )}
+                    </div>
 
                     <ShowPrice price={formattedPrice as FormattedPrice} />
                 </div>

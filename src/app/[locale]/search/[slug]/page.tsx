@@ -76,34 +76,32 @@ async function fetchInitialProducts({
 -------------------------------------------------- */
 
 export async function generateStaticParams() {
-    const apiBase = process.env.NEXT_PUBLIC_API_URL;
+    const apiBase = process.env.NEXT_PUBLIC_API_URL
 
     try {
-        const res = await fetch(
-            `${apiBase}/v1/categories?offset=0&size=500`,
-            { cache: "no-store" }
-        );
+        const res = await fetch(`${apiBase}/v1/categories?offset=0&size=500`, {
+            cache: 'no-store',
+        })
 
         if (!res.ok) {
-            console.error("❌ categories API failed in build");
-            return []; // مهم
+            console.error('❌ categories API failed in build')
+            return [] // مهم
         }
 
-        const data = await res.json();
+        const data = await res.json()
 
         if (!data?.result) {
-            console.error("❌ categories result is empty");
-            return [];
+            console.error('❌ categories result is empty')
+            return []
         }
 
         return data.result.flatMap((cat: any) => [
-            { slug: cat.slug, locale: "fa" },
-            { slug: cat.slug, locale: "en" }
-        ]);
-
+            { slug: cat.slug, locale: 'fa' },
+            { slug: cat.slug, locale: 'en' },
+        ])
     } catch (err) {
-        console.error("❌ generateStaticParams error:", err);
-        return []; // مهم
+        console.error('❌ generateStaticParams error:', err)
+        return [] // مهم
     }
 }
 
