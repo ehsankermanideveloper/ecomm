@@ -106,10 +106,7 @@ function resolvedFlatPrice(product: DiscountedProduct): {
         toNum(product.totalPrice)
     const maxPrice = product.maxPrice ?? toNum(fp?.max?.value) ?? minPrice
     const currencyName =
-        product.currencyName ??
-        product.currency?.name ??
-        curFromFp?.name ??
-        ''
+        product.currencyName ?? product.currency?.name ?? curFromFp?.name ?? ''
     const currencySymbol =
         product.currencySymbol ??
         product.currency?.symbol ??

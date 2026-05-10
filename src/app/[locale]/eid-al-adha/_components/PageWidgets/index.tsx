@@ -103,6 +103,7 @@ function renderDiscCategories(
             key={widgetKey(widget.typeName, index)}
             title={widget.title}
             data={catsWidget(widget)}
+            query="discounted=true"
         />
     )
 }
