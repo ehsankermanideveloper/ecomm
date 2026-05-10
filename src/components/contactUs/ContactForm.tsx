@@ -8,6 +8,7 @@ import ContactUsButton from './button'
 import formatAfghanPhoneNumber from '@/lib/formatAfghanPhoneNumber'
 import useSendEmail from '@/queries/contact-us/useSendEmail'
 import { toast } from 'react-toastify'
+import Map from '@/components/icons/map'
 
 const supportPhone = process.env.NEXT_PUBLIC_SUPPORT_PHONE as string
 const supportEmail = process.env.NEXT_PUBLIC_SUPPORT_EMAIL as string
@@ -79,22 +80,25 @@ const ContactForm: FC<ContactFormProps> = ({ bg = false }) => {
         : {}
 
     return (
-        <div className="space-y-6" style={bgStyle}>
-            <div className="space-y-2">
-                <p className="text-2xl font-bold text-grayscale-950">
-                    {t('contact-us')}
+        <div className="relative space-y-6" style={bgStyle}>
+            <div className="relative z-10 space-y-2">
+                <p className="hidden lg:block text-2xl font-bold text-grayscale-950">
+                    {t('get-in-touch')}
                 </p>
-                <p className="text-base font-medium text-grayscale-700">
+                <p className="block lg:hidden text-2xl font-bold text-grayscale-950">
+                    {t('get-in-touch')}
+                </p>
+                <p className="hidden lg:block text-base font-medium text-grayscale-700">
                     {t('contact-us-subtitle')}
                 </p>
             </div>
 
             <div className="grid grid-cols-1 gap-16 lg:grid-cols-2">
                 <form
-                    className="flex grid-cols-1 flex-col gap-6 pt-4 md:grid md:grid-cols-2 md:pt-0"
+                    className="flex flex-col gap-6 pt-4 md:pt-0"
                     onSubmit={handleSubmit}
                 >
-                    <Input
+                    <Input 
                         type="text"
                         label={t('name-full')}
                         value={form.name}
@@ -110,7 +114,7 @@ const ContactForm: FC<ContactFormProps> = ({ bg = false }) => {
                         onChange={handleChange}
                         required
                         name="phone"
-                        placeholder="+93 79 ... ...."
+                        placeholder={t('contact-placeholder-phone')}
                     />
                     <Input
                         type="email"
@@ -119,8 +123,7 @@ const ContactForm: FC<ContactFormProps> = ({ bg = false }) => {
                         onChange={handleChange}
                         required
                         name="email"
-                        placeholder="username@mail.com"
-                        dir="ltr"
+                        placeholder={t('contact-placeholder-email')}
                     />
 
                     <div className="col-span-2">
@@ -143,7 +146,7 @@ const ContactForm: FC<ContactFormProps> = ({ bg = false }) => {
                                     form.phone &&
                                     form.message &&
                                     form.email
-                                    ? ''
+                                    ? '' 
                                     : 'pointer-events-none opacity-70'
                             )}
                             disabled={isPending}
