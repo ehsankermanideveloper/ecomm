@@ -45,8 +45,6 @@ export default function ButtonAddToCart({
             setQty(productOnCart?.qty)
     }, [productOnCart?.qty])
 
-    console.log({ quantity })
-
     const showWarningToast = () => {
         toast.error(
             <div
