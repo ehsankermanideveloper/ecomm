@@ -27,9 +27,9 @@ export default function ShowRate({ rate, total, className, sizeStar }: Props) {
                 </span>
             </div>
 
-            <span className="text-base font-normal text-grayscale-700">
+            {/* <span className="text-base font-normal text-grayscale-700">
                 ({total} {t('review')})
-            </span>
+            </span> */}
         </div>
     )
 }
