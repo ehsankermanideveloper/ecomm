@@ -12,6 +12,7 @@ import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import { ProductPLP } from '@/queries/productList/getProductList'
 import Image from 'next/image'
+import { FormattedPrice } from '@/queries/types'
 
 interface ProductItemProps {
     product: ProductPLP
@@ -58,8 +59,8 @@ const ProductItem: FC<ProductItemProps> = ({
                         : 'col-span-6 rounded-e-none'
                 )}
             >
-                 <Image
-                   loading="lazy"
+                <Image
+                    loading="lazy"
                     src={
                         gallery?.[0]?.url
                             ? `${gallery?.[0]?.url}&x-oss-process=image%2Fresize&h_=250&w_=250`
@@ -101,7 +102,7 @@ const ProductItem: FC<ProductItemProps> = ({
                     />
 
                     <ShowPrice
-                        price={formattedPrice}
+                        price={formattedPrice as FormattedPrice}
                         className={cn(
                             'truncate text-start font-bold text-grayscale-950',
                             formattedPrice?.max?.value ? 'text-xl' : 'text-sm'

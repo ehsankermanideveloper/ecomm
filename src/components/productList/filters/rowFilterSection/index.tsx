@@ -17,7 +17,10 @@ interface indexProps {
     searchData?: any
 }
 
-const RowFilterSection: FC<indexProps> = ({ className, searchData: searchDataProp }) => {
+const RowFilterSection: FC<indexProps> = ({
+    className,
+    searchData: searchDataProp,
+}) => {
     const { slug } = useParams()
     const searchParams = useSearchParams()
     const q = searchParams.get('q') as string
@@ -37,7 +40,7 @@ const RowFilterSection: FC<indexProps> = ({ className, searchData: searchDataPro
     const { data } = useGetProductList({
         query,
         slug: slug as string,
-        sort,
+        // sort,
     })
 
     const currentSort = !slug

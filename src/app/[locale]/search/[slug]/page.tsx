@@ -41,7 +41,7 @@ async function fetchCategory({
     locale: string
 }): Promise<Response<ICategoryData> | undefined> {
     return fetch(`${apiBase}/v1/categories/by-slug/${slug}`, {
-        headers: { 'Accept-Language': locale },
+        // headers: { 'Accept-Language': locale },
         next: { revalidate: 24 * 60 * 60 },
     }).then((r) => r.json())
 }
@@ -50,10 +50,12 @@ async function fetchInitialProducts({
     locale,
     slug,
     sortCityId,
+    discounted,
 }: {
     slug: string
     locale: string
     sortCityId?: string
+    discounted?: 'true'
 }): Promise<Response<ResultPLP> | undefined> {
     if (!slug) return
     const effectiveSortCityId =
@@ -62,8 +64,11 @@ async function fetchInitialProducts({
         ? `&sortCityId=${encodeURIComponent(effectiveSortCityId)}`
         : ''
 
+    const sortDiscountedParam = discounted
+        ? `&discounted=${encodeURIComponent(discounted)}`
+        : ''
     return fetch(
-        `${apiBase}/v1/market/by-category/${slug}?size=${size}&offset=0${sortCityParam}`,
+        `${apiBase}/v1/market/by-category/${slug}?size=${size}&offset=0${sortCityParam}${sortDiscountedParam}`,
         {
             headers: { 'Accept-Language': locale },
             next: { revalidate: 24 * 60 * 60 },
@@ -76,34 +81,32 @@ async function fetchInitialProducts({
 -------------------------------------------------- */
 
 export async function generateStaticParams() {
-    const apiBase = process.env.NEXT_PUBLIC_API_URL;
+    const apiBase = process.env.NEXT_PUBLIC_API_URL
 
     try {
-        const res = await fetch(
-            `${apiBase}/v1/categories?offset=0&size=500`,
-            { cache: "no-store" }
-        );
+        const res = await fetch(`${apiBase}/v1/categories?offset=0&size=500`, {
+            cache: 'no-store',
+        })
 
         if (!res.ok) {
-            console.error("❌ categories API failed in build");
-            return []; // مهم
+            console.error('❌ categories API failed in build')
+            return [] // مهم
         }
 
-        const data = await res.json();
+        const data = await res.json()
 
         if (!data?.result) {
-            console.error("❌ categories result is empty");
-            return [];
+            console.error('❌ categories result is empty')
+            return []
         }
 
         return data.result.flatMap((cat: any) => [
-            { slug: cat.slug, locale: "fa" },
-            { slug: cat.slug, locale: "en" }
-        ]);
-
+            { slug: cat.slug, locale: 'fa' },
+            { slug: cat.slug, locale: 'en' },
+        ])
     } catch (err) {
-        console.error("❌ generateStaticParams error:", err);
-        return []; // مهم
+        console.error('❌ generateStaticParams error:', err)
+        return [] // مهم
     }
 }
 
@@ -189,14 +192,19 @@ export async function generateMetadata({
 
 export default async function Page({
     params,
+    searchParams,
 }: {
     params: { slug: string; locale: string }
+    searchParams: { discounted?: string }
 }) {
     const t = await getTranslations()
     const { slug, locale } = params
 
     const categoryData = await fetchCategory(params)
-    const initialProducts = await fetchInitialProducts(params)
+    const initialProducts = await fetchInitialProducts({
+        ...params,
+        discounted: searchParams.discounted === 'true' ? 'true' : undefined,
+    })
 
     if (!categoryData?.result || !initialProducts?.result) {
         return notFound()

@@ -1,15 +1,17 @@
 import ButtonFavorite from '@/components/buttons/favorite'
 import ColorBullets from '@/components/color__bullets'
+import Star from '@/components/icons/star'
 import Image from '@/components/image'
 import ProductDetailsCard from '@/components/productList/products/ProductDetailsCard'
+import ShowCities from '@/components/productList/products/ShowCities'
 import ShowPrice from '@/components/showPrice'
 import { Link } from '@/navigation'
 import { ProductPLP } from '@/queries/productList/getProductList'
+import { FormattedPrice } from '@/queries/types'
+import { useTranslations } from 'next-intl'
 import { Picture } from './Picture'
-import { RateReview } from './RateReview'
 import { Title } from './Title'
 import { VariantColor } from './VariantColor'
-import ShowCities from '@/components/productList/products/ShowCities'
 
 type Props = ProductPLP & { version?: 'v1.1' | 'v1' }
 
@@ -25,6 +27,7 @@ export default function CardProduct({
     productCode,
     title,
 }: Props) {
+    const t = useTranslations()
     if (version === 'v1.1') {
         return (
             <Link
@@ -53,15 +56,30 @@ export default function CardProduct({
                     />
                 </Picture>
                 <div className="flex flex-1 flex-col gap-2">
-                    <Title title={`${productName} کد ${productCode}`} className="max-w-max truncate" />
+                    <Title
+                        title={`${productName} کد ${productCode}`}
+                        className="max-w-max truncate"
+                    />
                     <ShowCities cities={cities ?? []} />
 
-                    <RateReview
-                        className="mt-auto max-md:hidden"
-                        rate={review?.avg}
-                        reviewCount={review?.count}
-                    />
-                    <ShowPrice price={formattedPrice} />
+                    <div className="flex flex-row items-center gap-2">
+                        <div className="flex items-center gap-1.5 text-xs font-normal text-grayscale-950 md:text-sm">
+                            <Star
+                                color="#F36C21"
+                                stroke="#F2581C"
+                                size="1rem"
+                                type="outline-2"
+                            />
+                            {review?.avg}
+                        </div>
+                        {Number(review?.count) > 0 && (
+                            <span className="text-xs font-normal text-grayscale-700 md:text-sm">
+                                ({review?.count} {t('review')})
+                            </span>
+                        )}
+                    </div>
+
+                    <ShowPrice price={formattedPrice as FormattedPrice} />
                 </div>
             </Link>
         )
@@ -75,8 +93,7 @@ export default function CardProduct({
             className="grid w-full grid-cols-12 gap-3 rounded-md border-[1px] border-gray-300 p-5 hover:shadow-2xl"
         >
             <div className="col-span-12 max-w-64 overflow-hidden rounded-2xl lg:w-full">
-                 <Image
-                   loading="lazy"
+                <Image
                     src={
                         gallery?.[0]?.url
                             ? gallery?.[0]?.url +
