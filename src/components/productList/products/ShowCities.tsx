@@ -33,7 +33,7 @@ const ShowCities: FC<ShowCitiesProps> = ({ cities, className }) => {
             )}
         >
             <span className="font-medium text-grayscale-700">
-                {city?.id === cities[0]?.id
+                {city?.id === cities[0]?.id || cities?.length === 1
                     ? t.rich('store-in-city', {
                           city: () => (
                               <span className="cursor-pointer font-medium text-error-600 underline decoration-error-600 underline-offset-2">
