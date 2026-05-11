@@ -129,19 +129,26 @@ export default function HeroCarousel({
 
                         const content = (
                             <div className="swiper-slide-content">
-                                <Image
-                                    className="slide-img"
-                                    src={!isDesktop ? mobileSrc : desktopSrc}
-                                    alt={`slide-${idx + 1}`}
-                                    fill
-                                    sizes="(min-width: 1024px) min(1312px, 100vw), 100vw"
-                                    priority={idx === 0}
-                                    {...(idx === 0
-                                        ? { fetchPriority: 'high' as const }
-                                        : {})}
-                                    w_={1920}
-                                    h_={512}
-                                />
+                                <picture>
+                                    <source
+                                        media="(min-width: 1024px)"
+                                        srcSet={desktopSrc}
+                                    />
+
+                                    <Image
+                                        className="slide-img"
+                                        src={mobileSrc}
+                                        alt={`slide-${idx + 1}`}
+                                        fill
+                                        sizes="(min-width: 1024px) 1312px, 100vw"
+                                        priority={idx === 0}
+                                        fetchPriority={
+                                            idx === 0 ? 'high' : undefined
+                                        }
+                                        w_={1920}
+                                        h_={512}
+                                    />
+                                </picture>
                                 <div className="overlay-gradient" />
                             </div>
                         )

@@ -46,9 +46,9 @@ export default function CategoriesPromotionalStaticBanner({
                     >
                         <Image
                             width={1000}
-                            height={500}
+                            height={700}
                             w_={1200}
-                            h_={600}
+                            h_={900}
                             sizes="(min-width: 1024px) min(calc(50vw - 2.5rem), 640px), 100vw"
                             priority={index < 2}
                             alt={`Categories Promotional Banner ${index}`}
@@ -91,7 +91,7 @@ export default function CategoriesPromotionalStaticBanner({
                         const image = (
                             <Image
                                 className="mx-1 my-auto flex h-auto w-full rounded-2xl"
-                                src={s?.data?.img?.desktop?.file?.link}
+                                src={s?.data?.img?.mobile?.file?.link}
                                 alt={`slide-${idx + 1}`}
                                 width={1200}
                                 height={900}
@@ -99,6 +99,7 @@ export default function CategoriesPromotionalStaticBanner({
                                 h_={900}
                                 sizes="(max-width: 1023px) 90vw, 646px"
                                 priority={idx === 0}
+                                
                             />
                         )
 
