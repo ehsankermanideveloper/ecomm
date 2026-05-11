@@ -24,11 +24,17 @@ const ReviewItem: FC<IProps> = ({ review }) => {
                     <ShowDateAndTime date={review.createdDate} showDate />
                 </span>
 
-                <div className="flex items-center gap-2 text-grayscale-950">
-                    <User size="20" />
-                    <span className="text-sm font-semibold">
-                        {review?.user?.firstName} {review?.user?.lastName}
-                    </span>
+                <div className="flex flex-row items-center gap-2 text-grayscale-950">
+                    <User size="20" className="-mt-[2px]" />
+                    {review?.user ? (
+                        <span className="text-sm font-semibold">
+                            {review?.user?.firstName} {review?.user?.lastName}
+                        </span>
+                    ) : (
+                        <span className="text-sm font-semibold">
+                            {t('4Sough-user')}
+                        </span>
+                    )}
                 </div>
 
                 {review.fieldsValue.length > 0 && (
@@ -77,9 +83,11 @@ const ReviewItem: FC<IProps> = ({ review }) => {
                 )}
 
                 <div className="flex flex-col gap-2">
-                    <span className="text-sm font-semibold text-grayscale-950">
-                        {t('send-with')}
-                    </span>
+                    {review?.orderInfo[0]?.storeName && (
+                        <span className="text-sm font-semibold text-grayscale-950">
+                            {t('sold-by')}
+                        </span>
+                    )}
                     <span className="text-sm font-normal text-grayscale-700">
                         {review?.orderInfo[0]?.storeName}
                     </span>
