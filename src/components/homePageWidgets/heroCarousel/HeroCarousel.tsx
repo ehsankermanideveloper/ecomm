@@ -136,6 +136,7 @@ export default function HeroCarousel({
                                     />
 
                                     <Image
+                                        loading={idx === 0 ? 'eager' : 'lazy'}
                                         className="slide-img"
                                         src={mobileSrc}
                                         alt={`slide-${idx + 1}`}

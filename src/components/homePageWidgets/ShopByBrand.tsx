@@ -58,12 +58,12 @@ export default function ShopByBrand({ data, title }: ShopByBrandProps) {
                             className="my-2 !flex aspect-square !h-auto items-center overflow-hidden rounded-full border-2 border-white bg-grayscale-100 ring-2 ring-grayscale-100"
                         >
                             <Link
-                                href={href??'./'}
+                                href={href ?? './'}
                                 aria-label={s?.title || `Slide ${idx + 1}`}
                                 className="cursor-pointer"
                             >
                                 <Image
-                                   
+                                    loading={idx < 4 ? 'eager' : 'lazy'}
                                     width={200}
                                     height={200}
                                     w_={200}
@@ -74,7 +74,6 @@ export default function ShopByBrand({ data, title }: ShopByBrandProps) {
                                     priority={idx < 4}
                                 />
                             </Link>
-                            
                         </SwiperSlide>
                     )
                 })}
