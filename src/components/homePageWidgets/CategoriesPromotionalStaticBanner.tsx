@@ -90,6 +90,7 @@ export default function CategoriesPromotionalStaticBanner({
                     {data?.map((s, idx) => {
                         const image = (
                             <Image
+                                loading={idx === 0 ? 'eager' : 'lazy'}
                                 className="mx-1 my-auto flex h-auto w-full rounded-2xl"
                                 src={s?.data?.img?.mobile?.file?.link}
                                 alt={`slide-${idx + 1}`}
@@ -99,7 +100,6 @@ export default function CategoriesPromotionalStaticBanner({
                                 h_={900}
                                 sizes="(max-width: 1023px) 90vw, 646px"
                                 priority={idx === 0}
-                                
                             />
                         )
 

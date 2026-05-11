@@ -78,6 +78,7 @@ export default function FaqSection({
                         )
                         const image = (
                             <Image
+                                loading={idx === 0 ? 'eager' : 'lazy'}
                                 className="w-full rounded-xl"
                                 src={s.data?.img?.desktop?.file?.link}
                                 alt={`slide-${idx + 1}`}
