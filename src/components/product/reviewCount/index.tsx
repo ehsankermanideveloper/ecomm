@@ -31,7 +31,7 @@ export default function ReviewCount({
             )}
         >
             <Rating value={rate ?? 0} max={5} readOnly size={sizeStar} />
-            <span className="mt-1 flex items-center gap-2">
+            <span className="mt-1 flex items-center gap-2 text-nowrap">
                 {!!rate && (
                     <span className="whitespace-nowrap text-base text-grayscale-700">
                         {rate}

@@ -24,19 +24,21 @@ export default function Comments({ storeSlug, total }: IComments) {
         placeholderData: keepPreviousData,
     })
 
+    const isComments = Number(total) > 0
+
     return (
         <>
             <div className="flex items-center justify-between">
                 <div className="text-lx font-bold text-grayscale-950">
                     <span>{t('comment-list')}</span>{' '}
-                    {Number(total) > 0 && `(${total})`}
+                    {isComments && `(${total})`}
                 </div>
 
-                <SortComment />
+                {isComments && <SortComment />}
             </div>
             <div className="space-y-6">
                 {/* List */}
-                {data?.result?.length ? (
+                {isComments ? (
                     data?.result?.map((review, index: number) => (
                         <CommentCart
                             key={`shop-comment-${index}`}
