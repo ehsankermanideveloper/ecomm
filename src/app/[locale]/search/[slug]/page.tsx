@@ -50,10 +50,12 @@ async function fetchInitialProducts({
     locale,
     slug,
     sortCityId,
+    discounted,
 }: {
     slug: string
     locale: string
     sortCityId?: string
+    discounted?: 'true'
 }): Promise<Response<ResultPLP> | undefined> {
     if (!slug) return
     const effectiveSortCityId =
@@ -62,8 +64,11 @@ async function fetchInitialProducts({
         ? `&sortCityId=${encodeURIComponent(effectiveSortCityId)}`
         : ''
 
+    const sortDiscountedParam = discounted
+        ? `&discounted=${encodeURIComponent(discounted)}`
+        : ''
     return fetch(
-        `${apiBase}/v1/market/by-category/${slug}?size=${size}&offset=0${sortCityParam}`,
+        `${apiBase}/v1/market/by-category/${slug}?size=${size}&offset=0${sortCityParam}${sortDiscountedParam}`,
         {
             headers: { 'Accept-Language': locale },
             next: { revalidate: 24 * 60 * 60 },
@@ -187,14 +192,19 @@ export async function generateMetadata({
 
 export default async function Page({
     params,
+    searchParams,
 }: {
     params: { slug: string; locale: string }
+    searchParams: { discounted?: string }
 }) {
     const t = await getTranslations()
     const { slug, locale } = params
 
     const categoryData = await fetchCategory(params)
-    const initialProducts = await fetchInitialProducts(params)
+    const initialProducts = await fetchInitialProducts({
+        ...params,
+        discounted: searchParams.discounted === 'true' ? 'true' : undefined,
+    })
 
     if (!categoryData?.result || !initialProducts?.result) {
         return notFound()

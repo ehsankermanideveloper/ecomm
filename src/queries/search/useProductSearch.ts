@@ -13,7 +13,6 @@ export default function useProductSearch({
     query,
     sort,
     keyword,
-    discounted,
     enabled = true,
 }: {
     slug?: string
@@ -22,7 +21,6 @@ export default function useProductSearch({
     query: string
     sort?: string
     keyword?: string | null
-    discounted?: string
     enabled?: boolean
 }) {
     const normalizedUrl = url ?? null
@@ -37,7 +35,6 @@ export default function useProductSearch({
                 url: normalizedUrl,
                 sort,
                 keyword: normalizedKeyword,
-                discounted,
             },
         ],
         queryFn: async ({ pageParam }): Promise<ProductListDataType> => {
@@ -50,7 +47,6 @@ export default function useProductSearch({
                 sort,
                 url: normalizedUrl,
                 keyword: normalizedKeyword ?? undefined,
-                discounted,
             })
         },
 
