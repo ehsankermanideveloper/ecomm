@@ -30,8 +30,7 @@ export default function Search() {
     const t = useTranslations()
 
     const isBrands = isBrandsOnlyPage(searchParams, filters.brands)
-    const isDiscountedFilter =
-        !!discounted && discounted === 'true'
+    const isDiscountedFilter = !!discounted && discounted === 'true'
 
     const {
         data: searchData,
@@ -43,13 +42,7 @@ export default function Search() {
         url,
         keyword,
         sort,
-        discounted: isDiscountedFilter ? 'true' : undefined,
-        enabled:
-            !!q ||
-            !!keyword ||
-            !!url ||
-            !!isBrands ||
-            isDiscountedFilter,
+        enabled: !!q || !!keyword || !!url || !!isBrands || isDiscountedFilter,
     })
     const hasProducts =
         (searchData?.pages?.[0]?.result?.products?.length ?? 0) > 0
