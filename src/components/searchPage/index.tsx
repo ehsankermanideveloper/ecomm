@@ -12,7 +12,6 @@ import ChangeProductDirectionItem from '../productList/products/ChangeProductDir
 import ShowProductsOnSearchPage from './ShowProductsOnSearchPage'
 import ShowTitle from './ShowTitle'
 
-/** True when URL is like search?brands[0]=19 and no q (only brands filter). */
 function isBrandsOnlyPage(
     searchParams: URLSearchParams,
     brandsFromQuery: string[]
@@ -24,12 +23,15 @@ function isBrandsOnlyPage(
 export default function Search() {
     const searchParams = useSearchParams()
     const q = searchParams.get('q') as string
+    const discounted = searchParams.get('discounted')
     const url = searchParams.get('url')
     const keyword = searchParams.get('keyword')
     const { query, sort, filters } = useFilterQuery()
     const t = useTranslations()
 
     const isBrands = isBrandsOnlyPage(searchParams, filters.brands)
+    const isDiscountedFilter = !!discounted && discounted === 'true'
+
     const {
         data: searchData,
         fetchNextPage,
@@ -39,8 +41,7 @@ export default function Search() {
         query,
         url,
         keyword,
-        sort,
-        enabled: !!q || !!keyword || !!url || !!isBrands,
+        enabled: !!q || !!keyword || !!url || !!isBrands || isDiscountedFilter,
     })
     const hasProducts =
         (searchData?.pages?.[0]?.result?.products?.length ?? 0) > 0

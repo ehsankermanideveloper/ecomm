@@ -24,14 +24,14 @@ export default function Comments({ storeSlug, total }: IComments) {
         placeholderData: keepPreviousData,
     })
 
-    const isComments = Number(total) > 0
+    const isComments = Number(data?.result?.length) > 0
 
     return (
         <>
             <div className="flex items-center justify-between">
                 <div className="text-lx font-bold text-grayscale-950">
                     <span>{t('comment-list')}</span>{' '}
-                    {isComments && `(${total})`}
+                    {isComments && `(${data?.result?.length})`}
                 </div>
 
                 {isComments && <SortComment />}

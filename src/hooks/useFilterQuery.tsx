@@ -19,6 +19,7 @@ type Filters = {
     cityIds: string[]
     categoryIds: string[]
     sort?: string
+    discounted?: string
 }
 
 // -------------------- helpers --------------------
@@ -47,9 +48,6 @@ const cityToQuery = (cities: string[]) =>
         )
     )
 
-// const cityToQuery = (cities: string[]) =>
-//     buildQuery(cities.map((city, index) => `cityIds[${index}]=${city}`))
-
 const categoryToQuery = (categories: string[]) =>
     buildQuery(
         categories.map(
@@ -57,6 +55,7 @@ const categoryToQuery = (categories: string[]) =>
                 `categoryIds[${index}]=${encodeURIComponent(category)}`
         )
     )
+
 const priceToQuery = (price: PriceProps | null) =>
     price && (price.min || price.max)
         ? `price[min]=${price.min}&price[max]=${price.max}`
@@ -93,17 +92,12 @@ const parseBrandsFromQuery = (searchParams: URLSearchParams): string[] =>
         .filter((key) => key.startsWith('brands'))
         .map((key) => searchParams.get(key) || '')
         .filter(Boolean)
+
 const parseCitiesFromQuery = (searchParams: URLSearchParams): string[] =>
     Array.from(searchParams.keys())
         .filter((key) => key.startsWith('cityIds'))
         .map((key) => searchParams.get(key) || '')
         .filter(Boolean)
-
-// const parseCitiesFromQuery = (searchParams: URLSearchParams): string[] =>
-//     Array.from(searchParams.keys())
-//         .filter((key) => key.startsWith('cityIds'))
-//         .map((key) => searchParams.get(key) || '')
-//         .filter(Boolean)
 
 const parseCategoriesFromQuery = (searchParams: URLSearchParams): string[] =>
     Array.from(searchParams.keys())
@@ -145,6 +139,7 @@ export default function useFilterQuery(searchName?: string | null) {
         () => parseBrandsFromQuery(searchParams),
         [searchParams]
     )
+
     const cityIds = useMemo(
         () => parseCitiesFromQuery(searchParams),
         [searchParams]
@@ -158,6 +153,7 @@ export default function useFilterQuery(searchName?: string | null) {
     const price = usePriceFromUrl()
 
     const sort = searchParams.get('sort') || ''
+    const discounted = searchParams.get('discounted') || ''
 
     const filters: Filters = useMemo(
         () => ({
@@ -167,8 +163,9 @@ export default function useFilterQuery(searchName?: string | null) {
             sort,
             cityIds,
             categoryIds,
+            discounted,
         }),
-        [attributes, price, brands, sort, cityIds, categoryIds]
+        [attributes, price, brands, sort, cityIds, categoryIds, discounted]
     )
 
     // -------------------- query builder --------------------
@@ -181,6 +178,7 @@ export default function useFilterQuery(searchName?: string | null) {
             sort,
             newCities,
             newCategories,
+            newDiscounted,
         }: {
             newAttributes: AttributeProps[]
             newPrice: PriceProps | null
@@ -188,6 +186,7 @@ export default function useFilterQuery(searchName?: string | null) {
             newCities: string[]
             newCategories: string[]
             sort?: string
+            newDiscounted?: string
         }) =>
             buildQuery([
                 priceToQuery(newPrice),
@@ -196,6 +195,9 @@ export default function useFilterQuery(searchName?: string | null) {
                 cityToQuery(newCities),
                 categoryToQuery(newCategories),
                 sort ? `sort=${encodeURIComponent(sort)}` : '',
+                discounted
+                    ? `discounted=${encodeURIComponent(discounted)}`
+                    : '',
             ]),
         []
     )
@@ -210,6 +212,7 @@ export default function useFilterQuery(searchName?: string | null) {
             sort = filters.sort,
             cityIds = filters.cityIds,
             categoryIds = filters.categoryIds,
+            discounted = filters.discounted ?? '',
         }: Filters) => {
             const queryString = constructQueryString({
                 newAttributes: attributes,
@@ -218,6 +221,7 @@ export default function useFilterQuery(searchName?: string | null) {
                 newCities: cityIds,
                 newCategories: categoryIds,
                 sort,
+                newDiscounted: discounted,
             })
 
             const params = new URLSearchParams()
@@ -267,6 +271,7 @@ export default function useFilterQuery(searchName?: string | null) {
             searchKey,
             searchName,
             searchParam,
+            discounted,
         ]
     )
 
@@ -336,6 +341,7 @@ export default function useFilterQuery(searchName?: string | null) {
                 newCities: cityIds,
                 newCategories: categoryIds,
                 sort,
+                newDiscounted: discounted,
             }),
         [
             attributes,
@@ -345,6 +351,7 @@ export default function useFilterQuery(searchName?: string | null) {
             categoryIds,
             sort,
             constructQueryString,
+            discounted,
         ]
     )
 
@@ -388,6 +395,7 @@ export default function useFilterQuery(searchName?: string | null) {
                 ...filters,
                 brands: filters.brands.filter((b) => b !== brand),
             }),
+
         clearCityFilter: (city: string) =>
             setFiltersOnUrl({
                 ...filters,

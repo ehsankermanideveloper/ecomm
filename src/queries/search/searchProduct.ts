@@ -25,7 +25,9 @@ export const searchProduct = async ({
     sortCityId,
 }: Props): Promise<Response<ResultPLP>> => {
     const effectiveSortCityId = sortCityId ?? getCustomerCityIdFromCookie()
-    const sortCityParam = effectiveSortCityId ? `&sortCityId=${encodeURIComponent(effectiveSortCityId)}` : ''
+    const sortCityParam = effectiveSortCityId
+        ? `&sortCityId=${encodeURIComponent(effectiveSortCityId)}`
+        : ''
     const o = `offset=${offset ?? 0}`
     const s = `&size=${size ?? 20}`
     const k = keyword ? `&keyword=${keyword}` : ''
@@ -34,7 +36,8 @@ export const searchProduct = async ({
     const sor = sort ? '&sort=' + sort : ''
 
     let searchUrl = `/v1/search/global?${o}${s}${sortCityParam}${qu}${search}${sor}${k}`
-    if (url) searchUrl = `${url}?${o}${s}${sortCityParam}${qu}${search}${sor}${k}`
+    if (url)
+        searchUrl = `${url}?${o}${s}${sortCityParam}${qu}${search}${sor}${k}`
 
     return fetchWithAuth(searchUrl).then((r) => r.json())
 }

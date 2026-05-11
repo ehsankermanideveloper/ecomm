@@ -7,6 +7,7 @@ import { ProductPLP } from '@/queries/productList/getProductList'
 import Image from 'next/image'
 import { Link } from '@/navigation'
 import ColorBullets from '@/components/color__bullets'
+import { FormattedPrice } from '@/queries/types'
 
 interface ProductItemProps {
     product: ProductPLP
@@ -51,8 +52,8 @@ const TrendProductItem: FC<ProductItemProps> = ({
                         : 'col-span-6 rounded-e-none'
                 )}
             >
-                 <Image
-                   loading="lazy"
+                <Image
+                    loading="lazy"
                     src={
                         gallery?.[0]?.url
                             ? `${gallery?.[0]?.url}&x-oss-process=image%2Fresize&h_=300&w_=300`
@@ -74,7 +75,7 @@ const TrendProductItem: FC<ProductItemProps> = ({
                 )}
             >
                 <ShowPrice
-                    price={formattedPrice}
+                    price={formattedPrice as FormattedPrice}
                     className={cn(
                         'truncate text-base font-bold text-grayscale-950 md:text-xl'
                     )}
