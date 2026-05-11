@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 import { SuggestedInstanceProps } from '@/components/product/type'
 import { Separator } from '@/components/ui/separator'
 import Image from 'next/image'
+import { Link } from '@/navigation'
 
 interface IProps {
     store: SuggestedInstanceProps['store']
@@ -29,9 +30,16 @@ const ShopSection: FC<IProps> = ({ store }) => {
                 />
 
                 <div className="flex flex-1 flex-col gap-3">
-                    <span className="text-md font-semibold md:text-xl">
+                    <Link
+                        href={{
+                            pathname: '/store/[storeSlug]',
+                            params: { storeSlug: store?.slug },
+                        }}
+                        target="_blank"
+                        className="text-md font-semibold md:text-xl"
+                    >
                         {store?.name}
-                    </span>
+                    </Link>
 
                     <div className="flex items-center gap-2">
                         <span className="text-xs font-normal text-grayscale-700 md:text-base">
