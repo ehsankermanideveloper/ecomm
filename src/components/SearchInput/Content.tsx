@@ -1,10 +1,10 @@
 'use client'
 
 import { cn } from '@/lib/utils'
-import { useRouter } from '@/navigation'
+import { usePathname, useRouter } from '@/navigation'
 import { Add } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { usePathname, useSearchParams } from 'next/navigation'
+import { useSearchParams } from 'next/navigation'
 import { FormEvent, useEffect, useRef, useState, type FC } from 'react'
 import { useDebounceValue } from 'usehooks-ts'
 import Suggestions from './Suggestions'

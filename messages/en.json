@@ -13,7 +13,7 @@
     "logout-message": "By logging out, you will not have access to your current shopping cart. you can log in again and continue shopping whenever you want.",
     "category": "Category",
     "all-Categories": "All Categories",
-    "Search-Any-things-at-Chaharsough-online-Store": "Search Any things at Chaharsough online Store",
+    "search-in-4sough": "Search in 4sough",
     "trending-search": "Trending Search",
     "recent-searches": "Recent searches",
     "remove": "Remove",
@@ -41,7 +41,7 @@
     "your-orders": "Your Orders",
     "return-&-replacements": "Return & Replacements",
     "company": "Company",
-    "about-us": "About 4Sough",
+    "about-us": "About <num>{count}</num>Sough",
     "help-&-support": "Help & Support",
     "seller-center": "Seller Center",
     "need-help": "Need Help",
@@ -106,7 +106,7 @@
     "checkout": "Checkout",
     "from": "From",
     "now": "Now",
-    "review": "Review",
+    "review": "Person",
     "reviews": "Review",
     "showing-reviews": "Showing {from} to {to} of {total} reviews",
     "details": "Details",
@@ -195,7 +195,7 @@
     "cart-view": "View cart",
     "checkout-calculated": "Calculated at checkout",
     "total-estimated": "Estimated total",
-    "order-my": "Order My",
+    "order-my": "My Order",
     "order-canceled": "Canceled",
     "order-delivered": "Delivered",
     "order-progress": "Progress",
@@ -1175,7 +1175,7 @@
     "all-items": "All Items",
     "comment-list": "Comment List",
     "to": "to",
-    "4Sough-user":"4Sough user",
+    "4Sough-user": "4Sough user",
     "invoiceModal": {
         "invoiceNumber": "Invoice No.",
         "shipTo": "Ship To",
@@ -1196,5 +1196,11 @@
         "print": "Print",
         "downloadPdf": "Download PDF",
         "close": "Close"
-    }
+    },
+    "no-comment-product": "No comments have been posted for the products yet!",
+    "no-comment-description": "We look forward to sharing your opinions about our products.",
+    "without-comment": "No points recorded yet.",
+    "max-discount": "Up to {discount}% discount",
+    "send-with": "Send with",
+    "Search-Any-things-at-Chaharsough-online-Store": "Search for anything in the 4Souq online store"
 }
