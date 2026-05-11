@@ -25,7 +25,8 @@ export default function DesktopHeader({
                 <>
                     <li key={item?.id} className="w-full pe-6">
                         <Link href={`/search/${item?.slug}`}>
-                            <Image
+                             <Image
+                   loading="lazy"
                                 unoptimized
                                 src={item.icon?.link as string}
                                 alt=""

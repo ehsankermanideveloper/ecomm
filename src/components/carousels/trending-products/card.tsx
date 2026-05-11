@@ -44,7 +44,8 @@ export default function Card({
             />
 
             <div className="flex items-start gap-3 rounded-b-[1.25rem] bg-white p-3">
-                <Image
+                 <Image
+                   loading="lazy"
                     width={320}
                     height={604}
                     src={gallery[1]}

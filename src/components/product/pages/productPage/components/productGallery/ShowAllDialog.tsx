@@ -88,7 +88,8 @@ const ShowAllDialog: FC<IProps> = ({ open, galleries,productSSR, onOpenChange })
                     >
                         <div className="flex flex-col items-center gap-6">
                             <div className="relative aspect-square w-full max-w-[600px] rounded-[20px] bg-[#F2F2F2]">
-                                <Image
+                                 <Image
+                   loading="lazy"
                                     key={selectedGallery?.id}
                                     src={selectedGallery?.link}
                                     alt={
@@ -157,7 +158,8 @@ const ShowAllDialog: FC<IProps> = ({ open, galleries,productSSR, onOpenChange })
                                                 }
                                             )}
                                         >
-                                            <Image
+                                             <Image
+                   loading="lazy"
                                                 src={gallery.link}
                                                 alt={
                                                     gallery.altText ||

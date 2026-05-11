@@ -260,7 +260,8 @@ export function UploadImage({
                         >
                             <div className="flex items-center gap-6 p-4">
                                 {file?.mimeType?.startsWith('image/') ? (
-                                    <Image
+                                     <Image
+                   loading="lazy"
                                         src={file.link}
                                         alt=""
                                         width={60}

@@ -50,7 +50,8 @@ const CustomerImagesMobile: FC<IProps> = ({ imagesList, productSSR }) => {
                 {imagesList?.map((file, idx) => (
                     <SwiperSlide key={idx}>
                         <div className="group relative flex h-[116px] w-[116px] flex-shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-[#F2F2F2]">
-                            <Image
+                             <Image
+                   loading="lazy"
                                 src={file.link}
                                 alt={`Thumbnail ${idx}`}
                                 fill

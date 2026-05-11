@@ -100,7 +100,8 @@ const MobileCardOrder: FC<Props> = ({ header, isOpen, isVertical, items }) => {
                                         className="flex-shrink-0"
                                     >
                                         <div className="h-full rounded-md bg-grayscale-300 px-2 py-1">
-                                            <Image
+                                             <Image
+                   loading="lazy"
                                                 className="text-xs"
                                                 src={getProductImage(item)}
                                                 width={40}
@@ -133,7 +134,8 @@ const MobileCardOrder: FC<Props> = ({ header, isOpen, isVertical, items }) => {
                         // Single item: show full details
                         <div className="flex w-full gap-3">
                             <div className="h-full rounded-md bg-grayscale-300 px-3 py-1">
-                                <Image
+                                 <Image
+                   loading="lazy"
                                     className="text-xs"
                                     src={getProductImage(items[0])}
                                     width={50}

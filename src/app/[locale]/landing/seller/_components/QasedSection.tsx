@@ -64,7 +64,8 @@ export default function QasedSection() {
                 {/* map location */}
 
                 <div className="flex items-center justify-center">
-                    <Image
+                     <Image
+                   loading="lazy"
                         src="/landing/qased-map.jpg"
                         height={314}
                         width={427}

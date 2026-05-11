@@ -93,7 +93,8 @@ export default function CardOrderReturned({ ...order }: ResultOrder) {
 
                             <div className="mt-3 flex items-center gap-3">
                                 <div className="overflow-hidden rounded-md">
-                                    <Image
+                                     <Image
+                   loading="lazy"
                                         src={
                                             getProductImage(item) ||
                                             '/images/product/product-2.png'

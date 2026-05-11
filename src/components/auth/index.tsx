@@ -19,7 +19,8 @@ const SignIn: FC<SignInProps> = ({}) => {
                 </div>
 
                 <div className="p-4">
-                    <Image
+                     <Image
+                   loading="lazy"
                         alt=""
                         src={'/images/auth/1.svg'}
                         priority={false}
@@ -32,7 +33,8 @@ const SignIn: FC<SignInProps> = ({}) => {
                 <div className="p-10"></div>
                 <div className="p-10"></div>
                 <div className="p-10">
-                    <Image
+                     <Image
+                   loading="lazy"
                         alt=""
                         src={'/images/auth/2.svg'}
                         priority={false}
@@ -42,7 +44,8 @@ const SignIn: FC<SignInProps> = ({}) => {
                     />
                 </div>
                 <div className="p-10">
-                    <Image
+                     <Image
+                   loading="lazy"
                         alt=""
                         src={'/images/auth/3.svg'}
                         width={200}
@@ -52,7 +55,8 @@ const SignIn: FC<SignInProps> = ({}) => {
                     />
                 </div>
                 <div className="p-10">
-                    <Image
+                     <Image
+                   loading="lazy"
                         alt=""
                         src={'/images/auth/4.svg'}
                         width={200}
@@ -63,7 +67,8 @@ const SignIn: FC<SignInProps> = ({}) => {
                 </div>
                 <div className="p-10"></div>
                 <div className="p-10">
-                    <Image
+                     <Image
+                   loading="lazy"
                         alt=""
                         src={'/images/auth/5.svg'}
                         priority={false}

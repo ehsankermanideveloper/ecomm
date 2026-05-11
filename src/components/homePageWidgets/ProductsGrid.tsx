@@ -74,7 +74,8 @@ export const ProductGrid: FC<IProductGridProps> = (props) => {
                                 )}
                             >
                                 <div className="flex items-start gap-3 lg:items-center lg:gap-4">
-                                    <Image
+                                     <Image
+                   loading="lazy"
                                         src={
                                             (product?.gallery?.[0]?.url as string)+'&x-oss-process=image%2Fresize&h_=250&w_=250'
                                         }
@@ -83,6 +84,7 @@ export const ProductGrid: FC<IProductGridProps> = (props) => {
                                         height={72}
                                         h_={72}
                                         w_={72}
+                                        sizes="72px"
                                         alt=""
                                     />
                                     <h3 className="line-clamp-2 block text-sm text-grayscale-950">

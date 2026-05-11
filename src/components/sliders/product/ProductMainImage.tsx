@@ -15,8 +15,6 @@ import Image from 'next/image'
 import { Galleries } from '@/components/product/type'
 import CarouselPagination from '@/components/carousels/carousel/Pagination'
 
-
-
 type ProductMainImageProps = {
     slides: Galleries[]
 
@@ -95,12 +93,12 @@ export default function ProductMainImage({
                     {slides?.map((s, idx) => {
                         const image = (
                             <Image
+                                loading="lazy"
                                 width={1440}
                                 height={400}
                                 className="slide-img swiper-lazy"
                                 src={s?.file?.link}
                                 alt={`slide-${idx + 1}`}
-                                loading="lazy"
                             />
                         )
 

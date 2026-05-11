@@ -53,7 +53,8 @@ export default function Addresses({ className }: Props) {
 
                     {!addresses?.length ? (
                         <div className="flex h-[60vh] flex-col items-center justify-center gap-4">
-                            <Image
+                             <Image
+                   loading="lazy"
                                 src="/images/dashboard/noAddress.svg"
                                 alt=""
                                 width={250}

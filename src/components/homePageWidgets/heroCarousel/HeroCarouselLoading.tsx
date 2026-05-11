@@ -29,8 +29,11 @@ export default function HeroCarouselLoading({
                         src={mobileSrc || desktopSrc}
                         alt="slide"
                         className="absolute inset-0 h-full w-full object-cover"
-                        loading="eager"
                         fill
+                        priority
+                        sizes="(min-width: 1024px) min(1312px, 100vw), 100vw"
+                        w_={1920}
+                        h_={512}
                     />
                 </picture>
             </div>

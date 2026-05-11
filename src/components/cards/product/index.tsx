@@ -75,7 +75,8 @@ export default function CardProduct({
             className="grid w-full grid-cols-12 gap-3 rounded-md border-[1px] border-gray-300 p-5 hover:shadow-2xl"
         >
             <div className="col-span-12 max-w-64 overflow-hidden rounded-2xl lg:w-full">
-                <Image
+                 <Image
+                   loading="lazy"
                     src={
                         gallery?.[0]?.url
                             ? gallery?.[0]?.url +

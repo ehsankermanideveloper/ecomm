@@ -2,6 +2,7 @@
 
 import ResponsiveModal from '@/components/modals/responsive-modal'
 import { Badge } from '@/components/ui/badge'
+import useSupport from '@/queries/settings/useSupport'
 import { Button } from '@/components/ui/button'
 import {
     Table,
@@ -28,11 +29,6 @@ import { getVariantBadgeClassName } from '../../_utils/variantUtils'
 export type { InvoiceData, InvoiceItem }
 
 /** Fixed company footer (not from order API) */
-const INVOICE_FOOTER = {
-    phone: '+1628269041',
-    email: 'Orders@4sough.com',
-    website: 'www.4sough.com',
-} as const
 
 interface InvoiceModalProps {
     open: boolean
@@ -53,7 +49,12 @@ const InvoiceModal = ({
     const dir = useDir()
     const t = useTranslations('invoiceModal')
     const contentRef = useRef<HTMLDivElement>(null)
-
+    const { data } = useSupport()
+    const INVOICE_FOOTER = {
+phone: data?.result?.phone,
+email: data?.result?.email,
+website: '4Sough.com',
+} as const
     const printPageStyle = useMemo(
         () => `
             @page {
@@ -221,7 +222,8 @@ const InvoiceModal = ({
                     className="invoice-print-area space-y-6 rounded-2xl border border-grayscale-100 p-4 shadow-none"
                 >
                     <div className="flex items-center justify-between border-b border-grayscale-200 pb-4">
-                        <Image
+                         <Image
+                   loading="lazy"
                             src="/Logo-dark.svg"
                             alt="4sough"
                             width={150}

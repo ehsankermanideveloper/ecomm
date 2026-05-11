@@ -12,7 +12,8 @@ export interface CartProps {
 const Cart: FC<CartProps> = ({ description, image, title, url }) => {
     return (
         <div className="flex w-full flex-col items-start justify-start gap-2 lg:gap-0">
-            <Image
+             <Image
+                   loading="lazy"
                 alt={title}
                 src={image}
                 priority={false}

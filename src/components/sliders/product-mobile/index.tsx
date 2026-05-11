@@ -40,7 +40,8 @@ export default function SliderProductMobile({
                         key={`slider-product-mobile-${index}`}
                         className="overflow-hidden rounded-2xl"
                     >
-                        <Image
+                         <Image
+                   loading="lazy"
                             src={item?.file?.link}
                             priority={false}
                             width={600}
