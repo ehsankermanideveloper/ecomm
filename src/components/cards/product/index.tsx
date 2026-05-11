@@ -72,11 +72,11 @@ export default function CardProduct({
                             />
                             {review?.avg}
                         </div>
-                        {Number(review?.count) > 0 && (
+                        {/* {Number(review?.count) > 0 && (
                             <span className="text-xs font-normal text-grayscale-700 md:text-sm">
                                 ({review?.count} {t('review')})
                             </span>
-                        )}
+                        )} */}
                     </div>
 
                     <ShowPrice price={formattedPrice as FormattedPrice} />
