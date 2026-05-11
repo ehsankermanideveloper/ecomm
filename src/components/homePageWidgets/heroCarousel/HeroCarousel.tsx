@@ -129,8 +129,7 @@ export default function HeroCarousel({
 
                         const content = (
                             <div className="swiper-slide-content">
-                                 <Image
-                   loading="lazy"
+                                <Image
                                     className="slide-img"
                                     src={!isDesktop ? mobileSrc : desktopSrc}
                                     alt={`slide-${idx + 1}`}

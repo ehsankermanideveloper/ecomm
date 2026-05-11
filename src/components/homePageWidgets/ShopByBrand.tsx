@@ -63,7 +63,7 @@ export default function ShopByBrand({ data, title }: ShopByBrandProps) {
                                 className="cursor-pointer"
                             >
                                 <Image
-                                    loading="lazy"
+                                   
                                     width={200}
                                     height={200}
                                     w_={200}
