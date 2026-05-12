@@ -100,7 +100,7 @@ const ContactForm: FC<ContactFormProps> = ({ bg = false }) => {
                 >
                     <Input 
                         type="text"
-                        label={t('name-full')}
+                        label={t('name')}
                         value={form.name}
                         onChange={handleChange}
                         required
