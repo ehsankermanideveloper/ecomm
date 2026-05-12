@@ -56,7 +56,7 @@ const ps = {
 const en = {
     title: 'Contact <span style="color:#4c61FF;">Us</span>',
     description:
-        'Have a question or need assistance? Get in touch with us via email, phone, or the contact form below. Our team is always ready to respond and assist you.',
+        'Below you will find answers to some of the most frequently asked questions. If your question is not listed here, we would be happy to assist you through our contact form.',
     popularInquiries: 'Frequently Asked Questions',
     popularInquiriesDescription:
         'Here you’ll find answers to some frequently asked questions. If your question isn’t listed here, we’d be happy to assist you through the contact form.',

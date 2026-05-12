@@ -66,7 +66,8 @@ export default async function ContactUs() {
                     data={[{ url: '/contact-us', title: t('contact-us') }]}
                 />
                 </div>
-                <div className="absolute left-0 hidden w-full lg:block">
+               <div className="w-full lg:w-[80%] mx-auto">
+                 <div className="absolute left-0 hidden w-full lg:block">
                     <Map className="w-[95%] max-w-[1024px]" />
                 </div>
                 <div className="z-10 lg:mt-24">
@@ -75,10 +76,10 @@ export default async function ContactUs() {
 
                 <div className="mt-10 flex flex-col gap-10">
                     <div className="flex flex-col items-center gap-5">
-                        <h2 className="text-3xl font-normal text-grayscale-950">
+                        <h2 className="text-2xl font-bold text-grayscale-950">
                             {data?.popularInquiries}
                         </h2>
-                        <p className="text-base font-normal text-grayscale-800 opacity-70">
+                        <p className="w-full lg:w-[88%] text-base text-center font-medium text-grayscale-700">
                             {data?.popularInquiriesDescription}
                         </p>
                     </div>
@@ -107,6 +108,7 @@ export default async function ContactUs() {
                         ))}
                     </div>
                 </div>
+               </div>
             </ContainerPrimary>
         </LayoutMobile>
     )

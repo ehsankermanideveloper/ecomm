@@ -151,7 +151,7 @@ const ContactForm: FC<ContactFormProps> = ({ bg = false }) => {
                             )}
                             disabled={isPending}
                         >
-                            {isPending ? t('send') + '...' : t('send')}
+                            {isPending ? t('send-your-message') + '...' : t('send-your-message')} 
                         </button>
                     </div>
                 </form>
