@@ -21,9 +21,14 @@ yarn-debug.log*
 yarn-error.log*
 
 # Environment & secrets
-.env
-.env.*
-!.env.example
+# NOTE: `.env` is intentionally NOT ignored because Next.js inlines
+# NEXT_PUBLIC_* values at build time. The runner stage in the Dockerfile
+# does not copy `.env` so it never ships in the final image.
+.env.local
+.env.*.local
+.env.development
+.env.development.local
+.env.test.local
 
 # Editor / OS
 .vscode

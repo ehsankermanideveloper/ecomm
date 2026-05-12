@@ -30,7 +30,49 @@ COPY . .
 
 ENV NEXT_TELEMETRY_DISABLED=1
 
-RUN pnpm run build
+# Build-time public env vars. Provided via --build-arg in CI; otherwise the
+# values from the committed `.env` file are used (Next.js auto-loads .env at
+# build time). NEXT_PUBLIC_* are inlined into the client bundle, so they must
+# exist at build time, not runtime.
+ARG NEXT_PUBLIC_API_URL=""
+ARG NEXT_PUBLIC_SITE_URL=""
+ARG NEXT_PUBLIC_ENV=""
+ARG NEXT_PUBLIC_CLIENT_URL=""
+ARG NEXT_PUBLIC_ADMIN_URL=""
+ARG NEXT_PUBLIC_SELLER_URL=""
+ARG NEXT_PUBLIC_DEFAULT_LOCALE=""
+ARG NEXT_PUBLIC_CONFIG_IMAGE_URL=""
+ARG NEXT_PUBLIC_GOOGLE_API_MAP=""
+ARG NEXT_PUBLIC_stripe_pk=""
+ARG NEXT_PUBLIC_SENTRY_ENABLED=""
+ARG NEXT_PUBLIC_SENTRY_DSN=""
+ARG SENTRY_AUTH_TOKEN=""
+
+# Write only non-empty build args into `.env.local`, which Next.js loads with
+# higher precedence than `.env`. This means: keep `.env` as a sane default and
+# selectively override individual values in CI without touching the repo.
+RUN set -e; \
+    : > .env.local; \
+    write_var() { \
+        name="$1"; value="$2"; \
+        if [ -n "$value" ]; then echo "$name=$value" >> .env.local; fi; \
+    }; \
+    write_var NEXT_PUBLIC_API_URL          "$NEXT_PUBLIC_API_URL"; \
+    write_var NEXT_PUBLIC_SITE_URL         "$NEXT_PUBLIC_SITE_URL"; \
+    write_var NEXT_PUBLIC_ENV              "$NEXT_PUBLIC_ENV"; \
+    write_var NEXT_PUBLIC_CLIENT_URL       "$NEXT_PUBLIC_CLIENT_URL"; \
+    write_var NEXT_PUBLIC_ADMIN_URL        "$NEXT_PUBLIC_ADMIN_URL"; \
+    write_var NEXT_PUBLIC_SELLER_URL       "$NEXT_PUBLIC_SELLER_URL"; \
+    write_var NEXT_PUBLIC_DEFAULT_LOCALE   "$NEXT_PUBLIC_DEFAULT_LOCALE"; \
+    write_var NEXT_PUBLIC_CONFIG_IMAGE_URL "$NEXT_PUBLIC_CONFIG_IMAGE_URL"; \
+    write_var NEXT_PUBLIC_GOOGLE_API_MAP   "$NEXT_PUBLIC_GOOGLE_API_MAP"; \
+    write_var NEXT_PUBLIC_stripe_pk        "$NEXT_PUBLIC_stripe_pk"; \
+    write_var NEXT_PUBLIC_SENTRY_ENABLED   "$NEXT_PUBLIC_SENTRY_ENABLED"; \
+    write_var NEXT_PUBLIC_SENTRY_DSN       "$NEXT_PUBLIC_SENTRY_DSN"; \
+    SENTRY_AUTH_TOKEN="$SENTRY_AUTH_TOKEN" pnpm run build; \
+    rm -f .env.local
+# Note: SENTRY_AUTH_TOKEN is exported inline for the build process only and
+# is NOT persisted as a Docker ENV layer, so it never lands in the image.
 
 # =========================
 # STAGE 3: Runner
