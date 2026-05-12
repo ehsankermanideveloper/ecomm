@@ -41,7 +41,6 @@ export default function Search() {
         query,
         url,
         keyword,
-        sort,
         enabled: !!q || !!keyword || !!url || !!isBrands || isDiscountedFilter,
     })
     const hasProducts =

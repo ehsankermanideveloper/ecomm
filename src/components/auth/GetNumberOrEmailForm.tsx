@@ -119,7 +119,8 @@ const GetNumberOrEmailForm: FC<GetNumberOrEmailFormProps> = ({ className }) => {
                 className
             )}
         >
-            <Image
+             <Image
+                   loading="lazy"
                 src={mainAuth}
                 alt=""
                 width={120}

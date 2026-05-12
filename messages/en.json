@@ -122,6 +122,7 @@
     "upload-title-1": "Upload image (Optional)",
     "upload-limits": "Accepted formats: SVG, PNG, JPG, or GIF (maximum size 800×400 pixels)",
     "upload-button": "Click to upload",
+    "upload-failed": "Could not upload the file. Please try again or choose a smaller image.",
     "upload-title-3": "Add image",
     "rate-it": "What rating would you give this product?",
     "addToCart": "Add to Cart",
@@ -713,7 +714,7 @@
     "filters": "Filters",
     "what-price-range": "What’s your Price range?",
     "brands": "Brands",
-    "all": "All", 
+    "all": "All",
     "cart-number": "Cart Number",
     "full-name": "Full Name",
     "expiration-date": "Expiration Date",
@@ -1189,7 +1190,7 @@
     "all-items": "All Items",
     "comment-list": "Comment List",
     "to": "to",
-    "4Sough-user":"4Sough user",
+    "4Sough-user": "4Sough user",
     "invoiceModal": {
         "invoiceNumber": "Invoice No.",
         "shipTo": "Ship To",
@@ -1214,5 +1215,7 @@
     "no-comment-product": "No comments have been posted for the products yet!",
     "no-comment-description": "We look forward to sharing your opinions about our products.",
     "without-comment": "No points recorded yet.",
-    "max-discount": "Up to {discount}% discount"
+    "max-discount": "Up to {discount}% discount",
+    "send-with": "Send with",
+    "Search-Any-things-at-Chaharsough-online-Store": "Search for anything in the 4Souq online store"
 }

@@ -23,7 +23,6 @@ export default function SpacialDiscounts({
 }: SpacialDiscountsProps) {
     const t = useTranslations()
     const router = useRouter()
-    const query = href?.split('?')?.[1] ?? ''
 
     const onLinkClick = () => {
         if (href) {
@@ -59,7 +58,7 @@ export default function SpacialDiscounts({
                         className=""
                         width={260}
                         height={320}
-                        src={'/widgets-SpacialDiscounts/2.png'}
+                        src={'/widgets-SpacialDiscounts/discount.webp'}
                         unoptimized
                     />
 

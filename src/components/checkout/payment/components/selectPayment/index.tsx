@@ -88,7 +88,8 @@ const SelectPayment: FC<SelectPaymentProps> = ({}) => {
                         <div className="flex w-full flex-col justify-start gap-3 rounded-2xl border border-grayscale-200 p-4">
                             <div className="flex flex-row justify-start gap-3">
                                 {payment?.iconLink && (
-                                    <Image
+                                     <Image
+                   loading="lazy"
                                         className="h-6 w-6"
                                         src={payment?.iconLink}
                                         width={20}

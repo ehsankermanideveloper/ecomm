@@ -93,7 +93,8 @@ export default function CardProductReview(
                         key={image.id}
                         className="h-20 w-[5.3125rem] overflow-hidden rounded-lg border border-[#CDCFD2]"
                     >
-                        <Image
+                         <Image
+                   loading="lazy"
                             width={300}
                             height={300}
                             src={image?.file?.link}

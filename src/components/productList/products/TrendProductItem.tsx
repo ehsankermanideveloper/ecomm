@@ -53,6 +53,7 @@ const TrendProductItem: FC<ProductItemProps> = ({
                 )}
             >
                 <Image
+                    loading="lazy"
                     src={
                         gallery?.[0]?.url
                             ? `${gallery?.[0]?.url}&x-oss-process=image%2Fresize&h_=300&w_=300`

@@ -19,6 +19,7 @@ const domains = sites ? sites.split(',') : []
 const nextConfig = {
     output: 'standalone',
     images: {
+        formats: ['image/webp', 'image/avif'],
         // unoptimized: true,
         remotePatterns: [
             {
@@ -99,14 +100,18 @@ const nextConfig = {
 
 const withPlugins = withNextIntl(withPWAConfig(nextConfig))
 
-export default withSentryConfig(withPlugins, {
-    org: 'sentry',
-    project: 'frontend-4sough-store',
-    url: 'https://log.bsla.dev',
-    silent: !process.env.CI,
-    authToken: process.env.SENTRY_AUTH_TOKEN,
-    telemetry: false,
-}, {
-    hideSourceMaps: true,
-    disableLogger: true,
-})
+export default withSentryConfig(
+    withPlugins,
+    {
+        org: 'sentry',
+        project: 'frontend-4sough-store',
+        url: 'https://log.bsla.dev',
+        silent: !process.env.CI,
+        authToken: process.env.SENTRY_AUTH_TOKEN,
+        telemetry: false,
+    },
+    {
+        hideSourceMaps: true,
+        disableLogger: true,
+    }
+)

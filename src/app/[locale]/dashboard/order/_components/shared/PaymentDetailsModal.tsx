@@ -245,7 +245,8 @@ const PaymentDetailsModal: FC<PaymentDetailsModalProps> = ({
                                     {t('paymentDetails.receipt-image')}:
                                 </span>
                                 <div className="relative h-48 w-full overflow-hidden rounded-xl border border-grayscale-200">
-                                    <Image
+                                     <Image
+                   loading="lazy"
                                         src={receiptImage}
                                         alt="Receipt"
                                         fill
@@ -381,7 +382,8 @@ const PaymentDetailsModal: FC<PaymentDetailsModalProps> = ({
                                         key={`${src}-${i}`}
                                         className="relative h-48 w-full overflow-hidden rounded-xl border border-grayscale-200"
                                     >
-                                        <Image
+                                         <Image
+                   loading="lazy"
                                             src={src}
                                             alt=""
                                             fill

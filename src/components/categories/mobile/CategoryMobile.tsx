@@ -67,7 +67,8 @@ export default function CategoryMobile({
                                         : ''
                                 }`}
                             >
-                                <Image
+                                 <Image
+                   loading="lazy"
                                     src={imgSrc}
                                     alt={cat?.name as string}
                                     className={`aspect-square w-10 ${cat?.id === categoryId && 'invert'}`}
@@ -125,7 +126,8 @@ export default function CategoryMobile({
                                                 className="flex flex-col items-center justify-start gap-2 rounded-xl text-center text-sm text-grayscale-800 hover:text-primary-500"
                                             >
                                                 <div className="rounded-full bg-grayscale-50 p-3">
-                                                    <Image
+                                                     <Image
+                   loading="lazy"
                                                         src={imgSrc}
                                                         height={40}
                                                         width={40}

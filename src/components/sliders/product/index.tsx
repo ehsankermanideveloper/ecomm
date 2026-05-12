@@ -39,7 +39,8 @@ export default function SliderProduct({
                                             // setSlide(index)
                                         }}
                                     >
-                                        <Image
+                                         <Image
+                   loading="lazy"
                                             src={file.link ?? ''}
                                             priority={false}
                                             alt=""

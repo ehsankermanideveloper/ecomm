@@ -17,7 +17,8 @@ export default function Card({ id, image, title, url }: Props) {
             className="flex flex-col items-center gap-4"
         >
             <div className="relative flex aspect-square w-24 items-center justify-center rounded-full bg-[#EDF6FF] duration-200 lg:w-36 lg:bg-[#EDF6FF]">
-                <Image
+                 <Image
+                   loading="lazy"
                     priority={false}
                     src={image}
                     alt={title}

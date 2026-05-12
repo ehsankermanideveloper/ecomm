@@ -25,7 +25,8 @@ const index: FC<indexProps> = ({}) => {
                 </Link>
             </section>
 
-            <Image
+             <Image
+                   loading="lazy"
                 className="h-[5.875rem] w-[8.875rem] lg:h-[23.125rem] lg:w-[550.5rem]"
                 src={'/images/category/productInfo.png'}
                 priority={false}

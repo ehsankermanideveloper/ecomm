@@ -129,18 +129,27 @@ export default function HeroCarousel({
 
                         const content = (
                             <div className="swiper-slide-content">
-                                <Image
-                                    className="slide-img"
-                                    src={!isDesktop ? mobileSrc : desktopSrc}
-                                    alt={`slide-${idx + 1}`}
-                                    // width={isDesktop?1400:400}
-                                    // height={isDesktop?300:100}
-                                    fill
-                                    // reserve correct responsive behavior
-                                    // sizes="(min-width: 1024px) 1312px, 100vw"
-                                    // reduce “first slide” late paint
-                                    unoptimized
-                                />
+                                <picture>
+                                    <source
+                                        media="(min-width: 1024px)"
+                                        srcSet={desktopSrc}
+                                    />
+
+                                    <Image
+                                        loading={idx === 0 ? 'eager' : 'lazy'}
+                                        className="slide-img"
+                                        src={mobileSrc}
+                                        alt={`slide-${idx + 1}`}
+                                        fill
+                                        sizes="(min-width: 1024px) 1312px, 100vw"
+                                        priority={idx === 0}
+                                        fetchPriority={
+                                            idx === 0 ? 'high' : undefined
+                                        }
+                                        w_={1920}
+                                        h_={512}
+                                    />
+                                </picture>
                                 <div className="overlay-gradient" />
                             </div>
                         )

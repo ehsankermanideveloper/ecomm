@@ -41,7 +41,8 @@ const CustomerImages: FC<IProps> = ({ imagesList, productSSR }) => {
                         key={idx}
                         className="group relative flex h-[139px] w-[139px] flex-shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-transparent bg-[#F2F2F2]"
                     >
-                        <Image
+                         <Image
+                   loading="lazy"
                             src={file.link}
                             alt={`Thumbnail ${idx}`}
                             fill

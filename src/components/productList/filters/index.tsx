@@ -55,7 +55,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
     const { data } = useGetProductList({
         query,
         slug: slug as string,
-        sort,
+        // sort,
     })
 
     const activeSearchData = searchDataProp ?? searchData

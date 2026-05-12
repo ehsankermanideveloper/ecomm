@@ -37,7 +37,8 @@ export default function RecentSearch({
                 className="flex cursor-pointer flex-row items-center gap-2"
                 onClick={selectRecentSearch}
             >
-                <Image
+                 <Image
+                   loading="lazy"
                     alt="time"
                     width={14}
                     priority={false}

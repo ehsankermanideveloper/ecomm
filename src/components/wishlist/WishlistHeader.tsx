@@ -56,6 +56,7 @@ const WishlistHeader = () => {
 
                                             <div className="flex w-full justify-start gap-2 p-4">
                                                 <Image
+                                                    loading="lazy"
                                                     priority={false}
                                                     className="h-24 w-24"
                                                     src={

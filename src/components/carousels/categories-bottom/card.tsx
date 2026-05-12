@@ -18,7 +18,8 @@ export default function Card(props: CarouselCategoriesGroupTypeData) {
                         href={item?.href as any}
                         className="relative flex flex-col items-center gap-2 px-2"
                     >
-                        <Image
+                         <Image
+                   loading="lazy"
                             priority={false}
                             src={item?.image?.link as string}
                             alt={item?.image?.alt || item?.name || ''}
@@ -26,6 +27,7 @@ export default function Card(props: CarouselCategoriesGroupTypeData) {
                             height={320}
                             h_={320}
                             w_={320}
+                            sizes="(min-width: 1024px) min(45%, 320px), 45vw"
                             className="aspect-[136/120] w-full rounded-xl"
                             unoptimized
                         />

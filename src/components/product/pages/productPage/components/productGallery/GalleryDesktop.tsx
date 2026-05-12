@@ -194,7 +194,8 @@ const GalleryDesktop: FC<IProps> = ({ galleries, productName,productSSR }) => {
                             { 'border-primary-500': selectedIndex === idx }
                         )}
                     >
-                        <Image
+                         <Image
+                   loading="lazy"
                             src={gallery.file.link}
                             alt={gallery.file?.altText || productName || ''}
                             fill
@@ -235,7 +236,8 @@ const GalleryDesktop: FC<IProps> = ({ galleries, productName,productSSR }) => {
                     onMouseLeave={handleMouseLeave}
                     onMouseMove={handleMouseMove}
                 >
-                    <Image
+                     <Image
+                   loading="lazy"
                        
                         src={selectedGallery?.file?.link}
                         alt={

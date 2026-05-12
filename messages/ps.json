@@ -37,6 +37,7 @@
     "upload-title-1": "انځور اپلوډ کړئ (اختیاري)",
     "upload-limits": "منل کېدونکي فارمتونه: SVG، PNG، JPG یا GIF (اعظمي اندازه 800×400 پکسل)",
     "upload-button": "د اپلوډ لپاره کلیک وکړئ",
+    "upload-failed": "فایل اپلوډ نشو. بیا هڅه وکړئ یا کوچنی انځور غوره کړئ.",
     "upload-title-3": "انځور اضافه کړئ",
     "rate-it": "تاسو دې محصول ته څو نمره ورکوئ؟",
     "addToCart": "کارت ته اضافه کړئ",
@@ -1165,7 +1166,7 @@
     "age-range-info-ps": "د خپل عمر په اړه د درست معلوماتو ورکولو سره، تاسو موږ سره د ښه خدمت وړاندې کولو کې مرسته کوئ.",
     "your-age-range-ps": "ستاسې د عمر حد",
     "to": "تر",
-    "4Sough-user":"د چهارسوق کاروونکی",
+    "4Sough-user": "د چهارسوق کاروونکی",
     "invoiceModal": {
         "invoiceNumber": "د بل شمېره",
         "shipTo": "لېږدول کېږي",
@@ -1208,5 +1209,7 @@
     "shipping-delivery-title": "لیږد او تحویل",
     "shipping-delivery-description": "زما فرمایش کله او څنګه به ما ته تحویل شي؟",
     "customer-support-title": "د مشتریانو ملاتړ",
-    "customer-support-description": "که له کومې ستونزې سره مخ شم، ایا څوک به مرسته وکړي؟"
+    "customer-support-description": "که له کومې ستونزې سره مخ شم، ایا څوک به مرسته وکړي؟",
+    "send-with": "سره لیږل",
+    "Search-Any-things-at-Chaharsough-online-Store": "په چهار سوق آنلاین پلورنځي کې د هرڅه لټون وکړئ"
 }

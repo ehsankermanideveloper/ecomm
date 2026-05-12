@@ -48,7 +48,8 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
     const HeaderInfo = () => {
         return (
             <li className="flex flex-row justify-start gap-4 rounded-2xl bg-primary-50 p-6">
-                <Image
+                 <Image
+                   loading="lazy"
                     className="h-16 w-16"
                     height={64}
                     width={64}

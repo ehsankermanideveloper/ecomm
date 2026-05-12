@@ -121,7 +121,8 @@ export default function FAQ({ locale }: { locale: LocaleCode }) {
 
                     <div className="flex w-full flex-col justify-evenly gap-5 rounded-2xl bg-primary-700 p-5 lg:flex-row">
                         <div className="flex items-center gap-7">
-                            <Image
+                             <Image
+                   loading="lazy"
                                 src={'/images/icons/email.png'}
                                 priority={false}
                                 alt=""
@@ -149,7 +150,8 @@ export default function FAQ({ locale }: { locale: LocaleCode }) {
                         </div>
                         <div className="border-b border-white lg:h-44 lg:border-s" />
                         <div className="flex items-center gap-7">
-                            <Image
+                             <Image
+                   loading="lazy"
                                 src={'/images/icons/support.png'}
                                 priority={false}
                                 alt=""

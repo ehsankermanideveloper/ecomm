@@ -70,7 +70,8 @@ export function ReviewItem({
                 {/* Product Card */}
                 <div className="flex flex-1 flex-row gap-4">
                     <div className="h-[120px] w-[120px] flex-shrink-0 overflow-hidden rounded-lg bg-grayscale-100">
-                        <Image
+                         <Image
+                   loading="lazy"
                             src={productImage}
                             alt={productName}
                             width={120}
@@ -178,7 +179,8 @@ export function ReviewItem({
                                             onImageClick(reviewImages, i)
                                         }
                                     >
-                                        <Image
+                                         <Image
+                   loading="lazy"
                                             src={src}
                                             width={48}
                                             height={48}
