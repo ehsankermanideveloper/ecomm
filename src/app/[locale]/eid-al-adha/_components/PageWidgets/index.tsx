@@ -104,6 +104,7 @@ function renderDiscCategories(
             title={widget.title}
             data={catsWidget(widget)}
             query="discounted=true"
+            TagTitleCart="h3"
         />
     )
 }

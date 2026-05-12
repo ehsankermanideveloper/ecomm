@@ -3,6 +3,7 @@ import { Locale } from '@/i18n/routing'
 import { altLang } from '@/lib/altLang'
 import { getTranslations } from 'next-intl/server'
 import React from 'react'
+import { translate } from './_constance/translate'
 
 type Props = {
     params: { locale: Locale }
@@ -13,12 +14,14 @@ export async function generateMetadata({
 }: Omit<Props, 'children'>) {
     const isProduction = process.env.NEXT_PUBLIC_ENV === 'production'
     const t = await getTranslations({ locale })
+    const t2 = translate[locale]
     const SITE_ORIGIN = 'https://4sough.com'
-    const basePath = locale === 'fa-AF' ? '' : `/${locale}`
+    const basePath =
+        locale === 'fa-AF' ? '/eid-al-adha' : `/${locale}/eid-al-adha`
     const canonicalUrl = `${SITE_ORIGIN}${basePath}`
 
-    const title = t('title-site')
-    const description = t('description-site')
+    const title = t2.title
+    const description = t2.description
 
     return {
         title,
