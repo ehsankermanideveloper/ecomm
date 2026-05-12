@@ -87,14 +87,14 @@ export default function CardOrderReturned({ ...order }: ResultOrder) {
                                     aria-hidden="true"
                                 />
                                 <span>
-                                    {t('order-returned.goods-received')}
+                                    {t('order-returned-goods-received')}
                                 </span>
                             </div>
 
                             <div className="mt-3 flex items-center gap-3">
                                 <div className="overflow-hidden rounded-md">
-                                     <Image
-                   loading="lazy"
+                                    <Image
+                                        loading="lazy"
                                         src={
                                             getProductImage(item) ||
                                             '/images/product/product-2.png'
@@ -118,7 +118,7 @@ export default function CardOrderReturned({ ...order }: ResultOrder) {
                                             variant="Outline"
                                             aria-hidden="true"
                                         />
-                                        {t('order-returned.technical-defects')}
+                                        {t('order-returned-technical-defects')}
                                     </div>
                                 </div>
                             </div>

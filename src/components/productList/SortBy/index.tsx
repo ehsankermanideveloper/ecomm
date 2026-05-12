@@ -70,20 +70,11 @@ const SortBy: FC<SortByProps> = ({ value, sortOptions, onSelect }) => {
 
     return (
         <Popover open={isOpen} onOpenChange={(e) => setIsOpen(e)}>
-            <PopoverTrigger className="flex flex-row items-center justify-center gap-2">
-                <Button
-                    variant="outline"
-                    className="flex w-fit flex-row items-center justify-between gap-1"
-                >
-                    <Sort size="1.5rem" />
-                    <span className="truncate text-start text-base font-medium">
-                        {
-                            sortOptions?.filter(
-                                (item) => item?.id === value
-                            )?.[0]?.name
-                        }
-                    </span>
-                </Button>
+            <PopoverTrigger className="flex flex-row items-center justify-center gap-2 rounded border px-3 py-2">
+                <Sort size="1.5rem" />
+                <span className="truncate text-base font-medium">
+                    {sortOptions?.find((item) => item?.id === value)?.name}
+                </span>
             </PopoverTrigger>
 
             <PopoverContent className="overflow-hidden rounded-[0.5rem] p-0">
