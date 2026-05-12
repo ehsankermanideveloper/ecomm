@@ -22,7 +22,8 @@ export default async function IndexPage({
         <div className="space-y-4 lg:space-y-6">
             <PageWidgets data={widgets} />
 
-            <AboutHome params={Promise.resolve({ locale })} />
+            <div />
+            {/* <AboutHome params={Promise.resolve({ locale })} /> */}
 
             <OrganizationJsonLd />
         </div>

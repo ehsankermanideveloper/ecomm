@@ -20,7 +20,8 @@ const Logo: FC<LogoTextProps> = ({
     if (type === 'white')
         return (
             <Link href="/">
-                <Image
+                 <Image
+                   loading="lazy"
                     className={className}
                     src={logoWhite}
                     alt="4sough"
@@ -33,7 +34,8 @@ const Logo: FC<LogoTextProps> = ({
     if (type === 'primary')
         return (
             <Link href="/">
-                <Image
+                 <Image
+                   loading="lazy"
                     className={className}
                     src={'/logo.svg'}
                     alt="4sough"

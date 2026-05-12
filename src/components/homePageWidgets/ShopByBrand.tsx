@@ -1,11 +1,10 @@
 'use client'
-import Image from 'next/image'
+import Image from '@/components/image'
 
-import { useLocale } from 'next-intl'
 import { SwiperSlide } from 'swiper/react'
 
-import CarouselProducts from '../carousels/products'
 import { Link } from '@/navigation'
+import CarouselProducts from '../carousels/products'
 
 export type Brand = {
     slug: string
@@ -49,28 +48,28 @@ export default function ShopByBrand({
                 className="[&_.swiper-slide]:w-[120px] ltr:[&_.swiper-slide]:mr-[50px] rtl:[&_.swiper-slide]:ml-[50px]"
             >
                 {data?.map((s, idx) => {
-                    const image = (
-                        <Image
-                            width={200}
-                            height={200}
-                            src={s?.logo?.link}
-                            alt={s?.title || `slide-${idx + 1}`}
-                            loading="lazy"
-                        />
-                    )
-
                     return (
                         <SwiperSlide
-                            key={s.id ?? idx}
+                            key={s?.id ?? idx}
                             className="my-2 !flex aspect-square !h-auto items-center overflow-hidden rounded-full border-2 border-white bg-grayscale-100 ring-2 ring-grayscale-100"
                         >
                             <Link
                                 //@ts-ignore
-                                href={`/brand/${s?.slug}`}
+                                href={`/brand/${s.slug}`}
                                 aria-label={s?.title || `Slide ${idx + 1}`}
                                 className="cursor-pointer"
                             >
-                                {image}
+                                <Image
+                                    loading={idx < 4 ? 'eager' : 'lazy'}
+                                    width={200}
+                                    height={200}
+                                    w_={200}
+                                    h_={200}
+                                    sizes="(min-width: 1024px) 120px, (min-width: 768px) 18vw, 22vw"
+                                    src={s?.logo?.link}
+                                    alt={s?.title || `slide-${idx + 1}`}
+                                    priority={idx < 4}
+                                />
                             </Link>
                         </SwiperSlide>
                     )

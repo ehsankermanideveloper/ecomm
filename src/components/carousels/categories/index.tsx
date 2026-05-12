@@ -9,24 +9,29 @@ import { SwiperSlide } from 'swiper/react'
 import Card from './card'
 import { useTranslations } from 'next-intl'
 import { ProductPLP } from '@/queries/productList/getProductList'
+import { ElementType } from 'react'
 
 export default function CarouselCategories({
     data,
     className,
     title,
     query,
+    TagTitle,
+    TagTitleCart,
 }: {
     data: WidgetsDataType['productCategoryWidget']
     className?: string
     title?: string
     query?: string
+    TagTitle?: ElementType
+    TagTitleCart?: ElementType
 }) {
     const t = useTranslations()
     if (data?.data?.length === 0) return null
 
     return (
         <ContainerPrimary className={cn('relative', className)}>
-            {title && <Title title={title} />}
+            {title && <Title title={title} as={TagTitle} />}
             <Carousel
                 nextID={'category-widget-next'}
                 prevID={'category-widget-prev'}
@@ -72,7 +77,10 @@ export default function CarouselCategories({
                                     }}
                                     className="flex flex-col items-center gap-4"
                                 >
-                                    <Card {...{ image, title }} />
+                                    <Card
+                                        {...{ image, title }}
+                                        TagTitle={TagTitleCart}
+                                    />
                                 </Link>
                             )}
                         </SwiperSlide>

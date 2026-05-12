@@ -28,7 +28,8 @@ export default function MyListCard({
         <div className="relative col-span-1">
             <div className="grid w-full grid-cols-1 gap-3">
                 <div className="relative aspect-square w-full rounded-2xl">
-                    <Image
+                     <Image
+                   loading="lazy"
                         src={image}
                         alt=""
                         priority={false}

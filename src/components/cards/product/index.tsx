@@ -1,18 +1,17 @@
 import ButtonFavorite from '@/components/buttons/favorite'
 import ColorBullets from '@/components/color__bullets'
+import Star from '@/components/icons/star'
 import Image from '@/components/image'
 import ProductDetailsCard from '@/components/productList/products/ProductDetailsCard'
+import ShowCities from '@/components/productList/products/ShowCities'
 import ShowPrice from '@/components/showPrice'
 import { Link } from '@/navigation'
 import { ProductPLP } from '@/queries/productList/getProductList'
+import { FormattedPrice } from '@/queries/types'
+import { useTranslations } from 'next-intl'
 import { Picture } from './Picture'
-import { RateReview } from './RateReview'
 import { Title } from './Title'
 import { VariantColor } from './VariantColor'
-import ShowCities from '@/components/productList/products/ShowCities'
-import { FormattedPrice } from '@/queries/types'
-import Star from '@/components/icons/star'
-import { useTranslations } from 'next-intl'
 
 type Props = ProductPLP & { version?: 'v1.1' | 'v1' }
 
@@ -73,11 +72,11 @@ export default function CardProduct({
                             />
                             {review?.avg}
                         </div>
-                        {Number(review?.count) > 0 && (
+                        {/* {Number(review?.count) > 0 && (
                             <span className="text-xs font-normal text-grayscale-700 md:text-sm">
                                 ({review?.count} {t('review')})
                             </span>
-                        )}
+                        )} */}
                     </div>
 
                     <ShowPrice price={formattedPrice as FormattedPrice} />

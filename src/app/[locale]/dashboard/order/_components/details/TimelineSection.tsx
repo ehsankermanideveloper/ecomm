@@ -63,7 +63,8 @@ const TimelineSection = ({
                         {timelineEntry.date}
                     </p>
                     <div className="flex items-center gap-3">
-                        <Image
+                         <Image
+                   loading="lazy"
                             className="overflow-hidden rounded-[50%]"
                             src={timelineEntry.userAvatar}
                             alt={t('order-timeline-user-avatar-alt')}
@@ -90,7 +91,8 @@ const TimelineSection = ({
                                     key={index}
                                     className="flex h-[56px] w-[56px] items-center justify-center rounded-xl border border-grayscale-200 bg-grayscale-100"
                                 >
-                                    <Image
+                                     <Image
+                   loading="lazy"
                                         src={image}
                                         alt={t('order-timeline-product-image-alt')}
                                         width={30}

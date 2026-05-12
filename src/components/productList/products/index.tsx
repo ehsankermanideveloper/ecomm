@@ -41,7 +41,7 @@ const Products: FC<ProductsProps> = ({ className, initialData }) => {
     const { data, fetchNextPage, isLoading } = useGetProductList({
         query,
         slug: slug as string,
-        sort,
+        // sort,
     })
 
     useEffect(() => {
@@ -75,6 +75,7 @@ const Products: FC<ProductsProps> = ({ className, initialData }) => {
             {!isProduct ? (
                 <div className="flex flex-col items-center justify-center gap-4">
                     <Image
+                        loading="lazy"
                         src={'/images/dashboard/NotFoundProduct.png'}
                         alt="NotFoundProduct"
                         priority={false}

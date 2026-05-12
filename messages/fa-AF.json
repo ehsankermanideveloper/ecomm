@@ -71,6 +71,7 @@
     "upload-title-1": "آپلود تصویر (اختیاری)",
     "upload-limits": "فرمت‌های قابل قبول: SVG، PNG، JPG یا GIF (حداکثر اندازه 800×400 پیکسل)",
     "upload-button": "برای آپلود کلیک کنید",
+    "upload-failed": "آپلود فایل انجام نشد. دوباره تلاش کنید یا تصویر کوچک‌تری انتخاب کنید.",
     "upload-title-3": "افزودن تصویر",
     "rate-it": "به این محصول چه امتیازی می‌دهید؟",
     "description-placeholder": "یک توضیحات وارد کنید...",
@@ -1171,7 +1172,7 @@
     "age-range-info": "با ارائه معلومات درست از سن‌تان، ما را در ارائه خدمات بهتر یاری رسانید.",
     "your-age-range": "بازه سنی شما",
     "to": "تا",
-    "4Sough-user":"کاربر چهارسوق",
+    "4Sough-user": "کاربر چهارسوق",
     "invoiceModal": {
         "invoiceNumber": "شماره سفارش",
         "shipTo": "تحویل به",
@@ -1214,5 +1215,7 @@
     "shipping-delivery-title": "ارسال و تحویل",
     "shipping-delivery-description": "کالا چه زمانی و چطور به دست من می رسد؟",
     "customer-support-title": "پشتیبانی مشتریان",
-    "customer-support-description": "اگر به مشکلی بخورم کسی به من کمک می کند؟"
+    "customer-support-description": "اگر به مشکلی بخورم کسی به من کمک می کند؟",
+    "send-with": "ارسال با",
+    "Search-Any-things-at-Chaharsough-online-Store": "جستجوی هر چیزی در فروشگاه آنلاین چهارسوق"
 }

@@ -203,7 +203,8 @@ const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
                                 rel="noopener noreferrer"
                             >
                                 <div className="flex w-[200px] items-center gap-2 rounded-lg py-3">
-                                    <Image
+                                     <Image
+                   loading="lazy"
                                         height={32}
                                         width={32}
                                         src="/images/magazine.png"

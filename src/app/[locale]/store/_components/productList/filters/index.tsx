@@ -3,18 +3,16 @@
 import useFilterQuery, { AttributeProps } from '@/hooks/useFilterQuery'
 import { cn } from '@/lib/utils'
 import { AttributesType } from '@/queries/productList/getProductList'
-import useProductSearch from '@/queries/search/useProductSearch'
 import { X } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import { useParams, useSearchParams } from 'next/navigation'
 import { Fragment, useEffect, useState, type FC } from 'react'
+import { useGetProductList } from '../../../_hooks/useProducts'
 import BrandFilters from './components/BrandCheckBoxField'
+import CategoryFilters from './components/CategoryCheckBoxField'
 import CityFilters from './components/CityCheckBoxField'
 import CollapsibleLayoutItem from './components/CollapsibleLayoutItem'
 import PriceRangSlider from './components/priceRangSlider'
 import ShowFilterItem from './components/showFilterItem'
-import { useGetProductList } from '../../../_hooks/useProducts'
-import CategoryFilters from './components/CategoryCheckBoxField'
 
 type groupedType = Record<string, { name: string; selected: AttributeProps[] }>
 

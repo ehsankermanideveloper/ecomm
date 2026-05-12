@@ -36,10 +36,10 @@ export const searchProduct = async ({
     const search = q ? '&q=' + q : ''
     const qu = query ? '&' + query : ''
     const sor = sort ? '&sort=' + sort : ''
-    const discountedParam = discounted ? '&discounted=true' : ''
-    let searchUrl = `/v1/search/global?${o}${s}${sortCityParam}${qu}${search}${sor}${k}${discountedParam}`
+
+    let searchUrl = `/v1/search/global?${o}${s}${sortCityParam}${qu}${search}${sor}${k}`
     if (url)
-        searchUrl = `${url}?${o}${s}${sortCityParam}${qu}${search}${sor}${k}${discountedParam}`
+        searchUrl = `${url}?${o}${s}${sortCityParam}${qu}${search}${sor}${k}`
 
     return fetchWithAuth(searchUrl).then((r) => r.json())
 }

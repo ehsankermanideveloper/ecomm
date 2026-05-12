@@ -10,6 +10,11 @@ import { useTranslations } from 'next-intl'
 import { Button } from '@/components/ui/button'
 import { Loader2 } from 'lucide-react'
 import { useMutation } from '@tanstack/react-query'
+import { toast } from 'react-toastify'
+import { compressImageFileForUpload } from '@/utils/compressImageForUpload'
+
+const RECEIPT_IMAGE_MAX_W = 800
+const RECEIPT_IMAGE_MAX_H = 400
 
 export function UploadImage({
     filesID,
@@ -31,28 +36,52 @@ export function UploadImage({
     const inputRef = useRef<HTMLInputElement | null>(null)
 
     const [images, setImages] = useState<FileType[]>([])
+    const [isPreparingFile, setIsPreparingFile] = useState(false)
 
     // add image
     const addFileMutation = useMutation({
         mutationKey: ['add-image-file'],
-        mutationFn: addFile,
-        onSuccess: (res) => {
-            if (res.success) {
+        mutationFn: async ({
+            formData,
+            file,
+        }: {
+            formData: FormData
+            file: File
+        }) => {
+            const res = await addFile(formData)
+            return { res, file }
+        },
+        onSuccess: ({ res, file }) => {
+            if (res.success && res.result?.id && res.result?.link) {
                 const newFile = { link: res.result.link, id: res.result.id }
                 setImages((img) => [...img, newFile])
-                // Call onFileSelect with both the File object and server response
-                onFileSelect?.(selectedFile, newFile)
+                onFileSelect?.(file, newFile)
+                return
             }
+            const apiMsg: unknown =
+                res.snackbar?.message ?? res.error?.message
+            const text =
+                typeof apiMsg === 'string'
+                    ? apiMsg
+                    : Array.isArray(apiMsg)
+                      ? apiMsg
+                            .filter((m): m is string => typeof m === 'string')
+                            .join(', ')
+                      : null
+            toast.error(text || t('upload-failed'))
+        },
+        onError: () => {
+            toast.error(t('upload-failed'))
         },
     })
+
+    const uploadBusy = isPreparingFile || addFileMutation.isPending
 
     // delete image
     const deleteFileMutation = useMutation({
         mutationKey: ['delete-image-file'],
         mutationFn: deleteFile,
     })
-
-    const [selectedFile, setSelectedFile] = useState<File | null>(null)
 
     const uploadHandle = () => {
         if (images.length >= maxImages) {
@@ -67,44 +96,44 @@ export function UploadImage({
         deleteFileMutation.mutateAsync(imageId).catch(() => {})
     }
 
-    const changeHandle = (e: ChangeEvent<HTMLInputElement>) => {
-        const file = e?.target?.files
-        if (file && file.length > 0) {
-            if (images.length >= maxImages) {
-                alert(`Maximum ${maxImages} images allowed`)
-                return
-            }
+    const prepareAndUpload = async (raw: File, inputEl?: HTMLInputElement) => {
+        if (images.length >= maxImages) {
+            alert(`Maximum ${maxImages} images allowed`)
+            return
+        }
 
-            setSelectedFile(file[0])
+        setIsPreparingFile(true)
+        try {
+            const file = await compressImageFileForUpload(raw, {
+                maxWidth: RECEIPT_IMAGE_MAX_W,
+                maxHeight: RECEIPT_IMAGE_MAX_H,
+            })
 
             const formData = new FormData()
-            formData.append('file', file[0])
-            formData.append('description', file[0].name)
+            formData.append('file', file)
+            formData.append('description', file.name)
             formData.append('isPublic', 'true')
             formData.append('storagePath', 'markets')
 
-            addFileMutation.mutate(formData)
+            addFileMutation.mutate({ formData, file })
+        } finally {
+            setIsPreparingFile(false)
+        }
+        if (inputEl) inputEl.value = ''
+    }
+
+    const changeHandle = async (e: ChangeEvent<HTMLInputElement>) => {
+        const file = e?.target?.files
+        if (file && file.length > 0) {
+            await prepareAndUpload(file[0], e.target)
         }
     }
 
-    const handleDrop = (e: DragEvent<HTMLButtonElement>) => {
+    const handleDrop = async (e: DragEvent<HTMLButtonElement>) => {
         e.preventDefault()
         const files = e.dataTransfer.files
         if (files && files.length > 0) {
-            if (images.length >= maxImages) {
-                alert(`Maximum ${maxImages} images allowed`)
-                return
-            }
-
-            setSelectedFile(files[0])
-
-            const formData = new FormData()
-            formData.append('file', files[0])
-            formData.append('description', files[0].name)
-            formData.append('isPublic', 'true')
-            formData.append('storagePath', 'markets')
-
-            addFileMutation.mutate(formData)
+            await prepareAndUpload(files[0])
         }
     }
 
@@ -123,15 +152,13 @@ export function UploadImage({
 
             <button
                 type="button"
-                disabled={
-                    addFileMutation.isPending || images.length >= maxImages
-                }
+                disabled={uploadBusy || images.length >= maxImages}
                 className="flex h-32 w-full flex-col items-center justify-center gap-2 rounded-xl border border-grayscale-200 px-6 py-4 font-normal text-grayscale-950 disabled:opacity-50"
                 onClick={uploadHandle}
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={handleDrop}
             >
-                {addFileMutation.isPending ? (
+                {uploadBusy ? (
                     <Loader2 className="h-8 w-8 animate-spin" />
                 ) : (
                     <div className="flex flex-col items-center gap-2">
@@ -190,7 +217,8 @@ export function UploadImage({
                                     '-'
                                 )}
                             </Button>
-                            <Image
+                             <Image
+                   loading="lazy"
                                 src={image.link}
                                 priority={false}
                                 alt=""

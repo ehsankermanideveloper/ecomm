@@ -38,7 +38,8 @@ const CartPage: FC<CartPageProps> = ({
                     className="flex flex-col items-center justify-start gap-2"
                 >
                     <div className="flex w-full justify-start gap-2">
-                        <Image
+                         <Image
+                   loading="lazy"
                             priority={false}
                             className="h-28 w-28 rounded-lg bg-gray-400"
                             src={

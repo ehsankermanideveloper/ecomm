@@ -70,8 +70,8 @@ export default function CommentCart({
                         unoptimized
                     />
 
-                    <div className="space-y-2">
-                        <h3 className="line-clamp-3 font-yakanEnNum text-sm font-semibold text-grayscale-950">
+                    <div className="relative w-full space-y-2">
+                        <h3 className="font-yakanEnNum line-clamp-3 text-sm font-semibold text-grayscale-950">
                             {review?.product?.name}
                         </h3>
 

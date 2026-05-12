@@ -10,11 +10,10 @@ import ShowRate from '@/components/showRate'
 import { CreateTicket } from '@/components/ticketing'
 import { Button } from '@/components/ui/button'
 import useReviewRating from '@/hooks/useReviewRating'
+import { Link } from '@/navigation'
 import useProductPrice from '@/queries/product/useProductPrice'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import { NoteRemove } from 'iconsax-react'
-import { useLocale } from 'next-intl'
-import { Link } from '@/navigation'
 
 interface IProps {
     productBrandSlug: Product['brand']['slug']
@@ -34,7 +33,6 @@ const ProductTitle: FC<IProps> = ({
 }) => {
     const productInstanceId = suggestedInstance?.id
     const productInstanceSlug = suggestedInstance?.slug
-    const locale = useLocale()
     const dataReview = useReviewRating(selectedInstance?.slug)
     const { productSuggestedPrice } = useProductPrice(productInstanceSlug)
     const price = productSuggestedPrice(productInstanceId)
@@ -52,7 +50,7 @@ const ProductTitle: FC<IProps> = ({
                         {brandTitle}
                     </Link>
 
-                    <h1 className="line-clamp-2 text-lg font-semibold text-grayscale-950 md:text-xl font-yakanEnNum">
+                    <h1 className="line-clamp-2 font-yakanEnNum text-lg font-semibold text-grayscale-950 md:text-xl">
                         {name}
                     </h1>
                 </div>

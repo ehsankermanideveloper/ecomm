@@ -200,7 +200,7 @@ export default function ButtonAddToCart({
     return (
         <>
             <p className="flex flex-col items-start gap-4 text-lg font-semibold capitalize text-grayscale-950">
-                {showOutOfStuckText ? (
+                {showOutOfStuckText || quantity == 0 ? (
                     t('out-of-stock')
                 ) : (
                     <Button

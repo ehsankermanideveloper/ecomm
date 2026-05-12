@@ -23,10 +23,10 @@ export default function Title({ title, url, subTitle, icon }: Props) {
             <div className="relative flex w-full items-center gap-2">
                 {icon ?? ''}
 
-                <h2 className="text-base font-bold capitalize text-grayscale-950 lg:text-2xl">
+                {/* <h2 className="text-base font-bold capitalize text-grayscale-950 lg:text-2xl">
                     {title}
-                </h2>
-
+                </h2> */}
+                {title}
                 {url && (
                     <button
                         type="button"

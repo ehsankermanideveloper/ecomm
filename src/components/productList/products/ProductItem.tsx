@@ -1,20 +1,19 @@
-import type { FC } from 'react'
+import ColorBullets from '@/components/color__bullets'
+import Star from '@/components/icons/star'
+import ShowPrice from '@/components/showPrice'
+import { cn } from '@/lib/utils'
+import { Link } from '@/navigation'
+import { ProductPLP } from '@/queries/productList/getProductList'
+import { FormattedPrice } from '@/queries/types'
+import { useTranslations } from 'next-intl'
 import dynamic from 'next/dynamic'
+import Image from 'next/image'
+import type { FC } from 'react'
+import ShowCities from './ShowCities'
 
 const ButtonFavorite = dynamic(() => import('@/components/buttons/favorite'), {
     ssr: false,
 })
-import ColorBullets from '@/components/color__bullets'
-import ShowPrice from '@/components/showPrice'
-import ShowRate from '@/components/showRate'
-import ShowCities from './ShowCities'
-import { cn } from '@/lib/utils'
-import { Link } from '@/navigation'
-import { ProductPLP } from '@/queries/productList/getProductList'
-import Image from 'next/image'
-import { FormattedPrice } from '@/queries/types'
-import Star from '@/components/icons/star'
-import { useTranslations } from 'next-intl'
 
 interface ProductItemProps {
     product: ProductPLP
@@ -63,6 +62,7 @@ const ProductItem: FC<ProductItemProps> = ({
                 )}
             >
                 <Image
+                    loading="lazy"
                     src={
                         gallery?.[0]?.url
                             ? `${gallery?.[0]?.url}&x-oss-process=image%2Fresize&h_=250&w_=250`

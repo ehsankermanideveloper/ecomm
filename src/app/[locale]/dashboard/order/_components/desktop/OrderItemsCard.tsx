@@ -214,7 +214,8 @@ const OrderItemsCard: FC<Props> = ({
                                                 <div
                                                     className={imageWrapperClass}
                                                 >
-                                                    <Image
+                                                     <Image
+                   loading="lazy"
                                                         className="object-contain"
                                                         src={
                                                             getProductImage(
@@ -282,7 +283,8 @@ const OrderItemsCard: FC<Props> = ({
                                                 <div
                                                     className={imageWrapperClass}
                                                 >
-                                                    <Image
+                                                     <Image
+                   loading="lazy"
                                                         className="object-contain"
                                                         src={
                                                             getProductImage(

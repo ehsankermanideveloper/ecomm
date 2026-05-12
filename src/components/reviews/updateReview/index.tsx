@@ -100,7 +100,8 @@ export default function UpdateReview({
             <div className="h-[80vh] overflow-y-auto lg:pb-20">
                 <div className="flex gap-3 border-b border-[#DDDDDD] p-4">
                     <div className="aspect-square w-40 overflow-hidden rounded-2xl">
-                        <Image
+                         <Image
+                   loading="lazy"
                             alt=""
                             width={100}
                             priority={false}
