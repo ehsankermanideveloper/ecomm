@@ -30,8 +30,7 @@ export default function Comments({ storeSlug, total }: IComments) {
         <>
             <div className="flex items-center justify-between">
                 <div className="text-lx font-bold text-grayscale-950">
-                    <span>{t('comment-list')}</span>{' '}
-                    {isComments && `(${data?.result?.length})`}
+                    <span>{t('comment-list')}</span> ({data?.result?.length})
                 </div>
 
                 {isComments && <SortComment />}
