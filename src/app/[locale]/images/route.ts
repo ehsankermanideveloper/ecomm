@@ -1,10 +1,11 @@
 // app/sitemaps/images/[slug]/route.ts
 
+import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth';
 import { NextRequest, NextResponse } from 'next/server'
 
 export async function GET(req: NextRequest) {
-    const response = await fetch(
-        `http://192.168.2.119:8081/api/v1/storages/public/?fileKey=sitemaps/fa/image-sitemap.xml`
+    const response = await fetchWithAuth(
+        `/v1/storages/public/?fileKey=sitemaps/image-sitemap.xml`
     )
 
     const xml = await response?.text()
