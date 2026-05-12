@@ -53,7 +53,8 @@ export default function CarouselProductCompareMobile() {
                                     </div>
 
                                     <div>
-                                        <Image
+                                         <Image
+                   loading="lazy"
                                             width={100}
                                             height={100}
                                             alt=""

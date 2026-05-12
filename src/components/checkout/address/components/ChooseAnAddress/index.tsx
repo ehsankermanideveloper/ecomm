@@ -61,7 +61,8 @@ const ChooseAnAddress: FC<ChooseAnAddressProps> = ({
         <>
             {sortedAddresses?.length === 0 && (
                 <div className="flex w-full flex-col items-center gap-4">
-                    <Image
+                     <Image
+                   loading="lazy"
                         src="/icons/empty-address.svg"
                         alt=""
                         width={250}

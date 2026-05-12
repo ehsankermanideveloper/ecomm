@@ -37,7 +37,8 @@ const ShowItemPreView: FC<ShowItemPreViewProps> = ({
                 className
             )}
         >
-            <Image
+             <Image
+                   loading="lazy"
                 className="col-span-2 my-auto h-auto w-full"
                 src={product?.productInstance?.gallery?.[0]?.file?.link ?? ''}
                 alt={`${product?.productInstance?.product?.name}  کد${product?.productInstance?.product?.code}` || ''}

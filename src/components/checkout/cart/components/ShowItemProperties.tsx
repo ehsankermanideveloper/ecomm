@@ -12,7 +12,7 @@ export default function ShowItemProperties({
 
     if (fieldsValue?.length > 0)
         return (
-            <ul className="flex flex-col flex-wrap justify-start gap-x-4 gap-y-2 text-xs md:flex-row lg:items-center">
+            <ul className="flex flex-col flex-wrap justify-start gap-4 text-xs md:flex-row lg:items-center">
                 {fieldsValue
                     ?.filter((item) => item?.field?.affectPrice)
                     ?.map(({ id, field, type, options }) => (

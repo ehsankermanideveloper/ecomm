@@ -68,7 +68,9 @@ export default function ShowPrice(props: ShowPriceType) {
                     className
                 )}
             >
-                <span {...props}>{Number(price?.fixed?.value).toLocaleString()}</span>
+                <span {...props}>
+                    {Number(price?.fixed?.value).toLocaleString()}
+                </span>
                 <span>{price?.fixed?.currency?.symbol}</span>
             </div>
         )

@@ -16,6 +16,7 @@ import useUserData from '@/queries/user/useUserData'
 import { useCartActions } from '@/queries/cart/useCart'
 import { useRouter } from 'next/navigation'
 import ShowCities from './ShowCities'
+import { FormattedPrice } from '@/queries/types'
 
 interface ProductItemProps {
     product: ProductPLP
@@ -112,7 +113,10 @@ const ProductDetailsItem: FC<ProductItemProps> = ({
                 </div>
 
                 <Image
-                    src={(gallery?.[0]?.url as string)+'&x-oss-process=image%2Fresize&h_=250&w_=250'}
+                    src={
+                        (gallery?.[0]?.url as string) +
+                        '&x-oss-process=image%2Fresize&h_=250&w_=250'
+                    }
                     width={310}
                     height={310}
                     h_={300}
@@ -145,14 +149,15 @@ const ProductDetailsItem: FC<ProductItemProps> = ({
                         />
                         {review?.avg}
                     </div>
-
-                    <span className="text-xs font-normal text-grayscale-700 md:text-sm">
-                        ({review?.count} {t('reviews')})
-                    </span>
+                    {Number(review?.count) > 0 && (
+                        <span className="text-xs font-normal text-grayscale-700 md:text-sm">
+                            ({review?.count} {t('review')})
+                        </span>
+                    )}
                 </div>
 
                 <ShowPrice
-                    price={formattedPrice}
+                    price={formattedPrice as FormattedPrice}
                     className={cn(
                         'truncate text-base font-bold text-grayscale-950 md:text-2xl'
                     )}

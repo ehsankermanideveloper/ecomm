@@ -177,7 +177,8 @@ const DeliveryProofModal = ({
                                         {t('order-delivery-proof-image-title')}
                                     </p>
                                     <div className="relative aspect-video w-full overflow-hidden rounded-lg">
-                                        <Image
+                                         <Image
+                   loading="lazy"
                                             src={data.proofImage}
                                             alt={t(
                                                 'order-delivery-proof-image-alt'

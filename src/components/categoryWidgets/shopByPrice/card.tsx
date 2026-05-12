@@ -26,7 +26,8 @@ export default function Card({ id, image, discount, name, price }: Props) {
                 </span>
             </div>
             <div className="relative flex aspect-square w-24 items-center justify-center rounded-full bg-[#EDF6FF] lg:w-36">
-                <Image
+                 <Image
+                   loading="lazy"
                     src={image}
                     alt={name}
                     priority={false}

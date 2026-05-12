@@ -1,11 +1,10 @@
 'use client'
 const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE
 
-import { useCustomerCityId} from '@/feature/customerCity'
+import { useCustomerCityId } from '@/feature/customerCity'
 import { keepPreviousData, useInfiniteQuery } from '@tanstack/react-query'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Price, Response } from '../types'
-import { Filters } from '@/components/productList/filters/types'
 
 export enum FieldTypeEnum {
     SELECT = 'select',
@@ -25,10 +24,16 @@ export type Cities = {
 }
 
 export type ProductPLP = {
+    name?: string
     title?: string
+    image?: {
+        id: string
+        link: string
+        altText?: string | null
+    }
     productName?: string
-    productCode:string
-    cities: Cities[]
+    productCode?: string
+    cities?: Cities[]
     productModel?: string
     productId?: string
     slug: string
@@ -51,6 +56,22 @@ export type ProductPLP = {
         min: Price
         max: Price
         fixed: Price
+        afterDiscount?:
+            | null
+            | string
+            | {
+                  value: number | string
+                  currency: { symbol: string; name: string }
+              }
+        discount?:
+            | null
+            | string
+            | {
+                  amount: string | number
+                  id: string
+                  precent: number
+                  maxUsagePerUser: number
+              }
     }
     totalPrice?: string
     createdAt?: string
@@ -58,6 +79,10 @@ export type ProductPLP = {
     rn?: string
     wishList: {
         favorite: boolean
+    }
+    maxDiscount?: {
+        amount: string
+        precent: number
     }
 }
 
@@ -77,10 +102,12 @@ export type CategoryType = {
         image: {
             id: string
             link: string
+            altText?: string | null
         }
         icon: {
             id: string
             link: string
+            altText?: string | null
         }
     }[]
 }
@@ -88,11 +115,14 @@ export type AttributesType = {
     id: string
     name: string
     fieldName: string
-    type: FieldTypeEnum
+    helpText?: string
+    type: FieldTypeEnum | string
+    affectPrice?: boolean
     options: {
         id: string
         name: string
         value: string
+        priority?: number
     }[]
 }
 export type FilterPrice = {
@@ -110,6 +140,7 @@ export type BrandsType = {
     description: string
     code: string
     value: string
+    showBrandInTitle?: boolean
 }
 export type PriceRangeType = {
     max: FilterPrice
@@ -117,15 +148,20 @@ export type PriceRangeType = {
 }
 
 export type SortOptionItem = {
-    id: string
+    id: string | number
     name: string
 }
 export type ResultPLP = {
     category: CategoryType
-    filters: Filters
+    filters: {
+        cities?: Cities[]
+        brands?: BrandsType[]
+        attributes?: AttributesType[]
+        priceRange?: PriceRangeType
+    }
     products: ProductPLP[]
     sort: {
-        current: string
+        current: string | number
     }
     sortOptions: SortOptionItem[]
 }

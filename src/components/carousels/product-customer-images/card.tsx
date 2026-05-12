@@ -37,7 +37,8 @@ export default function Card({
 }: Props) {
     return (
         <div className="relative h-[10.4375rem] w-[10.6875rem] overflow-hidden rounded-lg border border-[#CDCFD2]">
-            <Image
+             <Image
+                   loading="lazy"
                 src={image}
                 height={200}
                 width={200}

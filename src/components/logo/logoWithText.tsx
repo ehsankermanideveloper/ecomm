@@ -11,7 +11,8 @@ const LogoWithText: FC<LogoWithTextProps> = ({ className, link = true }) => {
     if (link)
         return (
             <Link href={'/'} className="relative flex min-w-fit flex-row gap-2">
-                <Image
+                 <Image
+                   loading="lazy"
                     src={'/logo.svg'}
                     alt=""
                     className={`h-9 w-auto lg:h-12 ${className}`}
@@ -27,7 +28,8 @@ const LogoWithText: FC<LogoWithTextProps> = ({ className, link = true }) => {
             </Link>
         )
     return (
-        <Image
+         <Image
+                   loading="lazy"
             src={'/logo.svg'}
             alt=""
             className={`h-9 w-auto lg:h-12 ${className}`}

@@ -97,7 +97,8 @@ const MobileOrderCardItems: FC<Props> = ({ header, isOpen, isVertical, items }) 
                                         key={item.id || index}
                                         className="flex h-12 w-12 flex-shrink-0 items-center justify-center overflow-hidden rounded-md bg-[#F2F2F2] p-1"
                                     >
-                                        <Image
+                                         <Image
+                   loading="lazy"
                                             className="object-contain"
                                             src={getProductImage(item)}
                                             width={48}
@@ -129,7 +130,8 @@ const MobileOrderCardItems: FC<Props> = ({ header, isOpen, isVertical, items }) 
                         // Single item: show full details
                         <div className="flex w-full gap-3">
                             <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center overflow-hidden rounded-md bg-[#F2F2F2] p-1">
-                                <Image
+                                 <Image
+                   loading="lazy"
                                     className="object-contain"
                                     src={getProductImage(items[0])}
                                     width={48}

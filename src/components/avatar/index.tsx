@@ -75,7 +75,7 @@ export function Avatar({
                     )}
                 ></span>
             )}
-            <AvatarShadcn className={cn(sizeClasses[size], className)}>
+            <AvatarShadcn className={cn(sizeClasses[size])}>
                 <AvatarImage src={src} alt="@shadcn" />
                 <AvatarFallback>{fallback}</AvatarFallback>
             </AvatarShadcn>

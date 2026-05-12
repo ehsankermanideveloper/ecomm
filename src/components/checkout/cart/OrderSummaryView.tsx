@@ -70,7 +70,8 @@ export default function OrderSummaryView({ orderCode }: Props) {
                                     key={item.id}
                                     className="flex items-start gap-3"
                                 >
-                                    <Image
+                                     <Image
+                   loading="lazy"
                                         width={100}
                                         height={100}
                                         src={

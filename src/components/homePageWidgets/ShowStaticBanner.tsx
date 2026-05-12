@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import ContainerPrimary from '../containers/primary'
 
-import { Link } from '@/navigation'
+import { Link, parseHref } from '@/navigation'
 import { StaticImport } from 'next/dist/shared/lib/get-img-props'
 import { Skeleton } from '../ui/skeleton'
 import Title from './Title'
@@ -16,35 +16,37 @@ type ShowStaticBannerProps = {
 }
 export default function ShowStaticBanner({
     img,
-
     imgMobile,
     className,
     title,
     href,
     alt,
 }: ShowStaticBannerProps) {
+    const link = parseHref(href)
+
     return (
         <ContainerPrimary className={className}>
-            <Link
-                href={(href ?? '') as any}
-                className="relative inline-block h-full w-full"
-            >
+            <Link href={link} className="relative inline-block h-full w-full">
                 {title && <Title title={title} />}
                 <Image
+                    loading="lazy"
                     alt={`${alt ?? title}`}
                     src={img as string | StaticImport}
                     width={1400}
                     height={230}
+                    sizes="(min-width: 1024px) min(1312px, 100vw), 0px"
                     className="hidden h-full w-full rounded-xl object-cover lg:block lg:rounded-2xl"
                     unoptimized={
                         typeof img === 'string' && img.includes('.svg')
                     }
                 />
                 <Image
+                    loading="lazy"
                     alt={`${alt ?? title}`}
                     src={(imgMobile ?? img) as string | StaticImport}
                     width={1200}
                     height={900}
+                    sizes="(max-width: 1023px) 100vw, 0px"
                     className="block h-full w-full rounded-xl object-cover lg:hidden lg:rounded-2xl"
                     unoptimized={
                         typeof (imgMobile ?? img) === 'string' &&

@@ -72,7 +72,8 @@ const ShowTextMessage = forwardRef<HTMLDivElement, ShowTextMessageProps>(
                                         key={file?.fileId}
                                         trigger={
                                             <button key={file?.fileId}>
-                                                <Image
+                                                 <Image
+                   loading="lazy"
                                                     alt=""
                                                     priority={false}
                                                     width={190}
@@ -83,7 +84,8 @@ const ShowTextMessage = forwardRef<HTMLDivElement, ShowTextMessageProps>(
                                             </button>
                                         }
                                         component={
-                                            <Image
+                                             <Image
+                   loading="lazy"
                                                 alt=""
                                                 width={1000}
                                                 priority={false}
