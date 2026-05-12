@@ -63,6 +63,7 @@ export default async function Header({ data }: IHeader) {
                 <ModalShareLinkSocial
                     label={t('share')}
                     triggerClassName="max-w-max bg-translate"
+                    description={t('share-store')}
                 />
             </div>
         </div>
