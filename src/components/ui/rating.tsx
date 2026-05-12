@@ -48,7 +48,7 @@ export function Rating({
     className,
     size = 20,
 }: RatingProps) {
-    const uniqueId = React.useId()
+    const uniqueId = React.useId().replaceAll(':', '')
     const [hoverValue, setHoverValue] = React.useState<number | null>(null)
 
     const handleClick = (index: number) => {
@@ -115,12 +115,7 @@ export function Rating({
                 </defs>
             </svg>
 
-            <div
-                className={cn(
-                    'flex flex-row items-center gap-1',
-                    className
-                )}
-            >
+            <div className={cn('flex flex-row items-center gap-1', className)}>
                 {Array.from({ length: max }).map((_, i) => {
                     const index = i + 1
                     const fillPercent = getStarFill(i)

@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils'
 import useDir from '@/hooks/useDir'
 
 export function InputNumber({ label, error, ...rest }: Input) {
-    const id = useId()
+    const id = useId().replaceAll(':', '')
     const dir = useDir()
 
     return (
