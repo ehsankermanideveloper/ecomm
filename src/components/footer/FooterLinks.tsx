@@ -93,20 +93,14 @@ const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
                     <div className="md:col-span-1 lg:col-span-1">
                         <TitleList title={company.title} />
                         <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
-                           
                             <li>
-                                <Link href={'/about-us'}>
+                                <Link
+                                    href={'/about-us'}
+                                    className="font-yakanEnNum"
+                                >
                                     {t.rich('about-us', {
                                         count: 4,
-                                        num: (chunks) => (
-                                            <span
-                                                style={{
-                                                    fontFamily: 'DM Sans',
-                                                }}
-                                            >
-                                                {chunks}
-                                            </span>
-                                        ),
+                                        num: (chunks) => <span>{chunks}</span>,
                                     })}
                                 </Link>
                             </li>
@@ -152,7 +146,7 @@ const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
                                 <a
                                     href={`mailto:${supportEmail}`}
                                     rel="noopener noreferrer"
-                                   className='font-yakanEnNum'
+                                    className="font-yakanEnNum"
                                 >
                                     {supportEmail}
                                 </a>
@@ -203,8 +197,8 @@ const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
                                 rel="noopener noreferrer"
                             >
                                 <div className="flex w-[200px] items-center gap-2 rounded-lg py-3">
-                                     <Image
-                   loading="lazy"
+                                    <Image
+                                        loading="lazy"
                                         height={32}
                                         width={32}
                                         src="/images/magazine.png"

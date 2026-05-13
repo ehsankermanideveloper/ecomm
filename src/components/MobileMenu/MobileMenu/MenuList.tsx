@@ -139,7 +139,7 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                 <MenuItemLayout>
                     <Link
                         href={'/about-us'}
-                        className="flex flex-row items-center justify-start gap-2 text-base font-semibold"
+                        className="flex flex-row items-center justify-start gap-2 text-base font-semibold font-yakanEnNum"
                     >
                         <Profile2User className="text-primary-600" />
                         <span>
