@@ -146,6 +146,7 @@ export default function HomePageWidgets({
             {shopByBrand && (
                 <ShopByBrand
                     title={shopByBrand.title}
+                    subTitle={shopByBrand.description}
                     data={shopByBrand?.data ?? []}
                 />
             )}
