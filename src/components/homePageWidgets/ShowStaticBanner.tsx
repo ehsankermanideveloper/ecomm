@@ -1,8 +1,7 @@
-import Image from 'next/image'
-import ContainerPrimary from '../containers/primary'
-
 import { Link, parseHref } from '@/navigation'
 import { StaticImport } from 'next/dist/shared/lib/get-img-props'
+import Image from 'next/image'
+import ContainerPrimary from '../containers/primary'
 import { Skeleton } from '../ui/skeleton'
 import Title from './Title'
 

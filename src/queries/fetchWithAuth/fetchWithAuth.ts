@@ -11,9 +11,10 @@ const apiUrl = process.env.NEXT_PUBLIC_API_URL
 
 export default async function fetchWithAuth(
     url: string,
-    options: RequestInit = {}
+    options: RequestInit = {},
+    locale?:Locale
 ): Promise<Response> {
-    const language = (Cookies.get('NEXT_LOCALE') || defaultLocale) as Locale
+    const language =locale|| (Cookies.get('NEXT_LOCALE') || defaultLocale) as Locale
 
     const token = await getSession()
     const accessToken = token.accessToken

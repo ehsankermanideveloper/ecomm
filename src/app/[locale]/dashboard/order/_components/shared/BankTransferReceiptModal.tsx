@@ -1,29 +1,32 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { useTranslations, useLocale } from 'next-intl'
-import { toast } from 'react-toastify'
-import { useForm } from 'react-hook-form'
-import { zodResolver } from '@hookform/resolvers/zod'
-import { z } from 'zod'
-import { CardTick } from 'iconsax-react'
-import { Button } from '@/components/ui/button'
-import ResponsiveModal from '@/components/modals/responsive-modal'
+import type { DateType } from '@/_types/date'
+import { DatePickerInput } from '@/components/form/datePicker'
 import { Input } from '@/components/form/input'
 import SelectForm, { SelectItem } from '@/components/form/select'
 import { TextArea } from '@/components/form/textArea'
-import { DatePickerInput } from '@/components/form/datePicker'
 import { UploadImage } from '@/components/form/uploadImage'
 import type { FileType } from '@/components/form/uploadImage/type'
-import { cn, formatDateStandard } from '@/lib/utils'
+import { Button } from '@/components/ui/button'
 import useResponsive from '@/lib/useResponsive'
-import useAvailableBanks from '@/queries/order/useAvailableBanks'
+import { cn } from '@/lib/utils'
 import useAddReceipt from '@/queries/bankTransfer/useAddReceipt'
-import { convertJalaliToGregorian, convertDateTypeToStandardDate } from '@/utils/convertJalaliToGregorian'
-import { BankTransferReceiptSuccessModal } from './BankTransferReceiptSuccessModal'
-import type { FormattedPrice } from '@/queries/types'
-import type { DateType } from '@/_types/date'
-import type { ReactNode } from 'react'
+import useAvailableBanks from '@/queries/order/useAvailableBanks'
+import { convertJalaliToGregorian } from '@/utils/convertJalaliToGregorian'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { CardTick } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
+import {
+    useCallback,
+    useEffect,
+    useMemo,
+    useState,
+    type FormEventHandler,
+} from 'react'
+import { useForm } from 'react-hook-form'
+import { toast } from 'react-toastify'
+import { z } from 'zod'
+import BankTransferReceiptSuccessModal from './BankTransferReceiptSuccessModal'
 
 /* ------------------ Types ------------------ */
 
@@ -49,15 +52,9 @@ export interface BankTransferFormValues {
 
 interface BankTransferReceiptModalProps {
     orderCode: string
-    open?: boolean
     onClose?: () => void
-    onOpenChange?: (open: boolean) => void
-    trigger?: ReactNode
-    onSubmit?: (data: BankTransferFormData) => Promise<void>
-    className?: string
     onSuccess?: () => void
     defaultAmount?: string
-    showSuccessModal?: boolean
 }
 
 /* ------------------ Schema ------------------ */
@@ -117,7 +114,7 @@ function BankTransferFormContent({
     isDesktop: boolean
     watch: ReturnType<typeof useForm<BankTransferFormValues>>['watch']
     setValue: ReturnType<typeof useForm<BankTransferFormValues>>['setValue']
-    handleSubmit: () => void
+    handleSubmit: FormEventHandler<HTMLFormElement>
     handleClose: () => void
     isSubmitting: boolean
     t: ReturnType<typeof useTranslations<'bankTransferReceipt'>>
@@ -143,7 +140,9 @@ function BankTransferFormContent({
     const handleUploadedImagesChange = useCallback(
         (images: FileType[]) => {
             if (images?.length > 0) {
-                setValue('uploadedFileId', images[0].id, { shouldValidate: true })
+                setValue('uploadedFileId', images[0].id, {
+                    shouldValidate: true,
+                })
             } else {
                 setValue('uploadedFileId', undefined, { shouldValidate: true })
             }
@@ -167,7 +166,9 @@ function BankTransferFormContent({
 
     const handleReferenceChange = useCallback(
         (e: React.ChangeEvent<HTMLInputElement>) => {
-            setValue('referenceNumber', e.target.value, { shouldValidate: true })
+            setValue('referenceNumber', e.target.value, {
+                shouldValidate: true,
+            })
         },
         [setValue]
     )
@@ -186,11 +187,13 @@ function BankTransferFormContent({
     )
 
     return (
-        <div
+        <form
             className={cn(
-                'relative w-full',
-                !isDesktop && 'flex h-full flex-col'
+                'relative w-full h-full',
+                !isDesktop && 'flex h-full flex-col '
             )}
+            onSubmit={handleSubmit}
+            noValidate
         >
             {isDesktop && <div className="mb-4">{desktopHeaderIcon}</div>}
 
@@ -268,7 +271,9 @@ function BankTransferFormContent({
                             label={t('amountLabel')}
                             value={amount || ''}
                             onChange={(e) =>
-                                setValue('amount', e.target.value, { shouldValidate: true })
+                                setValue('amount', e.target.value, {
+                                    shouldValidate: true,
+                                })
                             }
                             placeholder={t('amountPlaceholder')}
                             type="text"
@@ -286,20 +291,28 @@ function BankTransferFormContent({
                         label={t('notesLabel')}
                         value={notes || ''}
                         onChange={(e) =>
-                            setValue('notes', e.target.value, { shouldValidate: true })
+                            setValue('notes', e.target.value, {
+                                shouldValidate: true,
+                            })
                         }
                         placeholder={t('notesPlaceholder')}
                         rows={3}
                     />
 
-                    {/* Receipt Upload */}
-                    <UploadImage
-                        label={t('uploadReceiptLabel')}
-                        accept="image/*,.pdf"
-                        maxImages={1}
-                        filesID={handleUploadedImagesChange}
-                        onFileSelect={onFileSelect}
-                    />
+                    <div>
+                        <UploadImage
+                            label={t('uploadReceiptLabel')}
+                            accept="image/*,.pdf"
+                            maxImages={1}
+                            filesID={handleUploadedImagesChange}
+                            onFileSelect={onFileSelect}
+                        />
+                        {errors.receiptFile && (
+                            <p className="mt-1 text-xs text-error-500">
+                                {errors.receiptFile?.message}
+                            </p>
+                        )}
+                    </div>
                 </div>
             </div>
 
@@ -312,6 +325,7 @@ function BankTransferFormContent({
             >
                 <div className="flex items-center gap-2">
                     <Button
+                        type="button"
                         variant="outline"
                         onClick={handleClose}
                         disabled={isSubmitting}
@@ -320,8 +334,8 @@ function BankTransferFormContent({
                         {t('cancel')}
                     </Button>
                     <Button
+                        type="submit"
                         variant="secondary"
-                        onClick={handleSubmit}
                         loading={isSubmitting}
                         disabled={!isValid || isSubmitting}
                         className={cn(isDesktop ? 'flex-none px-6' : 'flex-1')}
@@ -330,7 +344,7 @@ function BankTransferFormContent({
                     </Button>
                 </div>
             </div>
-        </div>
+        </form>
     )
 }
 
@@ -338,34 +352,16 @@ function BankTransferFormContent({
 
 export function BankTransferReceiptModal({
     orderCode,
-    open: openProp,
-    onClose,
-    onOpenChange,
-    trigger,
-    onSubmit,
-    className,
+    onClose = () => {},
     onSuccess,
     defaultAmount,
-    showSuccessModal = true,
 }: BankTransferReceiptModalProps) {
     const { isDesktop } = useResponsive()
     const t = useTranslations('bankTransferReceipt')
-    const locale = useLocale()
 
-    const [isModalOpen, setIsModalOpen] = useState(false)
+    const { data: banks = [], isLoading: banksLoading } =
+        useAvailableBanks(orderCode)
 
-    const handleOpenChange = useCallback(
-        (open: boolean) => {
-            setIsModalOpen(open)
-            onOpenChange?.(open)
-        },
-        [onOpenChange]
-    )
-
-    const { data: banks = [], isLoading: banksLoading } = useAvailableBanks(
-        orderCode,
-        isModalOpen || !!openProp
-    )
     const addReceiptMutation = useAddReceipt()
 
     const schema = useMemo(() => createBankTransferSchema(t), [t])
@@ -379,7 +375,6 @@ export function BankTransferReceiptModal({
         watch,
         setValue,
         handleSubmit: rhfHandleSubmit,
-        reset,
         formState: { errors, isValid },
     } = useForm<BankTransferFormValues>({
         resolver: zodResolver(schema),
@@ -387,39 +382,13 @@ export function BankTransferReceiptModal({
         defaultValues: defaultFormValues,
     })
 
-    const [showSuccess, setShowSuccess] = useState(false)
     const [isSubmitting, setIsSubmitting] = useState(false)
-    const [submittedData, setSubmittedData] = useState<BankTransferFormData | null>(null)
-
-    const isControlledOpen = openProp !== undefined
-    const wasUncontrolledOpenRef = useRef(false)
-
-    const resetFormState = useCallback(() => {
-        reset(buildEmptyFormValues(defaultAmount))
-        setShowSuccess(false)
-        setSubmittedData(null)
-    }, [reset, defaultAmount])
-
-    const isModalVisible = Boolean(openProp) || isModalOpen
 
     useEffect(() => {
         if (!defaultAmount) return
-        if (!isModalVisible) return
-        setValue('amount', defaultAmount, { shouldValidate: true })
-    }, [defaultAmount, isModalVisible, setValue])
 
-    useEffect(() => {
-        if (isControlledOpen) {
-            if (openProp === false) {
-                resetFormState()
-            }
-            return
-        }
-        if (wasUncontrolledOpenRef.current && !isModalOpen) {
-            resetFormState()
-        }
-        wasUncontrolledOpenRef.current = isModalOpen
-    }, [isControlledOpen, openProp, isModalOpen, resetFormState])
+        setValue('amount', defaultAmount, { shouldValidate: true })
+    }, [defaultAmount, setValue])
 
     const handleFileSelect = useCallback(
         (file: File | null, result?: { id: string; link: string }) => {
@@ -434,7 +403,7 @@ export function BankTransferReceiptModal({
         [setValue]
     )
 
-    const handleSubmit = useCallback(
+    const onSubmitValid = useCallback(
         async (data: BankTransferFormValues) => {
             if (!data.transferDate) {
                 toast.error(t('transferDateLabel') + ' required')
@@ -450,30 +419,6 @@ export function BankTransferReceiptModal({
 
             const selectedBank = banks.find((b) => b.id === data.bankName)
             const bankName = selectedBank?.name || data.bankName
-
-            const formDataForSuccess: BankTransferFormData = {
-                transferDate: data.transferDate,
-                bankName: data.bankName,
-                referenceNumber: data.referenceNumber,
-                amount: data.amount,
-                notes: data.notes || '',
-                receiptFile: data.receiptFile,
-                uploadedFileId: data.uploadedFileId,
-            }
-            setSubmittedData(formDataForSuccess)
-
-            if (onSubmit) {
-                setIsSubmitting(true)
-                try {
-                    await onSubmit(formDataForSuccess)
-                    setShowSuccess(true)
-                } catch {
-                    // خطا مدیریت می‌شود
-                } finally {
-                    setIsSubmitting(false)
-                }
-                return
-            }
 
             setIsSubmitting(true)
             try {
@@ -497,11 +442,6 @@ export function BankTransferReceiptModal({
 
                 if (response?.success) {
                     toast.success(t('successMessage'))
-                    if (showSuccessModal) {
-                        setShowSuccess(true)
-                    } else {
-                        onClose?.()
-                    }
                     onSuccess?.()
                 } else {
                     const errorMessages = response?.error?.message
@@ -519,76 +459,44 @@ export function BankTransferReceiptModal({
                 setIsSubmitting(false)
             }
         },
-        [
-            banks,
-            orderCode,
-            onSubmit,
-            addReceiptMutation,
-            t,
-            onSuccess,
-            showSuccessModal,
-            onClose,
-        ]
+        [t, banks, orderCode, addReceiptMutation, onSuccess]
     )
 
-    const handleSuccessClose = useCallback(() => {
-        setShowSuccess(false)
-        onClose?.()
-    }, [onClose])
-
-    if (showSuccessModal && showSuccess && submittedData) {
-        const uploadDateStr = submittedData.transferDate
-            ? formatDateStandard(
-                  convertDateTypeToStandardDate(submittedData.transferDate),
-                  locale
-              )
-            : ''
-
-        const amountPrice: FormattedPrice = {
-            fixed: {
-                value: submittedData.amount,
-                currency: { name: '؋', symbol: '؋' },
-            },
-        }
-
+    if (addReceiptMutation?.data?.success)
         return (
             <BankTransferReceiptSuccessModal
-                open={true}
-                onClose={handleSuccessClose}
-                referenceNumber={submittedData.referenceNumber}
-                amount={amountPrice}
-                uploadDate={uploadDateStr}
+                onClose={() => {
+                    onClose()
+                }}
+                referenceNumber={
+                    addReceiptMutation?.data?.result?.bankTransfer
+                        ?.transactionCode
+                }
+                amount={
+                    addReceiptMutation?.data?.result?.bankTransfer
+                        ?.formattedPrice
+                }
+                uploadDate={
+                    addReceiptMutation?.data?.result?.bankTransfer?.createdAt
+                }
             />
         )
-    }
 
     return (
-        <ResponsiveModal
-            open={openProp}
-            onClose={onClose}
-            onOpenChange={handleOpenChange}
-            trigger={trigger}
-            modalName={isDesktop ? undefined : t('title')}
-            className={className}
-            contentClassName="flex flex-col h-full"
-        >
-            {({ handleClose }) => (
-                <BankTransferFormContent
-                    isDesktop={isDesktop}
-                    watch={watch}
-                    setValue={setValue}
-                    handleSubmit={rhfHandleSubmit(handleSubmit)}
-                    handleClose={handleClose}
-                    isSubmitting={isSubmitting || addReceiptMutation.isPending}
-                    t={t}
-                    banks={banks}
-                    banksLoading={banksLoading}
-                    errors={errors}
-                    isValid={isValid}
-                    onFileSelect={handleFileSelect}
-                />
-            )}
-        </ResponsiveModal>
+        <BankTransferFormContent
+            isDesktop={isDesktop}
+            handleClose={onClose}
+            watch={watch}
+            setValue={setValue}
+            handleSubmit={rhfHandleSubmit(onSubmitValid)}
+            isSubmitting={isSubmitting || addReceiptMutation.isPending}
+            t={t}
+            banks={banks}
+            banksLoading={banksLoading}
+            errors={errors}
+            isValid={isValid}
+            onFileSelect={handleFileSelect}
+        />
     )
 }
 

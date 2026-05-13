@@ -1,12 +1,13 @@
 'use client'
 import Image from '@/components/image'
-import Link from 'next/link'
-import { useLocale } from 'next-intl'
+
 import { SwiperSlide } from 'swiper/react'
-import { defaultLocale } from '@/config'
+
+import { Link } from '@/navigation'
 import CarouselProducts from '../carousels/products'
 
 export type Brand = {
+    slug: string
     id?: string
     name?: string
     href?: string
@@ -25,18 +26,19 @@ export type ShopByBrandProps = {
     autoplay?: boolean | { delay: number; pauseOnMouseEnter?: boolean }
     breakpoints?: Record<number, { slidesPerView: number }>
     title?: string
+    subTitle?: string
 }
 
-export default function ShopByBrand({ data, title }: ShopByBrandProps) {
-    const locale = useLocale()
-    const searchBase =
-        locale === defaultLocale ? '/search' : `/${locale}/search`
-
+export default function ShopByBrand({
+    data,
+    title,
+    subTitle,
+}: ShopByBrandProps) {
     return (
         <div className="pb-8 pt-4">
             <CarouselProducts
                 title={title}
-                subTitle="برندهای محبوب و مجموعه‌های انحصاری فقط در چهارسوق."
+                subTitle={subTitle}
                 responsive={{
                     0: { slidesPerView: 2.5, spaceBetween: 16 },
                     320: { slidesPerView: 4.2, spaceBetween: 16 },
@@ -46,19 +48,14 @@ export default function ShopByBrand({ data, title }: ShopByBrandProps) {
                 className="[&_.swiper-slide]:w-[120px] ltr:[&_.swiper-slide]:mr-[50px] rtl:[&_.swiper-slide]:ml-[50px]"
             >
                 {data?.map((s, idx) => {
-                    const href =
-                        s?.href ??
-                        (s?.code != null && String(s?.code)?.trim() !== ''
-                            ? `${searchBase}?brands[0]=${encodeURIComponent(String(s?.code))}`
-                            : undefined)
-
                     return (
                         <SwiperSlide
                             key={s?.id ?? idx}
                             className="my-2 !flex aspect-square !h-auto items-center overflow-hidden rounded-full border-2 border-white bg-grayscale-100 ring-2 ring-grayscale-100"
                         >
                             <Link
-                                href={href ?? './'}
+                                //@ts-ignore
+                                href={`/brand/${s.slug}`}
                                 aria-label={s?.title || `Slide ${idx + 1}`}
                                 className="cursor-pointer"
                             >

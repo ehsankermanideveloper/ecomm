@@ -142,7 +142,20 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                         className="flex flex-row items-center justify-start gap-2 text-base font-semibold"
                     >
                         <Profile2User className="text-primary-600" />
-                        {t('about-us')}
+                        <span>
+                            {t.rich('about-us', {
+                                count: 4,
+                                num: (chunks) => (
+                                    <span
+                                        style={{
+                                            fontFamily: 'DM Sans',
+                                        }}
+                                    >
+                                        {chunks}
+                                    </span>
+                                ),
+                            })}
+                        </span>
                     </Link>
                 </MenuItemLayout>
                 <MenuItemLayout>

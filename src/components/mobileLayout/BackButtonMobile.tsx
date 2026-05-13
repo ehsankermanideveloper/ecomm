@@ -14,7 +14,7 @@ const BackButtonMobile: FC<BackButtonMobileProps> = ({ className, url }) => {
             <Link
                 // @ts-expect-error
                 href={url}
-                className="flex h-12 w-12 flex-row items-center justify-center rounded-full bg-white shadow-sm"
+                className="flex h-12 w-12 flex-row items-center justify-center rounded-full"
             >
                 <ArrowLeft
                     className="text-2xl rtl:rotate-180"
@@ -24,7 +24,7 @@ const BackButtonMobile: FC<BackButtonMobileProps> = ({ className, url }) => {
         )
     return (
         <button
-            className="flex h-12 w-12 flex-row items-center justify-center rounded-full bg-white shadow-sm"
+            className="flex h-12 w-12 flex-row items-center justify-center rounded-full"
             onClick={() => router.back()}
         >
             <ArrowLeft className="text-2xl rtl:rotate-180" color="#0B0B0B" />

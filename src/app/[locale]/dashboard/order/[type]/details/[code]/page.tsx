@@ -2,6 +2,7 @@
 
 import GoogleProvider from '@/appProviders/GoogleProvider'
 import Loading from '@/components/loading/Loading'
+import ResponsiveModal from '@/components/modals/responsive-modal'
 import { formatDateStandard } from '@/lib/utils'
 import { formatDateSafe } from '@/utils/date'
 import {
@@ -10,7 +11,7 @@ import {
     OrderDetailHeader,
     OrderItems,
     OrderStepperSection,
-    OrderSummary
+    OrderSummary,
 } from '../../../_components'
 import {
     DeliveryAddress,
@@ -25,19 +26,17 @@ import {
 import BankTransferReceiptModal from '../../../_components/shared/BankTransferReceiptModal'
 import PaymentDetailsModal from '../../../_components/shared/PaymentDetailsModal'
 import WriteReviewModal from '../../../_components/shared/WriteReviewModal'
-import ChooseRefundPaymentMethodModal from "../../../_components/shared/reject-order/ChooseRefundPaymentMethodModal"
-import { OrderDetailActionsDesktop, OrderDetailActionsMobile } from './_components/OrderDetailActions'
+import ChooseRefundPaymentMethodModal from '../../../_components/shared/reject-order/ChooseRefundPaymentMethodModal'
+import {
+    OrderDetailActionsDesktop,
+    OrderDetailActionsMobile,
+} from './_components/OrderDetailActions'
 import { useOrderDetailsPage } from './_hooks/useOrderDetailsPage'
+import { useTranslations } from 'next-intl'
 
 export default function OrderDetailsPage() {
-    const {
-        page,
-        order,
-        flags,
-        menus,
-        actions,
-        modals,
-    } = useOrderDetailsPage()
+    const tBankReceipt = useTranslations('bankTransferReceipt')
+    const { page, order, flags, menus, actions, modals } = useOrderDetailsPage()
 
     // Show loading state
     if (page.loading) {
@@ -110,7 +109,9 @@ export default function OrderDetailsPage() {
                         <OrderSummary
                             orderData={order.data}
                             paymentHistory={order.paymentHistory}
-                            onPaymentDetailsClick={actions.handlePaymentDetailsClick}
+                            onPaymentDetailsClick={
+                                actions.handlePaymentDetailsClick
+                            }
                             isCOD={flags.isCashOnDelivery}
                             isDelivered={flags.isDelivered}
                         />
@@ -185,8 +186,7 @@ export default function OrderDetailsPage() {
                                 : undefined
                         }
                         showChangePaymentMethod={
-                            flags.isActiveOrder &&
-                            flags.canChangePaymentMethod
+                            flags.isActiveOrder && flags.canChangePaymentMethod
                         }
                         showViewInvoice={flags.canShowViewInvoice}
                         showCreateTicket={flags.canShowCreateTicket}
@@ -260,20 +260,33 @@ export default function OrderDetailsPage() {
             )}
 
             {/* Bank Transfer Receipt Modal */}
-            <BankTransferReceiptModal
-                orderCode={page.code}
+            <ResponsiveModal
                 open={modals.isBankTransferModalOpen}
+                onOpenChange={modals.setIsBankTransferModalOpen}
                 onClose={() => modals.setIsBankTransferModalOpen(false)}
-                onSuccess={order.refetch}
-                defaultAmount={
-                    order.data?.paymentDue?.remaining?.paymentDue?.fixed?.value
-                        ? String(
-                              order.data.paymentDue.remaining.paymentDue.fixed
-                                  .value
-                          )
-                        : undefined
-                }
-            />
+                modalName={tBankReceipt('title')}
+                desktopWidth="max-w-lg"
+                desktopHeight="max-h-[90vh]"
+            >
+                {({ handleClose }) => (
+                    <BankTransferReceiptModal
+                        orderCode={page.code}
+                        onClose={() => {
+                            order.refetch()
+                            handleClose()
+                        }}
+                        defaultAmount={
+                            order.data?.paymentDue?.remaining?.paymentDue?.fixed
+                                ?.value
+                                ? String(
+                                      order.data.paymentDue.remaining.paymentDue
+                                          .fixed.value
+                                  )
+                                : undefined
+                        }
+                    />
+                )}
+            </ResponsiveModal>
 
             {/* Payment Details Modal */}
             <PaymentDetailsModal
@@ -297,7 +310,10 @@ export default function OrderDetailsPage() {
                     open={modals.isChangePaymentModalOpen}
                     onOpenChange={modals.setIsChangePaymentModalOpen}
                     orderCode={order.data.orderCode || ''}
-                    orderDate={formatDateSafe(order.data.createdAt, page.locale)}
+                    orderDate={formatDateSafe(
+                        order.data.createdAt,
+                        page.locale
+                    )}
                     currentPaymentMethodName={
                         order.data.paymentMethod?.name ||
                         order.data.paymentType ||
