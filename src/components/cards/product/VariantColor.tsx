@@ -6,7 +6,7 @@ interface IVariantColorProps {
 }
 
 export const VariantColor: FC<IVariantColorProps> = (props) => {
-    const id = useId()
+    const id = useId().replaceAll(':', '')
     if (!props?.colors?.length) return null
 
     return (

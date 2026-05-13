@@ -1,9 +1,41 @@
 node_modules
 .git
+.gitignore
 Dockerfile
+.dockerignore
 docker-compose*
+
+# Build artifacts
+.next
+out
+coverage
+storybook-static
+playwright-report
+test-results
+
+# Logs & local files
 *.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment & secrets
+# NOTE: `.env` is intentionally NOT ignored because Next.js inlines
+# NEXT_PUBLIC_* values at build time. The runner stage in the Dockerfile
+# does not copy `.env` so it never ships in the final image.
+.env.local
+.env.*.local
+.env.development
+.env.development.local
+.env.test.local
+
+# Editor / OS
+.vscode
+.idea
+.DS_Store
+Thumbs.db
+
+# Docs & misc
 *.md
 *.zip
-.next
-coverage

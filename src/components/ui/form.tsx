@@ -76,11 +76,18 @@ const FormItem = React.forwardRef<
     HTMLDivElement,
     React.HTMLAttributes<HTMLDivElement>
 >(({ className, ...props }, ref) => {
-    const id = React.useId()
+    const id = React.useId().replaceAll(':', '')
 
     return (
         <FormItemContext.Provider value={{ id }}>
-            <div ref={ref} className={cn('space-y-0 text-grayscale-900 text-sm', className)} {...props} />
+            <div
+                ref={ref}
+                className={cn(
+                    'space-y-0 text-sm text-grayscale-900',
+                    className
+                )}
+                {...props}
+            />
         </FormItemContext.Provider>
     )
 })
