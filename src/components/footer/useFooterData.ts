@@ -28,6 +28,7 @@ const useFooterData = () => {
             { name: t('telegram'), link: 'https://t.me/bsla_technologies' },
         ],
     }
+
     const company = {
         title: t('company'),
         items: [

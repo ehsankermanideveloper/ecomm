@@ -2,7 +2,7 @@ import { Children } from '@/_types'
 import Providers from '@/appProviders/Providers'
 import CopyRight from '@/components/footer/copyRight'
 import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google'
-import RouteTransitionLoading from '@/components/loading/RouteTransitionLoading'
+// import RouteTransitionLoading from '@/components/loading/RouteTransitionLoading'
 import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
 import AddToCartSuccessModalHost from '@/components/checkout/addTocartModal/AddToCartSuccessModalHost'
 import ShowModalWithRedux from '@/components/ShowModalWithRedux/ShowModalWithRedux'
@@ -170,7 +170,7 @@ export default async function LocaleLayout({
                             locale={locale}
                         >
                             <CreateTicketWithRedux />
-                            <RouteTransitionLoading />
+                            {/* <RouteTransitionLoading /> */}
                             <SpinnerMainPage />
                             <ShowModalWithRedux />
                             <AddToCartSuccessModalHost />
