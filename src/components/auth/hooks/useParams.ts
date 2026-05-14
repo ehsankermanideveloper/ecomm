@@ -1,8 +1,8 @@
 'use client'
 import { TypeOfAction, UserAgeRangeEnum } from '@/queries/auth'
-
+import { usePathname, useRouter } from '@/navigation'
 import { useSearchParams } from 'next/navigation'
-import { useMemo } from 'react'
+import { useCallback, useMemo } from 'react'
 import { FormType } from '../AuthModal'
 import { InputType } from '../VerifyEmailOrMobile'
 
@@ -49,44 +49,40 @@ export enum ParamsEnum {
 }
 
 const useParams = () => {
-    const setParamsFn = (params: Partial<ParamsType>) => {
-        if (typeof window !== 'undefined') {
-            const urlParams = new URLSearchParams(window?.location?.search)
+    const pathname = usePathname()
+    const router = useRouter()
+    const searchParams = useSearchParams()
+
+    const setParamsFn = useCallback(
+        (params: Partial<ParamsType>) => {
+            const urlParams = new URLSearchParams(searchParams.toString())
             Object.keys(params).forEach((key) => {
                 if (params[key as keyof ParamsType] !== undefined) {
                     urlParams.set(
                         key,
-                        params[key as keyof ParamsType] as string
+                        params[key as keyof ParamsType] as string,
                     )
                 }
             })
-            const newUrl = `${window.location.pathname}?${urlParams.toString()}`
-            window.history.replaceState(null, '', newUrl)
-        }
-    }
-
-    const params =
-        typeof window !== 'undefined'
-            ? new URLSearchParams(window?.location?.search)
-            : []
-    const paramsObj: Partial<ParamsType> = {}
-    params.forEach((value, key) => {
-        paramsObj[key as keyof ParamsType] = value as any
-    })
-
-    const searchParams = useSearchParams()
+            const qs = urlParams.toString()
+            const href = (qs ? `${pathname}?${qs}` : pathname) as Parameters<
+                typeof router.replace
+            >[0]
+            router.replace(href, { scroll: false })
+        },
+        [pathname, router, searchParams],
+    )
 
     const param = useMemo(
         () => (key: ParamsEnum) => searchParams.get(key),
-        [searchParams]
+        [searchParams],
     )
-    const clearParams = () => {
-        const url =
-            typeof window !== 'undefined'
-                ? window.location.href.split('?')[0]
-                : ''
-        window.history.replaceState(null, '', url)
-    }
+
+    const clearParams = useCallback(() => {
+        router.replace(pathname as Parameters<typeof router.replace>[0], {
+            scroll: false,
+        })
+    }, [pathname, router])
 
     return { param, setParamsFn, clearParams }
 }

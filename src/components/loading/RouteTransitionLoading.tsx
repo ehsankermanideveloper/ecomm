@@ -1,6 +1,7 @@
 'use client'
 
 import useLoading from '@/hooks/useLoading'
+import { isRouteTransitionLoadingSuppressed } from '@/lib/routeTransitionLoadingGuard'
 import { usePathname, useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useRef } from 'react'
 
@@ -232,14 +233,18 @@ export default function RouteTransitionLoading() {
         const originalReplaceState = window.history.replaceState
 
         window.history.pushState = function (...args) {
-            const url = args[2]
-            startLoadingForUrl(url)
+            if (!isRouteTransitionLoadingSuppressed()) {
+                const url = args[2]
+                startLoadingForUrl(url)
+            }
             return originalPushState.apply(window.history, args)
         }
 
         window.history.replaceState = function (...args) {
-            const url = args[2]
-            startLoadingForUrl(url)
+            if (!isRouteTransitionLoadingSuppressed()) {
+                const url = args[2]
+                startLoadingForUrl(url)
+            }
             return originalReplaceState.apply(window.history, args)
         }
 
