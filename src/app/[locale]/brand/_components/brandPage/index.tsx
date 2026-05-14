@@ -2,19 +2,19 @@
 
 import { FilterSearch } from 'iconsax-react'
 
+import { MobileFilterLayout } from '@/components/productList/filters/mobileFilterLayout'
+import ChangeProductDirectionItem from '@/components/productList/products/ChangeProductDirectionItem'
 import useFilterQuery from '@/hooks/useFilterQuery'
+import type { ResultPLP } from '@/queries/productList/getProductList'
+import type { Response } from '@/queries/types'
 import { useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'
 import useBrandSearch from '../api'
-import type { Response } from '@/queries/types'
-import type { ResultPLP } from '@/queries/productList/getProductList'
-import { MobileFilterLayout } from '@/components/productList/filters/mobileFilterLayout'
 import FilterSidebar from '../productList/filters'
-import RowFilterSection from '../productList/filters/rowFilterSection'
-import ChangeProductDirectionItem from '@/components/productList/products/ChangeProductDirectionItem'
-import ShowTitle from './ShowTitle'
-import ShowProductsOnSearchPage from './ShowProductsOnSearchPage'
 import LoadingFilter from '../productList/filters/Loadingfilter'
+import RowFilterSection from '../productList/filters/rowFilterSection'
+import ShowProductsOnSearchPage from './ShowProductsOnSearchPage'
+import ShowTitle from './ShowTitle'
 
 type BrandPageProps = {
     title: string
@@ -43,7 +43,6 @@ export default function BrandPage({
     } = useBrandSearch({
         query,
         slug: slug as string,
-        sort,
         initialData: canUseServerFirstPage ? initialData : undefined,
     })
 
@@ -64,7 +63,7 @@ export default function BrandPage({
                                 <FilterSidebar searchData={searchData} />
                             </MobileFilterLayout>
                             <RowFilterSection
-                                className="my-0  lg:flex"
+                                className="my-0 lg:flex"
                                 searchData={searchData}
                             />
                         </div>
@@ -89,7 +88,7 @@ export default function BrandPage({
                 <div className="hidden w-full flex-row items-center justify-between gap-3 pb-4 lg:flex">
                     <ShowTitle brandTitle={title} />
 
-                    <div className="flex flex-row justify-start gap-4 my-5">
+                    <div className="my-5 flex flex-row justify-start gap-4">
                         <RowFilterSection
                             className="w-min lg:flex"
                             searchData={searchData}

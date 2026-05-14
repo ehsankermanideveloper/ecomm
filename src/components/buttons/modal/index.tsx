@@ -1,3 +1,4 @@
+import { withRouteLoadingSuppressed } from '@/lib/routeTransitionLoadingGuard'
 import { type ButtonModal } from './type'
 
 export default function ButtonModal({
@@ -7,7 +8,9 @@ export default function ButtonModal({
 }: ButtonModal) {
     const addHashToUrl = (hash: string) => {
         if (typeof window !== 'undefined') {
-            window.history.pushState(null, '', `${query ?? ''}#${hash}`)
+            withRouteLoadingSuppressed(() => {
+                window.history.pushState(null, '', `${query ?? ''}#${hash}`)
+            })
         }
     }
 
