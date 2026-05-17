@@ -83,6 +83,7 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
+            autoComplete="off"
             className="flex h-full w-full flex-col items-start justify-start gap-4 md:max-w-md"
         >
             <div>
@@ -95,6 +96,7 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
             </div>
 
             <InputPassword
+                disableAutocomplete
                 autoFocus
                 placeholder={t('password-current')}
                 label={
@@ -133,7 +135,7 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
             </p> */}
 
             <InputPassword
-                autoFocus
+                disableAutocomplete
                 placeholder={t('password-placeholder')}
                 label={
                     <>
@@ -215,6 +217,7 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
             </section>
 
             <InputPassword
+                disableAutocomplete
                 placeholder={t('password-placeholder')}
                 label={
                     <>
