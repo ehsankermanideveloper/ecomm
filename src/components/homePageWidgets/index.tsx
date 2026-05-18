@@ -173,6 +173,8 @@ export default function HomePageWidgets({
             {/* بنر ۴ */}
             {becomeSellerBanner?.data?.[0]?.data?.img?.desktop?.file?.link && (
                 <ShowStaticBanner
+                    width={1400}
+                    height={400}
                     href={becomeSellerBanner?.data?.[0]?.data?.href}
                     img={
                         becomeSellerBanner?.data?.[0]?.data?.img?.desktop?.file

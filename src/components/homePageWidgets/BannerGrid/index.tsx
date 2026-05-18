@@ -21,6 +21,8 @@ const BannerGrid: FC<IBannerGridProps> = (props) => {
             >
                 {props?.data?.map((item) => (
                     <ShowStaticBanner
+                        height={350}
+                        width={700}
                         key={item?.brandId}
                         href={item?.data?.href}
                         img={item?.data?.img?.desktop?.file?.link}
