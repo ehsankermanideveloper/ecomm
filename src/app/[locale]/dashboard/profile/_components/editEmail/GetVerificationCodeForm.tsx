@@ -161,10 +161,10 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = ({
                         numInputs={6}
                         renderSeparator={<span className="w-2"></span>}
                         inputType="tel"
-                        renderInput={(props, index) => (
+                        renderInput={(props) => (
                             <input
                                 {...props}
-                                className={`border border-[#ACC6CD] text-xl text-[#000] placeholder:font-bold placeholder:text-[#3E5D66] focus-within:outline-none ${
+                                className={`border border-[#ACC6CD] text-xl text-grayscale-950 placeholder:font-bold placeholder:text-grayscale-700 focus-within:outline-none ${
                                     otp?.length === 6
                                         ? isError
                                             ? '!border-error !text-error'

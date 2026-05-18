@@ -75,6 +75,7 @@
     "otp-label": "Type your 6 digit security code",
     "otp-time": "Remaining time: <bold>{time}</bold>",
     "otp-resend": "Didn’t get the code? <button>Resend</button>",
+    "internet-connection-problem": "There is a problem with your internet connection. Please check your connection and try again.",
     "shipping-message": "Members with Plus status get free online Shipping.",
     "authenticity-and-health-guarantee": "Authenticity and Health Guarantee",
     "purchased": "Price when purchased Online !",
@@ -1218,5 +1219,6 @@
     "max-discount": "Up to {discount}% discount",
     "send-with": "Send with",
     "Search-Any-things-at-Chaharsough-online-Store": "Search for anything in the 4Souq online store",
+    "share-store": "Share store link on social media.",
     "send-your-message": "Send your message"
 }

@@ -4,7 +4,13 @@ import { Copy, Messages2 } from 'iconsax-react'
 
 import { Separator } from '@/components/ui/separator'
 
-const SocialModalData: FC = () => {
+interface ISocialModalData {
+    description?: string
+}
+
+const SocialModalData: FC<ISocialModalData> = ({
+    description,
+}: ISocialModalData) => {
     const t = useTranslations()
 
     const currentURL = window.location.href
@@ -64,7 +70,7 @@ const SocialModalData: FC = () => {
                         {t('share')}
                     </span>
                     <span className="text-sm text-grayscale-700">
-                        {t('share-title')}
+                        {description ?? t('share-title')}
                     </span>
                 </div>
             </div>
