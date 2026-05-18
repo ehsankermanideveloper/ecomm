@@ -1,6 +1,7 @@
 'use client'
 
 import { More } from 'iconsax-react'
+import ResponsiveModal from '@/components/modals/responsive-modal'
 import { useLocale, useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'
 import { useMemo, useState } from 'react'
@@ -35,6 +36,7 @@ interface OrderCardHeaderActionsProps extends ResultOrder {
 
 const OrderCardHeaderActions = (props: OrderCardHeaderActionsProps) => {
     const t = useTranslations()
+    const tBankReceipt = useTranslations('bankTransferReceipt')
     const locale = useLocale()
     const params = useParams()
 
@@ -240,12 +242,22 @@ const OrderCardHeaderActions = (props: OrderCardHeaderActionsProps) => {
             )}
 
             {/* Bank Transfer Receipt Modal */}
-            <BankTransferReceiptModal
-                orderCode={orderCode}
+            <ResponsiveModal
                 open={isBankTransferModalOpen}
+                onOpenChange={setIsBankTransferModalOpen}
                 onClose={() => setIsBankTransferModalOpen(false)}
-                defaultAmount={getDefaultBankTransferAmount(props)}
-            />
+                modalName={tBankReceipt('title')}
+                desktopWidth="max-w-lg"
+                desktopHeight="max-h-[90vh]"
+            >
+                {({ handleClose }) => (
+                    <BankTransferReceiptModal
+                        orderCode={orderCode}
+                        onClose={handleClose}
+                        defaultAmount={getDefaultBankTransferAmount(props)}
+                    />
+                )}
+            </ResponsiveModal>
 
             <StripePaymentModal
                 open={isStripePaymentModalOpen}

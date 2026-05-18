@@ -2,7 +2,7 @@
 import { ProductPLP } from '@/queries/productList/getProductList'
 import ContainerPrimary from '../containers/primary'
 
-import { Link } from '@/navigation'
+import { Link, useRouter } from '@/navigation'
 import Image from 'next/image'
 import CarouselProducts from '../carousels/products'
 import { useTranslations } from 'next-intl'
@@ -22,42 +22,44 @@ export default function SpacialDiscounts({
     title,
 }: SpacialDiscountsProps) {
     const t = useTranslations()
-    const query = href?.split('?')?.[1] ?? ''
+    const router = useRouter()
+
+    const onLinkClick = () => {
+        if (href) {
+            // @ts-ignore
+            router.push(href)
+        }
+    }
 
     return (
-        <ContainerPrimary className='px-0'>
+        <ContainerPrimary className="px-0">
             <div className="relative flex flex-col items-start rounded-2xl border border-[#FFD6C5] bg-[#FFF8F5] py-3 lg:flex-row lg:gap-6 lg:px-4 lg:py-6">
                 <section className="flex w-full flex-row justify-between px-4 lg:hidden">
-                    <p className="flex flex-row items-center justify-start gap-2  text-justify text-start text-sm font-bold text-grayscale-950 ">
+                    <p className="flex flex-row items-center justify-start gap-2 text-justify text-start text-sm font-bold text-grayscale-950">
                         <Like className="text-warning-500" />
                         {title}
                     </p>
                     {href && (
-                        <Link
-                            href={{
-                                pathname: '/search',
-                                query,
-                            }}
-                            className="flex items-center gap-x-1 text-nowrap border-b border-transparent text-xs font-medium lg:text-sm"
-                        >
+                        <div className="flex items-center gap-x-1 text-nowrap border-b border-transparent text-xs font-medium lg:text-sm">
                             <Button
-                            size={'sm'}
+                                size={'sm'}
                                 variant={'outline'}
                                 className="border-warning-500 text-warning-500"
+                                onClick={onLinkClick}
                             >
                                 {t('view-all')}{' '}
                             </Button>
-                        </Link>
+                        </div>
                     )}
                 </section>
                 <div className="relative hidden w-[131px] flex-col items-center justify-center gap-3 bg-transparent py-6 ps-4 lg:flex lg:w-[260px] lg:gap-6">
-                     <Image
-                   loading="lazy"
+                    <Image
                         alt="Popular Product"
+                        className=""
                         width={260}
                         height={320}
-                        sizes="(min-width: 1024px) 260px, 0px"
-                        src="/widgets-SpacialDiscounts/2.png"
+                        src={'/widgets-SpacialDiscounts/discount.webp'}
+                        unoptimized
                     />
 
                     {/* <DiscountCountdown
@@ -71,11 +73,8 @@ export default function SpacialDiscounts({
                         {title}
                     </p>
                     {href && (
-                        <Link
-                            href={{
-                                pathname: '/search',
-                                query,
-                            }}
+                        <button
+                            onClick={onLinkClick}
                             className="flex items-center gap-x-1 text-nowrap border-b border-transparent text-xs font-medium text-primary-600 duration-200 hover:border-primary-600 max-lg:border-primary-600 lg:text-sm"
                         >
                             {t('view-all')}{' '}
@@ -83,7 +82,7 @@ export default function SpacialDiscounts({
                                 className="max-lg:hidden ltr:rotate-180"
                                 size={20}
                             />
-                        </Link>
+                        </button>
                     )}
                 </div>
                 <CarouselProducts

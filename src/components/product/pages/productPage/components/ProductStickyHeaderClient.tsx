@@ -10,6 +10,7 @@ import ShowPrice from '@/components/showPrice'
 import useProductData, {
     GetProductBySlugResult,
 } from '@/queries/product/useProductData'
+import { Link } from '@/navigation'
 
 interface IProps {
     isVisible: boolean
@@ -31,11 +32,12 @@ const ProductStickyHeaderClient: FC<IProps> = ({ isVisible, productSSR }) => {
         >
             <div className="flex w-full max-w-[82rem] items-center justify-between">
                 <div className="flex items-center gap-4">
-                     <Image
-                   loading="lazy"
+                    <Image
+                        loading="lazy"
                         className="h-[64px] w-[64px] rounded-lg border border-grayscale-200 bg-[#F2F2F2]"
                         src={
-                            selectedInstanceSSR?.gallery?.[0]?.file?.link || ''
+                            selectedInstanceSSR?.gallery?.[0]?.file?.link ||
+                            '/images/placeholder.png'
                         }
                         alt={
                             selectedInstanceSSR?.gallery?.[0]?.file?.altText ||
@@ -47,10 +49,14 @@ const ProductStickyHeaderClient: FC<IProps> = ({ isVisible, productSSR }) => {
                     />
 
                     <div className="flex flex-col gap-1">
-                        <span className="text-xs font-semibold text-warning-600 underline">
+                        <Link
+                            //@ts-ignore
+                            href={`/brand/${product?.brand?.slug}`}
+                            className="text-xs font-semibold text-warning-600 underline"
+                        >
                             {product?.brand?.title}
-                        </span>
-                        <span className="text-base font-semibold text-grayscale-950">
+                        </Link>
+                        <span className="text-base font-semibold text-grayscale-950 font-yakanEnNum">
                             {`${product?.name}  کد${product?.code}`}
                         </span>
                         <ReviewCount

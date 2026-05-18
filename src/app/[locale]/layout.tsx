@@ -2,7 +2,7 @@ import { Children } from '@/_types'
 import Providers from '@/appProviders/Providers'
 import CopyRight from '@/components/footer/copyRight'
 import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google'
-import RouteTransitionLoading from '@/components/loading/RouteTransitionLoading'
+// import RouteTransitionLoading from '@/components/loading/RouteTransitionLoading'
 import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
 import AddToCartSuccessModalHost from '@/components/checkout/addTocartModal/AddToCartSuccessModalHost'
 import ShowModalWithRedux from '@/components/ShowModalWithRedux/ShowModalWithRedux'
@@ -21,7 +21,7 @@ import CreateTicketWithRedux from '@/components/ticketing/components/CreateTicke
 import { altLang } from '@/lib/altLang'
 import { getCategoryTree } from '@/queries/categories/useMegaCategories'
 import { notFound } from 'next/navigation'
-import { DM_Sans, Vazirmatn, Yekan } from '../fonts'
+import { DM_Sans, Vazirmatn, Yekan, YekanEnNum } from '../fonts'
 
 type Props = {
     params: { locale: Locale }
@@ -148,7 +148,7 @@ export default async function LocaleLayout({
         <html
             lang={locale}
             dir={isRTL ? 'rtl' : 'ltr'}
-            className={` ${DM_Sans.variable} ${Yekan.variable} ${Vazirmatn.variable} font-`}
+            className={` ${DM_Sans.variable} ${Yekan.variable} ${Vazirmatn.variable} ${YekanEnNum.variable} font-`}
         >
             <body style={{ position: 'relative' }}>
                 {process.env.NEXT_PUBLIC_TAGMANAGER_ID && (
@@ -170,7 +170,7 @@ export default async function LocaleLayout({
                             locale={locale}
                         >
                             <CreateTicketWithRedux />
-                            <RouteTransitionLoading />
+                            {/* <RouteTransitionLoading /> */}
                             <SpinnerMainPage />
                             <ShowModalWithRedux />
                             <AddToCartSuccessModalHost />

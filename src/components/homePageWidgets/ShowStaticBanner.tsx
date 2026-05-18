@@ -1,8 +1,7 @@
+import { Link, parseHref } from '@/navigation'
+import { StaticImport } from 'next/dist/shared/lib/get-img-props'
 import Image from 'next/image'
 import ContainerPrimary from '../containers/primary'
-
-import { Link } from '@/navigation'
-import { StaticImport } from 'next/dist/shared/lib/get-img-props'
 import { Skeleton } from '../ui/skeleton'
 import Title from './Title'
 
@@ -26,12 +25,11 @@ export default function ShowStaticBanner({
     href,
     alt,
 }: ShowStaticBannerProps) {
+    const link = parseHref(href)
+
     return (
         <ContainerPrimary className={className}>
-            <Link
-                href={(href ?? '') as any}
-                className="relative inline-block h-full w-full"
-            >
+            <Link href={link} className="relative inline-block h-full w-full">
                 {title && <Title title={title} />}
                 <Image
                     loading="lazy"

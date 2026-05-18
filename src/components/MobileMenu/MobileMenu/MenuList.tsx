@@ -48,8 +48,8 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
     const HeaderInfo = () => {
         return (
             <li className="flex flex-row justify-start gap-4 rounded-2xl bg-primary-50 p-6">
-                 <Image
-                   loading="lazy"
+                <Image
+                    loading="lazy"
                     className="h-16 w-16"
                     height={64}
                     width={64}
@@ -139,10 +139,23 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                 <MenuItemLayout>
                     <Link
                         href={'/about-us'}
-                        className="flex flex-row items-center justify-start gap-2 text-base font-semibold"
+                        className="flex flex-row items-center justify-start gap-2 text-base font-semibold font-yakanEnNum"
                     >
                         <Profile2User className="text-primary-600" />
-                        {t('about-us')}
+                        <span>
+                            {t.rich('about-us', {
+                                count: 4,
+                                num: (chunks) => (
+                                    <span
+                                        style={{
+                                            fontFamily: 'DM Sans',
+                                        }}
+                                    >
+                                        {chunks}
+                                    </span>
+                                ),
+                            })}
+                        </span>
                     </Link>
                 </MenuItemLayout>
                 <MenuItemLayout>

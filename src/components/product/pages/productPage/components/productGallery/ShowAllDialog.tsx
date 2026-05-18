@@ -12,11 +12,13 @@ interface IProps {
     open: boolean
     galleries: Galleries['file'][]
     onOpenChange: (open: boolean) => void
-     productSSR: GetProductBySlugResult
+     productName:string
 }
 
-const ShowAllDialog: FC<IProps> = ({ open, galleries,productSSR, onOpenChange }) => {
-    const product = productSSR?.product
+const ShowAllDialog: FC<IProps> = ({ open, galleries,productName, onOpenChange }) => {
+
+
+   
 
     const scrollRef = useRef<HTMLDivElement | null>(null)
 
@@ -94,7 +96,7 @@ const ShowAllDialog: FC<IProps> = ({ open, galleries,productSSR, onOpenChange })
                                     src={selectedGallery?.link}
                                     alt={
                                         selectedGallery?.altText ||
-                                        `${product?.name}  کد${product?.code}` ||
+                                        `${productName}` ||
                                         ''
                                     }
                                     fill
@@ -163,7 +165,7 @@ const ShowAllDialog: FC<IProps> = ({ open, galleries,productSSR, onOpenChange })
                                                 src={gallery.link}
                                                 alt={
                                                     gallery.altText ||
-                                                    `${product?.name}  کد${product?.code}` ||
+                                                    `${productName}` ||
                                                     ''
                                                 }
                                                 fill

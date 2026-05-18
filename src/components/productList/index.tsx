@@ -11,24 +11,34 @@ import ProductListTitle from './products/ProductListTitle'
 
 export interface ProductsListProps {
     title?: string
+    titleFilter?: string
     description: string
     search?: string
     initialData?: Response<ResultPLP>
     initialFilters?: any
 }
 
-const ProductsList: FC<ProductsListProps> = ({ description, title = '', initialData, initialFilters }) => {
+const ProductsList: FC<ProductsListProps> = ({
+    description,
+    title = '',
+    initialData,
+    initialFilters,
+    titleFilter,
+}) => {
     return (
         <div className="grid w-full grid-cols-12 gap-3">
-            <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible ">
+            <div className="scroll-0 col-span-12 flex w-full flex-row items-center justify-start gap-2 overflow-auto lg:overflow-visible">
                 <div className="flex w-full flex-row items-center justify-between lg:hidden">
-                    <div className="flex flex-row items-center justify-start  gap-2">
+                    <div className="flex flex-row items-center justify-start gap-2">
                         <MobileFilterLayout
                             className="flex flex-row justify-start lg:hidden"
                             Arrow={true}
                             icon={<FilterSearch className="ms-2" />}
                         >
-                            <FilterSidebar />
+                            <FilterSidebar
+                                initialFilters={initialFilters}
+                                title={titleFilter}
+                            />
                         </MobileFilterLayout>
                         <RowFilterSection className="my-0 lg:flex" />
                     </div>
@@ -36,17 +46,21 @@ const ProductsList: FC<ProductsListProps> = ({ description, title = '', initialD
                 </div>
             </div>
 
-            <FilterSidebar className="col-span-3 hidden lg:flex" initialFilters={initialFilters} />
+            <FilterSidebar
+                className="col-span-3 hidden lg:flex"
+                initialFilters={initialFilters}
+                title={titleFilter}
+            />
 
             <div className="col-span-12 lg:col-span-9">
-                <div className=" w-full flex-row items-center justify-between gap-3 pb-4 flex">
+                <div className="flex w-full flex-row items-center justify-between gap-3 pb-4">
                     <ProductListTitle
                         productModel={''}
                         productName={''}
                         description={''}
                         title={title}
                     />
-                    <div className="hidden lg:flex flex-row justify-start gap-4">
+                    <div className="hidden flex-row justify-start gap-4 lg:flex">
                         <RowFilterSection className="w-min lg:flex" />
                         <ChangeProductDirectionItem />
                     </div>

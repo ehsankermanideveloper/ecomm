@@ -53,7 +53,8 @@ const Breadcrumb: FC<Breadcrumb> = ({ data, className }) => {
                         href={item?.url}
                         className={cn(
                             'underline-offset-4 hover:underline',
-                            data?.length === index + 1 && 'text-grayscale-950'
+                            data?.length === index + 1 && 'text-grayscale-950',
+                            isLast(index) ? 'pointer-events-none' : ''
                         )}
                     >
                         {item?.title}

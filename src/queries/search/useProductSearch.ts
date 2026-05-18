@@ -29,7 +29,13 @@ export default function useProductSearch({
     return useInfiniteQuery<ProductListDataType>({
         queryKey: [
             'productSearch',
-            { q, query, url: normalizedUrl, sort, keyword: normalizedKeyword },
+            {
+                q,
+                query,
+                url: normalizedUrl,
+                sort,
+                keyword: normalizedKeyword,
+            },
         ],
         queryFn: async ({ pageParam }): Promise<ProductListDataType> => {
             const offset = Number(pageParam ?? 0)

@@ -286,19 +286,17 @@ export default function ModalWriteReview({
                         error={errors?.content?.message}
                     />
 
-                    {mode !== 'edit' && (
-                        <UploadImage
-                            label={t('upload-title-1')}
-                            maxImages={maxImages}
-                            filesID={(e) =>
-                                setValue(
-                                    'gallery',
-                                    e?.map((item) => ({ fileId: item?.id })) ??
-                                        []
-                                )
-                            }
-                        />
-                    )}
+                    <UploadImage
+                        key={`${mode}-${initialReviewData?.reviewId ?? 'new'}`}
+                        label={t('upload-title-1')}
+                        maxImages={maxImages ?? 5}
+                        filesID={(e) =>
+                            setValue(
+                                'gallery',
+                                e?.map((item) => ({ fileId: item?.id })) ?? []
+                            )
+                        }
+                    />
 
                     <CheckBox
                         label={t('review-anonymously')}

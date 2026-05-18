@@ -32,16 +32,18 @@ type ResultType = {
     }
 }
 
-const api = process.env.NEXT_PUBLIC_API_URL
-if (!api) {
-    throw new Error(
-        'NEXT_PUBLIC_API_URL is not defined in environment variables'
-    )
-}
-
 type Props = { params: Promise<{ locale: Locale }> }
 
 export default async function AboutHome({ params }: Props) {
+    const api = process.env.NEXT_PUBLIC_API_URL
+    if (!api) {
+        // Fail soft at render time rather than crashing the entire build.
+        console.error(
+            '[AboutHome] NEXT_PUBLIC_API_URL is not defined; skipping widget render.'
+        )
+        return null
+    }
+
     const { locale } = await params
     const route = `${api}/v1/settings/by-key/CONTENT_${locale}_homepage`
 

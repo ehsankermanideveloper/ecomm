@@ -31,7 +31,7 @@ export default function ProgressBar({
 
             <div
                 className={cn(
-                    'relative h-3 max-w-[80px] flex-1 overflow-hidden rounded-full',
+                    'relative h-3 min-w-[80px] flex-1 overflow-hidden rounded-full',
                     classNameBar
                 )}
                 style={{ backgroundColor: backgroundColor ?? '#d1d5db' }}

@@ -39,7 +39,21 @@ export default async function Page({
             <BreadcrumbJsonLd
                 items={[
                     { name: t('home-title'), path: '/' },
-                    { name: t('about-us'), path: '/about-us' },
+                    {
+                        name: t.rich('about-us', {
+                            count: 4,
+                            num: (chunks) => (
+                                <span
+                                    style={{
+                                        fontFamily: 'DM Sans',
+                                    }}
+                                >
+                                    {chunks}
+                                </span>
+                            ),
+                        }),
+                        path: '/about-us',
+                    },
                 ]}
             />
             <OrganizationJsonLd />

@@ -74,7 +74,7 @@ export const menuData_ps = [
     },
     {
         icon: <Bag2 size="1.5rem" variant="Outline" />,
-        name: 'امر وکړئ او بیرته راشئ',
+        name: 'سپارښتنې او بېرته',
         link: '/dashboard/order',
     },
     {

@@ -7,6 +7,6 @@ import { CUSTOMER_CITY_ID_COOKIE } from './constants'
  * Works in Server Components / Route Handlers.
  */
 export function getCustomerCityIdFromServerCookies(): string | undefined {
-    return cookies().get(CUSTOMER_CITY_ID_COOKIE)?.value
+    const customerCityId = cookies()?.get(CUSTOMER_CITY_ID_COOKIE)
+    return customerCityId?.value
 }
-

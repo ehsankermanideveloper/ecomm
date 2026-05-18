@@ -1,4 +1,4 @@
-import { useState, type FC } from 'react'
+import { useId, useState, type FC } from 'react'
 import { Brand } from '../types'
 import { cn } from '@/lib/utils'
 import { Checkbox as CheckboxInput } from '@/components/ui/checkbox'
@@ -14,6 +14,7 @@ interface BrandFiltersProps {
 
 const BrandFilters: FC<BrandFiltersProps> = ({ brands, value, className }) => {
     const t = useTranslations()
+    const id = useId().replaceAll(':', '')
     const [filter, setFilter] = useState<string>('')
 
     const { setBrandFilter, clearBrandFilter, isSelectedBrand } =
@@ -49,9 +50,9 @@ const BrandFilters: FC<BrandFiltersProps> = ({ brands, value, className }) => {
                     className
                 )}
             >
-                {options?.map((brand) => (
+                {options?.map((brand, index) => (
                     <li
-                        key={brand.id}
+                        key={`${id}-${index}`}
                         className="flex flex-row items-center justify-between text-sm font-normal text-[#46474a]"
                     >
                         <span className="flex flex-row items-center justify-start gap-2">

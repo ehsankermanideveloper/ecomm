@@ -40,7 +40,7 @@ export default function InformationProduct({
             <div className="flex flex-col gap-6 py-3">
                 <div className="flex flex-row items-center justify-start">
                     <div className="flex w-full flex-col gap-2">
-                        <h1 className="text-lg font-semibold">{name}</h1>
+                        <h1 className="text-lg font-semibold font-yakanEnNum">{name}</h1>
                     </div>
                     <div className="relative flex flex-row justify-start gap-0">
                         <CreateTicket
