@@ -13,10 +13,13 @@ type ShowStaticBannerProps = {
     title?: string
     alt?: string
     href?: string
+    width?: number
+    height?: number
 }
 export default function ShowStaticBanner({
     img,
-
+    height,
+    width,
     imgMobile,
     className,
     title,
@@ -30,26 +33,26 @@ export default function ShowStaticBanner({
                 className="relative inline-block h-full w-full"
             >
                 {title && <Title title={title} />}
-                 <Image
-                   loading="lazy"
+                <Image
+                    loading="lazy"
                     alt={`${alt ?? title}`}
                     src={img as string | StaticImport}
-                    width={1400}
-                    height={230}
+                    width={width || 1400}
+                    height={height || 230}
                     sizes="(min-width: 1024px) min(1312px, 100vw), 0px"
                     className="hidden h-full w-full rounded-xl object-cover lg:block lg:rounded-2xl"
-                    unoptimized={
-                        typeof img === 'string' && img.includes('.svg')
-                    }
+                    unoptimized={false}
+                    quality={70}
                 />
-                 <Image
-                   loading="lazy"
+                <Image
+                    loading="lazy"
                     alt={`${alt ?? title}`}
                     src={(imgMobile ?? img) as string | StaticImport}
-                    width={1200}
-                    height={900}
+                    width={width || 1400}
+                    height={height || 230}
                     sizes="(max-width: 1023px) 100vw, 0px"
-                    className="block h-full w-full rounded-xl object-cover lg:hidden lg:rounded-2xl"
+                    className="block rounded-xl lg:hidden lg:rounded-2xl"
+                    quality={100}
                     unoptimized={
                         typeof (imgMobile ?? img) === 'string' &&
                         ((imgMobile ?? img) as string).includes('.svg')
