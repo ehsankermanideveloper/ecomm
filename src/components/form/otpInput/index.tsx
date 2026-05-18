@@ -1,5 +1,4 @@
 import { cn } from '@/lib/utils'
-import React, { useState } from 'react'
 import OtpInput from 'react-otp-input'
 
 interface OtpFieldProps {
@@ -19,8 +18,6 @@ export default function OtpField({
     error,
     numInputs = 6,
 }: OtpFieldProps) {
-    const [activeIndex, setActiveIndex] = useState<number | null>(null)
-
     return (
         <div>
             <div className="mx-auto w-fit" style={{ direction: 'ltr' }}>

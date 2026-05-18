@@ -495,6 +495,7 @@
     "otp-label": "خپل ۶-عددي امنیتي کوډ ولیکئ",
     "otp-time": "پاتې وخت: <bold>{time}</bold>",
     "otp-resend": "کوډ نه مو ترلاسه کړ؟ <button>بیا واستوئ</button>",
+    "internet-connection-problem": "ستونزه د انټرنټ سره ده. مهرباني وکړئ خپل پیوستون وګورئ او بیا هڅه وکړئ.",
     "shipping-message": "هغه غړي چې د پلس حالت لري، وړیا آنلاین لېږد ترلاسه کوي.",
     "authenticity-and-health-guarantee": "د توکي د اصل والي او روغتیا تضمین",
     "purchased": "قیمت کله چې آنلاین اخیستل شوی وي!",
@@ -1212,5 +1213,6 @@
     "customer-support-description": "که له کومې ستونزې سره مخ شم، ایا څوک به مرسته وکړي؟",
     "send-with": "سره لیږل",
     "Search-Any-things-at-Chaharsough-online-Store": "په چهار سوق آنلاین پلورنځي کې د هرڅه لټون وکړئ",
+    "share-store": "په ټولنیزو رسنیو کې د پلورنځي لینک شریک کړئ.",
     "send-your-message": "خپل پیغام واستوئ"
 }

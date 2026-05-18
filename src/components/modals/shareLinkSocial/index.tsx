@@ -11,6 +11,7 @@ import { cn } from '@/lib/utils'
 interface IProps {
     label?: string
     className?: string
+    description?: string
     triggerClassName?: string
 }
 
@@ -18,6 +19,7 @@ export default function ModalShareLinkSocial({
     label,
     className,
     triggerClassName,
+    description,
 }: IProps) {
     const isMdLower = useMediaQuery('(max-width: 768px)')
 
@@ -26,7 +28,7 @@ export default function ModalShareLinkSocial({
             <Modal2
                 className={cn('p-0 md:max-w-lg', className)}
                 direction={isMdLower ? 'bottom' : ''}
-                component={<SocialModalData />}
+                component={<SocialModalData description={description} />}
                 trigger={
                     !!label ? (
                         <Button
