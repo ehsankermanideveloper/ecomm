@@ -524,6 +524,7 @@
     "otp-label": "کد امنیتی ۶ رقمی خود را وارد کنید",
     "otp-time": "زمان باقی‌مانده: <bold>{time}</bold>",
     "otp-resend": "کد را دریافت نکردید؟ <button>ارسال مجدد</button>",
+    "internet-connection-problem": "مشکل در اتصال به اینترنت وجود دارد. لطفاً اتصال خود را بررسی کرده و دوباره تلاش کنید.",
     "shipping-message": "اعضای دارای وضعیت پلاس ارسال رایگان آنلاین دریافت می‌کنند.",
     "authenticity-and-health-guarantee": "تضمین اصالت و سلامت کالا",
     "purchased": "قیمت هنگام خرید آنلاین!",
@@ -1218,5 +1219,6 @@
     "customer-support-description": "اگر به مشکلی بخورم کسی به من کمک می کند؟",
     "send-with": "ارسال با",
     "Search-Any-things-at-Chaharsough-online-Store": "جستجوی هر چیزی در فروشگاه آنلاین چهارسوق",
+    "share-store": "لینک فروشگاه را در شبکه‌های اجتماعی به اشتراک بگذارید.",
     "send-your-message": "ارسال پیام"
 }
