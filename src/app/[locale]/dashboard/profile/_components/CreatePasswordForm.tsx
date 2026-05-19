@@ -29,7 +29,6 @@ const CreatePasswordForm: FC<CreatePasswordFormProps> = ({ handleClose }) => {
     const {
         register,
         handleSubmit,
-        setError,
         formState: { errors },
         watch,
     } = useForm<IFormInput>()
@@ -60,10 +59,6 @@ const CreatePasswordForm: FC<CreatePasswordFormProps> = ({ handleClose }) => {
             refetchUserData()
             handleClose()
             router.push(`/${locale}/dashboard/profile`)
-        } else {
-            setError('newPassword', {
-                message: data?.snackbar?.message,
-            })
         }
     }, [isSuccess, isError, data, error, router])
 
