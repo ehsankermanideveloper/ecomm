@@ -86,12 +86,8 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
             refetchUserData()
             handleClose()
             router.push(`/dashboard/profile`)
-        } else if (isSuccess && data && !data.success) {
-            setError('currentPassword', {
-                message: data?.snackbar?.message,
-            })
-        }
-    }, [isSuccess, isError, data, error, router, refetchUserData, handleClose])
+        } 
+    }, [isSuccess, data, router, refetchUserData, handleClose])
 
     const newPassword = watch('newPassword')
 
