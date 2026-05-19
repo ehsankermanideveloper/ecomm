@@ -148,7 +148,7 @@ const GetPhoneNumberForm: FC<GetPhoneNumberFormProps> = ({
                     </p>
                 </div>
             )}
-            <div className="flex w-full flex-col">
+            <div className="flex w-full flex-col border">
                 <InputWithActionButton
                     className="w-full [&_input]:placeholder:text-start"
                     placeholder={t('enter-new-phone-number-placeholder')}

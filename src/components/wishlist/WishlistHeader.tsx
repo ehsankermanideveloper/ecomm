@@ -69,7 +69,7 @@ const WishlistHeader = () => {
                                                 />
                                                 <section className="mt-4 flex w-full flex-col gap-2">
                                                     <div className="flex flex-wrap justify-between text-base font-bold text-grayscale-950">
-                                                        <span className="line-clamp-1">
+                                                        <span className="line-clamp-1 font-yakanEnNum">
                                                             {`${product?.name}  کد${product?.code}`}
                                                         </span>
                                                         <span>

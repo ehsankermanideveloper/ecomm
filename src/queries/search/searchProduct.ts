@@ -12,6 +12,7 @@ type Props = {
     sort?: string
     keyword?: string
     sortCityId?: string
+    discounted?: string
 }
 
 export const searchProduct = async ({
@@ -23,6 +24,7 @@ export const searchProduct = async ({
     url,
     keyword,
     sortCityId,
+    discounted,
 }: Props): Promise<Response<ResultPLP>> => {
     const effectiveSortCityId = sortCityId ?? getCustomerCityIdFromCookie()
     const sortCityParam = effectiveSortCityId

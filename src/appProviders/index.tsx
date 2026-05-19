@@ -31,7 +31,7 @@ import store from '@/redux/store'
 import Script from 'next/script'
 
 type HeaderType = {
-    title: string
+    title: string | ReactNode
     backUrl?: string
 }
 
@@ -85,7 +85,7 @@ export default function AppProviders({ children }: Props) {
             <dashboardCTX.Provider value={value}>
                 <QueryClientProvider client={queryClient}>
                     <GetInitialData />
-                    <CustomerCityDetector onlyIfMissing={true}  />
+                    <CustomerCityDetector onlyIfMissing={true} />
                     <AppDownloadBanner />
                     {children}
                     <ReactToastifyProvider />

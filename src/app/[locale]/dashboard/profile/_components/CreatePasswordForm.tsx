@@ -80,6 +80,7 @@ const CreatePasswordForm: FC<CreatePasswordFormProps> = ({ handleClose }) => {
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
+            autoComplete="off"
             className="flex h-full w-full flex-col items-start justify-start gap-4 md:max-w-md"
         >
             <div>
@@ -96,6 +97,7 @@ const CreatePasswordForm: FC<CreatePasswordFormProps> = ({ handleClose }) => {
             </p> */}
 
             <InputPassword
+                disableAutocomplete
                 autoFocus
                 placeholder={t('password-placeholder')}
                 label={
@@ -178,6 +180,7 @@ const CreatePasswordForm: FC<CreatePasswordFormProps> = ({ handleClose }) => {
             </section>
 
             <InputPassword
+                disableAutocomplete
                 placeholder={t('password-placeholder')}
                 label={
                     <>

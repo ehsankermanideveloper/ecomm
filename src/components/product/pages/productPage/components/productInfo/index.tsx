@@ -18,15 +18,12 @@ interface IProps {
 }
 
 const ProductInfo: FC<IProps> = ({ productSSR }) => {
+    console.log({ productSSR })
     const { attributes, suggestedInstance, selectedInstance } = useProductData()
     const product = productSSR?.product
     const productName = `${productSSR?.product?.name}  کد${productSSR?.product?.code}`
-    const productBrand =
-        productSSR?.product?.brand?.title || product?.brand?.title || ''
-    const productBrandCode =
-        productSSR?.product?.brand?.code ?? product?.brand?.code ?? ''
-    const selectedInstanceP =
-        selectedInstance ?? productSSR?.suggestedProductInstances?.[0]
+    const productBrandSlug =
+        productSSR?.product?.brand?.slug || product?.brand?.slug || ''
 
     const selectedInstanceSSR = productSSR?.suggestedProductInstances?.filter(
         (item) => item?.id === selectedInstance?.id
@@ -35,8 +32,7 @@ const ProductInfo: FC<IProps> = ({ productSSR }) => {
     return (
         <section className="flex flex-col gap-6">
             <ProductTitle
-                brand={productBrand}
-                brandCode={productBrandCode}
+                productBrandSlug={productBrandSlug}
                 name={productName}
                 selectedInstance={selectedInstanceSSR}
                 suggestedInstance={selectedInstanceSSR}

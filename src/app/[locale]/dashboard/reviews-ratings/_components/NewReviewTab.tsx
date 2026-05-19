@@ -229,7 +229,7 @@ export default function NewReviewTab({ searchValue = '' }: { searchValue?: strin
                                     />
                                 </div>
                                 <div className="flex min-w-0 flex-1 flex-col gap-1.5 sm:gap-2">
-                                    <p className="line-clamp-2 text-sm font-normal text-grayscale-950 sm:text-base">
+                                    <p className="line-clamp-2 font-yakanEnNum text-sm font-normal text-grayscale-950 sm:text-base">
                                         {productName}
                                     </p>
                                     <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-grayscale-700">
