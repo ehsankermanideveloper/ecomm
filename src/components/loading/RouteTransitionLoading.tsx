@@ -10,6 +10,15 @@ const FORCE_STOP_MS = 30000
 const DRAG_THRESHOLD_PX = 8
 const IGNORE_CLICK_AFTER_DRAG_MS = 350
 
+/** Clicks on controls inside linked cards (favorite, etc.) are not route navigation. */
+const CLIENT_ACTION_SELECTOR =
+    'button, input, select, textarea, [role="button"], [data-no-route-loading]'
+
+const isClientActionClick = (target: HTMLElement | null) => {
+    if (!target) return false
+    return Boolean(target.closest(CLIENT_ACTION_SELECTOR))
+}
+
 const getCurrentUrlKey = () => {
     return `${window.location.pathname}${window.location.search}`
 }
@@ -17,6 +26,12 @@ const getCurrentUrlKey = () => {
 const getUrlKey = (url: URL) => {
     return `${url.pathname}${url.search}`
 }
+
+/** Route transition loading only applies when the pathname changes (real page navigation). */
+const isPathnameNavigation = (
+    nextUrl: URL,
+    currentPathname: string = window.location.pathname,
+) => nextUrl.pathname !== currentPathname
 
 const isModifiedClick = (event: MouseEvent) => {
     return event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
@@ -53,6 +68,8 @@ const isInternalAnchorNavigation = (anchor: HTMLAnchorElement) => {
             url.hash
 
         if (onlyHashChanged) return false
+
+        if (!isPathnameNavigation(url)) return false
 
         return true
     } catch {
@@ -122,6 +139,7 @@ export default function RouteTransitionLoading() {
                 const currentUrlKey = currentUrlRef.current || getCurrentUrlKey()
 
                 if (nextUrlKey === currentUrlKey) return
+                if (!isPathnameNavigation(url)) return
 
                 startLoading()
             } catch {
@@ -147,9 +165,11 @@ export default function RouteTransitionLoading() {
     useEffect(() => {
         const search = searchParams?.toString()
         currentUrlRef.current = `${pathname}${search ? `?${search}` : ''}`
+    }, [pathname, searchParams])
 
+    useEffect(() => {
         stopLoading()
-    }, [pathname, searchParams, stopLoading])
+    }, [pathname, stopLoading])
 
     useEffect(() => {
         const onPointerDown = (event: PointerEvent) => {
@@ -210,8 +230,11 @@ export default function RouteTransitionLoading() {
             if (event.button !== 0) return
             if (isModifiedClick(event)) return
             if (ignoreNextClickRef.current || isDraggingRef.current) return
+            if (event.defaultPrevented) return
 
             const target = event.target as HTMLElement | null
+            if (isClientActionClick(target)) return
+
             const anchor = target?.closest('a[href]') as HTMLAnchorElement | null
 
             if (!anchor) return
