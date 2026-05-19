@@ -49,7 +49,6 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
     const {
         register,
         handleSubmit,
-        setError,
         reset,
         formState: { errors },
         watch,
