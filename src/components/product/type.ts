@@ -44,10 +44,10 @@ export type Galleries = {
     priority?: number
     file: {
         id?: string
-        mimeType: 'image/jpeg' | 'image/png'
+        mimeType: string
         link: string
-        type: 'IMAGE' | 'VIDEO'
-        altText: null | string
+        type?: 'IMAGE' | 'VIDEO'
+        altText?: null | string
     }
 }
 
@@ -57,7 +57,7 @@ export type Product = {
     updatedAt: string
     deletedAt: null
     name: string
-    code:string
+    code: string
     nameSearch: string
     keywords: string
     sku: string | number | null
@@ -99,6 +99,7 @@ export type Product = {
         }[]
     }
     brand: {
+        slug: string
         name: string
         title: string
         code: string
@@ -117,7 +118,7 @@ export type SuggestedInstanceProps = {
     id: string
     title: string
     name: string
-    code:string
+    code: string
     slug: string
     uniqueSlug: string
     price: number

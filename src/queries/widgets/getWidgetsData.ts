@@ -287,7 +287,7 @@ export type WidgetsResultType =
 const apiUrl = process.env.NEXT_PUBLIC_API_URL
 
 /** ISR: revalidate every 5 minutes. Tags allow on-demand revalidation via revalidateTag('widgets') or revalidateTag(`widgets-${locale}`). */
-const WIDGETS_REVALIDATE_SECONDS = 5 * 60
+const WIDGETS_REVALIDATE_SECONDS = 30 * 60
 
 const emptyWidgetsData: WidgetsDataType = {
     mostPopularProductsWidget: null,
@@ -324,9 +324,7 @@ export default async function getWidgetsData({
                 headers: {
                     'Accept-Language': locale,
                 },
-                ...(effectiveSortCityId
-                    ? { cache: 'no-store' }
-                    : { next: { revalidate: WIDGETS_REVALIDATE_SECONDS } }),
+                ...{ next: { revalidate: WIDGETS_REVALIDATE_SECONDS } },
             } as RequestInit
         ).then((r) => r?.json())
 

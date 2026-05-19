@@ -1,12 +1,44 @@
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
-import { Response } from '../types'
+import { FormattedPrice, Response } from '../types'
 
-export type AddReceiptResultType = null
+export type AddReceiptResultType = {
+    canUploadReceipt: boolean
+    bankTransfer: {
+        id: string
+        createdAt: string
+        updatedAt: string
+        status: number
+        transactionCode: string
+        isEditable: true
+        transactionDate: string
+        bankName: string
+        price: number
+        description: string
+        rejectReason: string
+        rejectReasonDescription: string
+        recordPayment: string
+        documents: [
+            {
+                id: string
+                fileId: string
+                description: string
+                file: {
+                    link: string
+                }
+            },
+        ]
+        currency: {
+            symbol: string
+            name: string
+        }
+        formattedPrice: FormattedPrice
+    }
+}
 
 type Props = {
     orderCode: string
     transactionCode: string
-    transactionDate: string // ISO 8601 format: YYYY-MM-DDTHH:mm:ss.sssZ
+    transactionDate: string
     bankName: string
     price: number
     description?: string

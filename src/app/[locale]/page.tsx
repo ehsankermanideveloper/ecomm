@@ -4,7 +4,6 @@ import { OrganizationJsonLd } from '@/components/seo/OrganizationJsonLd'
 import { Locale, routing } from '@/i18n/routing'
 import getWidgetsData from '@/queries/widgets/getWidgetsData'
 
-
 export const revalidate = 5 * 60
 
 export function generateStaticParams() {

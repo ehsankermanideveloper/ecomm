@@ -23,9 +23,7 @@ export interface MobileFilterLayoutProps {
 
 export function MobileFilterLayout({
     className,
-
     children,
-
     icon,
 }: MobileFilterLayoutProps) {
     const t = useTranslations()

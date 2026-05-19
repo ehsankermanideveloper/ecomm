@@ -2,6 +2,7 @@
 
 import ContainerPrimary from '@/components/containers/primary'
 import { SkeletonCard } from '@/components/loading/skeleton'
+import Modal2 from '@/components/modals/modal2'
 import { Button } from '@/components/ui/button'
 import { CreateTicket } from '@/components/ticketing'
 import { ArrowLeft, Danger, ExportCurve, Messages3 } from 'iconsax-react'
@@ -13,6 +14,7 @@ import useOrderDetails from '@/queries/order/useOrderDetails'
 import useSupport from '@/queries/settings/useSupport'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import OrderSummaryView from '../cart/OrderSummaryView'
+import { ResponsiveModal } from '@/components/modals/responsive-modal'
 
 // ---------------------------------------------------------------------------
 // Types
@@ -119,9 +121,9 @@ export default function PaymentMethodConfirmed({ orderCode, method }: Props) {
 
             <div>
                 <strong className="text-grayscale-950">
-                     {t('important-notes')}
+                    {t('important-notes')}
                 </strong>
-                <ul className="text-base list-disc px-2 pt-1">
+                <ul className="list-disc px-2 pt-1 text-base">
                     <li>{t('important-notes-1', { orderCode })}</li>
                     <li>{t('important-notes-2')}</li>
                     <li>{t('important-notes-3')}</li>
@@ -154,23 +156,38 @@ export default function PaymentMethodConfirmed({ orderCode, method }: Props) {
                     {t('payment-method-confirmed-return-to-order')}
                 </Button>
 
-                <BankTransferReceiptModal
-                    orderCode={orderCode}
-                    onSuccess={refetch}
-                    defaultAmount={getDefaultBankTransferAmount(result)}
-                    showSuccessModal={false}
+                <ResponsiveModal
                     trigger={
                         <Button
+                            disabled={
+                                Number(
+                                    result?.paymentDue?.remaining?.paymentDue
+                                        ?.fixed?.value
+                                ) <= 0
+                            }
                             size="sm"
                             type="button"
                             variant="default"
                             className="w-full gap-2 lg:order-3 lg:w-fit"
                         >
                             <ExportCurve variant="Outline" size={16} />
+
                             {t('upload-receipt')}
                         </Button>
                     }
-                />
+                    onClose={() => refetch()}
+                    desktopWidth="max-w-lg"
+                    desktopHeight="max-h-[90vh]"
+                >
+                    {({ handleClose }) => (
+                        <BankTransferReceiptModal
+                            orderCode={orderCode}
+                            onClose={handleClose}
+                            defaultAmount={getDefaultBankTransferAmount(result)}
+                        />
+                    )}
+                </ResponsiveModal>
+
                 <CreateTicket
                     refType={TicketTypeEnum.ORDER}
                     refSubject={`${t('order-ticket')}: ${orderCode}`}
@@ -183,6 +200,7 @@ export default function PaymentMethodConfirmed({ orderCode, method }: Props) {
                             className="w-full gap-2 bg-primary-100 text-primary-600 lg:order-2 lg:w-fit"
                         >
                             <Messages3 variant="Outline" size={16} />
+                            5456465465465465
                             {t('contact-support')}
                         </Button>
                     }
@@ -191,7 +209,6 @@ export default function PaymentMethodConfirmed({ orderCode, method }: Props) {
         </>
     )
 
-    // --- محتوای COD (پرداخت نقدی هنگام تحویل)
     const codAmount = getCodAmountFormatted(result)
     const renderCashOnDelivery = () => (
         <>
