@@ -35,12 +35,9 @@ export type CardAddress = {
     stateId?: string
     cityId?: string
     postalCode?: string
-    additionalForAddress?: string
-    name?: string
-    phone?: string
     label?: string
     isDefault?: boolean
-    deliveryDescription?: string
+    additionalForAddress?: string
     isRecipientMyself?: boolean
 }
 
@@ -88,11 +85,8 @@ const AddNewAddressModal = ({
               stateId: address?.state?.id,
               cityId: address?.city?.id,
               postalCode: address?.postalCode,
-              additionalForAddress: address?.additionalForAddress,
-              name: address?.name,
-              phone: address?.phone,
               label: address?.label,
-              deliveryDescription: address?.deliveryDescription,
+              additionalForAddress: address?.additionalForAddress,
               isDefault: address?.isDefault,
               isRecipientMyself: address?.isRecipientMyself,
           }
@@ -108,17 +102,9 @@ const AddNewAddressModal = ({
         newAddress,
     } = useAddresses()
     const { partialAddInfo, partialAddInfoPending } = useCartActions()
-    const afghanistanPhoneValidation = countries?.find(
-        (country) =>
-            country?.countryCode === 'AFN' ||
-            country?.countryCode === 'AF' ||
-            country?.countryCode === 'AFG'
-    )?.phoneValidation
+ 
 
     const form = useForm<CardAddress>({ defaultValues })
-    const [isRecipient, setIsRecipient] = useState<boolean>(
-        defaultValues?.isRecipientMyself ?? false
-    )
 
     const onSubmit: SubmitHandler<CardAddress> = (data) => {
         // if (!pinAddress?.address) {
@@ -131,11 +117,8 @@ const AddNewAddressModal = ({
             countryId,
             stateId,
             cityId,
-            phone,
-            additionalForAddress,
             postalCode,
-            name,
-            deliveryDescription,
+            additionalForAddress,
             label,
             isDefault,
         } = data
@@ -145,7 +128,6 @@ const AddNewAddressModal = ({
             countryId,
             stateId,
             cityId,
-            additionalForAddress,
             postalAddress: pinAddress?.address,
             location: pinAddress?.location?.lat
                 ? {
@@ -154,12 +136,9 @@ const AddNewAddressModal = ({
                   }
                 : undefined,
             postalCode,
-            phone,
-            name: name?.trim(),
-            deliveryDescription,
+            additionalForAddress,
             label: label?.trim(),
             isDefault,
-            isRecipientMyself: isRecipient,
         }
 
         const handleSuccess = async () => {
@@ -211,13 +190,6 @@ const AddNewAddressModal = ({
             },
         })
     }, [address, getStates, getCities])
-
-    useEffect(() => {
-        if (isRecipient) {
-            form.setValue('name', `${firstName} ${lastName}`.trim())
-            form.setValue('phone', phone)
-        }
-    }, [isRecipient, firstName, lastName, phone])
 
     const handlePinAddressChange = (data: LocationType) => {
         setPinAddress(data)
@@ -524,132 +496,6 @@ const AddNewAddressModal = ({
                 )}
 
                 <div className="space-y-4">
-                    <p className="text-lg font-semibold text-grayscale-950">
-                        {t('recipient-details')}
-                    </p>
-                    <label className="flex items-center gap-2">
-                        <Checkbox
-                            checked={isRecipient}
-                            onCheckedChange={(checked) =>
-                                setIsRecipient(!!checked)
-                            }
-                        />
-                        <span className="text-grayscale-950">
-                            {t('recipient-myself')}
-                        </span>
-                    </label>
-
-                    <div className="grid gap-4 lg:grid-cols-2">
-                        <FormField
-                            control={form.control}
-                            name="name"
-                            rules={{ required: t('name-required') }}
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>{t('name')}</FormLabel>
-                                    <FormControl>
-                                        <Input
-                                            placeholder={t('name-placeholder')}
-                                            disabled={isRecipient}
-                                            className={cn(
-                                                isRecipient &&
-                                                    'bg-grayscale-50 text-grayscale-600'
-                                            )}
-                                            onFocus={onFocusScroll}
-                                            {...field}
-                                            onBlur={() => {
-                                                field.onBlur()
-                                                setOnFocus(false)
-                                            }}
-                                        />
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-                        <FormField
-                            control={form.control}
-                            name="phone"
-                            rules={{
-                                required: t('phone-require'),
-                                validate: (value) => {
-                                    const rawValue = value?.trim() ?? ''
-                                    const normalizedValue = rawValue
-                                        .replace(/[۰-۹]/g, (d) =>
-                                            String(d.charCodeAt(0) - 1776)
-                                        )
-                                        .replace(/[٠-٩]/g, (d) =>
-                                            String(d.charCodeAt(0) - 1632)
-                                        )
-                                        .replace(/[\s-]/g, '')
-                                    const afghanistanPhoneRegex =
-                                        afghanistanPhoneValidation?.regex
-
-                                    if (!afghanistanPhoneRegex)
-                                        return t('phone-valid')
-                                    return (
-                                        RegExp(afghanistanPhoneRegex).test(
-                                            normalizedValue
-                                        ) ||
-                                        (normalizedValue.startsWith('+93')
-                                            ? t('phone-valid')
-                                            : t('phone-valid-afghanistan'))
-                                    )
-                                },
-                            }}
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>{t('phone-number')}</FormLabel>
-                                    <FormControl>
-                                        <Input
-                                            placeholder={`+93 ${afghanistanPhoneValidation?.placeHolder ?? '701234567'}`}
-                                            disabled={isRecipient}
-                                            className={cn(
-                                                isRecipient &&
-                                                    'bg-grayscale-50 text-grayscale-600'
-                                            )}
-                                            dir="ltr"
-                                            {...field}
-                                            onBlur={() => {
-                                                field.onBlur()
-                                                setOnFocus(false)
-                                            }}
-                                            onFocus={onFocusScroll}
-                                        />
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-                    </div>
-
-                    <FormField
-                        control={form.control}
-                        name="deliveryDescription"
-                        render={({ field }) => (
-                            <FormItem>
-                                <FormLabel>
-                                    {t('delivery-instructions')}
-                                </FormLabel>
-                                <FormControl>
-                                    <Textarea
-                                        className="overflow-hidden"
-                                        placeholder={t(
-                                            'delivery-instructions-placeholder'
-                                        )}
-                                        onFocus={onFocusScroll}
-                                        {...field}
-                                        onBlur={() => {
-                                            field.onBlur()
-                                            setOnFocus(false)
-                                        }}
-                                    />
-                                </FormControl>
-                                <FormMessage />
-                            </FormItem>
-                        )}
-                    />
-
                     <FormField
                         control={form.control}
                         name="label"

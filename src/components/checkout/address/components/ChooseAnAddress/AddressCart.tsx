@@ -14,6 +14,8 @@ import Image from 'next/image'
 import { useCallback, useState } from 'react'
 import { toast } from 'react-toastify'
 import AddNewAddressModal from '../AddNewAddressModal'
+
+import ReceiverInfo from './ReciverInfo'
 const googleApiKey = process.env.NEXT_PUBLIC_GOOGLE_API_MAP
 
 type Props = {
@@ -213,7 +215,6 @@ export default function AddressCart({
                             await refetchCart()
                         }}
                         className="h-full px-4"
-                        
                     />
                 )}
             </ResponsiveModal>
@@ -255,8 +256,8 @@ export default function AddressCart({
                 </div>
 
                 <div className="relative z-0 flex items-start gap-4">
-                     <Image
-                   loading="lazy"
+                    <Image
+                        loading="lazy"
                         src={getMapUrl(location?.latitude, location?.longitude)}
                         alt={`${label} map`}
                         width={isSelect ? 128 : isPreview ? 120 : 80}
@@ -282,7 +283,9 @@ export default function AddressCart({
                     </div>
                 </div>
 
-                {isSelect && <DeliveryDescription />}
+                {isSelect && <ReceiverInfo />}
+
+                {/* {isSelect && <DeliveryDescription />} */}
                 {isPreview && <DeliveryDescription />}
             </div>
         </>

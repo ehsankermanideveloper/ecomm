@@ -78,7 +78,8 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
         useEffect(() => {
             if (isSuccess) {
                 const defaultCountry = countries?.result?.filter(
-                    (item) => item.countryCode === 'AF'||item.countryCode === 'AFN'
+                    (item) =>
+                        item.countryCode === 'AF' || item.countryCode === 'AFN'
                 )?.[0]
 
                 if (defaultCountry) setCountry(defaultCountry)
@@ -106,7 +107,12 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                 className={cn('relative flex w-full flex-col gap-1', className)}
             >
                 {label && (
-                    <Label className={cn(classNameLabel)}>
+                    <Label
+                        className={cn(
+                            'text-sm font-semibold text-grayscale-700',
+                            classNameLabel
+                        )}
+                    >
                         {label}
                         {required && <span className="text-error-600">*</span>}
                     </Label>
