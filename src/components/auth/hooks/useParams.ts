@@ -1,7 +1,7 @@
 'use client'
+import { withRouteLoadingSuppressed } from '@/lib/routeTransitionLoadingGuard'
 import { TypeOfAction, UserAgeRangeEnum } from '@/queries/auth'
-import { usePathname, useRouter } from '@/navigation'
-import { useSearchParams } from 'next/navigation'
+import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useCallback, useMemo } from 'react'
 import { FormType } from '../AuthModal'
 import { InputType } from '../VerifyEmailOrMobile'
@@ -48,6 +48,14 @@ export enum ParamsEnum {
     requestTime = 'requestTime',
 }
 
+function removeAuthQueryParams(searchParams: URLSearchParams): URLSearchParams {
+    const next = new URLSearchParams(searchParams.toString())
+    for (const key of Object.values(ParamsEnum)) {
+        next.delete(key)
+    }
+    return next
+}
+
 const useParams = () => {
     const pathname = usePathname()
     const router = useRouter()
@@ -65,10 +73,11 @@ const useParams = () => {
                 }
             })
             const qs = urlParams.toString()
-            const href = (qs ? `${pathname}?${qs}` : pathname) as Parameters<
-                typeof router.replace
-            >[0]
-            router.replace(href, { scroll: false })
+            const href = qs ? `${pathname}?${qs}` : pathname
+
+            withRouteLoadingSuppressed(() => {
+                router.replace(href, { scroll: false })
+            })
         },
         [pathname, router, searchParams],
     )
@@ -79,10 +88,16 @@ const useParams = () => {
     )
 
     const clearParams = useCallback(() => {
-        router.replace(pathname as Parameters<typeof router.replace>[0], {
-            scroll: false,
+        const urlParams = removeAuthQueryParams(
+            new URLSearchParams(searchParams.toString()),
+        )
+        const qs = urlParams.toString()
+        const href = qs ? `${pathname}?${qs}` : pathname
+
+        withRouteLoadingSuppressed(() => {
+            router.replace(href, { scroll: false })
         })
-    }, [pathname, router])
+    }, [pathname, router, searchParams])
 
     return { param, setParamsFn, clearParams }
 }
