@@ -1,49 +1,36 @@
-'use client'
-import { keepPreviousData, useQuery } from '@tanstack/react-query'
-import { useTranslations } from 'next-intl'
+import { getTranslations } from 'next-intl/server'
 import Image from 'next/image'
-import { useSearchParams } from 'next/navigation'
-import { storeReviews } from '../../_api'
+import { IReviews } from '../../_api'
 import EmptyImage from '../../_assets/empty-comment.svg'
+import { Response } from '@/queries/types'
 import CommentCart from './CommentCart'
 import SortComment from './Sort'
 
 interface IComments {
-    storeSlug?: string
-    total?: number
+    reviews?: Response<IReviews[]>
 }
 
-export default function Comments({ storeSlug, total }: IComments) {
-    const t = useTranslations()
-    const sort = useSearchParams()?.get('sort') as string
-
-    const { data, refetch } = useQuery({
-        queryKey: ['store-reviews', storeSlug, sort],
-        queryFn: async () => await storeReviews({ storeSlug, sort }),
-        enabled: !!storeSlug,
-        placeholderData: keepPreviousData,
-    })
-
-    const isComments = Number(data?.result?.length) > 0
+export default async function Comments({ reviews }: IComments) {
+    const t = await getTranslations()
+    const result = reviews?.result ?? []
+    const isComments = result.length > 0
 
     return (
         <>
             <div className="flex items-center justify-between">
                 <div className="text-lx font-bold text-grayscale-950">
-                    <span>{t('comment-list')}</span> ({data?.result?.length})
+                    <span>{t('comment-list')}</span> ({result.length})
                 </div>
 
                 {isComments && <SortComment />}
             </div>
             <div className="space-y-6">
-                {/* List */}
                 {isComments ? (
-                    data?.result?.map((review, index: number) => (
+                    result.map((review) => (
                         <CommentCart
-                            key={`shop-comment-${index}`}
+                            key={review.id}
                             className="border-b pb-6 last:border-none"
                             review={review}
-                            onSuccess={refetch}
                         />
                     ))
                 ) : (

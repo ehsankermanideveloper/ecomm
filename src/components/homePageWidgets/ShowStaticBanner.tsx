@@ -25,11 +25,12 @@ export default function ShowStaticBanner({
     href,
     alt,
 }: ShowStaticBannerProps) {
-    const link = parseHref(href)
-
     return (
         <ContainerPrimary className={className}>
-            <Link href={link} className="relative inline-block h-full w-full">
+            <Link
+                href={(href ?? '') as any}
+                className="relative inline-block h-full w-full"
+            >
                 {title && <Title title={title} />}
                 <Image
                     loading="lazy"

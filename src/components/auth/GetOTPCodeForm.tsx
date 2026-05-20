@@ -11,12 +11,12 @@ import {
 import { login } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 
-import { useMutation } from '@tanstack/react-query'
 import useLoading from '@/hooks/useLoading'
 import { cn } from '@/lib/utils'
 import useUserData from '@/queries/user/useUserData'
+import { useMutation } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
-import { FC, useRef, useState } from 'react'
+import { FC, useEffect, useRef, useState } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 
 import CountdownTimer from '../downTimer'
@@ -65,6 +65,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = () => {
     const submittedRef = useRef(false)
 
     const { param, clearParams, setParamsFn } = useParams()
+    const isNetworkErrorRef = useRef(false)
 
     const type =
         (param(ParamsEnum.type) as TypeOfAction) ?? TypeOfAction.SIGNUP_V2
@@ -104,11 +105,28 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = () => {
 
     const code = watch('code')
 
+    useEffect(() => {
+        const handleOnline = () => {
+            if (!isNetworkErrorRef.current) {
+                return
+            }
+
+            isNetworkErrorRef.current = false
+            submittedRef.current = false
+            clearErrors('code')
+        }
+
+        window.addEventListener('online', handleOnline)
+
+        return () => window.removeEventListener('online', handleOnline)
+    }, [clearErrors])
+
     const { mutate, isPending } = useMutation({
         mutationFn: verifyOTP,
 
         onSuccess: ({ success, result, snackbar }) => {
             submittedRef.current = false
+            isNetworkErrorRef.current = false
 
             setLoading(false)
 
@@ -176,15 +194,26 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = () => {
             setLoading(false)
 
             const isNetworkError =
+                !navigator.onLine ||
                 err?.message?.includes('Failed to fetch') ||
-                err?.message?.includes('Load failed') ||
-                !navigator.onLine
+                err?.message?.includes('Load failed')
+
+            if (isNetworkError) {
+                isNetworkErrorRef.current = true
+
+                setError('code', {
+                    type: 'manual',
+                    message: t('internet-connection-problem'),
+                })
+
+                return
+            }
+
+            isNetworkErrorRef.current = false
 
             setError('code', {
                 type: 'manual',
-                message: isNetworkError
-                    ? t('internet-connection-problem')
-                    : err?.message || t('message-wrong'),
+                message: err?.message || t('message-wrong'),
             })
         },
     })
@@ -201,6 +230,8 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = () => {
          * چک اتصال اینترنت
          */
         if (!navigator.onLine) {
+            isNetworkErrorRef.current = true
+
             setError('code', {
                 type: 'manual',
                 message: t('internet-connection-problem'),
@@ -208,6 +239,8 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = () => {
 
             return
         }
+
+        isNetworkErrorRef.current = false
 
         if (!emailOrPhoneNumber) {
             return
@@ -273,6 +306,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = () => {
                 <OtpField
                     value={code}
                     onChange={(value) => {
+                        isNetworkErrorRef.current = false
                         clearErrors('code')
 
                         /**

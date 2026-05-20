@@ -1,16 +1,16 @@
-'use client'
+'use server'
 import { Avatar } from '@/components/avatar'
 import ShowItemProperties from '@/components/checkout/cart/components/ShowItemProperties'
 import Image from '@/components/image'
+import LikeDislike from '@/components/product/pages/productReviews/LikeDislike'
 import ReviewCount from '@/components/product/reviewCount'
 import { Locale } from '@/i18n/routing'
 import { formatDate } from '@/lib/formateDate'
 import { cn } from '@/lib/utils'
 import { User } from 'iconsax-react'
-import { useLocale, useTranslations } from 'next-intl'
+import { getLocale, getTranslations } from 'next-intl/server'
 import dynamic from 'next/dynamic'
 import { IReviews } from '../../_api'
-import LikeDislike from '@/components/product/pages/productReviews/LikeDislike'
 
 const MoreLessContent = dynamic(() =>
     import('@/components/more-less-content').then((mod) => mod.MoreLessContent)
@@ -22,13 +22,13 @@ interface ICommentCart {
     onSuccess?: () => void
 }
 
-export default function CommentCart({
+export default async function CommentCart({
     className,
     review,
     onSuccess,
 }: ICommentCart) {
-    const locale = useLocale() as Locale
-    const t = useTranslations()
+    const locale = (await getLocale()) as Locale
+    const t = await getTranslations()
 
     return (
         <div className={cn('flex gap-4 max-md:flex-col md:gap-16', className)}>
@@ -71,7 +71,7 @@ export default function CommentCart({
                     />
 
                     <div className="relative w-full space-y-2">
-                        <h3 className="font-yakanEnNum line-clamp-3 text-sm font-semibold text-grayscale-950">
+                        <h3 className="line-clamp-3 font-yakanEnNum text-sm font-semibold text-grayscale-950">
                             {review?.product?.name}
                         </h3>
 
