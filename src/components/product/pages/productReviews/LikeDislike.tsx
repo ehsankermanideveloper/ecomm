@@ -1,3 +1,4 @@
+'use client'
 import { FC } from 'react'
 import { Dislike, Like1 } from 'iconsax-react'
 import { useQueryClient } from '@tanstack/react-query'

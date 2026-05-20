@@ -1220,5 +1220,11 @@
     "send-with": "Send with",
     "Search-Any-things-at-Chaharsough-online-Store": "Search for anything in the 4Souq online store",
     "share-store": "Share store link on social media.",
-    "send-your-message": "Send your message"
+    "send-your-message": "Send your message",
+    "about-store": "About Store",
+    "store-meta-title": "Products from store {storeName} in {city} - 4Sough",
+    "store-meta-description": "Buy online from {storeName} in {city}; view products, prices, and easy and secure ordering in 4Sough.",
+    "active-products": "Active products",
+    "sold-products": "Sold products",
+    "search-placeholder-store": "Search for all items in the store ..."
 }
