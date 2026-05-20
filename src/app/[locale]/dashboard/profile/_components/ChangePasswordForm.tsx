@@ -1,13 +1,13 @@
 'use client'
-import { InputPassword } from '@/components/form/InputPassword'
+
+import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import { Button } from '@/components/ui/button'
 import { Link, useRouter } from '@/navigation'
 import { changePasswordAPI } from '@/queries/user/getUserData'
 import useUserData from '@/queries/user/useUserData'
-
 import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
 import { useMutation } from '@tanstack/react-query'
-import { CloseCircle, TickCircle } from 'iconsax-react'
+import { CloseCircle, Eye, TickCircle } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { FC, useEffect } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
@@ -19,9 +19,29 @@ interface ChangePasswordFormProps {
 }
 
 interface IFormInput {
-    password: string
+    currentPassword: string
     newPassword: string
     confirmPassword: string
+}
+
+const emptyFormValues: IFormInput = {
+    currentPassword: '',
+    newPassword: '',
+    confirmPassword: '',
+}
+
+const enablePasswordInput = (
+    e: React.MouseEvent<HTMLInputElement> | React.KeyboardEvent<HTMLInputElement>
+) => {
+    e.currentTarget.readOnly = false
+}
+
+const changeTypeInput = (e: React.MouseEvent<SVGElement>) => {
+    e.preventDefault()
+    const input = e.currentTarget.previousElementSibling as HTMLInputElement
+    if (input) {
+        input.type = input.type === 'password' ? 'text' : 'password'
+    }
 }
 
 const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
@@ -30,12 +50,18 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
         register,
         handleSubmit,
         setError,
+        reset,
         formState: { errors },
         watch,
-    } = useForm<IFormInput>()
+    } = useForm<IFormInput>({ defaultValues: emptyFormValues })
+
+    useEffect(() => {
+        reset(emptyFormValues)
+    }, [reset])
+
     const router = useRouter()
     const { refetch: refetchUserData, userData } = useUserData()
-    const { setModal, hideModal } = useShowModal()
+    const { setModal } = useShowModal()
     const { refreshToken } = getSession()
 
     const { data, isError, isSuccess, error, mutate } = useMutation({
@@ -43,16 +69,13 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
         onSuccess: (data) => {
             toast[data?.success ? 'success' : 'error'](data?.snackbar?.message)
         },
-        onError: (error) => {
-            toast.error('Something went wrong!')
-        },
     })
 
-    const onSubmit: SubmitHandler<IFormInput> = (data) => {
+    const onSubmit: SubmitHandler<IFormInput> = (formData) => {
         if (refreshToken) {
             mutate({
-                password: data.password,
-                newPassword: data.newPassword,
+                password: formData.currentPassword,
+                newPassword: formData.newPassword,
                 refreshToken,
             })
         }
@@ -63,12 +86,8 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
             refetchUserData()
             handleClose()
             router.push(`/dashboard/profile`)
-        } else {
-            setError('password', {
-                message: data?.snackbar?.message,
-            })
-        }
-    }, [isSuccess, isError, data, error, router])
+        } 
+    }, [isSuccess, data, router, refetchUserData, handleClose])
 
     const newPassword = watch('newPassword')
 
@@ -79,7 +98,6 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
     const passwordNumberSpecialValid =
         /[0-9]/.test(newPassword) || /[^A-Za-z0-9]/.test(newPassword)
 
-    const requiredSign = <span className="text-error-500">*</span>
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
@@ -95,19 +113,26 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
                 </p>
             </div>
 
-            <InputPassword
-                disableAutocomplete
-                autoFocus
+            <InputWithActionButton
+                required
+                readOnly
+                type="password"
+                autoComplete="off"
+                id="profile-change-password-current"
                 placeholder={t('password-current')}
-                label={
-                    <>
-                        {t('password-current')} {requiredSign}
-                    </>
+                onMouseDown={enablePasswordInput}
+                onKeyDown={enablePasswordInput}
+                button={
+                    <Eye
+                        onClick={changeTypeInput}
+                        className="mx-2 cursor-pointer text-grayscale-950"
+                    />
                 }
-                {...register('password', {
+                label={t('password-current')}
+                {...register('currentPassword', {
                     required: t('password-required'),
                 })}
-                error={errors?.password?.message}
+                error={errors?.currentPassword?.message}
             />
 
             <Link
@@ -130,19 +155,19 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
                 </span>
             </Link>
 
-            {/* <p className="mt-5 text-lg font-medium text-grayscale-950">
-                {t('password-new')}
-            </p> */}
-
-            <InputPassword
-                disableAutocomplete
+            <InputWithActionButton
+                required
+                type="password"
+                autoComplete="new-password"
+                id="profile-change-password-new"
                 placeholder={t('password-placeholder')}
-                label={
-                    <>
-                        {t('password-create')}
-                        {requiredSign}
-                    </>
+                button={
+                    <Eye
+                        onClick={changeTypeInput}
+                        className="mx-2 cursor-pointer text-grayscale-950"
+                    />
                 }
+                label={t('password-create')}
                 {...register('newPassword', {
                     required: t('password-required'),
                     validate: {
@@ -216,15 +241,19 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
                 </span>
             </section>
 
-            <InputPassword
-                disableAutocomplete
+            <InputWithActionButton
+                required
+                type="password"
+                autoComplete="new-password"
+                id="profile-change-password-confirm"
                 placeholder={t('password-placeholder')}
-                label={
-                    <>
-                        {t('password-repeat')}
-                        {requiredSign}
-                    </>
+                button={
+                    <Eye
+                        onClick={changeTypeInput}
+                        className="mx-2 cursor-pointer text-grayscale-950"
+                    />
                 }
+                label={t('password-repeat')}
                 {...register('confirmPassword', {
                     required: t('password-required'),
                     validate: (value) =>
