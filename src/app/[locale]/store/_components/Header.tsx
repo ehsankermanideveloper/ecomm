@@ -48,14 +48,14 @@ export default async function Header({ data }: IHeader) {
                             <data className="font-semibold text-grayscale-950">
                                 {storeActiveProducts}
                             </data>{' '}
-                            کالای فعال
+                            {t('active-products')}
                         </span>
                         |
                         <span>
                             <data className="font-semibold text-grayscale-950">
                                 {storeSalesCount}
                             </data>{' '}
-                            کالای فروخته شده
+                            {t('sold-products')}
                         </span>
                     </div>
                 </div>

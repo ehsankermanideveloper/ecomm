@@ -6,6 +6,7 @@ import { Add } from 'iconsax-react'
 import { ChangeEvent, useEffect, useState } from 'react'
 import { useDebounceValue } from 'usehooks-ts'
 import { useRouter, useSearchParams } from 'next/navigation'
+import { useTranslations } from 'next-intl'
 
 interface ISearch {
     className?: string
@@ -15,7 +16,7 @@ interface ISearch {
 export default function Search({ className, queryName }: ISearch) {
     const router = useRouter()
     const searchParams = useSearchParams()
-
+    const t = useTranslations()
     const initialValue = searchParams.get(queryName) ?? ''
 
     const [value, setValue] = useState(initialValue)
@@ -53,7 +54,7 @@ export default function Search({ className, queryName }: ISearch) {
                 className="w-[320px] border bg-transparent"
                 value={value}
                 onChange={handleChange}
-                placeholder="جستجو در تمام آیتم‌ها ..."
+                placeholder={t('search-placeholder-store')}
             />
 
             {value && (

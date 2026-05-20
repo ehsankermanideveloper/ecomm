@@ -136,7 +136,7 @@ export const storeRating = async (
 
 export const storeReviews = async ({
     storeSlug,
-    sort,
+    sort = '50',
 }: {
     storeSlug?: string
     sort?: string

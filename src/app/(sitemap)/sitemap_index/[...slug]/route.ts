@@ -38,7 +38,7 @@ export async function GET(
             return new NextResponse('Not Found', { status: 404 })
         }
         const type = slug[1].replace('.xml', '')
-        const xml = await generateSitemapType(type)
+        const xml = await generateSitemapType(type, locale)
         return new NextResponse(xml, {
             headers: { 'Content-Type': 'application/xml; charset=utf-8' },
         })
@@ -51,8 +51,12 @@ function prefix(locale: string) {
     return locale === 'fa-AF' ? locale : locale.replace('-AF', '')
 }
 
+function toRoutingLocale(sitemapLocale: string) {
+    return sitemapLocale === 'fa' ? 'fa-AF' : sitemapLocale
+}
+
 function generateSitemapIndex(locale: string) {
-    const sitemapTypes = ['page', 'product', 'search']
+    const sitemapTypes = ['page', 'product', 'search', 'store']
     const sitemapEntries = sitemapTypes
         .map((type) => {
             const loc = `${host}/sitemap_index/${locale}-sitemap/${type}.xml`
@@ -64,14 +68,16 @@ function generateSitemapIndex(locale: string) {
     return xml
 }
 
-async function generateSitemapType(type: string) {
+async function generateSitemapType(type: string, locale: string) {
     switch (type) {
         case 'page':
             return await generatePageSitemap()
         case 'product':
-            return await generateProductSitemap()
+            return await generateProductSitemap(locale)
         case 'search':
-            return await generateSearchSitemap()
+            return await generateSearchSitemap(locale)
+        case 'store':
+            return await generateStoreSitemap(locale)
         default:
             throw new Error('Invalid type')
     }
@@ -120,7 +126,8 @@ async function generatePageSitemap() {
     return xml
 }
 
-async function generateProductSitemap() {
+async function generateProductSitemap(locale: string) {
+    const routingLocale = toRoutingLocale(locale)
     try {
         const res = await fetchWithAuth('/v1/market/indexed', {
             next: { revalidate },
@@ -138,14 +145,14 @@ async function generateProductSitemap() {
 
         const urls = products
             .map((product) => {
-                const defaultPath = getPathname({
-                    locale: defaultLocale,
+                const locPath = getPathname({
+                    locale: routingLocale,
                     href: {
                         pathname: `/product/[slug]`,
                         params: { slug: product.slug },
                     },
                 })
-                const defaultLoc = `${host}${defaultPath}`
+                const loc = `${host}${locPath}`
 
                 const alternates = locales
                     .map((loc) => {
@@ -162,10 +169,17 @@ async function generateProductSitemap() {
                     })
                     .join('\n')
 
-                const xDefault = `<xhtml:link rel="alternate" hreflang="x-default" href="${defaultLoc}" />`
+                const xDefaultPath = getPathname({
+                    locale: defaultLocale,
+                    href: {
+                        pathname: `/product/[slug]`,
+                        params: { slug: product.slug },
+                    },
+                })
+                const xDefault = `<xhtml:link rel="alternate" hreflang="x-default" href="${host}${xDefaultPath}" />`
 
                 return `<url>
-    <loc>${defaultLoc}</loc>
+    <loc>${loc}</loc>
     <lastmod>${format((product.updatedAt ?? product.createdAt)!, "yyyy-MM-dd'T'HH:mm:ssxxx", { timeZone: 'Asia/Kabul' })}</lastmod>
     ${alternates}
     ${xDefault}
@@ -187,7 +201,8 @@ ${urls}
     }
 }
 
-async function generateSearchSitemap() {
+async function generateSearchSitemap(locale: string) {
+    const routingLocale = toRoutingLocale(locale)
     try {
         const res = await fetchWithAuth('/v1/categories?offset=0&size=99', {
             next: { revalidate },
@@ -209,14 +224,14 @@ async function generateSearchSitemap() {
 
         const urls = categories
             .map((category) => {
-                const defaultPath = getPathname({
-                    locale: defaultLocale,
+                const locPath = getPathname({
+                    locale: routingLocale,
                     href: {
                         pathname: `/search/[slug]`,
                         params: { slug: category.slug },
                     },
                 })
-                const defaultLoc = `${host}${defaultPath}`
+                const loc = `${host}${locPath}`
 
                 const alternates = locales
                     .map((loc) => {
@@ -232,11 +247,18 @@ async function generateSearchSitemap() {
                     })
                     .join('\n')
 
-                const xDefault = `<xhtml:link rel="alternate" hreflang="x-default" href="${defaultLoc}"/>`
+                const xDefaultPath = getPathname({
+                    locale: defaultLocale,
+                    href: {
+                        pathname: `/search/[slug]`,
+                        params: { slug: category.slug },
+                    },
+                })
+                const xDefault = `<xhtml:link rel="alternate" hreflang="x-default" href="${host}${xDefaultPath}"/>`
 
                 return `
   <url>
-    <loc>${defaultLoc}</loc>
+    <loc>${loc}</loc>
     <lastmod>${category.updatedAt ?? category.createdAt ? format((category.updatedAt ?? category.createdAt)!, "yyyy-MM-dd'T'HH:mm:ssxxx", { timeZone: 'Asia/Kabul' }) : getDailyLastMod()}</lastmod>
     ${alternates}
     ${xDefault}
@@ -249,5 +271,82 @@ async function generateSearchSitemap() {
     } catch (error) {
         console.error('Error generating sitemap:', error)
         return 'Internal Server Error'
+    }
+}
+
+async function generateStoreSitemap(locale: string) {
+    const routingLocale = toRoutingLocale(locale)
+    try {
+        const res = await fetchWithAuth('/v1/public/seo/sitemaps/stores', {
+            next: { revalidate },
+        })
+        const data = (await res.json()) as Response<
+            {
+                name: string
+                slug: string
+                createdAt?: string
+                updatedAt?: string
+            }[]
+        >
+
+        const stores = data?.result ?? []
+
+        const urls = stores
+            .map((store) => {
+                const locPath = getPathname({
+                    locale: routingLocale,
+                    href: {
+                        pathname: '/store/[storeSlug]',
+                        params: { storeSlug: store.slug },
+                    },
+                })
+                const loc = `${host}${locPath}`
+
+                const alternates = locales
+                    .map((loc) => {
+                        const altPath = getPathname({
+                            locale: prefix(loc),
+                            href: {
+                                pathname: '/store/[storeSlug]',
+                                params: { storeSlug: store.slug },
+                            },
+                        })
+                        const href = `${host}${altPath}`
+                        return `<xhtml:link rel="alternate" hreflang="${loc}" href="${href}" />`
+                    })
+                    .join('\n')
+
+                const xDefaultPath = getPathname({
+                    locale: defaultLocale,
+                    href: {
+                        pathname: '/store/[storeSlug]',
+                        params: { storeSlug: store.slug },
+                    },
+                })
+                const xDefault = `<xhtml:link rel="alternate" hreflang="x-default" href="${host}${xDefaultPath}" />`
+
+                const lastmod =
+                    store.updatedAt ?? store.createdAt
+                        ? format(
+                              (store.updatedAt ?? store.createdAt)!,
+                              "yyyy-MM-dd'T'HH:mm:ssxxx",
+                              { timeZone: 'Asia/Kabul' }
+                          )
+                        : getDailyLastMod()
+
+                return `<url>
+    <loc>${loc}</loc>
+    <lastmod>${lastmod}</lastmod>
+    ${alternates}
+    ${xDefault}
+  </url>`
+            })
+            .join('\n')
+
+        const xml = `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">${urls}</urlset>`
+        return xml
+    } catch (error) {
+        console.error('Error generating store sitemap:', error)
+        return `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml"></urlset>`
     }
 }
