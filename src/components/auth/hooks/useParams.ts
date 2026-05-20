@@ -1,4 +1,5 @@
 'use client'
+
 import { withRouteLoadingSuppressed } from '@/lib/routeTransitionLoadingGuard'
 import { TypeOfAction, UserAgeRangeEnum } from '@/queries/auth'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
@@ -50,9 +51,11 @@ export enum ParamsEnum {
 
 function removeAuthQueryParams(searchParams: URLSearchParams): URLSearchParams {
     const next = new URLSearchParams(searchParams.toString())
+
     for (const key of Object.values(ParamsEnum)) {
         next.delete(key)
     }
+
     return next
 }
 
@@ -64,14 +67,13 @@ const useParams = () => {
     const setParamsFn = useCallback(
         (params: Partial<ParamsType>) => {
             const urlParams = new URLSearchParams(searchParams.toString())
-            Object.keys(params).forEach((key) => {
-                if (params[key as keyof ParamsType] !== undefined) {
-                    urlParams.set(
-                        key,
-                        params[key as keyof ParamsType] as string,
-                    )
-                }
+
+            Object.entries(params).forEach(([key, value]) => {
+                if (value === undefined || value === null) return
+
+                urlParams.set(key, String(value))
             })
+
             const qs = urlParams.toString()
             const href = qs ? `${pathname}?${qs}` : pathname
 
@@ -91,6 +93,7 @@ const useParams = () => {
         const urlParams = removeAuthQueryParams(
             new URLSearchParams(searchParams.toString()),
         )
+
         const qs = urlParams.toString()
         const href = qs ? `${pathname}?${qs}` : pathname
 
@@ -99,6 +102,11 @@ const useParams = () => {
         })
     }, [pathname, router, searchParams])
 
-    return { param, setParamsFn, clearParams }
+    return {
+        param,
+        setParamsFn,
+        clearParams,
+    }
 }
+
 export default useParams
