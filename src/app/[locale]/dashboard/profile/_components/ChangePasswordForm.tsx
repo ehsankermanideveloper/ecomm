@@ -9,7 +9,7 @@ import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
 import { useMutation } from '@tanstack/react-query'
 import { CloseCircle, Eye, TickCircle } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { FC, useEffect } from 'react'
+import { FC, useEffect, useMemo } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
 import { getSession } from '@/utils/session'
@@ -49,15 +49,11 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
     const {
         register,
         handleSubmit,
-        setError,
-        reset,
         formState: { errors },
         watch,
-    } = useForm<IFormInput>({ defaultValues: emptyFormValues })
-
-    useEffect(() => {
-        reset(emptyFormValues)
-    }, [reset])
+    } = useForm<IFormInput>({
+        defaultValues: useMemo(() => ({ ...emptyFormValues }), []),
+    })
 
     const router = useRouter()
     const { refetch: refetchUserData, userData } = useUserData()
@@ -83,20 +79,23 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
 
     useEffect(() => {
         if (isSuccess && data?.success) {
-            refetchUserData()
             handleClose()
+            refetchUserData()
             router.push(`/dashboard/profile`)
-        } 
+        }
     }, [isSuccess, data, router, refetchUserData, handleClose])
 
-    const newPassword = watch('newPassword')
+    const newPassword = watch('newPassword') ?? ''
 
     const passwordLengthValid =
-        newPassword?.length >= 8 && newPassword?.length <= 100
+        newPassword.length >= 8 && newPassword.length <= 100
     const passwordUpperLowerValid =
-        /[A-Z]/.test(newPassword) && /[a-z]/.test(newPassword)
+        !!newPassword &&
+        /[A-Z]/.test(newPassword) &&
+        /[a-z]/.test(newPassword)
     const passwordNumberSpecialValid =
-        /[0-9]/.test(newPassword) || /[^A-Za-z0-9]/.test(newPassword)
+        !!newPassword &&
+        (/[0-9]/.test(newPassword) || /[^A-Za-z0-9]/.test(newPassword))
 
     return (
         <form
@@ -172,12 +171,15 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
                     required: t('password-required'),
                     validate: {
                         length: (value) =>
+                            !value ||
                             (value.length >= 8 && value.length <= 100) ||
                             t('password-character'),
                         upperLower: (value) =>
+                            !value ||
                             (/[A-Z]/.test(value) && /[a-z]/.test(value)) ||
                             t('password-include'),
                         numberSpecial: (value) =>
+                            !value ||
                             /[0-9]/.test(value) ||
                             /[^A-Za-z0-9]/.test(value) ||
                             t('password-special'),
@@ -257,7 +259,8 @@ const ChangePasswordForm: FC<ChangePasswordFormProps> = ({ handleClose }) => {
                 {...register('confirmPassword', {
                     required: t('password-required'),
                     validate: (value) =>
-                        value === watch('newPassword') || t('password-match'),
+                        value === (watch('newPassword') ?? '') ||
+                        t('password-match'),
                 })}
             />
             {errors.newPassword && (
