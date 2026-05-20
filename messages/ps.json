@@ -1214,5 +1214,11 @@
     "send-with": "سره لیږل",
     "Search-Any-things-at-Chaharsough-online-Store": "په چهار سوق آنلاین پلورنځي کې د هرڅه لټون وکړئ",
     "share-store": "په ټولنیزو رسنیو کې د پلورنځي لینک شریک کړئ.",
-    "send-your-message": "خپل پیغام واستوئ"
+    "send-your-message": "خپل پیغام واستوئ",
+    "about-store": "د پلورنځي په اړه",
+    "store-meta-title": "په {city} کې د {storeName} پلورنځي څخه محصولات - چهار سوق",
+    "store-meta-description": "په {city} کې د {storeName} پلورنځي سره آنلاین پېرود وکړئ؛ محصولات، قیمت‌ها او ساده او مطمئن فرمایش د چهار سوق کې.",
+    "active-products": "فعاله توکي",
+    "sold-products": "پلورل شوي توکي",
+    "search-placeholder-store": "په فروشگاه کې د هرڅه توکي  لټون وکړئ ..."
 }

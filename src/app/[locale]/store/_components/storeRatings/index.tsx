@@ -1,16 +1,26 @@
 'use client'
 import ReviewCount from '@/components/product/reviewCount'
 import ProgressBar from '@/components/progress/bar'
+import { Response } from '@/queries/types'
 import { useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
-import { storeRating } from '../../_api'
+import { IRating, storeRating } from '../../_api'
 
-export default function StoreRatings({ storeSlug }: { storeSlug?: string }) {
+interface StoreRatingsProps {
+    storeSlug?: string
+    initialData?: Response<IRating>
+}
+
+export default function StoreRatings({
+    storeSlug,
+    initialData,
+}: StoreRatingsProps) {
     const t = useTranslations()
 
     const { data } = useQuery({
         queryKey: ['store reviews', storeSlug],
         queryFn: async () => await storeRating(storeSlug),
+        initialData,
     })
 
     return (

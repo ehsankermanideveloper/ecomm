@@ -44,8 +44,6 @@ export const routing = defineRouting({
         '/reviews/[slug]': '/reviews/[slug]',
         '/brand/[slug]': '/brand/[slug]',
         '/store/[storeSlug]': '/store/[storeSlug]',
-        '/store/[storeSlug]/about': '/store/[storeSlug]/about',
-        '/store/[storeSlug]/laylam': '/store/[storeSlug]/laylam',
     },
 })
 
