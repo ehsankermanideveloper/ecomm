@@ -10,7 +10,7 @@ import { cn } from '@/lib/utils'
 import useUserData from '@/queries/user/useUserData'
 import { Lock } from 'iconsax-react'
 import { useLocale, useTranslations } from 'next-intl'
-import { FC } from 'react'
+import { FC, useState } from 'react'
 
 interface IChangePassword {
     className?: string
@@ -21,6 +21,7 @@ export const ChangePassword: FC<IChangePassword> = ({ className }) => {
     const { isDesktop } = useResponsive()
     const { userData } = useUserData()
     const locale = useLocale() as Locale
+    const [formMode, setFormMode] = useState<'create' | 'change'>('create')
 
     return (
         <div
@@ -52,6 +53,13 @@ export const ChangePassword: FC<IChangePassword> = ({ className }) => {
                 </p>
             </div>
             <ResponsiveModal
+                onOpenChange={(open) => {
+                    if (open) {
+                        setFormMode(
+                            userData?.hasPassword ? 'change' : 'create'
+                        )
+                    }
+                }}
                 trigger={
                     <Button
                         type="button"
@@ -75,9 +83,13 @@ export const ChangePassword: FC<IChangePassword> = ({ className }) => {
                 }
                 className="max-w-md"
             >
-                {userData?.hasPassword
-                    ? ChangePasswordForm
-                    : CreatePasswordForm}
+                {(props) =>
+                    formMode === 'change' ? (
+                        <ChangePasswordForm key="change" {...props} />
+                    ) : (
+                        <CreatePasswordForm key="create" {...props} />
+                    )
+                }
             </ResponsiveModal>
         </div>
     )
