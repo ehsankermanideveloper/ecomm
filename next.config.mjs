@@ -18,6 +18,13 @@ const domains = sites ? sites.split(',') : []
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     output: 'standalone',
+    webpack: (config) => {
+        config.module.rules.unshift({
+            test: /\.(woff2?|ttf|otf|eot)$/i,
+            type: 'asset/resource',
+        })
+        return config
+    },
     images: {
         formats: ['image/webp', 'image/avif'],
         // unoptimized: true,

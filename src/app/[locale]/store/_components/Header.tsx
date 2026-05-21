@@ -2,6 +2,7 @@ import CustomImage from '@/components/image'
 import ModalShareLinkSocial from '@/components/modals/shareLinkSocial'
 import { getTranslations } from 'next-intl/server'
 import { IStoreAbout } from '../_api'
+import PrintQRcodeButton from '@/components/PrintQRcodeButton'
 
 interface IHeader {
     data?: IStoreAbout
@@ -16,11 +17,12 @@ export default async function Header({ data }: IHeader) {
         storeSalesCount,
         address,
         storeLogoFile,
+        slug,
     } = data!
 
     return (
-        <div className="flex gap-4 rounded-2xl bg-grayscale-50 p-4 md:p-6">
-            <div className="relative size-[72px] overflow-hidden rounded-full border-4 border-white shadow-xl lg:size-24">
+        <div className="flex gap-4 rounded-2xl bg-grayscale-50 p-4 max-md:items-start md:p-6">
+            <div className="relative aspect-square w-full overflow-hidden rounded-full border-4 border-white shadow-xl max-md:w-[72px] md:size-24">
                 <CustomImage
                     src={storeLogoFile?.link ?? ''}
                     alt=""
@@ -60,11 +62,17 @@ export default async function Header({ data }: IHeader) {
                     </div>
                 </div>
 
-                <ModalShareLinkSocial
-                    label={t('share')}
-                    triggerClassName="max-w-max bg-translate"
-                    description={t('share-store')}
-                />
+                <div className="flex items-center gap-2 self-end">
+                    <ModalShareLinkSocial
+                        label={t('share')}
+                        triggerClassName="max-w-max bg-translate"
+                        description={t('share-store')}
+                    />
+                    <PrintQRcodeButton
+                        storeName={name ?? ''}
+                        slug={slug ?? ''}
+                    />
+                </div>
             </div>
         </div>
     )
