@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
+import { Locale } from '@/i18n/routing';
 export type MenuTreeCategoriesItemType = {
     id?: string
     name?: string
@@ -31,15 +32,14 @@ export type MenuTreeCategoriesItemType = {
 }
 
 export const getCategoryTree = async (
-    locale?: string
+    locale?: Locale
 ): Promise<Response<MenuTreeCategoriesItemType[]>> => {
     return await fetchWithAuth('/v1/categories/tree', {
-        headers: locale ? { 'Accept-Language': locale } : {},
         next: { revalidate: 60 * 60 * 24 },
-    }).then((r) => r.json())
+    },locale).then((r) => r.json())
 }
 
-export default function useMegaCategories(locale?: string) {
+export default function useMegaCategories(locale?: Locale) {
     return useQuery({
         queryKey: ['megaCategories', locale],
         refetchOnMount: false,

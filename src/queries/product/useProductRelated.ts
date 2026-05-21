@@ -3,7 +3,6 @@ import { useQuery } from '@tanstack/react-query'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { ProductPLP } from '../productList/getProductList'
 import { Response } from '../types'
-import fetchWithAuthWithoutTranslate from '../fetchWithAuth/fetchWithAuth&WithoutTranslate'
 
 export type RelatedProductProps = {
     categorySlug?: string
@@ -29,7 +28,7 @@ export const relatedProductApi = async ({
     onlySimilar = false,
     locale,
 }: RelatedProductProps): Promise<Response<RelatedProductResult>> => {
-    return fetchWithAuthWithoutTranslate(
+    return fetchWithAuth(
         `/v1/market/related-products/by-category/${categorySlug}?productId=${productId}&onlySimilar=${onlySimilar}`,
         {
             headers: locale ? { 'Accept-Language': locale } : {},
