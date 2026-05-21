@@ -1,25 +1,24 @@
-import RelatedProduct from '../../relatedProduct'
 import Breadcrumb from '@/components/breadcrumb'
-import { GetProductBySlugResult } from '@/queries/product/useProductData'
-import ProductReviews from '../productReviews'
-import ProductData from './components/productData'
+import ContainerPrimary from '@/components/containers/primary'
 import {
     FieldsValueProduct,
     Product,
     SuggestedInstanceProps,
 } from '@/components/product/type'
-import { TFaqItem } from '@/types/product'
-import Sellers from './components/sellers'
-import ProductInfoClient from './components/productInfo/ProductInfoClient'
-import ProductGallery from './components/productGallery'
-import TrendingProducts from '../../trendingProducts'
-import LastViewedProducts from '../../lastViewedProducts'
 import { openReviewsCount } from '@/const/product'
-import ContainerPrimary from '@/components/containers/primary'
-import ProductStickyHeaderClient from './components/ProductStickyHeaderClient'
+import { GetProductBySlugResult } from '@/queries/product/useProductData'
+import { TFaqItem } from '@/types/product'
+import { useTranslations } from 'next-intl'
+import LastViewedProducts from '../../lastViewedProducts'
+import RelatedProduct from '../../relatedProduct'
 import SimilarProduct from '../../similarProduct'
-import { use } from 'react/canary';
-import { useTranslations } from 'next-intl';
+import TrendingProducts from '../../trendingProducts'
+import ProductReviews from '../productReviews'
+import ProductData from './components/productData'
+import ProductGallery from './components/productGallery'
+import ProductInfoClient from './components/productInfo/ProductInfoClient'
+import ProductStickyHeaderClient from './components/ProductStickyHeaderClient'
+import Sellers from './components/sellers'
 
 interface IProps {
     productSSR: GetProductBySlugResult
@@ -46,7 +45,7 @@ export default function DesktopScreen({
     faqList,
     videoLink,
 }: IProps) {
-    const t=useTranslations()
+    const t = useTranslations()
     const relatedSlug =
         product?.category?.hierarchyCategories &&
         product.category.hierarchyCategories.length > 1
