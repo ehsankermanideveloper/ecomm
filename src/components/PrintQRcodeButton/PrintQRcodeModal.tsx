@@ -68,7 +68,7 @@ export default function PrintQRcodeModal({
                         variant="default"
                         type="button"
                         onClick={handlePrint}
-                        disabled={isBusy || !data?.qrCode}
+                        disabled={isBusy || !data?.qrCode || isPending}
                     >
                         {isBusy
                             ? t('preparing') + '...'
