@@ -1,28 +1,40 @@
 'use client'
 import Modal2 from '@/components/modals/modal2'
-import { Button } from '@/components/ui/button'
+import useResponsive from '@/lib/useResponsive'
+import { useQuery } from '@tanstack/react-query'
 import { ScanBarcode } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
+import { fetchStoreQrCodeImage } from './fetchStoreQrCodeImage'
 import PrintQRcodeMobile from './PrintQRcodeMobile'
 import PrintQRcodeModal from './PrintQRcodeModal'
-import useStoreQrCode from './useStoreQrCode'
-import useResponsive from '@/lib/useResponsive'
-import { cn } from '@/lib/utils'
-import { QrCodeData } from './types'
-import { useTranslations } from 'next-intl'
-import { QrCode } from 'lucide-react'
+import type { QrCodeData } from './types'
+
+const baseUrl = process.env.NEXT_PUBLIC_CLIENT_URL
 
 interface PrintQRcodeButtonProps {
-    qrCode: string
     storeName: string
-    storeUrl: string
+    slug: string
 }
 
-export default function PrintQRcodeButton(qrData: PrintQRcodeButtonProps) {
+export default function PrintQRcodeButton({
+    slug,
+    storeName,
+}: PrintQRcodeButtonProps) {
     const { isDesktop } = useResponsive()
     const t = useTranslations()
-    // const { data, isPending } = useStoreQrCode()
 
-    const isPending = qrData?.qrCode ? false : true
+    const storeUrl = `${baseUrl}/store/${slug}`
+
+    const { data: qrCode, isPending } = useQuery({
+        queryKey: ['qr-code', slug, storeUrl],
+        queryFn: () => fetchStoreQrCodeImage(storeUrl),
+        enabled: Boolean(slug && baseUrl),
+        staleTime: Infinity,
+    })
+
+    const qrData: QrCodeData | undefined = qrCode
+        ? { qrCode, storeName, storeUrl }
+        : undefined
 
     return (
         <Modal2

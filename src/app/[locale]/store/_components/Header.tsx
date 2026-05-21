@@ -21,8 +21,8 @@ export default async function Header({ data }: IHeader) {
     } = data!
 
     return (
-        <div className="flex items-start gap-4 rounded-2xl bg-grayscale-50 p-4 md:p-6">
-            <div className="relative aspect-square w-full overflow-hidden rounded-full border-4 border-white shadow-xl max-md:w-[72px] lg:size-24">
+        <div className="flex gap-4 rounded-2xl bg-grayscale-50 p-4 max-md:items-start md:p-6">
+            <div className="relative aspect-square w-full overflow-hidden rounded-full border-4 border-white shadow-xl max-md:w-[72px] md:size-24">
                 <CustomImage
                     src={storeLogoFile?.link ?? ''}
                     alt=""
@@ -62,16 +62,15 @@ export default async function Header({ data }: IHeader) {
                     </div>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 self-end">
                     <ModalShareLinkSocial
                         label={t('share')}
                         triggerClassName="max-w-max bg-translate"
                         description={t('share-store')}
                     />
                     <PrintQRcodeButton
-                        qrCode={`https://api.qrserver.com/v1/create-qr-code/?data=https://www.4sough.shop/store/${slug}`}
                         storeName={name ?? ''}
-                        storeUrl={`https://www.4sough.shop/store/${slug}`}
+                        slug={slug ?? ''}
                     />
                 </div>
             </div>
