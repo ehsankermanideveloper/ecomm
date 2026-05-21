@@ -72,7 +72,7 @@ export default function ButtonFavorite({
         },
     })
 
-    const handleFavoriteClick = (e: any) => {
+    const handleFavoriteClick = (e: { preventDefault: () => void }) => {
         e.preventDefault()
         if (authStatus === 'succeeded' && user !== null && slug) {
             status
