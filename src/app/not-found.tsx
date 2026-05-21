@@ -15,7 +15,7 @@ export default async function NotFound() {
     const locale = cookies().get('NEXT_LOCALE')?.value ?? 'fa-AF'
     const messages = await getMessages()
     const isRTL = ['fa-AF', 'fa', 'ps'].includes(locale)
-    const categoryTree = await getCategoryTree(locale)
+    const categoryTree = await getCategoryTree(locale as Locale)
 
     return (
         <html
