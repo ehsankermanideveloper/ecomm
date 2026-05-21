@@ -36,6 +36,11 @@ if (!standaloneServerPath) {
   process.exit(1)
 }
 
+const { runRevalidationFromWorker } = require('./revalidate-workers.cjs')
+
+/** @type {Map<string, { requesterId: number, acks: number, expected: number, workerCount: number }>} */
+const pendingRevalidates = new Map()
+
 if (cluster.isPrimary) {
   let isShuttingDown = false
 
@@ -44,6 +49,57 @@ if (cluster.isPrimary) {
   for (let i = 0; i < workerCount; i++) {
     cluster.fork()
   }
+
+  cluster.on('message', (worker, message) => {
+    if (!message || typeof message !== 'object') return
+
+    if (message.type === 'REVALIDATE_REQUEST') {
+      const workers = Object.values(cluster.workers || {}).filter(Boolean)
+      const expected = workers.length
+
+      if (expected === 0) {
+        worker.send({
+          type: 'REVALIDATE_ERROR',
+          requestId: message.requestId,
+          error: 'No cluster workers available',
+        })
+        return
+      }
+
+      pendingRevalidates.set(message.requestId, {
+        requesterId: worker.id,
+        acks: 0,
+        expected,
+        workerCount: expected,
+      })
+
+      for (const w of workers) {
+        w.send({
+          type: 'REVALIDATE_EXECUTE',
+          requestId: message.requestId,
+          payload: message.payload,
+        })
+      }
+      return
+    }
+
+    if (message.type === 'REVALIDATE_ACK') {
+      const pending = pendingRevalidates.get(message.requestId)
+      if (!pending) return
+
+      pending.acks += 1
+
+      if (pending.acks >= pending.expected) {
+        pendingRevalidates.delete(message.requestId)
+        const requester = cluster.workers[pending.requesterId]
+        requester?.send({
+          type: 'REVALIDATE_COMPLETE',
+          requestId: message.requestId,
+          workerCount: pending.workerCount,
+        })
+      }
+    }
+  })
 
   cluster.on('exit', (worker, code, signal) => {
     if (isShuttingDown) return
@@ -94,5 +150,30 @@ if (cluster.isPrimary) {
   process.on('SIGINT', () => shutdown('SIGINT'))
   process.on('SIGTERM', () => shutdown('SIGTERM'))
 } else {
+  process.on('message', async (message) => {
+    if (!message || message.type !== 'REVALIDATE_EXECUTE') return
+
+    try {
+      await runRevalidationFromWorker(message.payload)
+      if (process.send) {
+        process.send({
+          type: 'REVALIDATE_ACK',
+          requestId: message.requestId,
+        })
+      }
+    } catch (error) {
+      console.error(
+        `[cluster] Revalidate failed on worker ${process.pid}:`,
+        error
+      )
+      if (process.send) {
+        process.send({
+          type: 'REVALIDATE_ACK',
+          requestId: message.requestId,
+        })
+      }
+    }
+  })
+
   require(standaloneServerPath)
 }
