@@ -67,7 +67,7 @@ export default function CustomerRatings({ total }: { total: number }) {
                         </>
                     ) : (
                         <>
-                            <p className="text-[2rem] font-bold leading-tight lg:text-5xl lg:min-w-52">
+                            <p className="text-[2rem] font-bold leading-tight lg:min-w-52 lg:text-5xl">
                                 {data?.result?.avg} {t('outOf')} 5
                             </p>
 
@@ -130,14 +130,14 @@ export default function CustomerRatings({ total }: { total: number }) {
                             >
                                 {t('see-all-reviews')} ({total})
                             </Button>
-                        ):null}
+                        ) : null}
                     </div>
                 </div>
 
                 {open && (
                     <Modal2
                         trigger={''}
-                        direction={isLowerMd ? 'bottom' : ''}
+                        direction={isLowerMd ? 'bottom' : undefined}
                         isDialog
                         open={open}
                         onClose={() => {
