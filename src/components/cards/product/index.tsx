@@ -57,7 +57,7 @@ export default function CardProduct({
                 </Picture>
                 <div className="flex flex-1 flex-col gap-2">
                     <Title
-                        title={`${productName} کد ${productCode}`}
+                        title={`${productName} ${t('code')}  ${productCode}`}
                         className="max-w-max truncate"
                     />
                     <ShowCities cities={cities ?? []} />
@@ -116,7 +116,7 @@ export default function CardProduct({
                 direction="horizontal"
                 formattedPrice={formattedPrice}
                 review={review}
-                title={`${productName} کد ${productCode}`}
+                title={`${productName} ${t('code')}  ${productCode}`}
             />
         </Link>
     )

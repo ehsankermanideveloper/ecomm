@@ -18,6 +18,8 @@ import { openReviewsCount } from '@/const/product'
 import ContainerPrimary from '@/components/containers/primary'
 import ProductStickyHeaderClient from './components/ProductStickyHeaderClient'
 import SimilarProduct from '../../similarProduct'
+import { use } from 'react/canary';
+import { useTranslations } from 'next-intl';
 
 interface IProps {
     productSSR: GetProductBySlugResult
@@ -44,6 +46,7 @@ export default function DesktopScreen({
     faqList,
     videoLink,
 }: IProps) {
+    const t=useTranslations()
     const relatedSlug =
         product?.category?.hierarchyCategories &&
         product.category.hierarchyCategories.length > 1
@@ -77,7 +80,7 @@ export default function DesktopScreen({
                 >
                     <ProductGallery
                         productSSR={productSSR}
-                        productName={`${productSSR?.product?.name}  کد${productSSR?.product?.code}`}
+                        productName={`${productSSR?.product?.name}  ${t('code')} ${productSSR?.product?.code}`}
                         galleries={
                             selectedInstance?.gallery ??
                             productSSR?.suggestedProductInstances[0].gallery ??

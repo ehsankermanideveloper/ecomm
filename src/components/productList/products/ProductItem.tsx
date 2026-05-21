@@ -93,7 +93,7 @@ const ProductItem: FC<ProductItemProps> = ({
             >
                 <div className="flex flex-col justify-start gap-2">
                     <h2 className="truncate text-start text-sm font-semibold text-grayscale-950 lg:text-base">
-                        {`${productName} کد ${productCode}`}
+                        {`${productName} ${t('code')}  ${productCode}`}
                     </h2>
                     <p className="w-full truncate text-sm font-semibold text-grayscale-950 md:text-sm">
                         {title}

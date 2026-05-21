@@ -12,16 +12,17 @@ import ShowProperties from '@/components/product/info/ShowProperties'
 import WarrantySection from './WarrantySection'
 import DeliverySection from './DeliverySection'
 import ShopSection from './ShopSection'
+import { useTranslations } from 'next-intl'
 
 interface IProps {
     productSSR: GetProductBySlugResult
 }
 
 const ProductInfo: FC<IProps> = ({ productSSR }) => {
-    console.log({ productSSR })
-    const { attributes, suggestedInstance, selectedInstance } = useProductData()
+    const t = useTranslations()
+    const { attributes, selectedInstance } = useProductData()
     const product = productSSR?.product
-    const productName = `${productSSR?.product?.name}  کد${productSSR?.product?.code}`
+    const productName = `${productSSR?.product?.name}  ${t('code')} ${productSSR?.product?.code}`
     const productBrandSlug =
         productSSR?.product?.brand?.slug || product?.brand?.slug || ''
 

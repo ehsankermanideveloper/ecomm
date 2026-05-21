@@ -60,7 +60,8 @@ export function formatReviewAttributes(review: UserReviewsResultType): string {
     return attrs
         .map((attr) => {
             const label = attr?.field?.name ?? ''
-            const value = attr?.option?.name ?? attr?.option?.value ?? attr?.value ?? ''
+            const value =
+                attr?.option?.name ?? attr?.option?.value ?? attr?.value ?? ''
             return label || value ? `${label}: ${String(value).trim()}` : ''
         })
         .filter(Boolean)
@@ -113,7 +114,9 @@ export function mapReviewPriceToFormattedPrice(
 export function getReviewDisplayPrice(
     review: UserReviewsResultType
 ): FormattedPrice | undefined {
-    const orderItemPrice = mapReviewPriceToFormattedPrice(review.orderItem?.totalPrice)
+    const orderItemPrice = mapReviewPriceToFormattedPrice(
+        review.orderItem?.totalPrice
+    )
     if (orderItemPrice) return orderItemPrice
 
     const productPrice = mapReviewPriceToFormattedPrice(review.product?.price)
@@ -130,8 +133,8 @@ export function mapReviewToInitialProductData(
 ): ModalWriteReviewInitialProduct {
     const preview: Partial<SuggestedInstanceProps> = {
         id: review.product?.id ?? review.productInstance?.id ?? '',
-        title: `${review?.product?.name}  کد${review.product?.code}`,
-        name: `${review.product?.name}  کد${review?.product?.code}`,
+        title: `${review?.product?.name} ${review.product?.code}`,
+        name: `${review.product?.name} ${review?.product?.code}`,
         gallery: review.product?.galleries?.map((g, i) => ({
             id: g?.id ?? String(i),
             file: { link: g?.file?.link ?? '' },

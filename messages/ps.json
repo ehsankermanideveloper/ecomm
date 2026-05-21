@@ -1220,5 +1220,6 @@
     "store-meta-description": "په {city} کې د {storeName} پلورنځي سره آنلاین پېرود وکړئ؛ محصولات، قیمت‌ها او ساده او مطمئن فرمایش د چهار سوق کې.",
     "active-products": "فعاله توکي",
     "sold-products": "پلورل شوي توکي",
-    "search-placeholder-store": "په فروشگاه کې د هرڅه توکي  لټون وکړئ ..."
+    "search-placeholder-store": "په فروشگاه کې د هرڅه توکي  لټون وکړئ ...",
+    "code":"کد"
 }

@@ -57,7 +57,7 @@ const CartPage: FC<CartPageProps> = ({
                                     href={`/product/${product.productInstance.slug}`}
                                     className='font-yakanEnNum'
                                 >
-                                    {`${product?.productInstance?.product?.name}  کد${product?.productInstance?.product?.code}`}
+                                    {`${product?.productInstance?.product?.name}  ${t('code')} ${product?.productInstance?.product?.code}`}
                                 </Link>
                             </div>
                             <section>
