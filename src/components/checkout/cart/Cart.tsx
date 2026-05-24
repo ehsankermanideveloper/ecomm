@@ -36,6 +36,7 @@ import AddressStep from './components/AddressStep'
 import NoCart from './components/NoCart'
 import OrderSummary from './OrderSummary'
 import PaymentPendingSkeleton from '../paymentPending/PaymentPendingSkeleton'
+import { CheckoutSkeleton } from './CheckoutSkeleton'
 
 export type StepKey = 'cart' | 'address' | 'delivery' | 'payment'
 
@@ -61,7 +62,7 @@ export default function Cart() {
     const router = useRouter()
     const { isDesktop } = useResponsive()
     const t = useTranslations()
-    const { cart, refetch } = useCartActions()
+    const { cart, refetch, getData } = useCartActions()
     const [currentStep, setCurrentStep] = useState<StepKey>('cart')
     const stepRefs = useRef<(HTMLDivElement | null)[]>([])
 
@@ -263,8 +264,8 @@ export default function Cart() {
             else setCurrentStep(step as StepKey)
         }
     }, [step])
-
-    if (!cart?.cartItems?.length)
+    
+    if (!cart?.cartItems?.length && getData?.isSuccess)
         return (
             <div className="bg-[#F5F5F5]">
                 <HeaderMobileMinimal />
@@ -282,111 +283,119 @@ export default function Cart() {
                 </ContainerPrimary>
             </div>
         )
-
-    return (
-        <div
-            className={cn(
-                !isDesktop &&
-                    currentStep !== 'cart' &&
-                    'fixed bottom-0 left-0 right-0 top-0 z-[51] overflow-y-auto'
-            )}
-        >
-            {currentStep === 'cart' ? (
-                <HeaderMobileMinimal />
-            ) : (
-                <HeaderMobile
-                    component={
-                        <span className="w-full text-center text-base font-semibold text-grayscale-950">
-                            {HeaderContent[currentStep]}
-                        </span>
-                    }
-                />
-            )}
-            <ContainerPrimary className="relative flex w-full flex-col gap-6 pb-60 lg:flex-row lg:items-start lg:pt-16">
-                <div className="sticky top-0 z-30 flex flex-1 justify-center border-b border-grayscale-200 bg-white pb-10 pt-20 lg:relative lg:top-0 lg:flex-col lg:border-b-0 lg:pb-0 lg:pt-0">
-                    {stepComponents?.map(
-                        (
-                            { title, subtitle, component, count, stepKey },
-                            index
-                        ) =>
-                            isDesktop ? (
-                                <StepVertical
-                                    ref={(el: HTMLDivElement) => {
-                                        stepRefs.current[index] = el
-                                    }}
-                                    key={`vertical-${stepKey}`}
-                                    titleStep={
-                                        <>
-                                            {title}
-                                            {stepKey === currentStep &&
-                                                count !== undefined && (
-                                                    <span className="font-normal underline">
-                                                        ({count} {t('items')})
-                                                    </span>
-                                                )}
-                                        </>
-                                    }
-                                    subtitle={subtitle}
-                                    active={currentStep === stepKey}
-                                    finish={passedSteps.has(stepKey)}
-                                    onChangeActive={() => {
-                                        navigateToStep(stepKey)
-                                    }}
-                                    component={component}
-                                    disable={passedSteps.has(stepKey)}
-                                    className="last:border-none"
-                                />
-                            ) : (
-                                <StepHorizontal
-                                    key={`horizontal-${stepKey}`}
-                                    title={t(stepKey)}
-                                    active={currentStep === stepKey}
-                                    finish={passedSteps.has(stepKey)}
-                                    onChangeActive={() =>
-                                        navigateToStep(stepKey)
-                                    }
-                                    disable={passedSteps.has(stepKey)}
-                                    className="last:min-w-0"
-                                />
-                            )
-                    )}
-                </div>
-
-                {!isDesktop && (
-                    <div className="my-5">
-                        {currentStep === 'cart' ? (
-                            <CartPage className="w-full" />
-                        ) : (
-                            <AuthLayout>
-                                {currentStep === 'address' && <AddressStep />}
-                                {currentStep === 'delivery' && (
-                                    <DeliveryShipping />
-                                )}
-                                {currentStep === 'payment' && <SelectPayment />}
-                            </AuthLayout>
+    if (getData?.isSuccess)
+        return (
+            <div
+                className={cn(
+                    !isDesktop &&
+                        currentStep !== 'cart' &&
+                        'fixed bottom-0 left-0 right-0 top-0 z-[51] overflow-y-auto'
+                )}
+            >
+                {currentStep === 'cart' ? (
+                    <HeaderMobileMinimal />
+                ) : (
+                    <HeaderMobile
+                        component={
+                            <span className="w-full text-center text-base font-semibold text-grayscale-950">
+                                {HeaderContent[currentStep]}
+                            </span>
+                        }
+                    />
+                )}
+                <ContainerPrimary className="relative flex w-full flex-col gap-6 pb-60 lg:flex-row lg:items-start lg:pt-16">
+                    <div className="sticky top-0 z-30 flex flex-1 justify-center border-b border-grayscale-200 bg-white pb-10 pt-20 lg:relative lg:top-0 lg:flex-col lg:border-b-0 lg:pb-0 lg:pt-0">
+                        {stepComponents?.map(
+                            (
+                                { title, subtitle, component, count, stepKey },
+                                index
+                            ) =>
+                                isDesktop ? (
+                                    <StepVertical
+                                        ref={(el: HTMLDivElement) => {
+                                            stepRefs.current[index] = el
+                                        }}
+                                        key={`vertical-${stepKey}`}
+                                        titleStep={
+                                            <>
+                                                {title}
+                                                {stepKey === currentStep &&
+                                                    count !== undefined && (
+                                                        <span className="font-normal underline">
+                                                            ({count}{' '}
+                                                            {t('items')})
+                                                        </span>
+                                                    )}
+                                            </>
+                                        }
+                                        subtitle={subtitle}
+                                        active={currentStep === stepKey}
+                                        finish={passedSteps.has(stepKey)}
+                                        onChangeActive={() => {
+                                            navigateToStep(stepKey)
+                                        }}
+                                        component={component}
+                                        disable={passedSteps.has(stepKey)}
+                                        className="last:border-none"
+                                    />
+                                ) : (
+                                    <StepHorizontal
+                                        key={`horizontal-${stepKey}`}
+                                        title={t(stepKey)}
+                                        active={currentStep === stepKey}
+                                        finish={passedSteps.has(stepKey)}
+                                        onChangeActive={() =>
+                                            navigateToStep(stepKey)
+                                        }
+                                        disable={passedSteps.has(stepKey)}
+                                        className="last:min-w-0"
+                                    />
+                                )
                         )}
                     </div>
-                )}
 
-                <OrderSummary
-                    className="relative mt-10 w-full lg:sticky lg:top-10 lg:mt-0 lg:!max-w-[26.31rem]"
-                    disabledButton={
-                        !cart?.cartItems?.length ||
-                        (currentStep === 'address' && !cart?.address?.id) ||
-                        (currentStep === 'delivery' && !cart?.scheduleDate) ||
-                        (currentStep === 'delivery' &&
-                            cart?.scheduleDate &&
-                            !deliveryDates?.result
-                                ?.map((date) => date.date)
-                                .includes(cart?.scheduleDate)) ||
-                        (currentStep === 'payment' && !cart?.paymentMethodId)
-                    }
-                    submit={currentStep === 'payment' && selectedStripe()}
-                    onClickHandle={handleCheckout}
-                    summary={cart?.summary}
-                    isLoading={isLoading}
-                />
-            </ContainerPrimary>
-        </div>
-    )
+                    {!isDesktop && (
+                        <div className="my-5">
+                            {currentStep === 'cart' ? (
+                                <CartPage className="w-full" />
+                            ) : (
+                                <AuthLayout>
+                                    {currentStep === 'address' && (
+                                        <AddressStep />
+                                    )}
+                                    {currentStep === 'delivery' && (
+                                        <DeliveryShipping />
+                                    )}
+                                    {currentStep === 'payment' && (
+                                        <SelectPayment />
+                                    )}
+                                </AuthLayout>
+                            )}
+                        </div>
+                    )}
+
+                    <OrderSummary
+                        className="relative mt-10 w-full lg:sticky lg:top-10 lg:mt-0 lg:!max-w-[26.31rem]"
+                        disabledButton={
+                            !cart?.cartItems?.length ||
+                            (currentStep === 'address' && !cart?.address?.id) ||
+                            (currentStep === 'delivery' &&
+                                !cart?.scheduleDate) ||
+                            (currentStep === 'delivery' &&
+                                cart?.scheduleDate &&
+                                !deliveryDates?.result
+                                    ?.map((date) => date.date)
+                                    .includes(cart?.scheduleDate)) ||
+                            (currentStep === 'payment' &&
+                                !cart?.paymentMethodId)
+                        }
+                        submit={currentStep === 'payment' && selectedStripe()}
+                        onClickHandle={handleCheckout}
+                        summary={cart?.summary}
+                        isLoading={isLoading}
+                    />
+                </ContainerPrimary>
+            </div>
+        )
+    return <CheckoutSkeleton />
 }
