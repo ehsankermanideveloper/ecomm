@@ -1,5 +1,7 @@
 'use client'
 
+import useLocale from '@/hooks/useLocale';
+import { cn } from '@/lib/utils';
 import { ArrowRight, CloseCircle, SearchNormal1 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
@@ -24,6 +26,7 @@ export default function DashboardMobileHeader({
     showSearchIcon = true,
     showBackButton = true,
 }: DashboardMobileHeaderProps) {
+    const {locale}=useLocale()
     const router = useRouter()
     const t = useTranslations()
     const [showSearch, setShowSearch] = useState(false)
@@ -51,7 +54,7 @@ export default function DashboardMobileHeader({
             <div className="flex w-full items-center justify-between gap-2">
                 {showBackButton ? (
                     <button onClick={handleBack} aria-label="Go back" type="button">
-                        <ArrowRight className="text-grayscale-950" size={20} />
+                        <ArrowRight className={cn("text-grayscale-950", locale?.direction === 'ltr' && 'rotate-180')} size={20} />
                     </button>
                 ) : (
                     <div className="w-5" />
