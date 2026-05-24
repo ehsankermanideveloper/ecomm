@@ -68,12 +68,19 @@ const CancelOrderOTPModal: FC<CancelOrderOTPModalProps> = ({
         setValue,
         setError,
         clearErrors,
+        reset,
         formState: { errors },
     } = useForm<IFormInput>({
         defaultValues: {
             code: '',
         },
     })
+
+    useEffect(() => {
+        return () => {
+            reset()
+        }
+    }, [open])
 
     const code = watch('code')
 
