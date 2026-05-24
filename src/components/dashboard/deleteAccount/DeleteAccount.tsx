@@ -248,11 +248,11 @@ export default function DeleteAccountPage() {
                         {/* =========================
                             Confirm Modal
                         ========================== */}
-                        <Modal2
-                            open={isModalOpen}
-                            onClose={() => setIsModalOpen(false)}
-                            trigger={
-                                <div className="p-5 max-md:fixed max-md:bottom-0 max-md:left-0 max-md:right-0 max-md:bg-white">
+                        <div className="p-5 max-md:fixed max-md:bottom-0 max-md:left-0 max-md:right-0 max-md:bg-white">
+                            <Modal2
+                                open={isModalOpen}
+                                onClose={() => setIsModalOpen(false)}
+                                trigger={
                                     <Button
                                         variant="destructive"
                                         className="bg-error-600 max-md:w-full"
@@ -260,20 +260,20 @@ export default function DeleteAccountPage() {
                                     >
                                         {t('account-delete-request')}
                                     </Button>
-                                </div>
-                            }
-                            className="md:max-w-[400px]"
-                            component={
-                                <ModalConfirmDeleteAccount
-                                    loading={isSending}
-                                    onClose={() => setIsModalOpen(false)}
-                                    onConfirm={() => {
-                                        sendOTP()
-                                        setIsModalOpen(false)
-                                    }}
-                                />
-                            }
-                        />
+                                }
+                                className="md:max-w-[400px]"
+                                component={
+                                    <ModalConfirmDeleteAccount
+                                        loading={isSending}
+                                        onClose={() => setIsModalOpen(false)}
+                                        onConfirm={() => {
+                                            sendOTP()
+                                            setIsModalOpen(false)
+                                        }}
+                                    />
+                                }
+                            />
+                        </div>
 
                         {/* =========================
                             OTP Modal
