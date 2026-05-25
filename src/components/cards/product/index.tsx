@@ -27,6 +27,7 @@ export default function CardProduct({
     slug,
     productName,
     productCode,
+
     title,
 }: Props) {
     const t = useTranslations()
@@ -118,6 +119,8 @@ export default function CardProduct({
             </div>
 
             <ProductDetailsCard
+                activeStoreCount={activeStoreCount ?? 0}
+                storeName={storeName || ''}
                 cities={cities}
                 direction="horizontal"
                 formattedPrice={formattedPrice}
