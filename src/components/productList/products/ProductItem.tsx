@@ -39,6 +39,8 @@ const ProductItem: FC<ProductItemProps> = ({
         productCode,
     } = product
 
+    console.log({ product })
+
     return (
         <Link
             href={{
@@ -99,7 +101,11 @@ const ProductItem: FC<ProductItemProps> = ({
                         {title}
                     </p>
 
-                    <ShowCities cities={product.cities ?? []} />
+                    <ShowCities
+                        cities={product.cities ?? []}
+                        activeStoreCount={product?.activeStoreCount}
+                        storeName={product?.storeName}
+                    />
 
                     <div className="flex flex-row items-center gap-2">
                         <div className="flex items-center gap-1.5 text-xs font-normal text-grayscale-950 md:text-sm">

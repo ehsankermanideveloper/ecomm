@@ -22,6 +22,8 @@ export default function CardProduct({
     formattedPrice,
     review,
     version,
+    activeStoreCount,
+    storeName,
     slug,
     productName,
     productCode,
@@ -60,7 +62,11 @@ export default function CardProduct({
                         title={`${productName} کد ${productCode}`}
                         className="max-w-max truncate"
                     />
-                    <ShowCities cities={cities ?? []} />
+                    <ShowCities
+                        activeStoreCount={activeStoreCount}
+                        storeName={storeName}
+                        cities={cities ?? []}
+                    />
 
                     <div className="flex flex-row items-center gap-2">
                         <div className="flex items-center gap-1.5 text-xs font-normal text-grayscale-950 md:text-sm">
