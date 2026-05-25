@@ -33,7 +33,7 @@ export interface CartItem {
         }
         fieldsValue: FieldsValueProduct[]
         product: {
-            code:string
+            code: string
             id: string
             name: string
             modelName: string
@@ -116,13 +116,21 @@ export type AvailablePaymentMethod = {
     activationMessage?: string
 }
 
+type CartAddress = AddressType & {
+    recipient: {
+        isRecipientMyself: boolean
+        name?: string
+        phone?: number
+    }
+}
+
 export interface CartData {
     id?: string
     status?: number
     userId?: string
     invoiceId?: null | string
     shipmentMethodId?: null | string
-    address?: null | AddressType
+    address?: null | CartAddress
     paymentMethodId?: null | string
     scheduleDate?: null | string
     setting?: CartSetting | null

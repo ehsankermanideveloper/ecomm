@@ -45,6 +45,7 @@ export type InitUserDataType = {
         rolePortal?: string
         signInPreference?: 'otp'
         theme?: ThemeEnum
+        isAfgPhone: boolean
     }
     address?: {
         isActive: boolean
