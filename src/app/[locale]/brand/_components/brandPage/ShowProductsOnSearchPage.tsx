@@ -51,9 +51,7 @@ const ShowProductsOnSearchPage: FC<ProductsProps> = ({
 
     const activeData = searchData
 
-    useEffect(() => {
-        if (inView) fetchNextPage()
-    }, [inView, fetchNextPage])
+
 
     // Use initialData if available and no client data yet
     const currentData = activeData
@@ -64,6 +62,14 @@ const ShowProductsOnSearchPage: FC<ProductsProps> = ({
     const isProduct = (items?.[0]?.result?.products ?? [])?.length > 0
     const count = items?.length * Number(size)
     const isButton = size && count > 0 && count < productCount && isProduct
+
+      useEffect(() => {
+        if (!inView) return
+        if (!isButton) return
+        if (isLoading) return
+
+        fetchNextPage()
+    }, [inView, isButton, isLoading, fetchNextPage])
 
     const currentItems = items.flatMap(
         (page: Response<ResultPLP>) => page?.result?.products ?? []
@@ -112,15 +118,13 @@ const ShowProductsOnSearchPage: FC<ProductsProps> = ({
                 </>
             )}
 
-            {isButton && (
-                <Button
-                    variant="ghost"
-                    className="mx-auto"
-                    ref={ref}
-                    onClick={() => fetchNextPage()}
-                >
-                    {`${t('Load-more')}...`}
-                </Button>
+           {isButton && (
+                <section ref={ref} className="mx-auto w-full">
+                    <SkeletonProductList
+                        numberOfItems={Number(size)||6}
+                        className="col-span-12 px-0"
+                    />
+                </section>
             )}
         </div>
     )

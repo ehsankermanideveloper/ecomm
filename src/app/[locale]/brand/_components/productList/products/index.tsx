@@ -38,11 +38,12 @@ const Products: FC<ProductsProps> = ({ className, initialData }) => {
 
     const { query, sort } = useFilterQuery()
 
-    const { data, fetchNextPage, isLoading } = useBrandSearch({
-        query,
-        slug: slug as string,
-        sort,
-    })
+    const { data, fetchNextPage, isLoading, isFetchingNextPage } =
+        useBrandSearch({
+            query,
+            slug: slug as string,
+            sort,
+        })
 
     useEffect(() => {
         if (inView) fetchNextPage?.()
@@ -65,6 +66,13 @@ const Products: FC<ProductsProps> = ({ className, initialData }) => {
     const currentItems =
         items?.flatMap((page) => page?.result?.products ?? []) ?? []
 
+    useEffect(() => {
+        if (!inView) return
+        if (!isButton) return
+        if (isFetchingNextPage) return
+
+        fetchNextPage()
+    }, [inView, isButton, isFetchingNextPage, fetchNextPage])
     if (isLoading && !initialData)
         return (
             <SkeletonProductList className="col-span-12 px-0 pb-20 lg:col-span-9 lg:px-0" />
@@ -110,14 +118,12 @@ const Products: FC<ProductsProps> = ({ className, initialData }) => {
             )}
 
             {isButton && (
-                <Button
-                    variant="ghost"
-                    className="mx-auto"
-                    ref={ref}
-                    onClick={() => fetchNextPage()}
-                >
-                    {`${t('Load-more')}...`}
-                </Button>
+                <section ref={ref} className="mx-auto w-full">
+                    <SkeletonProductList
+                        numberOfItems={Number(size) || 6}
+                        className="col-span-12 px-0"
+                    />
+                </section>
             )}
         </div>
     )
