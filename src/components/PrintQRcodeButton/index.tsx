@@ -23,7 +23,7 @@ export default function PrintQRcodeButton({
     const { isDesktop } = useResponsive()
     const t = useTranslations()
 
-    const storeUrl = `${baseUrl}/store/${slug}`
+    const storeUrl = `${baseUrl}store/${slug}`
 
     const { data: qrCode, isPending } = useQuery({
         queryKey: ['qr-code', slug, storeUrl],

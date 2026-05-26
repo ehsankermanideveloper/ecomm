@@ -91,11 +91,8 @@ export default function AddToBasketCard({
                     }
                 />
                 <ButtonAddToCart
-                    showOutOfStuckText={
-                        !(
-                            productSSR?.suggestedProductInstances?.[0]?.amount >
-                            0
-                        )
+                    quantity={
+                        productSSR?.suggestedProductInstances?.[0]?.amount
                     }
                 />
             </div>

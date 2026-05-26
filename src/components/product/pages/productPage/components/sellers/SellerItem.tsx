@@ -19,8 +19,8 @@ const SellerItem: FC<IProps> = ({ seller }) => {
         <li className="flex flex-col gap-4 rounded-2xl bg-grayscale-50 p-4">
             <div className="flex items-center justify-between">
                 <div className="flex gap-2">
-                     <Image
-                   loading="lazy"
+                    <Image
+                        loading="lazy"
                         className="size-10 rounded-full"
                         src="/images/product/seller-default.png"
                         alt="shop"
@@ -54,7 +54,6 @@ const SellerItem: FC<IProps> = ({ seller }) => {
                 <ButtonAddToCart
                     className="hidden h-10 w-fit md:flex"
                     productInstanceId={seller.id}
-                    showOutOfStuckText={false}
                     minimal
                 />
             </div>
@@ -85,7 +84,6 @@ const SellerItem: FC<IProps> = ({ seller }) => {
                 <ButtonAddToCart
                     className="h-10 w-fit"
                     productInstanceId={seller.id}
-                    showOutOfStuckText={false}
                     minimal
                 />
             </div>
