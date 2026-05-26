@@ -17,7 +17,7 @@ import { useParams } from 'next/navigation'
 export default function ButtonAddToCart({
     className,
     productInstanceId,
-    showOutOfStuckText = false,
+    quantity,
     minimal = false,
 }: ButtonAddToCart) {
     const t = useTranslations()
@@ -34,7 +34,8 @@ export default function ButtonAddToCart({
     )
 
     const productId = productInstanceId ?? suggestedInstance?.id
-    const quantity = productSuggestedQuantity(productId)
+    const quantityOfInstance =
+        quantity || productSuggestedQuantity(productId) || 0
 
     const productOnCart = cart?.cartItems?.filter(
         (item) => item.productInstanceId === productId
@@ -107,7 +108,7 @@ export default function ButtonAddToCart({
     }, [qty])
 
     const handleAddQty = () => {
-        if (qty <= quantity) setQty((oldQty) => oldQty + 1)
+        if (qty <= quantityOfInstance) setQty((oldQty) => oldQty + 1)
     }
     const handleMinesQty = () => {
         if (qty > 1) setQty((oldQty) => oldQty - 1)
@@ -135,12 +136,12 @@ export default function ButtonAddToCart({
             </ButtonModal>
         )
 
-    if (quantity > 0 && !productInstanceId && productOnCart)
+    if (quantityOfInstance > 0 && !productInstanceId && productOnCart)
         return (
             <div className="flex w-full flex-row items-center gap-4">
                 <div className="flex h-12 flex-row items-center justify-center rounded-lg border border-grayscale-300 bg-base-white">
                     <Button
-                        disabled={qty >= quantity || isLoading}
+                        disabled={qty >= quantityOfInstance || isLoading}
                         onClick={handleAddQty}
                         variant="outline"
                         className="w-12 border-none bg-base-white p-3 text-xl text-grayscale-950"
@@ -173,7 +174,7 @@ export default function ButtonAddToCart({
                 </Link>
             </div>
         )
-    if (quantity > 0)
+    if (quantityOfInstance > 0)
         return (
             <>
                 <ButtonModal
@@ -200,7 +201,7 @@ export default function ButtonAddToCart({
     return (
         <>
             <p className="flex flex-col items-start gap-4 text-lg font-semibold capitalize text-grayscale-950">
-                {showOutOfStuckText || quantity == 0 ? (
+                {quantityOfInstance == 0 ? (
                     t('out-of-stock')
                 ) : (
                     <Button

@@ -102,7 +102,6 @@ export default function ProductPage({ productSSR }: IProps) {
             />
 
             <ContainerPrimary className="grid grid-cols-12 gap-6">
-                
                 <div className="col-span-12 pt-6">
                     <Breadcrumb
                         data={
@@ -177,11 +176,8 @@ export default function ProductPage({ productSSR }: IProps) {
                 <ShowPriceOnMobile productSSR={productSSR} />
                 <ButtonAddToCart
                     className="w-fit px-4"
-                    showOutOfStuckText={
-                        !(
-                            productSSR?.suggestedProductInstances?.[0]?.amount >
-                            0
-                        )
+                    quantity={
+                        productSSR?.suggestedProductInstances?.[0]?.amount
                     }
                 />
             </div>

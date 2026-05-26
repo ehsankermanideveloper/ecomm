@@ -27,7 +27,7 @@ export default function ModalShareLinkSocial({
         <>
             <Modal2
                 className={cn('p-0 md:max-w-lg', className)}
-                direction={isMdLower ? 'bottom' : ''}
+                direction={isMdLower ? 'bottom' : undefined}
                 component={<SocialModalData description={description} />}
                 trigger={
                     !!label ? (

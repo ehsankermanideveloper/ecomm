@@ -1,6 +1,6 @@
 export type ButtonAddToCart = {
     productInstanceId?: string
     className?: string
-    showOutOfStuckText?: boolean
+    quantity?: number
     minimal?: boolean
 }

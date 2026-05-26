@@ -1221,5 +1221,13 @@
     "active-products": "فعاله توکي",
     "sold-products": "پلورل شوي توکي",
     "search-placeholder-store": "په فروشگاه کې د هرڅه توکي  لټون وکړئ ...",
-    "code":"کد"
+    "code":"کد",
+    "store-name": "پلورنځي نوم",
+    "store-page-address": "پلورنځي لینک",
+    "qr-code-store": "QR Code پلورنځي",
+    "print-qr-code-failed": "QR Code چاپ کول شتون نه لري",
+    "print-qr-code-description": "پلورنځي لینک کارونکي کې په په اړه د QR Code چاپ یا اشتراک کول به مشتریان کمک کوي تا په سرعت کې پلورنځي لینک کې د انترنت ته ورسیږي.",
+    "preparing": "پرته ورکړل",
+    "download-qr-code": "QR Code ډاونلوډ",
+    "downloading": "در حال ډاونلوډ"
 }

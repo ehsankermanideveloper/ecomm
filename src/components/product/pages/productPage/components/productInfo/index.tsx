@@ -69,9 +69,7 @@ const ProductInfo: FC<IProps> = ({ productSSR }) => {
             )}
 
             <ButtonAddToCart
-                showOutOfStuckText={
-                    !(productSSR?.suggestedProductInstances?.[0]?.amount > 0)
-                }
+                quantity={productSSR?.suggestedProductInstances?.[0]?.amount}
                 className="hidden w-full lg:flex"
             />
 

@@ -1227,5 +1227,13 @@
     "active-products": "Active products",
     "sold-products": "Sold products",
     "search-placeholder-store": "Search for all items in the store ...",
-    "code": "Code"
+    "code": "Code",
+    "store-name": "Store Name",
+    "store-page-address": "Store Page Address",
+    "qr-code-store": "QR Code Store",
+    "print-qr-code-failed": "Failed to print QR code",
+    "print-qr-code-description": "Print or share this QR code so customers can quickly access your store page.",
+    "preparing": "Preparing",
+    "download-qr-code": "Download QR Code",
+    "downloading": "Downloading"
 }

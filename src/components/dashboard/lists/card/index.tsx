@@ -64,7 +64,7 @@ export default function MyListCard({
             <div className="mt-4 flex items-end justify-between gap-2">
                 <ButtonAddToCart
                     productInstanceId={productInstance?.id}
-                    showOutOfStuckText={productInstance?.amount === 0}
+                    quantity={productInstance?.amount}
                     className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-primary-600 bg-transparent font-medium text-primary-600 !shadow-none"
                 />
 

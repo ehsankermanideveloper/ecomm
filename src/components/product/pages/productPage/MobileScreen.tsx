@@ -130,11 +130,8 @@ export default function MobileScreen({
                 />
 
                 <ButtonAddToCart
-                    showOutOfStuckText={
-                        !(
-                            productSSR?.suggestedProductInstances?.[0]?.amount >
-                            0
-                        )
+                    quantity={
+                        productSSR?.suggestedProductInstances?.[0]?.amount
                     }
                     className="w-fit px-4"
                 />
