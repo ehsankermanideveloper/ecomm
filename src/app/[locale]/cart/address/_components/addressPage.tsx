@@ -118,11 +118,7 @@ export default function Address({ step }: { step: StepKey }) {
 
     const { addresses } = useAddresses()
 
-    const [isLoading, setIsLoading] = useState<boolean>(false)
-
     const [passedSteps, setPassedSteps] = useState<Set<StepKey>>(new Set())
-
-  
 
     const navigateToStep = (step: StepKey) => {
         router.push(`/${locale}/cart/${step}`, { scroll: false })
@@ -144,65 +140,10 @@ export default function Address({ step }: { step: StepKey }) {
         }
     }, [currentStep])
 
-    const handleSubmit = useCallback(async () => {
-        setIsLoading(true)
-        try {
-            const placeOrderData = await placeOrderAPI().then((res) => {
-                if (res?.success) return res
-                else
-                    toast.warn(
-                        <div
-                            dangerouslySetInnerHTML={{
-                                __html: `${res?.snackbar?.message.replace(/(\d+)-/g, '<br />$1-')}`,
-                            }}
-                        />,
-                        { position: 'top-center' }
-                    )
-            })
-
-            if (!placeOrderData?.success) {
-                setIsLoading(false)
-                return
-            }
-
-            const orderRoutes: Record<TypeOfPlaceOrder, string> = {
-                [TypeOfPlaceOrder.STRIPE]: `/${locale}/checkout/gateway/${placeOrderData?.data?.clientSecret}/${placeOrderData?.orderCode}`,
-                [TypeOfPlaceOrder.ON_DELIVERY]: `/${locale}/checkout/paymentStatus/${placeOrderData?.orderCode}`,
-                [TypeOfPlaceOrder.BANK_TRANSFER]: `/${locale}/checkout/paymentPending/${placeOrderData?.orderCode}`,
-            }
-            refetch()
-            if (placeOrderData?.type) {
-                router.push(orderRoutes[placeOrderData.type] as any)
-                setIsLoading(false)
-            }
-        } catch (error) {
-            console.error('Error placing order:', error)
-        }
-    }, [])
-
-    const selectedStripe = (): boolean => {
-        if (
-            cart?.paymentMethodId ===
-            cart?.availablePaymentMethods?.filter(
-                (item: any) => item?.handlerName === 'STRIPE'
-            )?.[0]?.id
-        )
-            return true
-        return false
-    }
-
     const handleCheckout = useCallback(async () => {
         try {
-            if (currentStep === 'payment' && selectedStripe()) {
-                document.getElementById('stripeSubmitButton')?.click()
-                return
-            }
-            if (currentStep === 'payment' && cart?.paymentMethodId) {
-                await handleSubmit()
-            } else {
-                const nextStep = STEPS[currentStep].next
-                if (nextStep) navigateToStep(nextStep)
-            }
+            const nextStep = STEPS[currentStep].next
+            if (nextStep) navigateToStep(nextStep)
         } catch (error) {
             console.error('Error in checkout:', error)
         }
@@ -358,13 +299,13 @@ export default function Address({ step }: { step: StepKey }) {
                     <OrderSummary
                         className="relative mt-10 w-full lg:sticky lg:top-10 lg:mt-0 lg:!max-w-[26.31rem]"
                         disabledButton={
+                            addresses?.result?.length === 0 ||
                             !cart?.cartItems?.length ||
                             (currentStep === 'address' && !cart?.address?.id)
                         }
-                        submit={true}
-                        // onClickHandle={handleCheckout}
+                        submit
                         summary={cart?.summary}
-                        isLoading={isLoading||addRecipientInfo?.isPending}
+                        isLoading={addRecipientInfo?.isPending}
                     />
                 </ContainerPrimary>
             </form>
