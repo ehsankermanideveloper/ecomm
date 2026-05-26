@@ -133,17 +133,10 @@ export default async function LocaleLayout({
     // Providing all messages to the client
     // side is the easiest way to get started
     const messages = await getMessages()
-    let categoryTree: Awaited<ReturnType<typeof getCategoryTree>> = {
-        success: false,
-        result: [],
-    }
-    try {
-        categoryTree = await getCategoryTree()
-    } catch {
-        // API may be unavailable at build time; use empty tree
-    }
+  
 
     const isRTL = ['fa-AF', 'fa', 'ps'].includes(locale)
+    
     return (
         <html
             lang={locale}
@@ -166,7 +159,7 @@ export default async function LocaleLayout({
                 <NextIntlClientProvider messages={messages}>
                     <Providers>
                         <MainLayout
-                            categoryTree={categoryTree?.result ?? []}
+                           
                             locale={locale}
                         >
                             <CreateTicketWithRedux />

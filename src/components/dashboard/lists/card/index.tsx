@@ -6,12 +6,14 @@ import ShowPrice from '@/components/showPrice'
 import { Rating } from '@/components/ui/rating'
 import { Link } from '@/navigation'
 import { FavoritesResultType } from '@/queries/wishlists/getFavorite'
+import { useTranslations } from 'next-intl'
 
 export default function MyListCard({
     id,
     product,
     productInstance,
 }: FavoritesResultType) {
+    const t = useTranslations()
     const colors = [
         productInstance?.fieldsValue?.filter(
             (v: { type: string }) => v.type == 'color'
@@ -20,7 +22,7 @@ export default function MyListCard({
 
     const image = product?.galleries?.[0]?.file?.link ?? ''
 
-    const title = `${product?.name} کد ${product?.code}`
+    const title = `${product?.name} ${t('code')}  ${product?.code}`
 
     const review = productInstance?.review
 

@@ -19,7 +19,7 @@ const ProductPreview: FC<IProps> = ({ product, showAffectPrice }) => {
                    loading="lazy"
                 className="h-[120px] w-[120px] rounded-2xl"
                 src={product?.gallery?.[0]?.file?.link ?? ''}
-                alt={`${product?.name}  کد${product?.code}` || ''}
+                alt={`${product?.name}  ${t('code')} ${product?.code}` || ''}
                 width={120}
                 height={120}
             />
