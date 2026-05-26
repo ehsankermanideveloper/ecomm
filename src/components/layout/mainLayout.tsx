@@ -21,7 +21,9 @@ const MainLayout: FC<MainLayoutProps> = async ({
     categoryTree,
 }) => {
     const supportData: Response<SupportResult> = await fetchWithAuth(
-        '/v1/settings/support'
+        '/v1/settings/support',
+        {},
+        locale
     ).then((r) => r.json())
 
     return (

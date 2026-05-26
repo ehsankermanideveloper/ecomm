@@ -3,7 +3,6 @@ import { Button } from '@/components/ui/button'
 import useFilterQuery from '@/hooks/useFilterQuery'
 import { cn } from '@/lib/utils'
 import { useRouter } from '@/navigation'
-import { useGetProductList } from '@/queries/productList/getProductList'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { useParams, useSearchParams } from 'next/navigation'
@@ -14,7 +13,10 @@ import SkeletonProductList from '../SkeletonProductList'
 import { selectProductListCartDirection } from '@/redux/productListCartDirection/productListCartDirectionSlice'
 import { useSelector } from 'react-redux'
 import { Response } from '@/queries/types'
-import { ResultPLP } from '@/queries/productList/getProductList'
+import {
+    ResultPLP,
+    useGetProductList,
+} from '@/queries/productList/getProductList'
 const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE
 
 export interface ProductsProps {
@@ -36,15 +38,12 @@ const Products: FC<ProductsProps> = ({ className, initialData }) => {
 
     const { query, sort } = useFilterQuery()
 
-    const { data, fetchNextPage, isLoading } = useGetProductList({
-        query,
-        slug: slug as string,
-        // sort,
-    })
-
-    useEffect(() => {
-        if (inView) fetchNextPage?.()
-    }, [inView])
+    const { data, fetchNextPage, isLoading, isFetchingNextPage } =
+        useGetProductList({
+            query,
+            slug: slug as string,
+            // sort,
+        })
 
     // Use initialData if available and no client data yet
     const currentData = data?.pages?.length
@@ -59,6 +58,14 @@ const Products: FC<ProductsProps> = ({ className, initialData }) => {
     const isProduct = (items?.[0]?.result?.products ?? [])?.length > 0
     const count = items?.length * Number(size)
     const isButton = size && count > 0 && count < productCount && isProduct
+
+    useEffect(() => {
+        if (!inView) return
+        if (!isButton) return
+        if (isFetchingNextPage) return
+
+        fetchNextPage()
+    }, [inView, isButton, isFetchingNextPage, fetchNextPage])
 
     const currentItems =
         items?.flatMap((page) => page?.result?.products ?? []) ?? []
@@ -107,16 +114,13 @@ const Products: FC<ProductsProps> = ({ className, initialData }) => {
             ) : (
                 <ProductGrid items={currentItems} direction={direction} />
             )}
-
             {isButton && (
-                <Button
-                    variant="ghost"
-                    className="mx-auto"
-                    ref={ref}
-                    onClick={() => fetchNextPage()}
-                >
-                    {`${t('Load-more')}...`}
-                </Button>
+                <section ref={ref} className="mx-auto w-full">
+                    <SkeletonProductList
+                        numberOfItems={Number(size)||6}
+                        className="col-span-12 px-0"
+                    />
+                </section>
             )}
         </div>
     )

@@ -13,7 +13,6 @@ export {
 } from './reject-order/ChooseRefundPaymentMethodModal'
 export {
     ChangePaymentMethodModal,
-    PaymentTypeEnum,
     type ChangePaymentMethodModalProps,
 } from './change-payment-method'
 export { default as CardOrderReturned } from './CardOrderReturned'

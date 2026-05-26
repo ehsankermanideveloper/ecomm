@@ -1,41 +1,34 @@
 'use client'
 
-import { Button } from '@/components/ui/button'
-import ResponsiveModal from '@/components/modals/responsive-modal'
-import { TickCircle } from 'iconsax-react'
-import useResponsive from '@/lib/useResponsive'
-import { type ReactNode } from 'react'
-import { cn } from '@/lib/utils'
-import { useTranslations } from 'next-intl'
+import ShowDateAndTime from '@/components/ShowDateAndTime'
 import ShowPrice from '@/components/showPrice'
+import { Button } from '@/components/ui/button'
+import useResponsive from '@/lib/useResponsive'
+import { cn } from '@/lib/utils'
 import type { FormattedPrice } from '@/queries/types'
+import { TickCircle } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
+import { type ReactNode } from 'react'
 interface BankTransferReceiptSuccessModalProps {
     open?: boolean
     onClose?: () => void
     trigger?: ReactNode
     referenceNumber?: string
     amount?: FormattedPrice
-    uploadDate?: string // تاریخ فرمت‌شده (رشته)
+    uploadDate?: string
     className?: string
 }
 
-// بخش داخلی برای جلوگیری از رندر اضافی فرم
-function SuccessFormContent({
-    isDesktop,
+function BankTransferReceiptSuccessModal({
+    onClose = () => {},
     referenceNumber,
     amount,
     uploadDate,
-    handleClose,
-    t,
-}: {
-    isDesktop: boolean
-    referenceNumber?: string
-    amount?: FormattedPrice
-    uploadDate?: string
-    handleClose: () => void
-    t: ReturnType<typeof useTranslations<'bankTransferReceipt'>>
-}) {
-    // آیکون ثابت بدون نیاز به useMemo
+    className,
+}: BankTransferReceiptSuccessModalProps) {
+    const { isDesktop } = useResponsive()
+    const t = useTranslations('bankTransferReceipt')
+
     const desktopHeaderIcon = (
         <div className="flex h-10 w-10 items-center justify-center rounded-full bg-success-50">
             <div className="flex aspect-square w-7 items-center justify-center rounded-full bg-success-100">
@@ -44,7 +37,6 @@ function SuccessFormContent({
         </div>
     )
 
-    // جداکننده‌های یکسان جهت کاهش تکرار
     const Divider = () => <div className="h-px w-full bg-grayscale-100" />
 
     return (
@@ -72,9 +64,9 @@ function SuccessFormContent({
                     {t('successDescription')}
                 </p>
 
-                <div className="lg:-mx-6 h-px bg-grayscale-100" />
+                <div className="h-px bg-grayscale-100 lg:-mx-6" />
 
-                <div className="my-6 flex flex-col gap-3">
+                <div className="my-6 flex flex-col gap-0">
                     {referenceNumber && (
                         <>
                             <div className="flex items-center justify-between py-3">
@@ -96,7 +88,11 @@ function SuccessFormContent({
                                     {t('uploadDateLabel')}
                                 </span>
                                 <span className="text-base font-semibold text-grayscale-950">
-                                    {uploadDate}
+                                    <ShowDateAndTime
+                                        date={uploadDate}
+                                        showDate
+                                        showTime
+                                    />
                                 </span>
                             </div>
                             <Divider />
@@ -119,55 +115,7 @@ function SuccessFormContent({
                     )}
                 </div>
             </div>
-
-            <div className="-mx-6 h-px bg-grayscale-100" />
-
-            <div
-                className={cn(
-                    'pt-4',
-                    !isDesktop && 'border-t border-grayscale-100 p-4'
-                )}
-            >
-                <Button variant="outline" onClick={handleClose}>
-                    {t('close')}
-                </Button>
-            </div>
         </div>
-    )
-}
-
-export function BankTransferReceiptSuccessModal({
-    open,
-    onClose,
-    trigger,
-    referenceNumber,
-    amount,
-    uploadDate,
-    className,
-}: BankTransferReceiptSuccessModalProps) {
-    const { isDesktop } = useResponsive()
-    const t = useTranslations('bankTransferReceipt')
-
-    return (
-        <ResponsiveModal
-            open={open}
-            onClose={onClose}
-            trigger={trigger}
-            modalName={isDesktop ? undefined : t('successTitle')}
-            className={className}
-            contentClassName="flex flex-col h-full"
-        >
-            {({ handleClose }) => (
-                <SuccessFormContent
-                    isDesktop={isDesktop}
-                    referenceNumber={referenceNumber}
-                    amount={amount}
-                    uploadDate={uploadDate}
-                    handleClose={handleClose}
-                    t={t}
-                />
-            )}
-        </ResponsiveModal>
     )
 }
 

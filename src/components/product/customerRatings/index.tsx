@@ -3,6 +3,7 @@ import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
 import Modal2 from '@/components/modals/modal2'
 import ModalWriteReview from '@/components/modals/writeReview'
 import ProgressbarProductRating from '@/components/progress/product-rating'
+import { Button } from '@/components/ui/button'
 import useLargeScreen from '@/hooks/useLargeScreen'
 import useReviewRating from '@/hooks/useReviewRating'
 import { usePathname, useRouter } from '@/navigation'
@@ -10,10 +11,9 @@ import { selectAuth } from '@/redux/auth/authSlice'
 import { useAppSelector } from '@/redux/store'
 import { useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'
-import { useEffect, useState } from 'react'
-import ReviewCount from '../reviewCount'
-import { Button } from '@/components/ui/button'
+import { useState } from 'react'
 import { useMediaQuery } from 'usehooks-ts'
+import ReviewCount from '../reviewCount'
 
 export default function CustomerRatings({ total }: { total: number }) {
     const t = useTranslations()
@@ -67,7 +67,7 @@ export default function CustomerRatings({ total }: { total: number }) {
                         </>
                     ) : (
                         <>
-                            <p className="text-[2rem] font-bold leading-tight lg:text-5xl lg:min-w-52">
+                            <p className="text-[2rem] font-bold leading-tight lg:min-w-52 lg:text-5xl">
                                 {data?.result?.avg} {t('outOf')} 5
                             </p>
 
@@ -130,14 +130,14 @@ export default function CustomerRatings({ total }: { total: number }) {
                             >
                                 {t('see-all-reviews')} ({total})
                             </Button>
-                        ):null}
+                        ) : null}
                     </div>
                 </div>
 
                 {open && (
                     <Modal2
                         trigger={''}
-                        direction={isLowerMd ? 'bottom' : ''}
+                        direction={isLowerMd ? 'bottom' : undefined}
                         isDialog
                         open={open}
                         onClose={() => {

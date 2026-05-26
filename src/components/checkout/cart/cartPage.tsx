@@ -55,6 +55,7 @@ const CartPage: FC<CartPageProps> = ({
                                 <Link
                                     // @ts-expect-error
                                     href={`/product/${product.productInstance.slug}`}
+                                    className='font-yakanEnNum'
                                 >
                                     {`${product?.productInstance?.product?.name}  کد${product?.productInstance?.product?.code}`}
                                 </Link>

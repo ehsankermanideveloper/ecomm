@@ -107,6 +107,60 @@ export const Yekan = localFont({
     display: 'swap',
     variable: '--Yekan',
 })
+export const YekanEnNum = localFont({
+    src: [
+        {
+            path: './yekan/woff/YekanBakh-Thin.woff',
+            weight: '100',
+            style: 'normal',
+        },
+        {
+            path: './yekan/woff/YekanBakh-Light.woff',
+            weight: '200',
+            style: 'normal',
+        },
+        {
+            path: './yekan/woff/YekanBakh-Light.woff',
+            weight: '300',
+            style: 'normal',
+        },
+
+        {
+            path: './yekan/woff/YekanBakh-Regular.woff',
+            weight: '400',
+            style: 'normal',
+        },
+        {
+            path: './yekan/woff/YekanBakh-Regular.woff',
+            weight: '500',
+            style: 'normal',
+        },
+
+        {
+            path: './yekan/woff/YekanBakh-SemiBold.woff',
+            weight: '600',
+            style: 'normal',
+        },
+        {
+            path: './yekan/woff/YekanBakh-Bold.woff',
+            weight: '700',
+            style: 'normal',
+        },
+        {
+            path: './yekan/woff/YekanBakh-ExtraBold.woff',
+            weight: '800',
+            style: 'normal',
+        },
+        {
+            path: './yekan/woff/YekanBakh-Black.woff',
+            weight: '900',
+            style: 'normal',
+        },
+    ],
+    preload: false,
+    display: 'swap',
+    variable: '--YekanEnNum',
+})
 
 export const Vazirmatn = localFont({
     src: [

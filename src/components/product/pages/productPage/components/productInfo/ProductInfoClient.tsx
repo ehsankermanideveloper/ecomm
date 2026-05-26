@@ -26,20 +26,20 @@ const ProductInfoClient: FC<IProps> = ({ productSSR }) => {
     const productName = productSSR?.product?.name
         ? `${productSSR?.product?.name}  کد${productSSR?.product?.code}`
         : ''
-    const productBrand =
+    const brandTitle =
         productSSR?.product?.brand?.title || product?.brand?.title || ''
 
     const selectedInstanceSSR = productSSR?.suggestedProductInstances?.filter(
         (item) => item?.id === selectedInstance?.id
     )?.[0]
-    const productBrandCode =
-        productSSR?.product?.brand?.code ?? product?.brand?.code ?? ''
+    const productBrandSlug =
+        productSSR?.product?.brand?.slug ?? product?.brand?.slug
 
     return (
         <section className="flex flex-col gap-6">
             <ProductTitle
-                brand={productBrand}
-                brandCode={productBrandCode}
+                productBrandSlug={productBrandSlug}
+                brandTitle={brandTitle}
                 name={productName}
                 selectedInstance={selectedInstanceSSR}
                 suggestedInstance={selectedInstanceSSR}
@@ -75,9 +75,7 @@ const ProductInfoClient: FC<IProps> = ({ productSSR }) => {
             )}
 
             <ButtonAddToCart
-                showOutOfStuckText={
-                    !(productSSR?.suggestedProductInstances?.[0]?.amount > 0)
-                }
+                quantity={productSSR?.suggestedProductInstances?.[0]?.amount}
                 className="hidden w-full lg:flex"
             />
 

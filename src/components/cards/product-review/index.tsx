@@ -8,6 +8,7 @@ import Image from '../../image'
 import ReadMore from '../../readMore'
 import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
+import ShowAllDialog from '@/components/product/pages/productPage/components/productGallery/ShowAllDialog'
 
 export default function CardProductReview(
     props: ReviewsResultType & { className?: string }
@@ -75,9 +76,16 @@ export default function CardProductReview(
                 )}
             </div>
 
-            {title && <h4 className="font-semibold text-black">{title}</h4>}
+            {/* {title && <h4 className="font-semibold text-black">{title}</h4>} */}
 
             <p className="text-xs text-[#595D62]">{content}</p>
+            
+            <ShowAllDialog
+                galleries={galleries?.map((image) => image?.file) ?? []}
+                onOpenChange={() => {}}
+                open
+                productName={title ?? ''}
+            />
 
             {galleries &&
                 galleries?.map((image) => (

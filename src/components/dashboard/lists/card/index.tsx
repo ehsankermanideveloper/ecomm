@@ -28,8 +28,8 @@ export default function MyListCard({
         <div className="relative col-span-1">
             <div className="grid w-full grid-cols-1 gap-3">
                 <div className="relative aspect-square w-full rounded-2xl">
-                     <Image
-                   loading="lazy"
+                    <Image
+                        loading="lazy"
                         src={image}
                         alt=""
                         priority={false}
@@ -48,7 +48,7 @@ export default function MyListCard({
                             pathname: `/product/[slug]`,
                             params: { slug: productInstance?.slug },
                         }}
-                        className="line-clamp-1 font-medium text-[#666465] lg:text-lg"
+                        className="line-clamp-1 font-yakanEnNum font-medium text-[#666465] lg:text-lg"
                     >
                         {title}
                     </Link>
@@ -62,7 +62,7 @@ export default function MyListCard({
             <div className="mt-4 flex items-end justify-between gap-2">
                 <ButtonAddToCart
                     productInstanceId={productInstance?.id}
-                    showOutOfStuckText={productInstance?.amount === 0}
+                    quantity={productInstance?.amount}
                     className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border border-primary-600 bg-transparent font-medium text-primary-600 !shadow-none"
                 />
 

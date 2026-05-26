@@ -51,10 +51,6 @@ const ShowProductsOnSearchPage: FC<ProductsProps> = ({
 
     const activeData = searchData
 
-    useEffect(() => {
-        if (inView) fetchNextPage()
-    }, [inView, fetchNextPage])
-
     // Use initialData if available and no client data yet
     const currentData = activeData
 
@@ -65,6 +61,13 @@ const ShowProductsOnSearchPage: FC<ProductsProps> = ({
     const count = items?.length * Number(size)
     const isButton = size && count > 0 && count < productCount && isProduct
 
+    useEffect(() => {
+        if (!inView) return
+        if (!isButton) return
+        if (isLoading) return
+
+        fetchNextPage()
+    }, [inView, isButton, isLoading, fetchNextPage])
     const currentItems = items.flatMap(
         (page: Response<ResultPLP>) => page?.result?.products ?? []
     )
@@ -107,8 +110,8 @@ const ShowProductsOnSearchPage: FC<ProductsProps> = ({
         <div className={cn('flex w-full flex-col gap-2', className)}>
             {!isProduct ? (
                 <div className="flex flex-col items-center justify-center gap-4">
-                     <Image
-                   loading="lazy"
+                    <Image
+                        loading="lazy"
                         src={'/images/dashboard/NotFoundProduct.png'}
                         alt="NotFoundProduct"
                         priority={false}
@@ -129,24 +132,19 @@ const ShowProductsOnSearchPage: FC<ProductsProps> = ({
                     >
                         {t('go-to-home')}
                     </Button>
-
-                  
                 </div>
             ) : (
                 <>
                     <ProductGrid items={currentItems} direction={direction} />
                 </>
             )}
-
             {isButton && (
-                <Button
-                    variant="ghost"
-                    className="mx-auto"
-                    ref={ref}
-                    onClick={() => fetchNextPage()}
-                >
-                    {`${t('Load-more')}...`}
-                </Button>
+                <section ref={ref} className="mx-auto w-full">
+                    <SkeletonProductList
+                        numberOfItems={Number(size) || 6}
+                        className="col-span-12 px-0"
+                    />
+                </section>
             )}
         </div>
     )

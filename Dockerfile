@@ -104,6 +104,7 @@ COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 
 # Cluster bootstrap script
 COPY --from=builder --chown=nextjs:nodejs /app/cluster.js ./cluster.js
+COPY --from=builder --chown=nextjs:nodejs /app/revalidate-workers.cjs ./revalidate-workers.cjs
 
 USER nextjs
 

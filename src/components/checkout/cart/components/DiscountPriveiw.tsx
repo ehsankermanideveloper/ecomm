@@ -16,6 +16,8 @@ const DiscountPriveiw: FC<DiscountPriveiwProps> = ({
           Number(discountCode?.discount?.value)
         : (summary?.discount?.fixed?.value as number)
     const symbol = total?.fixed?.currency?.symbol
+
+    console.log('discountPrice', discountPrice)
     return (
         <div className="w-full space-y-2 text-sm">
             <p className="font-semibold text-grayscale-600">
@@ -38,11 +40,10 @@ const DiscountPriveiw: FC<DiscountPriveiwProps> = ({
                                             <div className="flex gap-1 text-sm font-semibold">
                                                 <span>{symbol}</span>
                                                 <span>
-                                                    {
-                                                        -Number(
-                                                            discountPrice || 0
-                                                        ).toLocaleString()
-                                                    }
+                                                    -
+                                                    {Number(
+                                                        discountPrice || 0
+                                                    ).toLocaleString()}
                                                 </span>
                                             </div>
                                         ) : (

@@ -111,9 +111,8 @@ export default function ProductPageMobile({
                     />
 
                     <ButtonAddToCart
-
                         className="h-10 w-48"
-                         showOutOfStuckText={!(suggestedInstance?.amount===0)}
+                        quantity={suggestedInstance?.amount}
                     />
                 </div>
             </div>

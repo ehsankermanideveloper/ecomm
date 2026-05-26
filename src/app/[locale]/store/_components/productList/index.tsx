@@ -1,11 +1,9 @@
-'use client'
 import { MobileFilterLayout } from '@/components/productList/filters/mobileFilterLayout'
 import ChangeProductDirectionItem from '@/components/productList/products/ChangeProductDirectionItem'
 import ProductListTitle from '@/components/productList/products/ProductListTitle'
 import { ResultPLP } from '@/queries/productList/getProductList'
 import { Response } from '@/queries/types'
 import { FilterSearch } from 'iconsax-react'
-import { useTranslations } from 'next-intl'
 import { type FC } from 'react'
 import Search from '../Search'
 import FilterSidebar from './filters'
@@ -31,7 +29,6 @@ const ProductsList: FC<ProductsListProps> = ({
     storeId,
     search,
 }) => {
-    const t = useTranslations()
     return (
         <>
             <div className="grid w-full grid-cols-12 gap-3">
@@ -81,6 +78,7 @@ const ProductsList: FC<ProductsListProps> = ({
                             productName={''}
                             description={''}
                             title={title}
+                            HeadingTag="p"
                         />
                         <div className="hidden flex-row justify-start gap-4 lg:flex">
                             <RowFilterSection
@@ -91,10 +89,6 @@ const ProductsList: FC<ProductsListProps> = ({
                             <ChangeProductDirectionItem />
                         </div>
                     </div>
-
-                    {/* {initialData?.result?.products?.length ? (
-                    <ProductGrid items={initialData.result.products} />
-                ) : null} */}
 
                     <Products
                         className="col-span-12 px-0 pb-20 lg:col-span-9 lg:px-0"

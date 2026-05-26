@@ -55,7 +55,7 @@ export default function ReviewCommentCard({
                     />
                 </div>
                 <div className="flex flex-1 flex-col gap-5">
-                    <p className="text-xl text-grayscale-950">
+                    <p className="text-xl text-grayscale-950 font-yakanEnNum">
                         {`${product?.name}  کد${product?.code}`}
                     </p>
 

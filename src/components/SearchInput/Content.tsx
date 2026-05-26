@@ -87,7 +87,7 @@ const Content: FC<ContentProps> = ({
                     ref={searchRef}
                     className="h-10 w-full truncate bg-transparent placeholder:text-xs hover:bg-transparent focus:outline-none lg:placeholder:text-base"
                     placeholder={t(
-                        'Search-Any-things-at-Chaharsough-online-Store'
+                        'search-in-4sough'
                     )}
                     onFocus={() => setOpenSuggestions?.(true)}
                     onChange={(e) => {

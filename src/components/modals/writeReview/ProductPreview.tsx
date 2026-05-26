@@ -25,7 +25,7 @@ const ProductPreview: FC<IProps> = ({ product, showAffectPrice }) => {
             />
 
             <div className="flex flex-col gap-1.5">
-                <span className="line-clamp-3 text-sm font-semibold text-grayscale-950">
+                <span className="line-clamp-3 text-sm font-semibold text-grayscale-950 font-yakanEnNum">
                     {product?.title}
                 </span>
 
