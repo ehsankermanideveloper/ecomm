@@ -40,6 +40,7 @@ export type PhoneNumberInputProps = {
     classNameError?: string
     classNameInput?: string
     value?: string
+    defaultValue?: string
 } & InputHTMLAttributes<HTMLInputElement>
 
 const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
@@ -55,6 +56,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
             className,
             classNameLabel,
             classNameError,
+            defaultValue,
             classNameInput,
             ...rest
         },
@@ -76,10 +78,22 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
         })
 
         useEffect(() => {
+            if (defaultValue) {
+                const rawValue = defaultValue?.trim() ?? ''
+                const normalizedValue = rawValue
+                    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 1776))
+                    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632))
+                    .replace(/[\s-]/g, '')
+
+                setNumber(normalizedValue)
+            }
+        }, [defaultValue])
+
+        useEffect(() => {
             if (isSuccess) {
                 const defaultCountry = countries?.result?.filter(
                     (item) =>
-                        item.countryCode === 'AF' || item.countryCode === 'AFN'
+                        item.countryCode === 'AF' || item?.countryCode === 'AFN'
                 )?.[0]
 
                 if (defaultCountry) setCountry(defaultCountry)

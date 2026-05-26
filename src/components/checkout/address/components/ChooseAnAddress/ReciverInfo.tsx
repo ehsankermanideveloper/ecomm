@@ -3,19 +3,13 @@ import { useTranslations } from 'next-intl'
 import React, { useEffect, useState } from 'react'
 
 import { InputWithActionButton } from '@/components/form/inputWithActionButton'
+import { PhoneNumberInput } from '@/components/form/phoneNumberInput'
 import { Textarea } from '@/components/ui/textarea'
-import useDir from '@/hooks/useDir'
 import { cn } from '@/lib/utils'
 import { useAddresses } from '@/queries/addresses/addresses'
+import { AddRecipientInfoAPIProps } from '@/queries/cart/useCart'
 import useUserData from '@/queries/user/useUserData'
-import { Controller, useForm } from 'react-hook-form'
-import { PhoneNumberInput } from '@/components/form/phoneNumberInput'
-
-type ReceiverInfoForm = {
-    deliveryDescription?: string
-    name?: string
-    phone?: string
-}
+import { Controller, useFormContext } from 'react-hook-form'
 
 export default function ReceiverInfo() {
     const t = useTranslations()
@@ -24,8 +18,7 @@ export default function ReceiverInfo() {
     const lastName = userData?.lastName
     const firstName = userData?.firstName
     const phone = userData?.phone
-
-    const [isRecipient, setIsRecipient] = useState<boolean>(false)
+    const canGetRecipientInfoFromUserData = userData?.isAfgPhone
 
     const { countries } = useAddresses()
 
@@ -36,25 +29,39 @@ export default function ReceiverInfo() {
             country?.countryCode === 'AFG'
     )?.phoneValidation
 
-    const form = useForm<ReceiverInfoForm>()
+    const { control, setValue, watch } =
+        useFormContext<AddRecipientInfoAPIProps>()
 
     const onFocusScroll = (e: React.FocusEvent<HTMLElement>) => {
         e.currentTarget.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
     }
 
     useEffect(() => {
-        if (isRecipient) {
-            form.setValue('name', `${firstName} ${lastName}`.trim())
-            form.setValue('phone', phone)
+        if (
+            watch('recipient.isRecipientMyself') &&
+            canGetRecipientInfoFromUserData &&
+            phone
+        ) {
+            setValue('recipient.name', `${firstName} ${lastName}`.trim())
+            setValue('recipient.phone', phone)
         }
-    }, [isRecipient, firstName, lastName, phone])
+    }, [
+        watch('recipient.isRecipientMyself'),
+        canGetRecipientInfoFromUserData,
+        firstName,
+        lastName,
+        phone,
+    ])
 
     return (
-        <div className='flex flex-col gap-2'>
+        <div className="flex flex-col gap-2">
             <label className="flex items-center gap-2">
                 <Checkbox
-                    checked={true}
-                    onCheckedChange={(checked) => setIsRecipient(!!checked)}
+                    checked={watch('recipient.isRecipientMyself')}
+                    disabled={!canGetRecipientInfoFromUserData}
+                    onCheckedChange={(checked) =>
+                        setValue('recipient.isRecipientMyself', !!checked)
+                    }
                 />
                 <span className="text-grayscale-950">
                     {t('recipient-myself')}
@@ -63,16 +70,17 @@ export default function ReceiverInfo() {
 
             <div className="grid gap-4 lg:grid-cols-2">
                 <Controller
-                    control={form.control}
-                    name="name"
+                    control={control}
+                    name="recipient.name"
                     rules={{ required: t('name-required') }}
-                    render={({ field }) => (
+                    render={({ field, fieldState: { error } }) => (
                         <InputWithActionButton
+                            error={error?.message}
                             label={t('name')}
                             placeholder={t('name-placeholder')}
-                            disabled={isRecipient}
+                            disabled={watch('recipient.isRecipientMyself')}
                             className={cn(
-                                isRecipient &&
+                                watch('recipient.isRecipientMyself') &&
                                     'bg-grayscale-50 text-grayscale-600'
                             )}
                             onFocus={onFocusScroll}
@@ -84,45 +92,53 @@ export default function ReceiverInfo() {
                     )}
                 />
                 <Controller
-                    control={form.control}
-                    name="phone"
+                    control={control}
+                    name="recipient.phone"
                     rules={{
                         required: t('phone-require'),
-                        validate: (value) => {
-                            const rawValue = value?.trim() ?? ''
-                            const normalizedValue = rawValue
-                                .replace(/[۰-۹]/g, (d) =>
-                                    String(d.charCodeAt(0) - 1776)
-                                )
-                                .replace(/[٠-٩]/g, (d) =>
-                                    String(d.charCodeAt(0) - 1632)
-                                )
-                                .replace(/[\s-]/g, '')
-                            const afghanistanPhoneRegex =
-                                afghanistanPhoneValidation?.regex
+                        // validate: (value) => {
+                        //     const rawValue = value?.trim() ?? ''
+                        //     const normalizedValue = rawValue
+                        //         .replace(/[۰-۹]/g, (d) =>
+                        //             String(d.charCodeAt(0) - 1776)
+                        //         )
+                        //         .replace(/[٠-٩]/g, (d) =>
+                        //             String(d.charCodeAt(0) - 1632)
+                        //         )
+                        //         .replace(/[\s-]/g, '')
+                        //     const afghanistanPhoneRegex =
+                        //         afghanistanPhoneValidation?.regex
 
-                            if (!afghanistanPhoneRegex) return t('phone-valid')
-                            return (
-                                RegExp(afghanistanPhoneRegex).test(
-                                    normalizedValue
-                                ) ||
-                                (normalizedValue.startsWith('+93')
-                                    ? t('phone-valid')
-                                    : t('phone-valid-afghanistan'))
-                            )
-                        },
+                        //     if (!afghanistanPhoneRegex) return t('phone-valid')
+                        //     return (
+                        //         RegExp(afghanistanPhoneRegex).test(
+                        //             normalizedValue
+                        //         ) ||
+                        //         (normalizedValue.startsWith('+93')
+                        //             ? t('phone-valid')
+                        //             : t('phone-valid-afghanistan'))
+                        //     )
+                        // },
                     }}
-                    render={({ field }) => (
+                    render={({ field, fieldState: { error } }) => (
                         <PhoneNumberInput
+                            defaultValue={field?.value?.slice(3) ?? ''}
+                            onChangeValue={(value) => {
+                                field.onChange(
+                                    value?.country?.phonePrefix + value?.number
+                                )
+                                console.log({ value })
+                            }}
+                            error={error?.message}
                             label={t('phone-number')}
                             placeholder={`+93 ${afghanistanPhoneValidation?.placeHolder ?? '701234567'}`}
-                            disabled={isRecipient}
-                            className={cn('my-1',
-                                isRecipient &&
+                            disabled={watch('recipient.isRecipientMyself')}
+                            className={cn(
+                                'my-1',
+                                watch('recipient.isRecipientMyself') &&
                                     'bg-grayscale-50 text-grayscale-600'
                             )}
                             dir="ltr"
-                            {...field}
                             onBlur={() => {
                                 field.onBlur()
                             }}
@@ -133,11 +149,13 @@ export default function ReceiverInfo() {
             </div>
 
             <Controller
-                control={form.control}
-                name="deliveryDescription"
+                control={control}
+                name="deliveryInstructions"
                 render={({ field }) => (
-                    <div >
-                        <span className="text-sm font-semibold text-grayscale-700">{t('delivery-instructions')}</span>
+                    <div>
+                        <span className="text-sm font-semibold text-grayscale-700">
+                            {t('delivery-instructions')}
+                        </span>
                         <Textarea
                             className="overflow-hidden"
                             placeholder={t('delivery-instructions-placeholder')}

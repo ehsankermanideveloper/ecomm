@@ -32,7 +32,7 @@ import AddNewAddressBtn from '../address/components/AddNewAddressBtn'
 import DeliveryShipping from '../address/components/delivery-shipping'
 import SelectPayment from '../payment/components/selectPayment'
 import CartPage from './cartPage'
-import AddressStep from './components/AddressStep'
+
 import NoCart from './components/NoCart'
 import OrderSummary from './OrderSummary'
 import PaymentPendingSkeleton from '../paymentPending/PaymentPendingSkeleton'
@@ -53,10 +53,10 @@ const STEPS: Record<StepKey, { next: StepKey | null; index: number }> = {
     payment: { next: null, index: 3 },
 }
 
-export default function Cart() {
+export default function Cart({ step }: { step: StepKey }) {
     const { setModal } = useShowModal()
     const { component } = useSelector(selectModalState)
-    const { locale, step } = useParams()
+    const { locale } = useParams()
     const { status: userStatus } = useUserData()
     const router = useRouter()
     const { isDesktop } = useResponsive()
@@ -234,7 +234,7 @@ export default function Cart() {
                 </div>
             ),
             subtitle: t('address-select'),
-            component: <AddressStep />,
+            component: '<AddressStep />',
             stepKey: 'address' as StepKey,
         },
         {
@@ -357,7 +357,7 @@ export default function Cart() {
                             <CartPage className="w-full" />
                         ) : (
                             <AuthLayout>
-                                {currentStep === 'address' && <AddressStep />}
+                                {/* {currentStep === 'address' && <AddressStep />} */}
                                 {currentStep === 'delivery' && (
                                     <DeliveryShipping />
                                 )}
@@ -380,7 +380,10 @@ export default function Cart() {
                                 .includes(cart?.scheduleDate)) ||
                         (currentStep === 'payment' && !cart?.paymentMethodId)
                     }
-                    submit={currentStep === 'payment' && selectedStripe()}
+                    submit={
+                        currentStep === 'address' ||
+                        (currentStep === 'payment' && selectedStripe())
+                    }
                     onClickHandle={handleCheckout}
                     summary={cart?.summary}
                     isLoading={isLoading}

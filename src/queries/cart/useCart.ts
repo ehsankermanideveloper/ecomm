@@ -283,6 +283,42 @@ const partialAddInfoAPI = async (
     return null
 }
 
+export type AddRecipientInfoAPIProps = {
+    recipient?: {
+        isRecipientMyself: boolean
+        name: string
+        phone: string
+    }
+    deliveryInstructions?: string
+}
+
+const addRecipientInfoAPI = async ({addressId,data}:{
+    data: AddRecipientInfoAPIProps
+    addressId: string}
+): Promise<Response<CartData> | null> => {
+    const cartId = await getCartId()
+    const response = await fetchWithAuth(`/v2/carts/${cartId}/addresses/${addressId}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data),
+    })
+        .then(async (data) => {
+            if (
+                data.status == 400 ||
+                data.status == 404 ||
+                data.status == 500
+            ) {
+                await newCartId()
+            }
+            return data
+        })
+        .catch((error) => {
+            console.log({ error })
+            return null
+        })
+    if (response) return response.json()
+    return null
+}
 const addDiscountCartApi = async ({
     code,
 }: {
@@ -638,6 +674,19 @@ export const useCartActions = () => {
         },
     })
 
+    const addRecipientInfo=useMutation({
+        mutationFn: addRecipientInfoAPI,
+        onSuccess: async (data) => {
+            if (data?.success && data?.result) {
+                setCartData(data.result)
+            } else {
+                toast.error(data?.snackbar?.message)
+                refetch()
+            }
+            setLoading(false)
+        },
+    })
+
     return {
         getData,
         addToCart,
@@ -656,5 +705,6 @@ export const useCartActions = () => {
         partialAddInfoPending,
         secretKeyByCartId,
         setCartData,
+        addRecipientInfo
     }
 }
