@@ -373,7 +373,8 @@ export default function Cart() {
                     className="relative mt-10 w-full lg:sticky lg:top-10 lg:mt-0 lg:!max-w-[26.31rem]"
                     disabledButton={
                         isAddressesPending ||
-                        addresses?.result?.length == 0 ||
+                        (currentStep === 'address' &&
+                            addresses?.result?.length == 0) ||
                         !cart?.cartItems?.length ||
                         (currentStep === 'address' && !cart?.address?.id) ||
                         (currentStep === 'delivery' && !cart?.scheduleDate) ||
