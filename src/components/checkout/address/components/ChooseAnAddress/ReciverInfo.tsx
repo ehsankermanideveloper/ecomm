@@ -17,7 +17,7 @@ export default function ReceiverInfo() {
 
     const lastName = userData?.lastName
     const firstName = userData?.firstName
-    const phone = userData?.phone
+    const phone = userData?.phoneFormatted
     const canGetRecipientInfoFromUserData = userData?.isAfgPhone
 
     const { countries } = useAddresses()
@@ -122,11 +122,13 @@ export default function ReceiverInfo() {
                     }}
                     render={({ field, fieldState: { error } }) => (
                         <PhoneNumberInput
-                            defaultValue={field?.value?.slice(3) ?? ''}
+                            defaultPhonePrefix={field?.value?.phonePrefix}
+                            defaultValue={field?.value?.phoneNumber}
                             onChangeValue={(value) => {
-                                field.onChange(
-                                    value?.country?.phonePrefix + value?.number
-                                )
+                                field.onChange({
+                                    phonePrefix: value?.country?.phonePrefix,
+                                    phoneNumber: value?.number,
+                                })
                                 console.log({ value })
                             }}
                             error={error?.message}

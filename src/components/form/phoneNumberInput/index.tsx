@@ -14,6 +14,7 @@ import { CountryType } from '@/queries/addresses/addresses'
 import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
 import { Response } from '@/queries/types'
 import { useQuery } from '@tanstack/react-query'
+import { set } from 'date-fns'
 import { useTranslations } from 'next-intl'
 import {
     forwardRef,
@@ -41,6 +42,7 @@ export type PhoneNumberInputProps = {
     classNameInput?: string
     value?: string
     defaultValue?: string
+    defaultPhonePrefix?: string
 } & InputHTMLAttributes<HTMLInputElement>
 
 const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
@@ -57,6 +59,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
             classNameLabel,
             classNameError,
             defaultValue,
+            defaultPhonePrefix = '+93',
             classNameInput,
             ...rest
         },
@@ -69,6 +72,8 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
         const errorMessage = t('phone-valid')
         const dir = useDir()
 
+        console.log({ defaultPhonePrefix, defaultValue, number, country })
+
         const { data: countries, isSuccess } = useQuery({
             queryKey: ['countries'],
             queryFn: async (): Promise<Response<CountryType[]>> => {
@@ -80,14 +85,19 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
         useEffect(() => {
             if (defaultValue) {
                 const rawValue = defaultValue?.trim() ?? ''
-                const normalizedValue = rawValue
-                    .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 1776))
-                    .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 1632))
-                    .replace(/[\s-]/g, '')
-
-                setNumber(normalizedValue)
+                setNumber(rawValue)
             }
         }, [defaultValue])
+
+        useEffect(() => {
+            if (defaultPhonePrefix) {
+                const defaultCountry = countries?.result?.filter(
+                    (item) => item.phonePrefix === defaultPhonePrefix
+                )?.[0]
+
+                if (defaultCountry) setCountry(defaultCountry)
+            }
+        }, [defaultPhonePrefix])
 
         useEffect(() => {
             if (isSuccess) {
@@ -165,9 +175,10 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                             </SelectGroup>
                         </SelectContent>
                     </Select>
+
                     <input
                         name="phoneNumber"
-                        value={value}
+                        value={number}
                         onChange={(e) => setNumber(e.target.value)}
                         className="h-10 w-full font-normal text-grayscale-950 placeholder:text-[#5F8D98] focus-within:outline-none"
                         type="tel"

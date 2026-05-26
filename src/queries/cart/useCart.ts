@@ -287,21 +287,27 @@ export type AddRecipientInfoAPIProps = {
     recipient?: {
         isRecipientMyself: boolean
         name: string
-        phone: string
+        phone: { phonePrefix: string; phoneNumber: string }
     }
     deliveryInstructions?: string
 }
 
-const addRecipientInfoAPI = async ({addressId,data}:{
+const addRecipientInfoAPI = async ({
+    addressId,
+    data,
+}: {
     data: AddRecipientInfoAPIProps
-    addressId: string}
-): Promise<Response<CartData> | null> => {
+    addressId: string
+}): Promise<Response<CartData> | null> => {
     const cartId = await getCartId()
-    const response = await fetchWithAuth(`/v2/carts/${cartId}/addresses/${addressId}`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(data),
-    })
+    const response = await fetchWithAuth(
+        `/v2/carts/${cartId}/addresses/${addressId}`,
+        {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data),
+        }
+    )
         .then(async (data) => {
             if (
                 data.status == 400 ||
@@ -402,7 +408,7 @@ export type GetResponsePlaceOrderDataType = {
         status: PaymentIntentStatusEnum
         amount: number
         currency: string
-        error?: Record<string, any>,
+        error?: Record<string, any>
         paymentUrl?: string
     }
 }
@@ -416,7 +422,7 @@ type PlaceOrderResponseOffline = {
     data: {
         message?: string
         clientSecret?: string
-        orderId?: string,
+        orderId?: string
         paymentUrl?: string
     }
     type: TypeOfPlaceOrder
@@ -677,7 +683,7 @@ export const useCartActions = () => {
         },
     })
 
-    const addRecipientInfo=useMutation({
+    const addRecipientInfo = useMutation({
         mutationFn: addRecipientInfoAPI,
         onSuccess: async (data) => {
             if (data?.success && data?.result) {
@@ -708,6 +714,6 @@ export const useCartActions = () => {
         partialAddInfoPending,
         secretKeyByCartId,
         setCartData,
-        addRecipientInfo
+        addRecipientInfo,
     }
 }

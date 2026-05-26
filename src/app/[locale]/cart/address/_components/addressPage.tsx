@@ -9,30 +9,24 @@ import AuthLayout from '@/layout/AuthLayout'
 import useResponsive from '@/lib/useResponsive'
 
 import { dashboardCTX } from '@/appProviders'
+import AddNewAddressBtn from '@/components/checkout/address/components/AddNewAddressBtn'
+import AddressStep from '@/components/checkout/cart/components/AddressStep'
+import OrderSummary from '@/components/checkout/cart/OrderSummary'
 import HeaderMobileMinimal from '@/components/headers/HeaderMobileMinimal/HeaderMobileMinimal'
 import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
 import { cn } from '@/lib/utils'
 import { useAddresses } from '@/queries/addresses/addresses'
 import {
     AddRecipientInfoAPIProps,
-    GetDeliveryDate,
-    getDeliveryDateAPI,
-    placeOrderAPI,
-    TypeOfPlaceOrder,
     useCartActions,
 } from '@/queries/cart/useCart'
 import useUserData from '@/queries/user/useUserData'
 import { selectModalState } from '@/redux/modal/modalSlice'
-import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { useParams, useRouter } from 'next/navigation'
 import { useCallback, useContext, useEffect, useRef, useState } from 'react'
+import { FormProvider, useForm } from 'react-hook-form'
 import { useSelector } from 'react-redux'
-import { toast } from 'react-toastify'
-import AddNewAddressBtn from '@/components/checkout/address/components/AddNewAddressBtn'
-import AddressStep from '@/components/checkout/cart/components/AddressStep'
-import OrderSummary from '@/components/checkout/cart/OrderSummary'
-import { FormProvider, useForm, useFormContext } from 'react-hook-form'
 
 export type StepKey = 'cart' | 'address' | 'delivery' | 'payment'
 
@@ -70,7 +64,7 @@ export default function Address({ step }: { step: StepKey }) {
             recipient: {
                 isRecipientMyself: false,
                 name: cart?.address?.name,
-                phone: cart?.address?.phone,
+                phone: cart?.address?.phoneFormatted,
             },
             deliveryInstructions: cart?.address?.deliveryDescription || '',
         },

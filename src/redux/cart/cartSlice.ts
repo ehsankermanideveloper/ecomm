@@ -3,7 +3,7 @@
 import { Galleries } from '@/components/modals/product-gallery/type'
 import { FieldsValueProduct } from '@/components/product/type'
 import { AddressType } from '@/queries/addresses/addresses'
-import { FormattedPrice } from '@/queries/types'
+import { FormattedPrice, PhoneNumber } from '@/queries/types'
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { RootState } from '../store'
 
@@ -117,11 +117,10 @@ export type AvailablePaymentMethod = {
 }
 
 type CartAddress = AddressType & {
-    recipient: {
-        isRecipientMyself: boolean
-        name?: string
-        phone?: number
-    }
+    isRecipientMyself: boolean
+    name?: string
+    phone?: string
+    phoneFormatted: PhoneNumber
 }
 
 export interface CartData {
