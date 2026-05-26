@@ -33,7 +33,7 @@ const ProductInfoClient: FC<IProps> = ({ productSSR }) => {
         (item) => item?.id === selectedInstance?.id
     )?.[0]
     const productBrandSlug =
-        productSSR?.product?.brand?.slug?? product?.brand?.slug
+        productSSR?.product?.brand?.slug ?? product?.brand?.slug
 
     return (
         <section className="flex flex-col gap-6">
@@ -75,9 +75,7 @@ const ProductInfoClient: FC<IProps> = ({ productSSR }) => {
             )}
 
             <ButtonAddToCart
-                showOutOfStuckText={
-                    !(productSSR?.suggestedProductInstances?.[0]?.amount > 0)
-                }
+                quantity={productSSR?.suggestedProductInstances?.[0]?.amount}
                 className="hidden w-full lg:flex"
             />
 
