@@ -1,6 +1,7 @@
 import { Locale, routing } from '@/i18n/routing'
 import { altLang } from '@/lib/altLang'
-import { getProductData } from '@/queries/product/getProductData'
+import { getProductData } from '@/queries/product/getProductData';
+
 import { getTranslations } from 'next-intl/server'
 import dynamic from 'next/dynamic'
 import { notFound } from 'next/navigation'
@@ -30,11 +31,11 @@ export default async function ReviewsPage({
     params: { locale: Locale; slug: string }
 }) {
     const { slug, locale } = params
-    const res = await getProductData({ slug, locale })
-    if (!res?.result) {
-        notFound()
-    }
+    // const res = await getProductData({ slug, locale:"en" })
+    // if (!res?.result) {
+    //     notFound()
+    // }
 
     const ReviewPageComponent = dynamic(() => import('./ReviewPageComponent'))
-    return <ReviewPageComponent productSSR={res?.result} slug={slug} />
+    return <ReviewPageComponent  slug={slug} />
 }

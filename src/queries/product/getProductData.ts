@@ -13,12 +13,9 @@ export async function getProductData({
     locale: Locale
 }): Promise<Response<GetProductBySlugResult>> {
     try {
-        const res = await fetchWithAuth(
-            `/v1/market/product/by-slug/${slug}`,
-            {
-                next: { revalidate: 60 * 60, tags: ['product'] },
-            }
-        )
+        const res = await fetchWithAuth(`/v1/market/product/by-slug/${slug}`, {
+            next: { tags: [`product-${slug}-${locale}`] },
+        })
 
         if (res.status === 404) return { success: false, result: undefined }
 
