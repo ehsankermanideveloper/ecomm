@@ -8,7 +8,7 @@ import { GetProductBySlugResult } from '@/queries/product/useProductData'
 
 interface IProps {
     imagesList: Galleries['file'][]
-    productSSR: GetProductBySlugResult
+    productSSR?: GetProductBySlugResult
 }
 
 const CustomerImages: FC<IProps> = ({ imagesList, productSSR }) => {
@@ -22,7 +22,7 @@ const CustomerImages: FC<IProps> = ({ imagesList, productSSR }) => {
     return (
         <section className="hidden flex-col gap-4 md:flex md:gap-6">
             <ShowAllDialog
-                productName={productSSR?.product?.name}
+                productName={productSSR?.product?.name??''}
                 open={isDialogOpen}
                 galleries={imagesList}
                 onOpenChange={setIsDialogOpen}

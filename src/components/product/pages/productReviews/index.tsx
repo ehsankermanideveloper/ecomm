@@ -32,7 +32,7 @@ interface ProductReviewsProps {
     productInstanceSlug: string
     size?: number
     className?: string
-    productSSR: GetProductBySlugResult
+    productSSR?: GetProductBySlugResult
 }
 
 const ProductReviews: FC<ProductReviewsProps> = ({
