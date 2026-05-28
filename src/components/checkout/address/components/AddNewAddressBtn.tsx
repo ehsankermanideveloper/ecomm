@@ -79,7 +79,7 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
                         onClose={() => {
                             props.handleClose()
                             setIsOpen(false)
-                            getData.mutate()
+                            getData.refetch()
                             refetch()
                         }}
                         className="px-4"
