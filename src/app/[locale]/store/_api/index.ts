@@ -111,6 +111,7 @@ interface IStoreProductsProps {
     offset?: number
     size?: number
     search?: string
+    locale: Locale
 }
 
 export const storeProducts = async ({
@@ -118,9 +119,12 @@ export const storeProducts = async ({
     offset = 0,
     size = 10,
     search,
+    locale,
 }: IStoreProductsProps): Promise<Response<ResultPLP>> =>
     await fetchWithAuth(
-        `/v1/search/global?storeId=${storeId}&offset=${offset}&size=${size}${search ? '&' + search : ''}`
+        `/v1/search/global?storeId=${storeId}&offset=${offset}&size=${size}${search ? '&' + search : ''}`,
+        {},
+        locale
     ).then((r) => r.json())
 
 export const storeAbout = async ({

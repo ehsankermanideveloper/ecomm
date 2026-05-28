@@ -19,7 +19,7 @@ export default async function ShopPage({ params, searchParams }: IShopPage) {
     const { result: about } = await storeAbout({ locale, storeSlug })
 
     const [products, rating, reviews] = await Promise.all([
-        storeProducts({ storeId: about?.id }),
+        storeProducts({ storeId: about?.id, locale }),
         storeRating({ locale, storeSlug }),
         storeReviews({ locale, storeSlug, sort }),
     ])
