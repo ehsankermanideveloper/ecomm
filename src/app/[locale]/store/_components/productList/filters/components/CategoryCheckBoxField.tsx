@@ -35,7 +35,7 @@ const CategoryFilters: FC<CategoryFiltersProps> = ({
     }
 
     const options = categories.filter((item) =>
-        item.name.toLowerCase().includes(filter.toLowerCase())
+       item?.name?.toLowerCase()?.includes(filter?.toLowerCase())
     )
 
     return (
