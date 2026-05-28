@@ -3,8 +3,9 @@ import ReviewCount from '@/components/product/reviewCount'
 import ProgressBar from '@/components/progress/bar'
 import { Response } from '@/queries/types'
 import { useQuery } from '@tanstack/react-query'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { IRating, storeRating } from '../../_api'
+import { Locale } from '@/i18n/routing'
 
 interface StoreRatingsProps {
     storeSlug?: string
@@ -16,10 +17,11 @@ export default function StoreRatings({
     initialData,
 }: StoreRatingsProps) {
     const t = useTranslations()
+    const locale = useLocale() as Locale
 
     const { data } = useQuery({
         queryKey: ['store reviews', storeSlug],
-        queryFn: async () => await storeRating(storeSlug),
+        queryFn: async () => await storeRating({ locale: locale, storeSlug }),
         initialData,
     })
 
