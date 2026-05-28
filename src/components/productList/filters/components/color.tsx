@@ -29,7 +29,7 @@ const Color: FC<ColorProps> = ({ data, className, fieldName }) => {
     }
 
     const options = data?.options?.filter((item) =>
-        item.name.toLowerCase().includes(filter.toLowerCase())
+       item?.name?.toLowerCase()?.includes(filter?.toLowerCase())
     )
 
     return (
