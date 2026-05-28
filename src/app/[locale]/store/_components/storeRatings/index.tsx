@@ -31,7 +31,7 @@ export default function StoreRatings({
 
             <div className="flex items-start max-md:flex-col">
                 <div className="flex flex-1 flex-col items-start gap-4">
-                    <p className="text-[2rem] font-bold leading-tight lg:text-5xl">
+                    <p className="text-[2rem] font-bold leading-tight lg:text-3xl">
                         {data?.result?.avg} {t('outOf')} 5
                     </p>
 

@@ -67,7 +67,7 @@ export default function CustomerRatings({ total }: { total: number }) {
                         </>
                     ) : (
                         <>
-                            <p className="text-[2rem] font-bold leading-tight lg:min-w-52 lg:text-5xl">
+                            <p className="text-[2rem] font-bold leading-tight lg:min-w-56 lg:text-4xl">
                                 {data?.result?.avg} {t('outOf')} 5
                             </p>
 
