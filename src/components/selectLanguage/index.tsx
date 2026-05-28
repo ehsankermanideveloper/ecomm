@@ -10,7 +10,7 @@ import { useEffect, useState, useTransition, type FC } from 'react'
 import Image from '@/components/image'
 import useDir from '@/hooks/useDir'
 import useUserData from '@/queries/user/useUserData'
-import { useParams } from 'next/navigation'
+import { useParams, useSearchParams } from 'next/navigation'
 import ResponsiveModal from '../modals/responsive-modal'
 import {
     Select,
@@ -40,6 +40,7 @@ const SelectLanguage: FC<SelectLanguageProps> = ({
     const { replace } = useRouter()
     const pathname = usePathname()
     const params = useParams()
+    const searchParams = useSearchParams()
     const { user, changeLanguage, refetch } = useUserData()
     const [selectedLanguage, setSelectedLanguage] = useState<LocaleCode | null>(
         null
@@ -50,7 +51,12 @@ const SelectLanguage: FC<SelectLanguageProps> = ({
     const handleChangeLocale = async (thisLocale: LocaleCode) => {
         if (thisLocale)
             startLocaleTransition(() => {
-                replace({ pathname, params } as any, { locale: thisLocale })
+                const queryString = searchParams.toString()
+                const hrefWithQuery = queryString
+                    ? `${pathname}?${queryString}`
+                    : pathname
+
+                replace(hrefWithQuery as any, { locale: thisLocale })
             })
     }
     const handleChange = (language: LocaleCode) => {
@@ -62,8 +68,8 @@ const SelectLanguage: FC<SelectLanguageProps> = ({
                 changeLanguage.mutate(language, {
                     onSuccess: ({ success }) => {
                         if (success) {
-                            refetch()
                             // handleChangeLocale(language)
+                            refetch()
                         }
                     },
                     onSettled: () => {
@@ -181,8 +187,8 @@ const SelectLanguage: FC<SelectLanguageProps> = ({
                     )}
                 >
                     {isFlag && variant === 'primary' && (
-                         <Image
-                   loading="lazy"
+                        <Image
+                            loading="lazy"
                             width={20}
                             height={20}
                             unoptimized
@@ -212,8 +218,8 @@ const SelectLanguage: FC<SelectLanguageProps> = ({
                                 value={language?.localeCode}
                             >
                                 <div className="flex items-center gap-1">
-                                     <Image
-                   loading="lazy"
+                                    <Image
+                                        loading="lazy"
                                         height={20}
                                         width={20}
                                         unoptimized
