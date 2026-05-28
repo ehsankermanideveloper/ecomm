@@ -51,12 +51,12 @@ const SelectLanguage: FC<SelectLanguageProps> = ({
     const handleChangeLocale = async (thisLocale: LocaleCode) => {
         if (thisLocale)
             startLocaleTransition(() => {
-                const queryString = searchParams.toString()
-                const hrefWithQuery = queryString
-                    ? `${pathname}?${queryString}`
-                    : pathname
+                const query = Object.fromEntries(searchParams.entries())
 
-                replace(hrefWithQuery as any, { locale: thisLocale })
+                replace(
+                    { pathname, params, query } as any,
+                    { locale: thisLocale }
+                )
             })
     }
     const handleChange = (language: LocaleCode) => {
