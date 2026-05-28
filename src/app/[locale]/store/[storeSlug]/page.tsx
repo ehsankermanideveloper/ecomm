@@ -11,17 +11,17 @@ interface IShopPage {
 }
 
 export default async function ShopPage({ params, searchParams }: IShopPage) {
-    const { storeSlug } = params
+    const { storeSlug, locale } = params
     const t = await getTranslations()
     const activeTab = searchParams.tab === 'about' ? 'about' : 'store'
     const sort = searchParams.sort
 
-    const { result: about } = await storeAbout(storeSlug)
+    const { result: about } = await storeAbout({ locale, storeSlug })
 
     const [products, rating, reviews] = await Promise.all([
         storeProducts({ storeId: about?.id }),
-        storeRating(storeSlug),
-        storeReviews({ storeSlug, sort }),
+        storeRating({ locale, storeSlug }),
+        storeReviews({ locale, storeSlug, sort }),
     ])
 
     return (
@@ -32,6 +32,7 @@ export default async function ShopPage({ params, searchParams }: IShopPage) {
             activeTab={activeTab}
         >
             <AboutPage
+                locale={locale}
                 data={about}
                 storeSlug={storeSlug}
                 initialRating={rating}

@@ -1,4 +1,5 @@
 import { FieldsValueProduct, Galleries } from '@/components/product/type'
+import { Locale } from '@/i18n/routing'
 import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
 import { ResultPLP } from '@/queries/productList/getProductList'
 import { Response } from '@/queries/types'
@@ -122,26 +123,42 @@ export const storeProducts = async ({
         `/v1/search/global?storeId=${storeId}&offset=${offset}&size=${size}${search ? '&' + search : ''}`
     ).then((r) => r.json())
 
-export const storeAbout = async (
+export const storeAbout = async ({
+    locale,
+    storeSlug,
+}: {
     storeSlug?: string
-): Promise<Response<IStoreAbout>> =>
-    await fetchWithAuth(`/v1/stores/${storeSlug}/about`).then((r) => r.json())
-
-export const storeRating = async (
-    storeSlug?: string
-): Promise<Response<IRating>> =>
-    await fetchWithAuth(`/v1/reviews/rating/by-store/${storeSlug}`).then((r) =>
+    locale?: Locale
+}): Promise<Response<IStoreAbout>> =>
+    await fetchWithAuth(`/v1/stores/${storeSlug}/about`, {}, locale).then((r) =>
         r.json()
     )
+
+export const storeRating = async ({
+    locale,
+    storeSlug,
+}: {
+    storeSlug?: string
+    locale?: Locale
+}): Promise<Response<IRating>> =>
+    await fetchWithAuth(
+        `/v1/reviews/rating/by-store/${storeSlug}`,
+        {},
+        locale
+    ).then((r) => r.json())
 
 export const storeReviews = async ({
     storeSlug,
     sort = '50',
+    locale,
 }: {
     storeSlug?: string
     sort?: string
+    locale?: Locale
 }): Promise<Response<IReviews[]>> => {
     return await fetchWithAuth(
-        `/v1/reviews/by-store/${storeSlug}${sort ? `?sort=${sort}` : ''}`
+        `/v1/reviews/by-store/${storeSlug}${sort ? `?sort=${sort}` : ''}`,
+        {},
+        locale
     ).then((r) => r.json())
 }
