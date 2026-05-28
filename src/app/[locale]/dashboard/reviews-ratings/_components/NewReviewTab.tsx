@@ -38,7 +38,7 @@ function itemToInitialProductData(
     const preview: Partial<SuggestedInstanceProps> = {
         id: pi?.id,
         title: pi?.title,
-        name: `${product?.name}  کد${product?.code}`,
+        name: `${product?.name} ${product?.code}`,
         gallery: product?.galleries?.map((g) => ({
             id: g?.id,
             file: { link: g?.file?.link },
@@ -191,7 +191,7 @@ export default function NewReviewTab({ searchValue = '' }: { searchValue?: strin
                 const imageSrc =
                     item?.product?.galleries?.[0]?.file?.link ??
                     '/images/product/product-2.png'
-                const productName = `${item?.product?.name}  کد${item?.product?.code}`
+                const productName = `${item?.product?.name}  ${t('code')} ${item?.product?.code}`
                 const storeName = item?.store?.name ?? ''
                 const slug = item?.productInstance?.slug ?? ''
                 const priceForDisplay = mapNewReviewItemToPrice(item)

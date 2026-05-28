@@ -19,7 +19,7 @@ const ProductPreview: FC<IProps> = ({ product }) => {
                 className="h-[120px] w-[120px] rounded-2xl bg-[#f2f2f2]"
                 src={product?.productInstance?.gallery?.[0]?.file?.link ?? ''}
                 alt={
-                    `${product?.productInstance?.product?.name}  کد${product?.productInstance?.product?.code}` ||
+                    `${product?.productInstance?.product?.name}  ${t('code')} ${product?.productInstance?.product?.code}` ||
                     ''
                 }
                 width={120}
@@ -28,7 +28,7 @@ const ProductPreview: FC<IProps> = ({ product }) => {
 
             <div className="flex flex-col gap-1.5">
                 <span className="line-clamp-3 text-sm font-semibold font-yakanEnNum text-grayscale-950">
-                    {`${product?.productInstance?.product?.name} کد ${product?.productInstance?.product?.code}`}
+                    {`${product?.productInstance?.product?.name} ${t('code')}  ${product?.productInstance?.product?.code}`}
                   
                 </span>
 

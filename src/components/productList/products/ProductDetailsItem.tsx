@@ -135,7 +135,7 @@ const ProductDetailsItem: FC<ProductItemProps> = ({
                 )}
             >
                 <span className="line-clamp-2 h-[2.6em] text-start text-xs font-semibold leading-tight text-grayscale-950 md:h-[3em] lg:text-base">
-                    {`${productName} کد ${productCode}`}
+                    {`${productName} ${t('code')}  ${productCode}`}
                 </span>
                 <ShowCities cities={product.cities ?? []} />
 

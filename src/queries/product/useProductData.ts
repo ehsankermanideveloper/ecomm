@@ -14,7 +14,7 @@ import { RootState } from '@/redux/store'
 import { useParams } from 'next/navigation'
 import { useMemo } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import fetchWithAuthWithoutTranslate from '../fetchWithAuth/fetchWithAuth&WithoutTranslate'
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
 
 export type GetProductBySlugResult = {
@@ -43,9 +43,7 @@ type GetProductBySlugClientResult = {
 export const getProductBySlugClient = async (
     slug: string
 ): Promise<Response<GetProductBySlugClientResult>> => {
-    const response = await fetchWithAuthWithoutTranslate(
-        `/v1/market/product/base-info/${slug}`
-    )
+    const response = await fetchWithAuth(`/v1/market/product/base-info/${slug}`)
     return response.json()
 }
 

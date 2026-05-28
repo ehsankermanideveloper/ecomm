@@ -87,7 +87,7 @@ const CartHeader: FC<CartHeaderProps> = ({ initialCart }) => {
                                                     href={`/product/${product.productInstance.slug}`}
                                                     className='font-yakanEnNum'
                                                 >
-                                                    {`${product?.productInstance?.product?.name}  کد${product?.productInstance?.product?.code}`}
+                                                    {`${product?.productInstance?.product?.name}  ${t('code')} ${product?.productInstance?.product?.code}`}
                                                     {/* <span className="text-base font-light text-[#101622]">
                                                                 {
                                                                     product

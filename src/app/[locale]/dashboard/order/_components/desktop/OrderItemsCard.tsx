@@ -37,7 +37,8 @@ function itemToInitialProductData(
     const preview: Partial<SuggestedInstanceProps> = {
         id: pi?.id,
         title: pi?.title,
-        name: `${product?.name}  کد${product?.code}`,
+        name: product?.name,
+        code: product?.code,
         gallery: product?.galleries?.map((g) => ({
             id: g?.id,
             file: { link: g?.file?.link },
@@ -46,7 +47,8 @@ function itemToInitialProductData(
             store?.name != null
                 ? ({ name: store.name } as SuggestedInstanceProps['store'])
                 : undefined,
-        formattedPrice: pi?.formattedPrice as SuggestedInstanceProps['formattedPrice'],
+        formattedPrice:
+            pi?.formattedPrice as SuggestedInstanceProps['formattedPrice'],
         fieldsValue: pi?.fieldsValue?.map((fv, i) => ({
             id: String(i),
             fieldId: '',
@@ -98,7 +100,6 @@ const ItemActionButtons: FC<{
 
     if (!showActions) return null
 
- 
     return (
         <>
             <div className="mt-2 flex items-center justify-end gap-2">
@@ -159,11 +160,10 @@ const OrderItemsCard: FC<Props> = ({
 
     // دریافت نام محصول
     const getProductName = (item: OrderItems) => {
-        return `${item?.product?.name} کد${item?.product?.code}`
-            // item.productInstance?.title ||
-            // item.product?.modelName ||
-            // t('order-product')
-    
+        return `${item?.product?.name} ${t('code')} ${item?.product?.code}`
+        // item.productInstance?.title ||
+        // item.product?.modelName ||
+        // t('order-product')
     }
 
     // دریافت نام فروشگاه
@@ -212,10 +212,12 @@ const OrderItemsCard: FC<Props> = ({
                                                 className="flex w-full gap-3"
                                             >
                                                 <div
-                                                    className={imageWrapperClass}
+                                                    className={
+                                                        imageWrapperClass
+                                                    }
                                                 >
-                                                     <Image
-                   loading="lazy"
+                                                    <Image
+                                                        loading="lazy"
                                                         className="object-contain"
                                                         src={
                                                             getProductImage(
@@ -231,7 +233,7 @@ const OrderItemsCard: FC<Props> = ({
                                                     />
                                                 </div>
                                                 <div className="flex min-w-0 flex-1 flex-col gap-2">
-                                                    <span className="text-brand-600 font-yakanEnNum line-clamp-2 max-w-[330px] text-sm font-semibold">
+                                                    <span className="text-brand-600 line-clamp-2 max-w-[330px] font-yakanEnNum text-sm font-semibold">
                                                         {getProductName(item)}
                                                     </span>
                                                     <div className="flex gap-2">
@@ -281,10 +283,12 @@ const OrderItemsCard: FC<Props> = ({
                                         ) : (
                                             <div className="flex w-full items-start gap-3">
                                                 <div
-                                                    className={imageWrapperClass}
+                                                    className={
+                                                        imageWrapperClass
+                                                    }
                                                 >
-                                                     <Image
-                   loading="lazy"
+                                                    <Image
+                                                        loading="lazy"
                                                         className="object-contain"
                                                         src={
                                                             getProductImage(
@@ -375,16 +379,12 @@ const OrderItemsCard: FC<Props> = ({
                     >
                         {showAllItems ? (
                             <>
-                                <span className="text-xs">
-                                    {t('showLess')}
-                                </span>
+                                <span className="text-xs">{t('showLess')}</span>
                                 <ChevronUp className="h-4 w-4" />
                             </>
                         ) : (
                             <>
-                                <span className="text-xs">
-                                    {t('showMore')}
-                                </span>
+                                <span className="text-xs">{t('showMore')}</span>
                                 <ChevronDown className="h-4 w-4" />
                             </>
                         )}

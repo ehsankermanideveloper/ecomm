@@ -20,6 +20,7 @@ import ProductInfoClient from './components/productInfo/ProductInfoClient'
 import ProductStickyHeaderClient from './components/ProductStickyHeaderClient'
 import Sellers from './components/sellers'
 import ShowPriceOnMobile from './components/ShowPriceOnMobile'
+import { useTranslations } from 'next-intl';
 const ButtonAddToCart = dynamic(
     () => import('@/components/buttons/addToCart'),
     {
@@ -33,6 +34,7 @@ interface IProps {
 }
 
 export default function ProductPage({ productSSR }: IProps) {
+    const t=useTranslations()
     const product = productSSR?.product
     const suggestedInstance = (productSSR
         ?.suggestedProductInstances?.[0] as SuggestedInstanceProps) || {
@@ -118,7 +120,7 @@ export default function ProductPage({ productSSR }: IProps) {
                         productSSR={productSSR}
                         productName={
                             productSSR?.product?.name
-                                ? `${productSSR?.product?.name}  کد${productSSR?.product?.code}`
+                                ? `${productSSR?.product?.name}  ${t('code')} ${productSSR?.product?.code}`
                                 : ''
                         }
                         galleries={

@@ -1,5 +1,5 @@
 'use client'
-import type { FC } from 'react'
+import { use, type FC } from 'react'
 
 import ShowPrice from '@/components/showPrice'
 import { cn } from '@/lib/utils'
@@ -8,6 +8,7 @@ import Image from 'next/image'
 import { Link } from '@/navigation'
 import ColorBullets from '@/components/color__bullets'
 import { FormattedPrice } from '@/queries/types'
+import { useTranslations } from 'next-intl';
 
 interface ProductItemProps {
     product: ProductPLP
@@ -21,6 +22,7 @@ const TrendProductItem: FC<ProductItemProps> = ({
     className,
     direction = 'horizontal',
 }) => {
+    const t=useTranslations()
     const {
         gallery,
         formattedPrice,
@@ -81,7 +83,7 @@ const TrendProductItem: FC<ProductItemProps> = ({
                     )}
                 />
                 <span className="line-clamp-2 h-[2.6em] text-start text-xs font-normal text-grayscale-700 md:text-sm">
-                    {` ${productName} کد ${productCode}`}
+                    {` ${productName} ${t('code')}  ${productCode}`}
                 </span>
             </div>
         </Link>

@@ -9,6 +9,7 @@ import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
 import { getCartId, getCartIdFromCookies, newCartId } from './cartId'
 import { useEffect } from 'react'
+import useLocale from '@/hooks/useLocale'
 
 export interface CartItem {
     qty: number
@@ -148,6 +149,7 @@ export const mergeCartAPI = async ({
 
 export const getCartAPI = async (): Promise<Response<CartData>> => {
     const cartId = await getCartId()
+
     const response = await fetchWithAuth(`/v2/carts/${cartId}`, {
         method: 'GET',
     })
@@ -482,12 +484,18 @@ export const getSecretKeyByCartIdAPI =
 
 export const useCartActions = () => {
     const { setLoading } = useLoading()
+    const locale = useLocale()
     const dispatchFunc = useAppDispatch()
     const cartData = useAppSelector(selectCart)
 
-    const getData = useMutation({
-        mutationFn: getCartAPI,
+    const getData = useQuery({
+        queryKey: ['cart', locale?.locale],
+        queryFn: getCartAPI,
     })
+
+    // useEffect(() => {
+    //     getData.mutate()
+    // }, [locale?.locale])
 
     useEffect(() => {
         if (getData?.data?.success && getData?.data?.result) {
@@ -501,7 +509,7 @@ export const useCartActions = () => {
     }
 
     const refetch = () => {
-        getData.mutate()
+        getData.refetch()
     }
 
     const addToCart = useMutation({

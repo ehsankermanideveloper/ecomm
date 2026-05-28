@@ -74,7 +74,7 @@ export default function ModalWriteReview({
     const queryClient = useQueryClient()
 
     const { data } = useQuery({
-        queryKey: ['product-by-slug', slug],
+        queryKey: ['product-by-slug', slug, locale],
         queryFn: () => getProductData({ slug, locale }),
         enabled: !initialProductData,
     })
@@ -217,11 +217,14 @@ export default function ModalWriteReview({
                 )}
             >
                 <div className="flex flex-col gap-4 px-2 md:px-6">
-                    {!isDesktop && <p className="text-sm text-grayscale-700">
-                        {t('add-review-description')}
-                    </p>}
+                    {!isDesktop && (
+                        <p className="text-sm text-grayscale-700">
+                            {t('add-review-description')}
+                        </p>
+                    )}
                     {!!suggestedInstance && (
                         <ProductPreview
+                            productName={`${data?.result?.product?.name} ${t('code')} ${data?.result?.product?.code}`}
                             product={suggestedInstance}
                             showAffectPrice={showAffectPrice}
                         />

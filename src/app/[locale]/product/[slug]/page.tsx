@@ -178,7 +178,7 @@ export default async function ProductPageComponent({
                         })
                     ) || []),
                     {
-                        name: `${res?.result?.product?.name}  کد${res?.result?.product?.code}`,
+                        name: `${res?.result?.product?.name}  ${t('code')} ${res?.result?.product?.code}`,
                         path: `/product/${slug}`,
                     },
                 ]}
