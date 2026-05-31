@@ -30,9 +30,10 @@ const ButtonAddToCart = dynamic(
 
 interface IProps {
     productSSR: GetProductBySlugResult
+    productSlug: string
 }
 
-export default function ProductPage({ productSSR }: IProps) {
+export default function ProductPage({ productSSR, productSlug }: IProps) {
     const product = productSSR?.product
     const suggestedInstance = (productSSR
         ?.suggestedProductInstances?.[0] as SuggestedInstanceProps) || {
@@ -92,6 +93,27 @@ export default function ProductPage({ productSSR }: IProps) {
             ? product.category.hierarchyCategories.slice(-2, -1)[0]?.slug || ''
             : ''
 
+    const productBreadcrumbTitle = product?.name
+        ? product?.code
+            ? `${product.name}`
+            : product.name
+        : decodeURIComponent(productSlug)
+
+    const breadcrumbItems = [
+        ...(product?.category?.hierarchyCategories?.map((category) => ({
+            title: category.name,
+            href: {
+                pathname: '/search/[slug]' as const,
+                params: {
+                    slug: category.slug,
+                },
+            },
+        })) ?? []),
+        {
+            title: productBreadcrumbTitle,
+        },
+    ]
+
     return (
         <section className="relative flex flex-col gap-6 lg:pb-6">
             <ProductStickyHeaderClient
@@ -100,18 +122,8 @@ export default function ProductPage({ productSSR }: IProps) {
             />
 
             <ContainerPrimary className="grid grid-cols-12 gap-6">
-                
                 <div className="col-span-12 pt-6">
-                    <Breadcrumb
-                        data={
-                            product?.category?.hierarchyCategories?.map(
-                                (category) => ({
-                                    title: category.name,
-                                    url: `/search/${category.slug}`,
-                                })
-                            ) ?? []
-                        }
-                    />
+                    <Breadcrumb data={breadcrumbItems} />
                 </div>
 
                 <div className="col-span-12 lg:col-span-7">
