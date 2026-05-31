@@ -50,7 +50,8 @@ export default function Address({ step }: { step: StepKey }) {
     const { locale } = useParams()
     const { status: userStatus } = useUserData()
     const router = useRouter()
-    const { isDesktop } = useResponsive()
+    const { isDesktop, mounted } = useResponsive()
+
     const t = useTranslations()
     const { cart, refetch, addRecipientInfo } = useCartActions()
     const [currentStep, setCurrentStep] = useState<StepKey>('cart')
@@ -236,50 +237,51 @@ export default function Address({ step }: { step: StepKey }) {
                 )}
                 <ContainerPrimary className="relative flex w-full flex-col gap-6 pb-60 lg:flex-row lg:items-start lg:pt-16">
                     <div className="sticky top-0 z-30 flex flex-1 justify-center border-b border-grayscale-200 bg-white pb-10 pt-20 lg:relative lg:top-0 lg:flex-col lg:border-b-0 lg:pb-0 lg:pt-0">
-                        {stepComponents?.map(
-                            ({ title, subtitle, count, stepKey }, index) =>
-                                isDesktop ? (
-                                    <StepVertical
-                                        ref={(el: HTMLDivElement) => {
-                                            stepRefs.current[index] = el
-                                        }}
-                                        key={`vertical-${stepKey}`}
-                                        titleStep={
-                                            <>
-                                                {title}
-                                                {stepKey === currentStep &&
-                                                    count !== undefined && (
-                                                        <span className="font-normal underline">
-                                                            ({count}{' '}
-                                                            {t('items')})
-                                                        </span>
-                                                    )}
-                                            </>
-                                        }
-                                        subtitle={subtitle}
-                                        active={currentStep === stepKey}
-                                        finish={passedSteps.has(stepKey)}
-                                        onChangeActive={() => {
-                                            navigateToStep(stepKey)
-                                        }}
-                                        component={<AddressStep />}
-                                        disable={passedSteps.has(stepKey)}
-                                        className="last:border-none"
-                                    />
-                                ) : (
-                                    <StepHorizontal
-                                        key={`horizontal-${stepKey}`}
-                                        title={t(stepKey)}
-                                        active={currentStep === stepKey}
-                                        finish={passedSteps.has(stepKey)}
-                                        onChangeActive={() =>
-                                            navigateToStep(stepKey)
-                                        }
-                                        disable={passedSteps.has(stepKey)}
-                                        className="last:min-w-0"
-                                    />
-                                )
-                        )}
+                        {mounted &&
+                            stepComponents?.map(
+                                ({ title, subtitle, count, stepKey }, index) =>
+                                    isDesktop ? (
+                                        <StepVertical
+                                            ref={(el: HTMLDivElement) => {
+                                                stepRefs.current[index] = el
+                                            }}
+                                            key={`vertical-${stepKey}`}
+                                            titleStep={
+                                                <>
+                                                    {title}
+                                                    {stepKey === currentStep &&
+                                                        count !== undefined && (
+                                                            <span className="font-normal underline">
+                                                                ({count}{' '}
+                                                                {t('items')})
+                                                            </span>
+                                                        )}
+                                                </>
+                                            }
+                                            subtitle={subtitle}
+                                            active={currentStep === stepKey}
+                                            finish={passedSteps.has(stepKey)}
+                                            onChangeActive={() => {
+                                                navigateToStep(stepKey)
+                                            }}
+                                            component={<AddressStep />}
+                                            disable={passedSteps.has(stepKey)}
+                                            className="last:border-none"
+                                        />
+                                    ) : (
+                                        <StepHorizontal
+                                            key={`horizontal-${stepKey}`}
+                                            title={t(stepKey)}
+                                            active={currentStep === stepKey}
+                                            finish={passedSteps.has(stepKey)}
+                                            onChangeActive={() =>
+                                                navigateToStep(stepKey)
+                                            }
+                                            disable={passedSteps.has(stepKey)}
+                                            className="last:min-w-0"
+                                        />
+                                    )
+                            )}
                     </div>
 
                     {!isDesktop && (
