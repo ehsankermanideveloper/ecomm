@@ -27,6 +27,8 @@ import { useParams, useRouter } from 'next/navigation'
 import { useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import { useSelector } from 'react-redux'
+import Check from '@/components/icons/check'
+import { CheckoutSkeleton, CheckoutStepsSkeleton } from '@/components/checkout/cart/CheckoutSkeleton'
 
 export type StepKey = 'cart' | 'address' | 'delivery' | 'payment'
 
@@ -237,7 +239,7 @@ export default function Address({ step }: { step: StepKey }) {
                 )}
                 <ContainerPrimary className="relative flex w-full flex-col gap-6 pb-60 lg:flex-row lg:items-start lg:pt-16">
                     <div className="sticky top-0 z-30 flex flex-1 justify-center border-b border-grayscale-200 bg-white pb-10 pt-20 lg:relative lg:top-0 lg:flex-col lg:border-b-0 lg:pb-0 lg:pt-0">
-                        {mounted &&
+                        {mounted ? (
                             stepComponents?.map(
                                 ({ title, subtitle, count, stepKey }, index) =>
                                     isDesktop ? (
@@ -281,7 +283,10 @@ export default function Address({ step }: { step: StepKey }) {
                                             className="last:min-w-0"
                                         />
                                     )
-                            )}
+                            )
+                        ) : (
+                            <CheckoutStepsSkeleton />
+                        )}
                     </div>
 
                     {!isDesktop && (
