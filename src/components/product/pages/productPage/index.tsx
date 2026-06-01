@@ -20,7 +20,8 @@ import ProductInfoClient from './components/productInfo/ProductInfoClient'
 import ProductStickyHeaderClient from './components/ProductStickyHeaderClient'
 import Sellers from './components/sellers'
 import ShowPriceOnMobile from './components/ShowPriceOnMobile'
-import { useTranslations } from 'next-intl'
+import { getTranslations } from 'next-intl/server';
+
 const ButtonAddToCart = dynamic(
     () => import('@/components/buttons/addToCart'),
     {
@@ -34,8 +35,8 @@ interface IProps {
     productSlug: string
 }
 
-export default function ProductPage({ productSSR, productSlug }: IProps) {
-    const t = useTranslations()
+export default async function ProductPage({ productSSR, productSlug }: IProps) {
+     const t = await getTranslations()
     const product = productSSR?.product
     const suggestedInstance = (productSSR
         ?.suggestedProductInstances?.[0] as SuggestedInstanceProps) || {
