@@ -30,7 +30,7 @@ const Checkbox: FC<CheckboxProps> = ({ data, fieldName, className }) => {
         else clearAttributeFilter({ f: fieldName, v: value })
     }
     const options = data.options.filter((item) =>
-        item.name.toLowerCase().includes(filter.toLowerCase())
+       item?.name?.toLowerCase()?.includes(filter?.toLowerCase())
     )
 
     return (

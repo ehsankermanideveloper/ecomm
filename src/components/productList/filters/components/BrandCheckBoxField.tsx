@@ -30,8 +30,8 @@ const BrandFilters: FC<BrandFiltersProps> = ({ brands, value, className }) => {
         else clearBrandFilter(value)
     }
 
-    const options = brands?.filter((item) =>
-        item?.name?.toLowerCase()?.includes(filter?.toLowerCase())
+    const options = brands.filter((item) =>
+       item?.name?.toLowerCase()?.includes(filter?.toLowerCase())
     )
 
     return (

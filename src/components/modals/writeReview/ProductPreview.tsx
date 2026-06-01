@@ -1,4 +1,4 @@
-import { FC } from 'react'
+import { FC, ReactNode } from 'react'
 import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 
@@ -6,17 +6,22 @@ import ShowPrice from '@/components/showPrice'
 import { SuggestedInstanceProps } from '@/components/product/type'
 
 interface IProps {
+    productName?: string | ReactNode
     product?: Partial<SuggestedInstanceProps>
     showAffectPrice?: boolean
 }
 
-const ProductPreview: FC<IProps> = ({ product, showAffectPrice }) => {
+const ProductPreview: FC<IProps> = ({
+    product,
+    showAffectPrice,
+    productName,
+}) => {
     const t = useTranslations()
 
     return (
-        <div className="flex gap-3 rounded-2xl md:border border-grayscale-200 p-2">
-             <Image
-                   loading="lazy"
+        <div className="flex gap-3 rounded-2xl border-grayscale-200 p-2 md:border">
+            <Image
+                loading="lazy"
                 className="h-[120px] w-[120px] rounded-2xl"
                 src={product?.gallery?.[0]?.file?.link ?? ''}
                 alt={`${product?.name}  ${t('code')} ${product?.code}` || ''}
@@ -25,8 +30,8 @@ const ProductPreview: FC<IProps> = ({ product, showAffectPrice }) => {
             />
 
             <div className="flex flex-col gap-1.5">
-                <span className="line-clamp-3 text-sm font-semibold text-grayscale-950 font-yakanEnNum">
-                    {product?.title}
+                <span className="line-clamp-3 font-yakanEnNum text-sm font-semibold text-grayscale-950">
+                    {productName}
                 </span>
 
                 {/* <div className="flex items-center gap-2">
