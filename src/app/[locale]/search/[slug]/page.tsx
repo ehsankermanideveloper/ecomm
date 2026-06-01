@@ -1,16 +1,16 @@
 // app/[locale]/search/[slug]/page.tsx
 
-import { BreadcrumbItem } from '@/components/breadcrumb';
-import ProductListPage from '@/components/productList/ProductListPage';
-import { CategoryJsonLd } from '@/components/seo/CategoryJsonLd ';
-import { getCustomerCityIdFromServerCookies } from '@/feature/customerCity/cookie.server';
-import { routing } from '@/i18n/routing';
-import { altLang } from '@/lib/altLang';
-import { getPathname } from '@/navigation';
-import { ResultPLP } from '@/queries/productList/getProductList';
-import { Response } from '@/queries/types';
-import { getTranslations } from 'next-intl/server';
-import { notFound } from 'next/navigation';
+import { BreadcrumbItem } from '@/components/breadcrumb'
+import ProductListPage from '@/components/productList/ProductListPage'
+import { CategoryJsonLd } from '@/components/seo/CategoryJsonLd '
+import { getCustomerCityIdFromServerCookies } from '@/feature/customerCity/cookie.server'
+import { routing } from '@/i18n/routing'
+import { altLang } from '@/lib/altLang'
+import { getPathname } from '@/navigation'
+import { ResultPLP } from '@/queries/productList/getProductList'
+import { Response } from '@/queries/types'
+import { getTranslations } from 'next-intl/server'
+import { notFound } from 'next/navigation'
 
 export const revalidate = 24 * 60 * 60 // ISR فعال برای کل صفحه
 
@@ -90,7 +90,7 @@ export async function generateStaticParams() {
 
         if (!res.ok) {
             console.error('❌ categories API failed in build')
-            return [] // مهم
+            return []
         }
 
         const data = await res.json()
@@ -106,13 +106,9 @@ export async function generateStaticParams() {
         ])
     } catch (err) {
         console.error('❌ generateStaticParams error:', err)
-        return [] // مهم
+        return []
     }
 }
-
-/* --------------------------------------------------
-   متادیتا
--------------------------------------------------- */
 
 export async function generateMetadata({
     params,
@@ -127,10 +123,11 @@ export async function generateMetadata({
     const category = categoryData?.result
     if (!category) return notFound()
 
-    const title = category.metaTitle || `خرید ${category.name} - چهارسوق`
+    const title =
+        category.metaTitle || t('productMetaTitle', { name: category?.name })
     const description =
         category.metaDescription ||
-        `خرید آنلاین ${category.name} در افغانستان با بهترین قیمت از چهارسوق.`
+        t('productMetaDescription', { name: category?.name })
 
     const canonical = category.seoCanonicalTag
         ? category.seoCanonicalTag
