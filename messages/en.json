@@ -1235,5 +1235,7 @@
     "print-qr-code-description": "Print or share this QR code so customers can quickly access your store page.",
     "preparing": "Preparing",
     "download-qr-code": "Download QR Code",
-    "downloading": "Downloading"
+    "downloading": "Downloading",
+    "productMetaTitle": "Buy {name} - 4Sough",
+    "productMetaDescription": "Buy {name} online in Afghanistan at the best price from 4Sough."
 }
