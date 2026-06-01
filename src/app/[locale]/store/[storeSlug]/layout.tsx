@@ -117,7 +117,7 @@ export default async function layout({ children, params }: StoreLayoutProps) {
                 ]}
             />
             <ContainerPrimary className="space-y-4 py-8 lg:space-y-8">
-                <Breadcrumb data={[{ title: about?.name ?? '', url: '' }]} />
+                <Breadcrumb data={[{ title: about?.name ?? '', href: '/' }]} />
                 <Header data={about} />
                 {children}
             </ContainerPrimary>

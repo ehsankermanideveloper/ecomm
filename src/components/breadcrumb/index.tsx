@@ -1,13 +1,26 @@
 'use client'
+
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import { useTranslations } from 'next-intl'
-import { type FC } from 'react'
-import { type Breadcrumb } from './type'
+import type { ComponentProps, FC } from 'react'
 
-const Breadcrumb: FC<Breadcrumb> = ({ data, className }) => {
+type LocalizedHref = ComponentProps<typeof Link>['href']
+
+export interface BreadcrumbItem {
+    title: string
+    href?: LocalizedHref
+}
+
+interface BreadcrumbProps {
+    data?: BreadcrumbItem[]
+    className?: string
+}
+
+const Breadcrumb: FC<BreadcrumbProps> = ({ data = [], className }) => {
     const t = useTranslations()
-    const isLast = (index: number) => (data.length === index + 1 ? true : false)
+
+    const isLast = (index: number) => data.length === index + 1
 
     return (
         <div
@@ -16,52 +29,54 @@ const Breadcrumb: FC<Breadcrumb> = ({ data, className }) => {
                 className
             )}
         >
-            <Link href={'/'} className="underline-offset-4 hover:underline">
+            <Link href="/" className="underline-offset-4 hover:underline">
                 {t('home-title')}
             </Link>
 
-            {data?.map((item, index) => (
-                <div className="flex items-center gap-2" key={item?.url}>
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        width="16"
-                        height="16"
-                        viewBox="0 0 16 16"
-                        fill="none"
-                        className="rtl:rotate-180"
-                    >
-                        <path
-                            d="M2.99994 8.00181L12.9981 7.99989M12.9981 7.99989L10.3063 5.30712M12.9981 7.99989L10.3063 10.6927"
-                            stroke="#4B737E"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        />
-                    </svg>
-                    {/* {isLast(index) ? (
-                        <span className="text-[#070707]">{item.title}</span>
-                    ) : (
-                        <Link
-                            href={item.url}
-                            className="underline-offset-4 hover:underline"
-                        >
-                            {item.title}
-                        </Link>
-                    )} */}
+            {data.map((item, index) => {
+                const last = isLast(index)
 
-                    <Link
-                        // @ts-expect-error
-                        href={item?.url}
-                        className={cn(
-                            'underline-offset-4 hover:underline',
-                            data?.length === index + 1 && 'text-grayscale-950',
-                            isLast(index) ? 'pointer-events-none' : ''
-                        )}
+                return (
+                    <div
+                        className="flex items-center gap-2"
+                        key={`${item.title}-${index}`}
                     >
-                        {item?.title}
-                    </Link>
-                </div>
-            ))}
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="16"
+                            height="16"
+                            viewBox="0 0 16 16"
+                            fill="none"
+                            className="rtl:rotate-180"
+                        >
+                            <path
+                                d="M2.99994 8.00181L12.9981 7.99989M12.9981 7.99989L10.3063 5.30712M12.9981 7.99989L10.3063 10.6927"
+                                stroke="#4B737E"
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                            />
+                        </svg>
+
+                        {last || !item.href ? (
+                            <span
+                                aria-current={last ? 'page' : undefined}
+                                className="text-grayscale-950"
+                            >
+                                {item.title}
+                            </span>
+                        ) : (
+                            <Link
+                                href={item.href}
+                                className="underline-offset-4 hover:underline"
+                            >
+                                {item.title}
+                            </Link>
+                        )}
+                    </div>
+                )
+            })}
         </div>
     )
 }
+
 export default Breadcrumb
