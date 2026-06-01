@@ -7,10 +7,61 @@ import { FormattedPrice } from '@/queries/types'
 import { createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { RootState } from '../store'
 
+export enum StatusBannerValue {
+    INVENTORY_CHANGE = 'inventory_change',
+    PRICE_CHANGE = 'price_change',
+    DISCOUNT_CHANGE = 'discount_change',
+}
+
+export type StatusBannerVariant = 'warning' | 'success' | 'error' | 'info'
+
+export type InventoryChangeMetadata = {
+    oldQty: number
+    newQty: number
+    availableStock: number
+}
+
+export type PriceChangeMetadata = {
+    oldPrice: number
+    newPrice: number
+}
+
+export type DiscountChangeMetadata = {
+    oldDiscountPercent: number
+    newDiscountPercent: number
+    newFinalPrice: number
+}
+
+export type StatusBanner =
+    | {
+          value: StatusBannerValue.INVENTORY_CHANGE
+          title: string
+          description: string
+          variant: StatusBannerVariant
+          metadata: InventoryChangeMetadata
+      }
+    | {
+          value: StatusBannerValue.PRICE_CHANGE
+          title: string
+          description: string
+          variant: StatusBannerVariant
+          metadata: PriceChangeMetadata
+      }
+    | {
+          value: StatusBannerValue.DISCOUNT_CHANGE
+          title: string
+          description: string
+          variant: StatusBannerVariant
+          metadata: DiscountChangeMetadata
+      }
+
+export type StatusBanners = StatusBanner[]
+
 export interface CartItem {
     id: string
     qty: number
     productInstanceId: string
+    statusBanners?: StatusBanners
     productInstance: {
         title: string
         slug: string
@@ -159,6 +210,15 @@ export interface CartData {
     availablePaymentMethods?: AvailablePaymentMethod[]
 }
 
+export function getCartItemsWithStatusBanners(
+    cart: CartData | null | undefined
+): CartItem[] {
+    return (
+        cart?.cartItems?.filter((item) => (item.statusBanners?.length ?? 0) > 0) ??
+        []
+    )
+}
+
 interface CartState {
     cart: CartData | null
     isLoading: boolean
@@ -207,10 +267,18 @@ const cartSlice = createSlice({
             state.error = ''
             state.isLoading = false
         },
+        dismissStatusBanners(state) {
+            if (!state.cart?.cartItems) return
+            state.cart.cartItems = state.cart.cartItems.map((item) => ({
+                ...item,
+                statusBanners: undefined,
+            }))
+        },
     },
 })
 
-export const { setLoading, setError, setCart } = cartSlice.actions
+export const { setLoading, setError, setCart, dismissStatusBanners } =
+    cartSlice.actions
 
 export const selectCart = (state: RootState) => state.cart
 
