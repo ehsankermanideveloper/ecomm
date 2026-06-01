@@ -74,7 +74,7 @@ export default function ModalWriteReview({
     const queryClient = useQueryClient()
 
     const { data } = useQuery({
-        queryKey: ['product-by-slug', slug],
+        queryKey: ['product-by-slug', slug, locale],
         queryFn: () => getProductData({ slug, locale }),
         enabled: !initialProductData,
     })
@@ -224,6 +224,7 @@ export default function ModalWriteReview({
                     )}
                     {!!suggestedInstance && (
                         <ProductPreview
+                            productName={`${data?.result?.product?.name} ${t('code')} ${data?.result?.product?.code}`}
                             product={suggestedInstance}
                             showAffectPrice={showAffectPrice}
                         />

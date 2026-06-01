@@ -12,6 +12,7 @@ import Comments from './Comments'
 import StoreRatings from '../storeRatings'
 import { StoreShopTab } from '../StoreShopTabs'
 import { cn } from '@/lib/utils'
+import { Locale } from '@/i18n/routing';
 
 interface IAboutPage {
     data?: IStoreAbout
@@ -20,6 +21,7 @@ interface IAboutPage {
     initialReviews?: Response<IReviews[]>
     activeTab?: StoreShopTab
     sort?: string
+    locale:Locale
 }
 
 export default async function AboutPage({
@@ -29,13 +31,14 @@ export default async function AboutPage({
     initialReviews,
     activeTab,
     sort,
+    locale
 }: IAboutPage) {
     const [rating, reviews] = await Promise.all([
         initialRating ??
-            (storeSlug ? storeRating(storeSlug) : Promise.resolve(undefined)),
+            (storeSlug ? storeRating({ storeSlug, locale }) : Promise.resolve(undefined)),
         initialReviews ??
             (storeSlug
-                ? storeReviews({ storeSlug, sort })
+                ? storeReviews({ storeSlug, sort, locale })
                 : Promise.resolve(undefined)),
     ])
 
