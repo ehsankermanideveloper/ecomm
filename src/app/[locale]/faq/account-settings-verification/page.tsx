@@ -59,10 +59,11 @@ export default async function Page({
                 <Breadcrumb
                     className="col-span-12 hidden lg:flex"
                     data={[
-                        { title: t('help-&-support'), url: '/faq' },
+                        { title: t('help-&-support'), href: '/faq' },
                         {
                             title: t('AccountSetting&Verification'),
-                            url: '/accountSetting&Verification',
+                            //@ts-ignore
+                            href: '/accountSetting&Verification',
                         },
                     ]}
                 />
