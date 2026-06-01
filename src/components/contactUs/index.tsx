@@ -63,7 +63,7 @@ export default async function ContactUs() {
             <ContainerPrimary className="relative z-0 lg:py-20">
                 <div className='hidden lg:block'>
                     <Breadcrumb
-                    data={[{ url: '/contact-us', title: t('contact-us') }]}
+                    data={[{ href: '/contact-us', title: t('contact-us') }]}
                 />
                 </div>
                <div className="w-full lg:w-[80%] mx-auto">
