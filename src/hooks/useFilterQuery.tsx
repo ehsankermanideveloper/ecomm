@@ -393,19 +393,19 @@ export default function useFilterQuery(searchName?: string | null) {
         clearBrandFilter: (brand: string) =>
             setFiltersOnUrl({
                 ...filters,
-                brands: filters.brands.filter((b) => b !== brand),
+                brands: filters?.brands?.filter((b) => b !== brand),
             }),
 
         clearCityFilter: (city: string) =>
             setFiltersOnUrl({
                 ...filters,
-                cityIds: filters.cityIds.filter((b) => b !== city),
+                cityIds: filters?.cityIds?.filter((b) => b !== city),
             }),
 
         clearCategoryFilter: (category: string) =>
             setFiltersOnUrl({
                 ...filters,
-                categoryIds: filters.categoryIds.filter((b) => b !== category),
+                categoryIds: filters?.categoryIds?.filter((b) => b !== category),
             }),
 
         clearAllAttributeFilter: () => clearFilter('attributes'),
