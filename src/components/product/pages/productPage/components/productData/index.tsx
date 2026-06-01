@@ -3,6 +3,7 @@ import { FC } from 'react'
 import { FieldsValueProduct, Product } from '@/components/product/type'
 import ProductDataClient from './ProductDataClient'
 import { TFaqItem } from '@/types/product'
+import { useTranslations } from 'next-intl';
 
 interface IProps {
     productName: string
@@ -23,9 +24,10 @@ const ProductData: FC<IProps> = ({
     faqList,
     videoLink,
 }) => {
+    const t=useTranslations()
     return (
         <ProductDataClient
-            productName={`${productName} کد ${productCode}`}
+            productName={`${productName} ${t('code')}  ${productCode}`}
             highlights={highlights}
             description={description}
             fieldsValue={fieldsValue}

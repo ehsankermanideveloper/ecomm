@@ -10,6 +10,7 @@ import { FC, useId } from 'react'
 import { SwiperSlide } from 'swiper/react'
 import CarouselProducts from '../carousels/products'
 import ContainerPrimary from '../containers/primary'
+import { useTranslations } from 'next-intl'
 
 interface IProductGridProps extends WidgetsType<ProductPLP> {
     className?: string
@@ -18,6 +19,7 @@ interface IProductGridProps extends WidgetsType<ProductPLP> {
 
 export const ProductGrid: FC<IProductGridProps> = (props) => {
     const id = useId().replaceAll(':', '')
+    const t = useTranslations()
     const { isDesktop } = useResponsive()
 
     // Convert: 3 products per slide
@@ -91,7 +93,7 @@ export const ProductGrid: FC<IProductGridProps> = (props) => {
                                         unoptimized
                                     />
                                     <h3 className="line-clamp-2 block text-sm text-grayscale-950">
-                                        {`${product?.productName} کد ${product?.productCode}`}
+                                        {`${product?.productName} ${t('code')}  ${product?.productCode}`}
                                     </h3>
                                 </div>
                             </Link>

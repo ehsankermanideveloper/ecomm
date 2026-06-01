@@ -14,17 +14,20 @@ import ShowProperties from '@/components/product/info/ShowProperties'
 import WarrantySection from './WarrantySection'
 import DeliverySection from './DeliverySection'
 import ShopSection from './ShopSection'
+import { u } from 'framer-motion/client';
+import { useTranslations } from 'next-intl';
 
 interface IProps {
     productSSR: GetProductBySlugResult
 }
 
 const ProductInfoClient: FC<IProps> = ({ productSSR }) => {
+    const t=useTranslations() 
     const { attributes, selectedInstance } = useProductData(productSSR)
     const product = productSSR?.product
 
     const productName = productSSR?.product?.name
-        ? `${productSSR?.product?.name}  کد${productSSR?.product?.code}`
+        ? `${productSSR?.product?.name}  ${t('code')} ${productSSR?.product?.code}`
         : ''
     const brandTitle =
         productSSR?.product?.brand?.title || product?.brand?.title || ''
@@ -33,7 +36,7 @@ const ProductInfoClient: FC<IProps> = ({ productSSR }) => {
         (item) => item?.id === selectedInstance?.id
     )?.[0]
     const productBrandSlug =
-        productSSR?.product?.brand?.slug?? product?.brand?.slug
+        productSSR?.product?.brand?.slug ?? product?.brand?.slug
 
     return (
         <section className="flex flex-col gap-6">
@@ -75,9 +78,7 @@ const ProductInfoClient: FC<IProps> = ({ productSSR }) => {
             )}
 
             <ButtonAddToCart
-                showOutOfStuckText={
-                    !(productSSR?.suggestedProductInstances?.[0]?.amount > 0)
-                }
+                quantity={productSSR?.suggestedProductInstances?.[0]?.amount}
                 className="hidden w-full lg:flex"
             />
 

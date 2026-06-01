@@ -15,6 +15,7 @@ import { Fragment } from 'react'
 import FeatureColors from '../features/colors'
 import FeatureSelect from '../features/select'
 import ShowProperties from './ShowProperties'
+import { useTranslations } from 'next-intl';
 
 interface InformationProductProps {
     productSSR: GetProductBySlugResult
@@ -25,13 +26,14 @@ export default function InformationProduct({
     productSSR,
     className,
 }: InformationProductProps) {
+    const t = useTranslations()
     const { attributes, suggestedInstance } = useProductData()
     const product = productSSR?.product
     const productInstanceSlug = suggestedInstance?.slug
     const productInstanceId = suggestedInstance?.id
 
     const name = new DOMParser().parseFromString(
-        `${productSSR?.product?.name}  کد${productSSR?.product?.code}`,
+        `${productSSR?.product?.name}  ${t('code')} ${productSSR?.product?.code}`,
         'text/html'
     ).documentElement.textContent
 

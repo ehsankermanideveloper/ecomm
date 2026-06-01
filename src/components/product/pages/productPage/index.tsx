@@ -20,6 +20,8 @@ import ProductInfoClient from './components/productInfo/ProductInfoClient'
 import ProductStickyHeaderClient from './components/ProductStickyHeaderClient'
 import Sellers from './components/sellers'
 import ShowPriceOnMobile from './components/ShowPriceOnMobile'
+import { getTranslations } from 'next-intl/server';
+
 const ButtonAddToCart = dynamic(
     () => import('@/components/buttons/addToCart'),
     {
@@ -33,7 +35,8 @@ interface IProps {
     productSlug: string
 }
 
-export default function ProductPage({ productSSR, productSlug }: IProps) {
+export default async function ProductPage({ productSSR, productSlug }: IProps) {
+     const t = await getTranslations()
     const product = productSSR?.product
     const suggestedInstance = (productSSR
         ?.suggestedProductInstances?.[0] as SuggestedInstanceProps) || {
@@ -131,7 +134,7 @@ export default function ProductPage({ productSSR, productSlug }: IProps) {
                         productSSR={productSSR}
                         productName={
                             productSSR?.product?.name
-                                ? `${productSSR?.product?.name}  کد${productSSR?.product?.code}`
+                                ? `${productSSR?.product?.name}  ${t('code')} ${productSSR?.product?.code}`
                                 : ''
                         }
                         galleries={
@@ -187,11 +190,8 @@ export default function ProductPage({ productSSR, productSlug }: IProps) {
                 <ShowPriceOnMobile productSSR={productSSR} />
                 <ButtonAddToCart
                     className="w-fit px-4"
-                    showOutOfStuckText={
-                        !(
-                            productSSR?.suggestedProductInstances?.[0]?.amount >
-                            0
-                        )
+                    quantity={
+                        productSSR?.suggestedProductInstances?.[0]?.amount
                     }
                 />
             </div>

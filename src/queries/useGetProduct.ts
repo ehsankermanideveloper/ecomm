@@ -1,11 +1,13 @@
 import { getCustomerCityIdFromCookie } from '@/feature/customerCity'
 import { useQuery } from '@tanstack/react-query'
-import fetchWithAuthWithoutTranslate from './fetchWithAuth/fetchWithAuth&WithoutTranslate'
+import fetchWithAuth from './fetchWithAuth/fetchWithAuth'
 
 const getProductBySlug = async (slug: string, sortCityId?: string) => {
     const effectiveSortCityId = sortCityId ?? getCustomerCityIdFromCookie()
-    const sortCityParam = effectiveSortCityId ? `?sortCityId=${encodeURIComponent(effectiveSortCityId)}` : ''
-    const response = await fetchWithAuthWithoutTranslate(
+    const sortCityParam = effectiveSortCityId
+        ? `?sortCityId=${encodeURIComponent(effectiveSortCityId)}`
+        : ''
+    const response = await fetchWithAuth(
         `/v1/market/product/by-slug/${slug}${sortCityParam}`
     )
     return response.json()

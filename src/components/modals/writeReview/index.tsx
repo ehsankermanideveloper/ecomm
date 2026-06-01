@@ -217,9 +217,11 @@ export default function ModalWriteReview({
                 )}
             >
                 <div className="flex flex-col gap-4 px-2 md:px-6">
-                    {!isDesktop && <p className="text-sm text-grayscale-700">
-                        {t('add-review-description')}
-                    </p>}
+                    {!isDesktop && (
+                        <p className="text-sm text-grayscale-700">
+                            {t('add-review-description')}
+                        </p>
+                    )}
                     {!!suggestedInstance && (
                         <ProductPreview
                             product={suggestedInstance}

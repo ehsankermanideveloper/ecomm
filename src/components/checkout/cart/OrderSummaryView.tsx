@@ -83,7 +83,7 @@ export default function OrderSummaryView({ orderCode }: Props) {
                                     />
                                     <div className="relative flex w-full flex-col items-start gap-2">
                                         <p className="relative max-w-44 font-yakanEnNum overflow-hidden truncate text-xs font-semibold text-grayscale-950 lg:text-sm print:max-w-none">
-                                            {`${item?.product?.name}  کد${item?.product?.code}`}
+                                            {`${item?.product?.name}  ${t('code')} ${item?.product?.code}`}
                                         </p>
                                         <ShowItemProperties
                                             fieldsValue={

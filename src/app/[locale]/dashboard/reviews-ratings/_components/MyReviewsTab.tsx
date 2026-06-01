@@ -97,8 +97,8 @@ export default function MyReviewsTab({ searchValue = '' }: { searchValue?: strin
                         />
                     </div>
                 }
-                title="حذف نظر"
-                description="آیا از حذف این نظر از لیست نظرات خود مطمئن هستید؟"
+                title={t('comment-delete')}
+                description={t('review-delete-message')}
                 cancelText={t('cancel')}
                 confirmText={t('delete')}
                 isConfirming={deleteMutation.isPending}

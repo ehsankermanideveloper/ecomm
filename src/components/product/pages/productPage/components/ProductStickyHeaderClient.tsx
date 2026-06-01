@@ -1,6 +1,6 @@
 'use client'
 
-import { FC } from 'react'
+import { FC, use } from 'react'
 import Image from 'next/image'
 
 import useReviewRating from '@/hooks/useReviewRating'
@@ -11,6 +11,7 @@ import useProductData, {
     GetProductBySlugResult,
 } from '@/queries/product/useProductData'
 import { Link } from '@/navigation'
+import { useTranslations } from 'next-intl';
 
 interface IProps {
     isVisible: boolean
@@ -18,6 +19,7 @@ interface IProps {
 }
 
 const ProductStickyHeaderClient: FC<IProps> = ({ isVisible, productSSR }) => {
+    const t=useTranslations()
     const { selectedInstance } = useProductData()
     const product = productSSR?.product
     const data = useReviewRating(selectedInstance?.slug || '')
@@ -57,7 +59,7 @@ const ProductStickyHeaderClient: FC<IProps> = ({ isVisible, productSSR }) => {
                             {product?.brand?.title}
                         </Link>
                         <span className="text-base font-semibold text-grayscale-950 font-yakanEnNum">
-                            {`${product?.name}  کد${product?.code}`}
+                            {`${product?.name}  ${t('code')} ${product?.code}`}
                         </span>
                         <ReviewCount
                             rate={Number(data?.result?.avg ?? 0)}
@@ -74,12 +76,7 @@ const ProductStickyHeaderClient: FC<IProps> = ({ isVisible, productSSR }) => {
                     />
                     <ButtonAddToCart
                         className=""
-                        showOutOfStuckText={
-                            !(
-                                productSSR?.suggestedProductInstances?.[0]
-                                    ?.amount > 0
-                            )
-                        }
+                        quantity={productSSR?.suggestedProductInstances?.[0]?.amount}
                     />
                 </div>
             </div>
