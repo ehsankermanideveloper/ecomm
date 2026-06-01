@@ -51,22 +51,29 @@ const ShowCities: FC<ShowCitiesProps> = ({
             )}
         >
             <span className="font-medium text-grayscale-700">
-                {city?.id === cities[0]?.id || cities?.length === 1
-                    ? t.rich('store-in-city', {
-                          store: () => (
-                              <span className="cursor-pointer font-medium text-grayscale-950 underline decoration-error-600 underline-offset-2">
-                                  {storeName}
-                              </span>
-                          ),
-                          city: () => (
-                              <span className="cursor-pointer font-medium text-error-600 underline decoration-error-600 underline-offset-2">
-                                  {citiesDisplay}
-                              </span>
-                          ),
-                      })
-                    : t.rich('stuck-on-stores', {
-                          count: () => <span>{cities?.length}</span>,
-                      })}
+                {city?.id === cities[0]?.id || cities?.length === 1 ? (
+                    <span className="text-error-600 text-xs">
+                        <span className="text-grayscale-950">
+                            {t('stuck-on')}{' '}
+                        </span>
+                        {t.rich('store-in-city', {
+                            store: () => (
+                                <span className="cursor-pointer ">
+                                    {storeName}
+                                </span>
+                            ),
+                            city: () => (
+                                <span className="cursor-pointer ">
+                                    {citiesDisplay}
+                                </span>
+                            ),
+                        })}
+                    </span>
+                ) : (
+                    t.rich('stuck-on-stores', {
+                        count: () => <span>{cities?.length}</span>,
+                    })
+                )}
             </span>
         </div>
     )

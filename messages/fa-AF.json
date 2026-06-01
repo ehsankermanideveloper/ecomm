@@ -465,6 +465,7 @@
     "store": "فروشگاه",
     "store-in-city": "فروشگاه <store></store> در <city></city>",
     "stuck-on-stores": "موجود در <count></count> فروشگاه",
+    "stuck-on": "موجود در",
     "otherCitiesLabel": "شهر دیگر",
     "copied": "کپی شد!",
     "copy": "کپی",

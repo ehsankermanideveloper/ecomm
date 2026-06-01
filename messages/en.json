@@ -538,6 +538,7 @@
     "store-in-city": "Store <store></store> in <city></city>",
     "stuck-on-stores": "Available in <count></count> store",
     "otherCitiesLabel": "Other Cities",
+    "stuck-on": "Available at",
     "menu": "Menu",
     "welcome": "Welcome to 4sough",
     "sign": "Sign in Or Sign up",
