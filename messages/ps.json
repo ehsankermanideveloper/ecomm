@@ -421,7 +421,7 @@
     "copied": "کاپي شو!",
     "copy": "کاپي",
     "store": "پلورنځی",
-    "store-in-city": "<store></store> کې <city></city>",
+    "store-in-city": "پلورنځی <store></store> کې <city></city>",
     "stuck-on-stores": "په <count></count> ښار کې شتون لري",
     "otherCitiesLabel": "نور ښارونه",
     "cart": "کارټ",

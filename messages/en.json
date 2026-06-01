@@ -535,7 +535,7 @@
     "notifications": "Notifications",
     "tickets": "Tickets",
     "store": "Store",
-    "store-in-city": "<store></store> in <city></city>",
+    "store-in-city": "Store <store></store> in <city></city>",
     "stuck-on-stores": "Available in <count></count> store",
     "otherCitiesLabel": "Other Cities",
     "menu": "Menu",
