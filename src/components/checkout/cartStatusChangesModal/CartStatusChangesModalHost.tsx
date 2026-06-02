@@ -1,29 +1,21 @@
 'use client'
 
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 
-import {
-    Dialog,
-    DialogContent,
-} from '@/components/ui/dialog'
-import {
-    dismissStatusBanners,
-    getCartItemsWithStatusBanners,
-} from '@/redux/cart/cartSlice'
+import { Dialog, DialogContent } from '@/components/ui/dialog'
+import { dismissStatusBanners } from '@/redux/cart/cartSlice'
 import { useAppDispatch, useAppSelector } from '@/redux/store'
 import CartStatusChangesModal from './CartStatusChangesModal'
 
 export default function CartStatusChangesModalHost() {
     const dispatch = useAppDispatch()
-    const cart = useAppSelector((state) => state.cart.cart)
-    const itemsWithBanners = useMemo(
-        () => getCartItemsWithStatusBanners(cart),
-        [cart]
-    )
+    const itemsWithBanners =
+        useAppSelector((state) => state.cart.changedItems) ?? []
+
     const [open, setOpen] = useState(false)
 
     useEffect(() => {
-        if (itemsWithBanners.length > 0) {
+        if (itemsWithBanners?.length > 0) {
             setOpen(true)
         } else {
             setOpen(false)
@@ -38,7 +30,10 @@ export default function CartStatusChangesModalHost() {
     if (!open || itemsWithBanners.length === 0) return null
 
     return (
-        <Dialog open={open} onOpenChange={(nextOpen) => !nextOpen && handleDismiss()}>
+        <Dialog
+            open={open}
+            onOpenChange={(nextOpen) => !nextOpen && handleDismiss()}
+        >
             <DialogContent
                 showCloseButton={false}
                 className="max-h-[90vh] w-[calc(100%-2rem)] max-w-[42rem] gap-0 overflow-hidden rounded-2xl border-none p-0"

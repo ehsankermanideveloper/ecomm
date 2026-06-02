@@ -61,12 +61,14 @@ export default function Cart() {
     const router = useRouter()
     const { isDesktop } = useResponsive()
     const t = useTranslations()
-    const { cart, refetch } = useCartActions()
+    const { cart,refetch } = useCartActions()
     const [currentStep, setCurrentStep] = useState<StepKey>('cart')
     const stepRefs = useRef<(HTMLDivElement | null)[]>([])
 
     const { setHeader } = useContext(dashboardCTX) || {}
     const prevStepRef = useRef<string | undefined>(undefined)
+
+
 
     useEffect(() => {
         if (prevStepRef.current !== (step as string | undefined)) {

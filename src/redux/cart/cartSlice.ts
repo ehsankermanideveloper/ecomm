@@ -84,7 +84,7 @@ export interface CartItem {
         }
         fieldsValue: FieldsValueProduct[]
         product: {
-            code:string
+            code: string
             id: string
             name: string
             modelName: string
@@ -210,17 +210,9 @@ export interface CartData {
     availablePaymentMethods?: AvailablePaymentMethod[]
 }
 
-export function getCartItemsWithStatusBanners(
-    cart: CartData | null | undefined
-): CartItem[] {
-    return (
-        cart?.cartItems?.filter((item) => (item.statusBanners?.length ?? 0) > 0) ??
-        []
-    )
-}
-
 interface CartState {
     cart: CartData | null
+    changedItems?: CartItem[]
     isLoading: boolean
     error: string | null
 }
@@ -263,16 +255,29 @@ const cartSlice = createSlice({
             state.error = action.payload
         },
         setCart(state, action: PayloadAction<CartData>) {
-            state.cart = action.payload
+            state.changedItems = action.payload.cartItems?.filter(
+                (item, index) => {
+                    const existingItem = state.cart?.cartItems?.find(
+                        (existing) => existing.id === item.id
+                    )
+                    return (
+                        !existingItem ||
+                        existingItem.qty !== item.qty ||
+                        JSON.stringify(existingItem.statusBanners) !==
+                            JSON.stringify(item.statusBanners)
+                    )
+                }
+            )
+            console.log({ cart: action.payload })
+            state.cart = {
+                ...action.payload,
+            }
             state.error = ''
             state.isLoading = false
         },
         dismissStatusBanners(state) {
             if (!state.cart?.cartItems) return
-            state.cart.cartItems = state.cart.cartItems.map((item) => ({
-                ...item,
-                statusBanners: undefined,
-            }))
+            state.changedItems = []
         },
     },
 })

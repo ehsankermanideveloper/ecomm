@@ -17,10 +17,10 @@ const GetInitialData: FC<GetInitialDataProps> = ({}) => {
                     setCartData(cart?.result)
                     addCartIdToCookies({ cartId: cart.result.id })
                 } else {
-                    getData.refetch()
+                    getData()
                 }
             })
-            getData.refetch()
+            getData()
         }
     }, [userData, accessToken])
 

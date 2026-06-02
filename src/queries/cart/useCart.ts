@@ -1,15 +1,15 @@
 'use client'
 import useLoading from '@/hooks/useLoading'
+import useLocale from '@/hooks/useLocale'
 import { CartData, selectCart, setCart } from '@/redux/cart/cartSlice'
 import { openAddToCartSuccessModal } from '@/redux/modal/modalSlice'
 import { useAppDispatch, useAppSelector } from '@/redux/store'
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { useMutation } from '@tanstack/react-query'
+import { useEffect } from 'react'
 import { toast } from 'react-toastify'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
 import { getCartId, getCartIdFromCookies, newCartId } from './cartId'
-import { useEffect } from 'react'
-import useLocale from '@/hooks/useLocale'
 
 export interface CartItem {
     qty: number
@@ -446,29 +446,54 @@ export const useCartActions = () => {
     const dispatchFunc = useAppDispatch()
     const cartData = useAppSelector(selectCart)
 
-    const getData = useQuery({
-        queryKey: ['cart', locale?.locale],
-        queryFn: getCartAPI,
-    })
+    // const getData = useQuery({
+    //     refetchOnMount: false,
+    //     refetchOnReconnect: false,
+    //     refetchInterval: false,
+    //     queryKey: ['cart', locale?.locale],
+    //     queryFn: getCartAPI,
+    // })
 
     // useEffect(() => {
-    //     getData.mutate()
-    // }, [locale?.locale])
-
-    useEffect(() => {
-        if (getData?.data?.success && getData?.data?.result) {
-            dispatchFunc(setCart(getData?.data?.result))
-        }
-    }, [getData?.data?.result])
+    //     if (
+    //         getData?.data?.success &&
+    //         getData?.data?.result &&
+    //         JSON.stringify(getData?.data?.result) !==
+    //             JSON.stringify(cartData?.cart)
+    //     ) {
+    //         dispatchFunc(setCart(getData?.data?.result))
+    //     }
+    // }, [getData?.data])
 
     const setCartData = async (cart: CartData) => {
-        // getData?.mutate()
         dispatchFunc(setCart(cart))
     }
 
+    const getDataMutate = useMutation({
+        mutationKey: ['getCartAPI', locale?.locale],
+        mutationFn: getCartAPI,
+        onSuccess: async (data) => {
+            console.log({ data })
+        },
+    })
+
     const refetch = () => {
-        getData.refetch()
+        getDataMutate.mutate()
     }
+
+    useEffect(() => {
+        if (!getDataMutate?.isPending && !cartData?.cart?.id) {
+            console.log('Fetching cart data...')
+            refetch()
+        }
+    }, [])
+
+    useEffect(() => {
+        if (getDataMutate?.data?.success && getDataMutate?.data?.result) {
+            setCartData(getDataMutate?.data?.result)
+        }
+        ;[getDataMutate?.data]
+    })
 
     const addToCart = useMutation({
         mutationFn: addToCartAPI,
@@ -513,6 +538,7 @@ export const useCartActions = () => {
         mutationFn: updateCartItemQuantityAPI,
         onSuccess: async (data) => {
             if (data?.success && data?.result) {
+                console.log('data hello', { data })
                 setCartData(data.result)
             } else {
                 toast.error(data?.snackbar?.message)
@@ -650,7 +676,7 @@ export const useCartActions = () => {
     })
 
     return {
-        getData,
+        getData: refetch,
         addToCart,
         deleteItemFromCart,
         clearCartItems,
