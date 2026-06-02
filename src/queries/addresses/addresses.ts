@@ -130,7 +130,7 @@ export type StatesType = {
 
 export type CityType = {
     id: string
-    googleLocale:string
+    googleLocale: string
     createdAt: string
     updatedAt: string
     deletedAt: null
@@ -245,7 +245,9 @@ export const useAddresses = () => {
         refetchOnMount: false,
         refetchOnWindowFocus: false,
         queryFn: async (): Promise<Response<CountryType[]>> => {
-            const response = await fetchWithAuth('/v1/locations/countries/in-address')
+            const response = await fetchWithAuth(
+                '/v1/locations/countries/in-address'
+            )
             return await response.json()
         },
     })
@@ -282,11 +284,7 @@ export const useAddresses = () => {
 
     return {
         newAddress,
-        countries:
-            countries?.result?.filter(
-                (country) => country?.countryCode === 'AFN'||country?.countryCode === 'AF'
-            ) ?? [],
-
+        countries: countries?.result,
         states,
         getStates,
         getCities,
