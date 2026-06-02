@@ -10,7 +10,7 @@ const variantStyles: Record<
 > = {
     warning: {
         container: 'border-warning-200 bg-warning-50',
-        icon: 'text-warning-600',
+        icon: 'text-warning-700',
         title: 'text-warning-700',
     },
     success: {
@@ -48,7 +48,7 @@ export default function CartStatusBanner({ banner }: { banner: StatusBanner }) {
                 <p className={cn('text-sm font-semibold', styles.title)}>
                     {banner.title}
                 </p>
-                <p className="text-sm leading-relaxed text-grayscale-700">
+                <p className="text-sm leading-relaxed text-warning-700 ">
                     {banner.description}
                 </p>
             </div>

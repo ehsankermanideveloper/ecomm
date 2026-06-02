@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button'
 import { CartItem } from '@/redux/cart/cartSlice'
 import ShowItemProperties from '../cart/components/ShowItemProperties'
 import CartStatusBanner from './CartStatusBanner'
+import useResponsive from '@/lib/useResponsive'
 
 type Props = {
     items: CartItem[]
@@ -17,20 +18,24 @@ type Props = {
 
 export default function CartStatusChangesModal({ items, onDismiss }: Props) {
     const t = useTranslations()
-
+    const { isDesktop } = useResponsive()
     return (
-        <div className="flex max-h-[min(90vh,40rem)] flex-col">
+        <div className="flex h-full lg:max-h-[min(90vh,40rem)] flex-col">
             <div className="flex flex-col gap-4 border-b border-grayscale-200 p-6 pb-4">
-                <div className="flex h-12 w-12 items-center justify-center rounded-full border-8 border-primary-50 bg-primary-100 text-primary-600">
-                    <Refresh size={20} variant="Bold" />
-                </div>
+                {isDesktop && (
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full border-8 border-primary-50 bg-primary-100 text-primary-600">
+                        <Refresh size={20} variant="Bold" />
+                    </div>
+                )}
                 <div className="space-y-2">
                     <h2 className="text-xl font-semibold text-grayscale-950">
                         {t('cart-status-changes-title')}
                     </h2>
-                    <p className="text-sm leading-relaxed text-grayscale-700">
-                        {t('cart-status-changes-subtitle')}
-                    </p>
+                    {isDesktop && (
+                        <p className="text-sm leading-relaxed text-grayscale-700">
+                            {t('cart-status-changes-subtitle')}
+                        </p>
+                    )}
                 </div>
             </div>
 
@@ -54,7 +59,7 @@ export default function CartStatusChangesModal({ items, onDismiss }: Props) {
                                     height={96}
                                 />
                                 <div className="flex min-w-0 flex-1 flex-col gap-2">
-                                    <p className="line-clamp-2 text-sm font-semibold text-grayscale-950 font-yakanEnNum">
+                                    <p className="line-clamp-2 font-yakanEnNum text-sm font-semibold text-grayscale-950">
                                         {`${product.productInstance?.product?.name} ${t('code')} ${product.productInstance?.product?.code}`}
                                     </p>
                                     <ShowItemProperties
@@ -88,8 +93,8 @@ export default function CartStatusChangesModal({ items, onDismiss }: Props) {
                 </div>
             </div>
 
-            <div className="border-t border-grayscale-200 p-6 pt-4">
-                <Button className="w-full sm:w-auto" onClick={onDismiss}>
+            <div className="border-t  border-grayscale-200 p-6 pt-4">
+                <Button className="w-full  lg:w-auto  " onClick={onDismiss}>
                     {t('cart-status-changes-understood')}
                 </Button>
             </div>
