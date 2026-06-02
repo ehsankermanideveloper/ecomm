@@ -36,6 +36,7 @@ import AddressStep from './components/AddressStep'
 import NoCart from './components/NoCart'
 import OrderSummary from './OrderSummary'
 import PaymentPendingSkeleton from '../paymentPending/PaymentPendingSkeleton'
+import { address } from 'framer-motion/client'
 
 export type StepKey = 'cart' | 'address' | 'delivery' | 'payment'
 
@@ -108,7 +109,7 @@ export default function Cart() {
         }
     }
 
-    const { addresses } = useAddresses()
+    const { addresses, isAddressesPending } = useAddresses()
 
     const [isLoading, setIsLoading] = useState<boolean>(false)
 
@@ -371,6 +372,9 @@ export default function Cart() {
                 <OrderSummary
                     className="relative mt-10 w-full lg:sticky lg:top-10 lg:mt-0 lg:!max-w-[26.31rem]"
                     disabledButton={
+                        isAddressesPending ||
+                        (currentStep === 'address' &&
+                            addresses?.result?.length == 0) ||
                         !cart?.cartItems?.length ||
                         (currentStep === 'address' && !cart?.address?.id) ||
                         (currentStep === 'delivery' && !cart?.scheduleDate) ||
@@ -384,7 +388,7 @@ export default function Cart() {
                     submit={currentStep === 'payment' && selectedStripe()}
                     onClickHandle={handleCheckout}
                     summary={cart?.summary}
-                    isLoading={isLoading}
+                    isLoading={isLoading || isAddressesPending}
                 />
             </ContainerPrimary>
         </div>
