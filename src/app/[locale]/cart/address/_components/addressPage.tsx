@@ -28,9 +28,13 @@ import { useCallback, useContext, useEffect, useRef, useState } from 'react'
 import { FormProvider, useForm } from 'react-hook-form'
 import { useSelector } from 'react-redux'
 import Check from '@/components/icons/check'
-import { CheckoutSkeleton, CheckoutStepsSkeleton } from '@/components/checkout/cart/CheckoutSkeleton'
+import {
+    CheckoutSkeleton,
+    CheckoutStepsSkeleton,
+} from '@/components/checkout/cart/CheckoutSkeleton'
+import { StepKey, STEPS } from '@/components/checkout/cart/Cart';
 
-export type StepKey = 'cart' | 'address' | 'delivery' | 'payment'
+
 
 enum HeaderContent {
     'cart' = '',
@@ -39,12 +43,7 @@ enum HeaderContent {
     'payment' = 'Select Payment Method',
 }
 
-const STEPS: Record<StepKey, { next: StepKey | null; index: number }> = {
-    cart: { next: 'address', index: 0 },
-    address: { next: 'delivery', index: 1 },
-    delivery: { next: 'payment', index: 2 },
-    payment: { next: null, index: 3 },
-}
+
 
 export default function Address({ step }: { step: StepKey }) {
     const { setModal } = useShowModal()
@@ -56,7 +55,7 @@ export default function Address({ step }: { step: StepKey }) {
 
     const t = useTranslations()
     const { cart, refetch, addRecipientInfo } = useCartActions()
-    const [currentStep, setCurrentStep] = useState<StepKey>('cart')
+    const [currentStep, setCurrentStep] = useState<StepKey>(StepKey.cart)
     const stepRefs = useRef<(HTMLDivElement | null)[]>([])
 
     const { setHeader } = useContext(dashboardCTX) || {}
@@ -211,7 +210,7 @@ export default function Address({ step }: { step: StepKey }) {
                     handleScrollToStep(index)
                 }
             })
-            if (!step) setCurrentStep('cart')
+            if (!step) setCurrentStep(StepKey.cart)
             else setCurrentStep(step as StepKey)
         }
     }, [step])
@@ -223,7 +222,7 @@ export default function Address({ step }: { step: StepKey }) {
                 className={cn(
                     !isDesktop &&
                         currentStep !== 'cart' &&
-                        'fixed bottom-0 left-0 right-0 top-0 z-[51] overflow-y-auto'
+                        'fixed bottom-0 left-0 right-0 top-0 z-[51] overflow-y-auto bg-white'
                 )}
             >
                 {currentStep === 'cart' ? (
@@ -298,6 +297,7 @@ export default function Address({ step }: { step: StepKey }) {
                     )}
 
                     <OrderSummary
+                        step={currentStep}
                         className="relative mt-10 w-full lg:sticky lg:top-10 lg:mt-0 lg:!max-w-[26.31rem]"
                         disabledButton={
                             addresses?.result?.length === 0 ||

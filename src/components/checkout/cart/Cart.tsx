@@ -38,7 +38,12 @@ import OrderSummary from './OrderSummary'
 import PaymentPendingSkeleton from '../paymentPending/PaymentPendingSkeleton'
 import { CheckoutSkeleton } from './CheckoutSkeleton'
 
-export type StepKey = 'cart' | 'address' | 'delivery' | 'payment'
+export enum StepKey {
+    cart = 'cart',
+    address = 'address',
+    delivery = 'delivery',
+    payment = 'payment',
+}
 
 enum HeaderContent {
     'cart' = '',
@@ -47,10 +52,10 @@ enum HeaderContent {
     'payment' = 'Select Payment Method',
 }
 
-const STEPS: Record<StepKey, { next: StepKey | null; index: number }> = {
-    cart: { next: 'address', index: 0 },
-    address: { next: 'delivery', index: 1 },
-    delivery: { next: 'payment', index: 2 },
+export const STEPS: Record<StepKey, { next: StepKey | null; index: number }> = {
+    cart: { next: StepKey.address, index: 0 },
+    address: { next: StepKey.delivery, index: 1 },
+    delivery: { next: StepKey.payment, index: 2 },
     payment: { next: null, index: 3 },
 }
 
@@ -63,7 +68,7 @@ export default function Cart({ step }: { step: StepKey }) {
     const { isDesktop } = useResponsive()
     const t = useTranslations()
     const { cart, refetch, getData } = useCartActions()
-    const [currentStep, setCurrentStep] = useState<StepKey>('cart')
+    const [currentStep, setCurrentStep] = useState<StepKey>(StepKey.cart)
     const stepRefs = useRef<(HTMLDivElement | null)[]>([])
 
     const { setHeader } = useContext(dashboardCTX) || {}
@@ -260,7 +265,7 @@ export default function Cart({ step }: { step: StepKey }) {
                     handleScrollToStep(index)
                 }
             })
-            if (!step) setCurrentStep('cart')
+            if (!step) setCurrentStep(StepKey.cart)
             else setCurrentStep(step as StepKey)
         }
     }, [step])
@@ -373,6 +378,7 @@ export default function Cart({ step }: { step: StepKey }) {
                     )}
 
                     <OrderSummary
+                        step={currentStep}
                         className="relative mt-10 w-full lg:sticky lg:top-10 lg:mt-0 lg:!max-w-[26.31rem]"
                         disabledButton={
                             !cart?.cartItems?.length ||

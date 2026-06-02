@@ -1,4 +1,4 @@
-import Cart from '@/components/checkout/cart/Cart'
+import Cart, { StepKey } from '@/components/checkout/cart/Cart'
 
 export async function generateMetadata() {
     return {
@@ -10,5 +10,5 @@ export async function generateMetadata() {
 }
 
 export default function CartPage() {
-    return <Cart step='cart' />
+    return <Cart step={StepKey.cart}/>
 }
