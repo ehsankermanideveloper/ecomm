@@ -1227,7 +1227,7 @@
     "active-products": "کالای فعال",
     "sold-products": "کالای فروخته شده",
     "search-placeholder-store": "جستجو در تمام آیتم های فروشگاه ...",
-    "code":"کد",
+    "code": "کد",
     "store-name": "نام فروشگاه",
     "store-page-address": "آدرس صفحه فروشگاه",
     "qr-code-store": "QR Code فروشگاه",
@@ -1235,5 +1235,7 @@
     "print-qr-code-description": "چاپ یا اشتراک گذاری این QR Code به مشتریان کمک می کند تا به سرعت به صفحه فروشگاه خود دسترسی پیدا کنند.",
     "preparing": "آماده سازی",
     "download-qr-code": "دانلود QR Code",
-    "downloading": "در حال دانلود"
+    "downloading": "در حال دانلود",
+    "productMetaTitle": "خرید {name} - چهارسوق",
+    "productMetaDescription": "خرید آنلاین {name} در افغانستان با بهترین قیمت از چهارسوق."
 }

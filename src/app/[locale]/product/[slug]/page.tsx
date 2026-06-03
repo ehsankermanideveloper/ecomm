@@ -105,10 +105,10 @@ export async function generateMetadata({
         }
     }
 
-    const title = p?.metaTitle || `خرید ${p?.name} - چهارسوق`
+    const title = p?.metaTitle || t("productMetaTitle", { name: p?.name })
     const description =
         p?.metaDescription ||
-        `خرید آنلاین ${p?.name} در افغانستان با بهترین قیمت از چهارسوق.`
+       t("productMetaDescription", { name: p?.name })
 
     const canonical =
         p?.seoCanonicalTag ||
