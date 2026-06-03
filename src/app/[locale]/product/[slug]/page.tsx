@@ -139,7 +139,7 @@ export async function generateMetadata({
         robots: { follow, index },
         openGraph: {
             type: 'website',
-            siteName: '4Sough',
+            siteName: t('websiteName'),
             locale: locale.replace('-', '_'),
             url: canonical,
             title,
