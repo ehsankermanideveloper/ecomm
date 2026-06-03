@@ -36,6 +36,7 @@ import AddressStep from './components/AddressStep'
 import NoCart from './components/NoCart'
 import OrderSummary from './OrderSummary'
 import PaymentPendingSkeleton from '../paymentPending/PaymentPendingSkeleton'
+import CartStatusChangesModalHost from '../cartStatusChangesModal/CartStatusChangesModalHost'
 
 export type StepKey = 'cart' | 'address' | 'delivery' | 'payment'
 
@@ -61,14 +62,12 @@ export default function Cart() {
     const router = useRouter()
     const { isDesktop } = useResponsive()
     const t = useTranslations()
-    const { cart,refetch } = useCartActions()
+    const { cart, refetch } = useCartActions()
     const [currentStep, setCurrentStep] = useState<StepKey>('cart')
     const stepRefs = useRef<(HTMLDivElement | null)[]>([])
 
     const { setHeader } = useContext(dashboardCTX) || {}
     const prevStepRef = useRef<string | undefined>(undefined)
-
-
 
     useEffect(() => {
         if (prevStepRef.current !== (step as string | undefined)) {
@@ -293,6 +292,7 @@ export default function Cart() {
                     'fixed bottom-0 left-0 right-0 top-0 z-[51] overflow-y-auto'
             )}
         >
+            <CartStatusChangesModalHost />
             {currentStep === 'cart' ? (
                 <HeaderMobileMinimal />
             ) : (
