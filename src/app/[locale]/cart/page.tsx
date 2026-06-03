@@ -10,5 +10,5 @@ export async function generateMetadata() {
 }
 
 export default function CartPage() {
-    return <Cart step={StepKey.cart} />
+    return<Cart step={'cart' as StepKey}/>
 }

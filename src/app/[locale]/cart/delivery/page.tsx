@@ -3,6 +3,6 @@ import Cart, { StepKey } from '@/components/checkout/cart/Cart'
 
 export default function page() {
   return (
-    <Cart step={StepKey.delivery} />
+    <Cart step={'delivery' as StepKey} />
   )
 }

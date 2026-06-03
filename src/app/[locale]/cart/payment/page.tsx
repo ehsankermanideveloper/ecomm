@@ -4,6 +4,6 @@ import type { FC } from 'react'
 interface pageProps {}
 
 const page: FC<pageProps> = ({}) => {
-    return <Cart step={StepKey.payment} />
+    return <Cart step={'payment' as StepKey} />
 }
 export default page
