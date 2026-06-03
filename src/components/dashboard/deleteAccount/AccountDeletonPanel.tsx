@@ -7,6 +7,8 @@ import { useTranslations } from 'next-intl'
 import useUserData from '@/queries/user/useUserData'
 import { cn } from '@/lib/utils'
 import { UserDeletionRequestStatusEnum } from '@/_types/user'
+import CountdownTimer from '@/components/downTimer'
+import { useCountdown } from '@/components/auth/hooks/useTimeLeft'
 
 export default function AccountDeletionPanel({
     onCancel,
@@ -15,39 +17,24 @@ export default function AccountDeletionPanel({
     onCancel?: () => void
     className?: string
 }) {
-    const { refetch, status, userData } = useUserData()
-    const endsAt = new Date(
-        Date.now() +
-            (userData?.deletionRequestRemaining ||
-            userData?.deletionRequestRemaining == 0
-                ? Number(userData?.deletionRequestRemaining) * 1000
-                : 15 * 60 * 1000)
-    ).toISOString()
+    const { userData, logoutUser } = useUserData()
 
-    const endTime = React.useMemo(() => new Date(endsAt).getTime(), [endsAt])
-
-    const [remaining, setRemaining] = React.useState(() => endTime - Date.now())
-
+    const { secondsLeft } = useCountdown({
+        seconds: userData?.deletionRequestRemaining || 0,
+    })
     React.useEffect(() => {
-        const id = setInterval(() => setRemaining(endTime - Date.now()), 1000)
-        return () => clearInterval(id)
-    }, [endTime])
-
-    const { mm, ss } = formatRemainingTime(remaining)
-
-    React.useEffect(() => {
-        if (remaining == 0 && status !== 'loading') {
-            refetch()
+        if (
+            secondsLeft === 1 &&
+            userData?.deletionRequestStatus ===
+                UserDeletionRequestStatusEnum.PENDING_CONFIRMATION
+        ) {
+            logoutUser()
         }
-    }, [remaining])
+    }, [secondsLeft])
 
     const t = useTranslations()
 
-    if (
-        !userData?.deletionRequestStatus ||
-        (Number(mm) === 0 && Number(ss) === 0)
-    )
-        return
+    if (!userData?.deletionRequestStatus) return
 
     return (
         userData?.deletionRequestStatus !==
@@ -81,23 +68,28 @@ export default function AccountDeletionPanel({
                                     'immediately-to-ensure-the-security-of-your-account-Unauthorized-actions-may-indicate-that-your-account-has-been-compromised'
                                 )}
                             </AlertDescription>
-                            {Number(mm) === 0 && Number(ss) === 0 ? (
-                                ''
-                            ) : (
-                                <div className="da flex items-center gap-2 pt-2 text-sm font-medium text-amber-900">
-                                    <Clock className="h-4 w-4" aria-hidden />
-                                    <span className="font-semibold text-warning-600">
-                                        {t('Time-remaining')}
-                                    </span>
-                                    <span
-                                        aria-live="polite"
-                                        aria-atomic="true"
-                                        className="tabular-nums"
-                                    >
-                                        {mm}:{ss}
-                                    </span>
-                                </div>
-                            )}
+
+                            <div className="da flex items-center gap-2 pt-2 text-sm font-medium text-amber-900">
+                                <Clock className="h-4 w-4" aria-hidden />
+                                <span className="font-semibold text-warning-600">
+                                    {t('Time-remaining')}
+                                </span>
+                                <span
+                                    aria-live="polite"
+                                    aria-atomic="true"
+                                    className="tabular-nums"
+                                >
+                                    <CountdownTimer
+                                        timeLeft={secondsLeft}
+                                        showSlider={false}
+                                        seconds={
+                                            userData?.deletionRequestRemaining ||
+                                            0
+                                        }
+                                        className="mx-auto"
+                                    />
+                                </span>
+                            </div>
                         </div>
                     </div>
                 </Alert>
