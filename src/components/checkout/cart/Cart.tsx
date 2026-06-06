@@ -372,7 +372,7 @@ export default function Cart() {
                 <OrderSummary
                     className="relative mt-10 w-full lg:sticky lg:top-10 lg:mt-0 lg:!max-w-[26.31rem]"
                     disabledButton={
-                        isAddressesPending ||
+                        (currentStep === 'address' && isAddressesPending) ||
                         (currentStep === 'address' &&
                             addresses?.result?.length == 0) ||
                         !cart?.cartItems?.length ||
@@ -388,7 +388,10 @@ export default function Cart() {
                     submit={currentStep === 'payment' && selectedStripe()}
                     onClickHandle={handleCheckout}
                     summary={cart?.summary}
-                    isLoading={isLoading || isAddressesPending}
+                    isLoading={
+                        isLoading ||
+                        (currentStep === 'address' && isAddressesPending)
+                    }
                 />
             </ContainerPrimary>
         </div>
