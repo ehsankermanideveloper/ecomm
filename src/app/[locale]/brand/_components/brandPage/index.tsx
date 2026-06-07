@@ -2,6 +2,7 @@
 
 import { FilterSearch } from 'iconsax-react'
 
+import Breadcrumb, { type BreadcrumbItem } from '@/components/breadcrumb'
 import { MobileFilterLayout } from '@/components/productList/filters/mobileFilterLayout'
 import ChangeProductDirectionItem from '@/components/productList/products/ChangeProductDirectionItem'
 import useFilterQuery from '@/hooks/useFilterQuery'
@@ -18,12 +19,14 @@ import ShowTitle from './ShowTitle'
 
 type BrandPageProps = {
     title: string
+    breadcrumbData?: BreadcrumbItem[]
     initialData?: Response<ResultPLP>
     initialFetchSort?: string
 }
 
 export default function BrandPage({
     title,
+    breadcrumbData = [],
     initialData,
     initialFetchSort = '',
 }: BrandPageProps) {
@@ -51,6 +54,10 @@ export default function BrandPage({
 
     return (
         <div className="my-4 grid w-full grid-cols-12 gap-2 lg:gap-6">
+            <Breadcrumb
+                className="col-span-12 my-2 lg:my-4"
+                data={breadcrumbData}
+            />
             <>
                 <div className="scroll-0 col-span-12 flex w-full flex-col items-start justify-start gap-1 overflow-auto lg:hidden">
                     <div className="flex w-full flex-row items-center justify-between lg:hidden">
@@ -69,7 +76,6 @@ export default function BrandPage({
                         </div>
                         <ChangeProductDirectionItem />
                     </div>
-                    <ShowTitle brandTitle={title} />
                 </div>
 
                 {isLoading ? (

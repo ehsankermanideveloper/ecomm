@@ -1237,5 +1237,7 @@
     "download-qr-code": "دانلود QR Code",
     "downloading": "در حال دانلود",
     "productMetaTitle": "خرید {name} - چهارسوق",
-    "productMetaDescription": "خرید آنلاین {name} در افغانستان با بهترین قیمت از چهارسوق."
+    "productMetaDescription": "خرید آنلاین {name} در افغانستان با بهترین قیمت از چهارسوق.",
+    "brandMetaTitle": "خرید محصولات {name} با قیمت مناسب - چهارسوق",
+    "brandMetaDescription": "محصولات {name} را در چهارسوق ببینید، قیمت‌ها و مشخصات کالاها را بررسی کنید و خرید خود را به‌صورت انترنتی و پرداخت درب منزل انجام دهید."
 }
