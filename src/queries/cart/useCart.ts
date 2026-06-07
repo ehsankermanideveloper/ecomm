@@ -492,8 +492,7 @@ export const useCartActions = () => {
         if (getDataMutate?.data?.success && getDataMutate?.data?.result) {
             setCartData(getDataMutate?.data?.result)
         }
-        ;[getDataMutate?.data]
-    })
+    }, [getDataMutate?.data])
 
     const addToCart = useMutation({
         mutationFn: addToCartAPI,
