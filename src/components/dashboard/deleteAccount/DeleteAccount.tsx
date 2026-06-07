@@ -11,7 +11,7 @@ import useProfile from '@/queries/profile/useProfile'
 import useUserData from '@/queries/user/useUserData'
 import { ArrowLeft, Clock, Danger } from 'iconsax-react'
 import { useLocale, useTranslations } from 'next-intl'
-import { useEffect, useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { toast } from 'react-toastify'
 
 import ModalConfirmDeleteAccount from '@/app/[locale]/dashboard/profile/_components/deleteAccount/ModalConfirmDeleteAccount'
@@ -28,6 +28,11 @@ export default function DeleteAccountPage() {
     const largeScreen = useLargeScreen()
 
     const { user, refetch, logoutUser } = useUserData()
+
+    React.useEffect(() => {
+        refetch()
+    }, [])
+
     const userData = user?.user
 
     const { cancelDeletion } = useProfile()

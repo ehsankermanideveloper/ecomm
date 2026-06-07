@@ -17,8 +17,11 @@ export default function AccountDeletionPanel({
     onCancel?: () => void
     className?: string
 }) {
-    const { userData, logoutUser } = useUserData()
+    const { userData, logoutUser, refetch } = useUserData()
 
+    React.useEffect(() => {
+        refetch()
+    }, [])
     const { secondsLeft } = useCountdown({
         seconds: userData?.deletionRequestRemaining || 0,
     })
