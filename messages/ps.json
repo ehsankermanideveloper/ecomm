@@ -1231,5 +1231,7 @@
     "download-qr-code": "QR Code ډاونلوډ",
     "downloading": "در حال ډاونلوډ",
     "productMetaTitle": "د {name} پیرود - چهارسوق",
-    "productMetaDescription": "{name} په افغانستان کې د چهارسوق له لارې په غوره بیه آنلاین واخلئ."
+    "productMetaDescription": "{name} په افغانستان کې د چهارسوق له لارې په غوره بیه آنلاین واخلئ.",
+    "brandMetaTitle": "د {name} محصولات په مناسب بیه - چهارسوق",
+    "brandMetaDescription": "د {name} محصولات په چهارسوق وګورئ، بیې او مشخصات وڅارئ او آنلاین پیرود وکړئ."
 }
