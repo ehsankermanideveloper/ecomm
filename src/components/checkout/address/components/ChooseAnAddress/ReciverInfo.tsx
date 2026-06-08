@@ -20,7 +20,7 @@ export default function ReceiverInfo() {
     const phone = userData?.phoneFormatted
     const canGetRecipientInfoFromUserData = user?.isAfgPhone
 
-    console.log({ userData, canGetRecipientInfoFromUserData }, user?.isAfgPhone)
+   
 
     const { countries } = useAddresses()
 

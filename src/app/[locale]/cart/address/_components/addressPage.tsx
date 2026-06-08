@@ -69,7 +69,7 @@ export default function Address({ step }: { step: StepKey }) {
                 name: cart?.address?.name,
                 phone: cart?.address?.phoneFormatted,
             },
-            deliveryInstructions: cart?.address?.deliveryDescription || '',
+            deliveryInstructions: cart?.address?.deliveryInstructions || '',
         },
     })
 
