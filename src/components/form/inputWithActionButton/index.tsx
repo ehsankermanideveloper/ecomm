@@ -9,7 +9,7 @@ const InputWithActionButton = forwardRef<
     return (
         <div
             className={cn(
-                'relative z-20 flex w-full flex-col gap-1',
+                'relative  flex w-full flex-col gap-1',
                 className
             )}
         >

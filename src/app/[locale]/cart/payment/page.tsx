@@ -1,3 +1,5 @@
+'use client'
+
 import Cart, { StepKey } from '@/components/checkout/cart/Cart'
 import type { FC } from 'react'
 

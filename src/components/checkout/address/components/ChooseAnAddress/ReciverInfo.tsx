@@ -13,12 +13,14 @@ import { Controller, useFormContext } from 'react-hook-form'
 
 export default function ReceiverInfo() {
     const t = useTranslations()
-    const { userData } = useUserData()
+    const { user, userData } = useUserData()
 
     const lastName = userData?.lastName
     const firstName = userData?.firstName
     const phone = userData?.phoneFormatted
-    const canGetRecipientInfoFromUserData = userData?.isAfgPhone
+    const canGetRecipientInfoFromUserData = user?.isAfgPhone
+
+    console.log({ userData, canGetRecipientInfoFromUserData }, user?.isAfgPhone)
 
     const { countries } = useAddresses()
 
@@ -83,11 +85,7 @@ export default function ReceiverInfo() {
                                 watch('recipient.isRecipientMyself') &&
                                     'bg-grayscale-50 text-grayscale-600'
                             )}
-                            onFocus={onFocusScroll}
                             {...field}
-                            onBlur={() => {
-                                field.onBlur()
-                            }}
                         />
                     )}
                 />

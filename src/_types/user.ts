@@ -2,7 +2,7 @@ import { LocaleCode } from '@/hooks/useLocale'
 import { NotificationType } from './notification'
 import { ThemeEnum } from '@/queries/user/getUserData'
 import { UserAgeRangeEnum } from '@/queries/auth'
-import { PhoneNumber } from '@/queries/types';
+import { PhoneNumber } from '@/queries/types'
 
 export enum VerifyStatus {
     REJECTED = 1,
@@ -26,7 +26,7 @@ export type InitUserDataType = {
         birthDate: string
         ageRange?: UserAgeRangeEnum
         phone: string
-        phoneFormatted:PhoneNumber
+        phoneFormatted: PhoneNumber
         email: string
         status: number
         avatarUrl: string | null
@@ -47,8 +47,8 @@ export type InitUserDataType = {
         rolePortal?: string
         signInPreference?: 'otp'
         theme?: ThemeEnum
-        isAfgPhone: boolean
     }
+    isAfgPhone: boolean
     address?: {
         isActive: boolean
         id: string

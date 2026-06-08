@@ -38,8 +38,9 @@ export const refetchToken = async (): Promise<string | boolean> => {
 export default function useUserData() {
     const data = useSelector(selectAuth)
     const queryClient = useQueryClient()
-    const { getData: getCartData, cart } = useCartActions()
+    const { getData: getCartData } = useCartActions()
     const dispatch = useAppDispatch()
+
 
     const userData = useQuery({
         queryKey: ['userData'],

@@ -1,3 +1,4 @@
+'use client'
 import React from 'react'
 import Address from './_components/addressPage'
 import { StepKey } from '@/components/checkout/cart/Cart';
