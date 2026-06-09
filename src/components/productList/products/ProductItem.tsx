@@ -39,8 +39,6 @@ const ProductItem: FC<ProductItemProps> = ({
         productCode,
     } = product
 
-    console.log({ product })
-
     return (
         <Link
             href={{
