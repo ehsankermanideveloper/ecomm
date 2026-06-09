@@ -18,6 +18,8 @@ import ModalConfirmDeleteAccount from '@/app/[locale]/dashboard/profile/_compone
 import { useDeleteAccount } from '@/app/[locale]/dashboard/profile/_hooks/useDeleteAccount'
 import CancelOrderOTPModal from '@/app/[locale]/dashboard/order/_components/shared/cancel-order/CancelOrderOTPModal'
 import { formatRemainingTime } from './AccountDeletonPanel'
+import CountdownTimer from '@/components/downTimer'
+import { useCountdown } from '@/components/auth/hooks/useTimeLeft'
 
 export default function DeleteAccountPage() {
     const router = useRouter()
@@ -29,6 +31,9 @@ export default function DeleteAccountPage() {
     const userData = user?.user
 
     const { cancelDeletion } = useProfile()
+    const { secondsLeft } = useCountdown({
+        seconds: userData?.deletionRequestRemaining || 0,
+    })
 
     const [isModalOpen, setIsModalOpen] = useState(false)
 
@@ -109,6 +114,7 @@ export default function DeleteAccountPage() {
                 {/* =========================
                     حالت درخواست در حال بررسی
                 ========================== */}
+
                 {userData?.deletionRequestStatus ===
                 UserDeletionRequestStatusEnum.PENDING_CONFIRMATION ? (
                     <>
@@ -131,9 +137,7 @@ export default function DeleteAccountPage() {
                             </p>
                         </div> */}
 
-                        {Number(mm) === 0 && Number(ss) === 0 ? (
-                            ''
-                        ) : (
+                        {userData?.deletionRequestRemaining && (
                             <div className="da flex items-center gap-2 pt-2 text-sm font-medium text-amber-900">
                                 <Clock className="h-4 w-4" aria-hidden />
                                 <span className="font-semibold text-warning-600">
@@ -144,7 +148,15 @@ export default function DeleteAccountPage() {
                                     aria-atomic="true"
                                     className="tabular-nums"
                                 >
-                                    {mm}:{ss}
+                                    <CountdownTimer
+                                        timeLeft={secondsLeft}
+                                        showSlider={false}
+                                        seconds={
+                                            userData?.deletionRequestRemaining ||
+                                            0
+                                        }
+                                        className="mx-auto"
+                                    />
                                 </span>
                             </div>
                         )}
