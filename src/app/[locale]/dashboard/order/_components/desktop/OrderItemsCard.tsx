@@ -106,6 +106,7 @@ const ItemActionButtons: FC<{
                 {/* استفاده از ResponsiveModal به صورت uncontrolled با trigger (مشابه فایل اول) */}
                 <ResponsiveModal
                     modalName={isLargeScreen ? undefined : t('writeAReview')}
+                    mobileBodyScroll
                     trigger={
                         <Button variant="secondary" size="sm">
                             {t('writeAReview')}

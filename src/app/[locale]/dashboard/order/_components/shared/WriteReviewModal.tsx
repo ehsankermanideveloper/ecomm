@@ -88,7 +88,7 @@ function ReviewFormContent({
             {/* Content */}
             <div
                 className={cn(
-                    'flex flex-col gap-4',
+                    'min-h-0 flex flex-col gap-4',
                     !isDesktop && 'flex-1 overflow-y-auto'
                 )}
             >
@@ -137,7 +137,8 @@ function ReviewFormContent({
             <div
                 className={cn(
                     'flex flex-col gap-2 pt-4',
-                    !isDesktop && 'border-t border-grayscale-100 p-4'
+                    !isDesktop &&
+                        'sticky bottom-0 border-t border-grayscale-100 bg-white p-4'
                 )}
             >
                 <div className={cn('flex items-center gap-2')}>
@@ -192,6 +193,7 @@ export function WriteReviewModal({
             onClose={onClose}
             trigger={trigger}
             modalName={isDesktop ? undefined : title}
+            mobileBodyScroll
             className={className}
             contentClassName="flex flex-col h-full"
         >

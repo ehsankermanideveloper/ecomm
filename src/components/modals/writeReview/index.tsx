@@ -314,7 +314,7 @@ export default function ModalWriteReview({
 
             <div
                 className={cn(
-                    'flex min-h-0 flex-col gap-5',
+                    'min-h-0 flex flex-col gap-5',
                     !isDesktop && 'flex-1 overflow-y-auto'
                 )}
             >
