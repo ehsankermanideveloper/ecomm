@@ -132,8 +132,7 @@ export function Lightbox({
 
             {/* تصویر */}
             <div className="relative flex h-full w-full items-center justify-center p-4">
-                 <Image
-                   loading="lazy"
+                <Image
                     src={images[currentIndex]}
                     alt={`Image ${currentIndex + 1}`}
                     fill
