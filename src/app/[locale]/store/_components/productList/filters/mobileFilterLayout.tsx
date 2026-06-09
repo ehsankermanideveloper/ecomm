@@ -32,10 +32,12 @@ export function MobileFilterLayout({
     const title = t('filters')
     const { filters: selectedFilters } = useFilterQuery()
 
-    const { attributes, brands } = selectedFilters
-    const selected = attributes.length + brands?.length > 0
+    const { attributes, brands, cityIds } = selectedFilters
+    const selectedNumber =
+        attributes.length + brands?.length + cityIds.length || 0
+    const selected = selectedNumber > 0
 
-    const text = `${t('filters')} (${attributes.length + brands?.length})`
+    const text = `${t('filters')} (${selectedNumber})`
 
     return (
         <Drawer>
