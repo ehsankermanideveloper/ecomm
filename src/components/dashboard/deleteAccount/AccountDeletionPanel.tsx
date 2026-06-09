@@ -72,7 +72,7 @@ export default function AccountDeletionPanel({
                                 )}
                             </AlertDescription>
 
-                            <div className="da flex items-center gap-2 pt-2 text-sm font-medium text-amber-900">
+                            <div className="flex items-center gap-2 pt-2 text-sm font-medium text-amber-900">
                                 <Clock className="h-4 w-4" aria-hidden />
                                 <span className="font-semibold text-warning-600">
                                     {t('Time-remaining')}

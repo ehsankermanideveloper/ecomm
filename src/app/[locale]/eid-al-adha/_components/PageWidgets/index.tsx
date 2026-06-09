@@ -1,6 +1,6 @@
 import CarouselCategories from '@/components/carousels/categories'
 import CarouselProducts from '@/components/carousels/products'
-import AccountDeletionPanel from '@/components/dashboard/deleteAccount/AccountDeletonPanel'
+import AccountDeletionPanel from '@/components/dashboard/deleteAccount/AccountDeletionPanel'
 import HeroCarouselLoading from '@/components/homePageWidgets/heroCarousel/HeroCarouselLoading'
 import { ServicesWidgetSkeleton } from '@/components/homePageWidgets/Services'
 import SpacialDiscounts from '@/components/homePageWidgets/SpacialDiscounts'

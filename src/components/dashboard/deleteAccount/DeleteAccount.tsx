@@ -17,7 +17,7 @@ import { toast } from 'react-toastify'
 import ModalConfirmDeleteAccount from '@/app/[locale]/dashboard/profile/_components/deleteAccount/ModalConfirmDeleteAccount'
 import { useDeleteAccount } from '@/app/[locale]/dashboard/profile/_hooks/useDeleteAccount'
 import CancelOrderOTPModal from '@/app/[locale]/dashboard/order/_components/shared/cancel-order/CancelOrderOTPModal'
-import { formatRemainingTime } from './AccountDeletonPanel'
+import { formatRemainingTime } from './AccountDeletionPanel'
 import CountdownTimer from '@/components/downTimer'
 import { useCountdown } from '@/components/auth/hooks/useTimeLeft'
 
