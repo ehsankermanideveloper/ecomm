@@ -36,7 +36,7 @@ export default function CartStatusBanner({ banner }: { banner: StatusBanner }) {
     return (
         <div
             className={cn(
-                'flex gap-3 rounded-xl border p-3',
+                'flex gap-3 rounded-xl border p-3 text-xs',
                 styles.container
             )}
         >
@@ -45,10 +45,10 @@ export default function CartStatusBanner({ banner }: { banner: StatusBanner }) {
                 aria-hidden
             />
             <div className="min-w-0 space-y-1">
-                <p className={cn('text-sm font-semibold', styles.title)}>
+                <p className={cn(' font-semibold', styles.title)}>
                     {banner.title}
                 </p>
-                <p className="text-sm leading-relaxed text-warning-700 ">
+                <p className=" leading-relaxed text-warning-700 ">
                     {banner.description}
                 </p>
             </div>

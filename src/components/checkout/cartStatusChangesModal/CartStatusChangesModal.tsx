@@ -23,18 +23,20 @@ export default function CartStatusChangesModal({ items, onDismiss }: Props) {
     const { isDesktop } = useResponsive()
     const { acknowledgeChanges, cart } = useCartActions()
 
-    const handleDismiss = useCallback(() => {
-        if (cart?.id) acknowledgeChanges.mutate(cart?.id)
-    }, [acknowledgeChanges, cart])
+    const handleDismiss = () => {
+        if (cart?.id) {
+            acknowledgeChanges.mutate(cart?.id)
+        }
+    }
 
     useEffect(() => {
-        if (acknowledgeChanges.isSuccess) {
+        if (acknowledgeChanges?.isSuccess) {
             onDismiss()
         }
-    }, [acknowledgeChanges.isSuccess, onDismiss])
+    }, [acknowledgeChanges?.isSuccess, onDismiss])
 
     return (
-        <div className="flex h-full flex-col lg:max-h-[min(90vh,40rem)]">
+        <div className="flex h-full flex-col lg:h-fit lg:max-h-[min(90vh,40rem)]">
             <div className="flex flex-col gap-4 border-b border-grayscale-200 p-6 pb-4">
                 {isDesktop && (
                     <div className="flex h-12 w-12 items-center justify-center rounded-full border-8 border-primary-50 bg-primary-100 text-primary-600">
@@ -111,8 +113,8 @@ export default function CartStatusChangesModal({ items, onDismiss }: Props) {
                 <Button
                     className="w-full lg:w-auto"
                     onClick={handleDismiss}
-                    loading={acknowledgeChanges.isPending}
-                    disabled={acknowledgeChanges.isPending}
+                    loading={acknowledgeChanges?.isPending}
+                    disabled={acknowledgeChanges?.isPending}
                 >
                     {t('cart-status-changes-understood')}
                 </Button>
