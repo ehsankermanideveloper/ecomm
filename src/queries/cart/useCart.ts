@@ -291,7 +291,7 @@ export type AddRecipientInfoAPIProps = {
         name: string
         phone: { phonePrefix: string; phoneNumber: string }
     }
-    deliveryInstructions?: string
+    deliveryDescription?: string
 }
 
 const addRecipientInfoAPI = async ({

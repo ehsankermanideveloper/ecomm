@@ -150,7 +150,7 @@ export default function ReceiverInfo() {
 
             <Controller
                 control={control}
-                name="deliveryInstructions"
+                name="deliveryDescription"
                 render={({ field }) => (
                     <div>
                         <span className="text-sm font-semibold text-grayscale-700">

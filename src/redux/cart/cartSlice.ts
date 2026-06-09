@@ -121,7 +121,7 @@ type CartAddress = AddressType & {
     name?: string
     phone?: string
     phoneFormatted: PhoneNumber
-    deliveryInstructions?: string
+
 }
 
 export interface CartData {
