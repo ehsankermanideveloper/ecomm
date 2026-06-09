@@ -52,14 +52,12 @@ export default function DesktopHeader({
     )
 
     return (
-        <>
-            <div className="sticky top-0 z-50 hidden flex-col lg:flex">
-                <HeadUp locale={locale} />
-            </div>
-            <section className="z-10 hidden flex-col lg:flex">
+        <div className="sticky top-0 z-50 hidden flex-col lg:flex">
+            <HeadUp locale={locale} />
+            <section className="z-40 flex flex-col">
                 {categories}
                 <MegaMenu categoryTree={categoryTree} />
             </section>
-        </>
+        </div>
     )
 }
