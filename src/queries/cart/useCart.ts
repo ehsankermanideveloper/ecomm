@@ -440,6 +440,34 @@ export const getSecretKeyByCartIdAPI =
         return null
     }
 
+const acknowledgeChangesAPI = async (
+    cartId: string
+): Promise<Response<CartData> | null> => {
+    const response = await fetchWithAuth(
+        `/v2/carts/${cartId}/acknowledge-changes`,
+        {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+        }
+    )
+        .then(async (data) => {
+            if (
+                data.status == 400 ||
+                data.status == 404 ||
+                data.status == 500
+            ) {
+                await newCartId()
+            }
+            return data
+        })
+        .catch((error) => {
+            console.log({ error })
+            return null
+        })
+    if (response) return response.json()
+    return null
+}
+
 export const useCartActions = () => {
     const { setLoading } = useLoading()
     const locale = useLocale()
@@ -674,6 +702,23 @@ export const useCartActions = () => {
         },
     })
 
+    const  acknowledgeChanges  = useMutation({
+        mutationFn: acknowledgeChangesAPI,
+        onSuccess: async (data) => {
+            if (data?.success && data?.result) {
+                setCartData(data.result)
+            } else {
+                toast.error(data?.snackbar?.message)
+                refetch()
+            }
+            setLoading(false)
+        },
+        onError: () => {
+            refetch()
+            setLoading(false)
+        },
+    })
+
     return {
         getData: refetch,
         addToCart,
@@ -692,5 +737,6 @@ export const useCartActions = () => {
         partialAddInfoPending,
         secretKeyByCartId,
         setCartData,
+        acknowledgeChanges,
     }
 }

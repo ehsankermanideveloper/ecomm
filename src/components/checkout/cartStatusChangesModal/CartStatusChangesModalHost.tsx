@@ -2,12 +2,11 @@
 
 import { useCallback, useEffect, useState } from 'react'
 
+import Modal2 from '@/components/modals/modal2'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { dismissStatusBanners } from '@/redux/cart/cartSlice'
 import { useAppDispatch, useAppSelector } from '@/redux/store'
 import CartStatusChangesModal from './CartStatusChangesModal'
-import { ResponsiveModal } from '@/components/modals/responsive-modal'
-import Modal2 from '@/components/modals/modal2'
 
 export default function CartStatusChangesModalHost() {
     const dispatch = useAppDispatch()
@@ -41,7 +40,7 @@ export default function CartStatusChangesModalHost() {
             trigger={null}
             open={open}
             onClose={() => handleDismiss()}
-            className="h-[95dvh] lg:max-h-[90vh] lg:w-[calc(100%-2rem)] w-full lg:max-w-[42rem] gap-0 overflow-hidden rounded-2xl border-none p-0"
+            className="h-[95dvh] w-full gap-0 overflow-hidden rounded-2xl border-none p-0 lg:max-h-[90vh] lg:w-[calc(100%-2rem)] lg:max-w-[42rem]"
         />
     )
     return (

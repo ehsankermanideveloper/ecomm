@@ -255,10 +255,10 @@ const cartSlice = createSlice({
             state.error = action.payload
         },
         setCart(state, action: PayloadAction<CartData>) {
-            console.log('hello')
             state.changedItems = action.payload?.cartItems?.filter(
                 (item) => item?.statusBanners && item?.statusBanners?.length > 0
             )
+
             state.cart = {
                 ...action.payload,
             }
@@ -266,8 +266,8 @@ const cartSlice = createSlice({
             state.isLoading = false
         },
         dismissStatusBanners(state) {
-            // if (!state.cart?.cartItems) return
-            // state.changedItems = []
+            if (!state.cart?.cartItems) return
+            state.changedItems = []
         },
     },
 })

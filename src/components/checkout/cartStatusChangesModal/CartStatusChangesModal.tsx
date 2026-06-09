@@ -1,15 +1,17 @@
 'use client'
 
-import Image from 'next/image'
-import { useTranslations } from 'next-intl'
 import { Refresh } from 'iconsax-react'
+import { useTranslations } from 'next-intl'
+import Image from 'next/image'
 
 import ShowPrice from '@/components/showPrice'
 import { Button } from '@/components/ui/button'
+import useResponsive from '@/lib/useResponsive'
+import { useCartActions } from '@/queries/cart/useCart'
 import { CartItem } from '@/redux/cart/cartSlice'
+import { useCallback, useEffect } from 'react'
 import ShowItemProperties from '../cart/components/ShowItemProperties'
 import CartStatusBanner from './CartStatusBanner'
-import useResponsive from '@/lib/useResponsive'
 
 type Props = {
     items: CartItem[]
@@ -19,8 +21,20 @@ type Props = {
 export default function CartStatusChangesModal({ items, onDismiss }: Props) {
     const t = useTranslations()
     const { isDesktop } = useResponsive()
+    const { acknowledgeChanges, cart } = useCartActions()
+
+    const handleDismiss = useCallback(() => {
+        if (cart?.id) acknowledgeChanges.mutate(cart?.id)
+    }, [acknowledgeChanges, cart])
+
+    useEffect(() => {
+        if (acknowledgeChanges.isSuccess) {
+            onDismiss()
+        }
+    }, [acknowledgeChanges.isSuccess, onDismiss])
+
     return (
-        <div className="flex h-full lg:max-h-[min(90vh,40rem)] flex-col">
+        <div className="flex h-full flex-col lg:max-h-[min(90vh,40rem)]">
             <div className="flex flex-col gap-4 border-b border-grayscale-200 p-6 pb-4">
                 {isDesktop && (
                     <div className="flex h-12 w-12 items-center justify-center rounded-full border-8 border-primary-50 bg-primary-100 text-primary-600">
@@ -93,8 +107,13 @@ export default function CartStatusChangesModal({ items, onDismiss }: Props) {
                 </div>
             </div>
 
-            <div className="border-t  border-grayscale-200 p-6 pt-4">
-                <Button className="w-full  lg:w-auto  " onClick={onDismiss}>
+            <div className="border-t border-grayscale-200 p-6 pt-4">
+                <Button
+                    className="w-full lg:w-auto"
+                    onClick={handleDismiss}
+                    loading={acknowledgeChanges.isPending}
+                    disabled={acknowledgeChanges.isPending}
+                >
                     {t('cart-status-changes-understood')}
                 </Button>
             </div>
