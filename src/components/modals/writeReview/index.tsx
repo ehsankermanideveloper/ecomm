@@ -5,6 +5,7 @@ import type { SuggestedInstanceProps } from '@/components/product/type'
 import { Button } from '@/components/ui/button'
 import useUrl from '@/hooks/useUrl'
 import type { Locale } from '@/i18n/routing'
+import { withRouteLoadingSuppressed } from '@/lib/routeTransitionLoadingGuard'
 import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
 import { getProductData } from '@/queries/product/getProductData'
@@ -151,7 +152,9 @@ export default function ModalWriteReview({
                 toast.success(res?.snackbar?.message)
                 queryClient.invalidateQueries({ queryKey: ['get-reviews'] })
                 if (typeof window !== 'undefined') {
-                    window.history.pushState(null, '', url)
+                    withRouteLoadingSuppressed(() => {
+                        window.history.pushState(null, '', url)
+                    })
                 }
             } else {
                 toast.error(res?.snackbar?.message)

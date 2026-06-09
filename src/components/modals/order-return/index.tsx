@@ -1,6 +1,7 @@
 'use client'
 import { cardOrderContext } from '@/app/[locale]/dashboard/order/_components/shared/OrderDetailsList'
 import useUrl from '@/hooks/useUrl'
+import { withRouteLoadingSuppressed } from '@/lib/routeTransitionLoadingGuard'
 import {
     TicketTypeEnum,
     useTicketingData,
@@ -58,8 +59,11 @@ export default function ModalOrderReturn({ id }: { id: string }) {
         if (createTicket?.isSuccess) {
             ctx?.setRepurchase(false)
             ctx?.setReturnList([])
-            if (typeof window !== undefined)
-                window.history.pushState(null, '', url)
+            if (typeof window !== 'undefined') {
+                withRouteLoadingSuppressed(() => {
+                    window.history.pushState(null, '', url)
+                })
+            }
             reset()
         }
     }, [createTicket?.isSuccess])
