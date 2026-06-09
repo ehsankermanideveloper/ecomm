@@ -28,6 +28,8 @@ interface ResponsiveModalProps {
     desktopWidth?: string
     /** Height for desktop modal (default: max-h-[90vh]) */
     desktopHeight?: string
+    /** On mobile, let modal body own scrolling (single-scroll layout) */
+    mobileBodyScroll?: boolean
 }
 
 export function ResponsiveModal({
@@ -41,6 +43,7 @@ export function ResponsiveModal({
     children,
     desktopWidth = 'max-w-[406px]',
     desktopHeight = 'max-h-[90vh]',
+    mobileBodyScroll = false,
 }: ResponsiveModalProps) {
     const { isDesktop } = useResponsive()
     const dir = useDir()
@@ -127,7 +130,8 @@ export function ResponsiveModal({
                 <DialogContent
                     dir={dir}
                     className={cn(
-                        'fixed inset-0 z-50 flex flex-col overflow-y-auto rounded-none bg-white p-0',
+                        'fixed inset-0 z-50 flex flex-col rounded-none bg-white p-0',
+                        mobileBodyScroll ? 'overflow-hidden' : 'overflow-y-auto',
 
                         'translate-x-0 translate-y-0',
                         'scale-100',
@@ -172,7 +176,10 @@ export function ResponsiveModal({
 
                     <div
                         className={cn(
-                            'w-full flex-1 overflow-y-auto px-6 py-6',
+                            'w-full flex-1 px-6 py-6',
+                            mobileBodyScroll
+                                ? 'min-h-0 overflow-hidden'
+                                : 'overflow-y-auto',
                             contentClassName
                         )}
                     >
