@@ -1,11 +1,9 @@
 'use client'
 import useLoading from '@/hooks/useLoading'
-import useLocale from '@/hooks/useLocale'
-import { CartData, selectCart, setCart } from '@/redux/cart/cartSlice'
+import { CartData, getCart, selectCart, setCart } from '@/redux/cart/cartSlice'
 import { openAddToCartSuccessModal } from '@/redux/modal/modalSlice'
 import { useAppDispatch, useAppSelector } from '@/redux/store'
 import { useMutation } from '@tanstack/react-query'
-import { useEffect } from 'react'
 import { toast } from 'react-toastify'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
@@ -147,29 +145,7 @@ export const mergeCartAPI = async ({
     return response.json()
 }
 
-export const getCartAPI = async (): Promise<Response<CartData>> => {
-    const cartId = await getCartId()
-
-    const response = await fetchWithAuth(`/v2/carts/${cartId}`, {
-        method: 'GET',
-    })
-        .then(async (data) => {
-            if (
-                data.status == 400 ||
-                data.status == 404 ||
-                data.status == 500
-            ) {
-                await newCartId()
-            }
-            return data
-        })
-        .catch((error) => {
-            console.log({ error })
-            return null
-        })
-
-    return response?.json()
-}
+export { getCartAPI } from './cartApi'
 
 export type GetDeliveryDate = {
     success: boolean
@@ -470,7 +446,6 @@ const acknowledgeChangesAPI = async (
 
 export const useCartActions = () => {
     const { setLoading } = useLoading()
-    const locale = useLocale()
     const dispatchFunc = useAppDispatch()
     const cartData = useAppSelector(selectCart)
 
@@ -497,30 +472,9 @@ export const useCartActions = () => {
         dispatchFunc(setCart(cart))
     }
 
-    const getDataMutate = useMutation({
-        mutationKey: ['getCartAPI', locale?.locale],
-        mutationFn: getCartAPI,
-        onSuccess: async (data) => {
-            console.log({ data })
-        },
-    })
-
     const refetch = () => {
-        getDataMutate.mutate()
+        dispatchFunc(getCart())
     }
-
-    useEffect(() => {
-        if (!getDataMutate?.isPending && !cartData?.cart?.id) {
-            console.log('Fetching cart data...')
-            refetch()
-        }
-    }, [])
-
-    useEffect(() => {
-        if (getDataMutate?.data?.success && getDataMutate?.data?.result) {
-            setCartData(getDataMutate?.data?.result)
-        }
-    }, [getDataMutate?.data])
 
     const addToCart = useMutation({
         mutationFn: addToCartAPI,
@@ -561,7 +515,10 @@ export const useCartActions = () => {
             console.log(error.message)
         },
     })
-    const updateCartItemQuantity = useMutation({
+    const {
+        mutate: updateCartItemQuantity,
+        isPending: updateCartItemQuantityPending,
+    } = useMutation({
         mutationFn: updateCartItemQuantityAPI,
         onSuccess: async (data) => {
             if (data?.success && data?.result) {
@@ -702,7 +659,7 @@ export const useCartActions = () => {
         },
     })
 
-    const  acknowledgeChanges  = useMutation({
+    const acknowledgeChanges = useMutation({
         mutationFn: acknowledgeChangesAPI,
         onSuccess: async (data) => {
             if (data?.success && data?.result) {
@@ -727,6 +684,7 @@ export const useCartActions = () => {
         mergeCartItems,
         cart: cartData?.cart,
         updateCartItemQuantity,
+        updateCartItemQuantityPending,
         partialAddInfo,
         deliveryDates,
         getDeliveryDates,

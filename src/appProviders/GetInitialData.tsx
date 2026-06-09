@@ -8,21 +8,24 @@ interface GetInitialDataProps {}
 
 const GetInitialData: FC<GetInitialDataProps> = ({}) => {
     const { getData, setCartData, cart } = useCartActions()
-    const { userData, accessToken } = useUserData()
+    const { userData, accessToken, isUserReady } = useUserData()
 
     useEffect(() => {
+        if (!isUserReady) return
+
         if (userData && accessToken && cart?.userId === null) {
-            mergeCartAPI({ accessToken }).then((cart) => {
-                if (cart?.result?.id) {
-                    setCartData(cart?.result)
-                    addCartIdToCookies({ cartId: cart.result.id })
+            mergeCartAPI({ accessToken }).then((mergedCart) => {
+                if (mergedCart?.success && mergedCart?.result?.id) {
+                    setCartData(mergedCart.result)
+                    addCartIdToCookies({ cartId: mergedCart.result.id })
                 } else {
                     getData()
                 }
             })
+        } else {
             getData()
         }
-    }, [userData, accessToken])
+    }, [userData, accessToken, isUserReady])
 
     return null
 }

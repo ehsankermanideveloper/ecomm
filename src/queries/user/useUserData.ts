@@ -71,7 +71,7 @@ export default function useUserData() {
             queryKey: ['userData'],
         })
 
-        getCartData.refetch()
+        getCartData()
 
         if (refreshToken) await clearCartIdFromCookies()
     }
@@ -98,6 +98,7 @@ export default function useUserData() {
         user: data?.user,
         status: data?.status,
         userData: data?.user?.user,
+        isUserReady: userData.isFetched,
         refetch,
         updateUserData,
         updateUserPending,

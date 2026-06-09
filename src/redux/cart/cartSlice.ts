@@ -4,8 +4,24 @@ import { Galleries } from '@/components/modals/product-gallery/type'
 import { FieldsValueProduct } from '@/components/product/type'
 import { AddressType } from '@/queries/addresses/addresses'
 import { FormattedPrice } from '@/queries/types'
-import { createSlice, PayloadAction } from '@reduxjs/toolkit'
+import { getCartAPI } from '@/queries/cart/cartApi'
+import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { RootState } from '../store'
+
+export const getCart = createAsyncThunk(
+    'cart/getCart',
+    async (_, { rejectWithValue }) => {
+        const response = await getCartAPI()
+
+        if (response?.success && response?.result) {
+            return response.result
+        }
+
+        return rejectWithValue(
+            response?.snackbar?.message || 'Failed to fetch cart'
+        )
+    }
+)
 
 export enum StatusBannerValue {
     INVENTORY_CHANGE = 'inventory_change',
@@ -248,6 +264,7 @@ const cartSlice = createSlice({
     name: 'cart',
     initialState,
     reducers: {
+
         setLoading(state, action: PayloadAction<boolean>) {
             state.isLoading = action.payload
         },
@@ -269,6 +286,31 @@ const cartSlice = createSlice({
             if (!state.cart?.cartItems) return
             state.changedItems = []
         },
+    },
+    extraReducers: (builder) => {
+        builder
+            .addCase(getCart.pending, (state) => {
+                state.isLoading = true
+                state.error = null
+            })
+            .addCase(getCart.fulfilled, (state, action) => {
+                state.changedItems = action.payload?.cartItems?.filter(
+                    (item) =>
+                        item?.statusBanners && item?.statusBanners?.length > 0
+                )
+                state.cart = {
+                    ...action.payload,
+                }
+                state.error = null
+                state.isLoading = false
+            })
+            .addCase(getCart.rejected, (state, action) => {
+                state.isLoading = false
+                state.error =
+                    (action.payload as string) ||
+                    action.error.message ||
+                    'Failed to fetch cart'
+            })
     },
 })
 

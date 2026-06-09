@@ -11,7 +11,7 @@ import CartStatusChangesModal from './CartStatusChangesModal'
 export default function CartStatusChangesModalHost() {
     const dispatch = useAppDispatch()
     const itemsWithBanners =
-        useAppSelector((state) => state.cart.changedItems) ?? []
+        useAppSelector((state) => state?.cart?.changedItems) ?? []
 
     const [open, setOpen] = useState(false)
 
@@ -42,23 +42,5 @@ export default function CartStatusChangesModalHost() {
             onClose={() => handleDismiss()}
             className="h-[95dvh] w-full gap-0 overflow-hidden rounded-2xl border-none p-0 lg:max-h-[90vh] lg:w-[calc(100%-2rem)] lg:max-w-[42rem]"
         />
-    )
-    return (
-        <Dialog
-            open={open}
-            onOpenChange={(nextOpen) => !nextOpen && handleDismiss()}
-        >
-            <DialogContent
-                showCloseButton={false}
-                className="max-h-[90vh] w-[calc(100%-2rem)] max-w-[42rem] gap-0 overflow-hidden rounded-2xl border-none p-0"
-                onInteractOutside={(event) => event.preventDefault()}
-                onEscapeKeyDown={(event) => event.preventDefault()}
-            >
-                <CartStatusChangesModal
-                    items={itemsWithBanners}
-                    onDismiss={handleDismiss}
-                />
-            </DialogContent>
-        </Dialog>
     )
 }
