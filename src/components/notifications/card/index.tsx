@@ -55,7 +55,7 @@ export default function NotificationCard(props: NotificationsType) {
                         <span
                             className={`rounded border bg-grayscale-400 px-2 py-1 lowercase`}
                         >
-                            {props?.priority}
+                            {props?.priorityMetadata?.title}
                         </span>
                     </ButtonModal>
                 </div>
