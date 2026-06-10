@@ -7,6 +7,13 @@ export type NotificationsMenuType = {
     type: 'account' | 'all'
     label: string
 }
+
+enum PriorityEnum {
+    HIGH = 'HIGH',
+    MEDIUM = 'MEDIUM',
+    LOW = 'LOW',
+}
+
 export type NotificationsType = {
     id: string
     createdAt: string
@@ -15,7 +22,12 @@ export type NotificationsType = {
     subject: 'order_status_updated' | 'order_created' | 'new_login'
     type: 'order' | 'account'
     status: 'READ' | 'UNREAD'
-    priority: 'HIGH' | 'LOW' | 'MEDIUM'
+    priority: PriorityEnum
+    priorityMetadata: {
+        value: PriorityEnum
+        title: 'متوسط'
+        variant: 'info'
+    }
     createdBy: 'SYSTEM' | 'ADMIN'
     label?: string
 }
