@@ -6,7 +6,7 @@ import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
 import useParams, { ParamsEnum } from './hooks/useParams'
 
-import { TypeOfAction } from '@/queries/auth'
+import { TypeOfAction, UserAgeRangeEnum } from '@/queries/auth'
 import { signupAPI } from '@/queries/auth/SignUp'
 import { Response } from '@/queries/types'
 import { login } from '@/redux/auth/authSlice'
@@ -22,6 +22,16 @@ import { FormType } from './AuthModal'
 import Description from './components/Description'
 import TitlePage from './components/TitlePage'
 import { InputType } from './VerifyEmailOrMobile'
+import { Label } from '../ui/label'
+import {
+    Select,
+    SelectContent,
+    SelectGroup,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from '../ui/select'
+import useDir from '@/hooks/useDir'
 
 interface SignupWithPhoneFieldProps {
     className?: string
@@ -30,8 +40,9 @@ interface IFormInput {
     phone: string
     firstName: string
     lastName: string
-    birthDate: string
+    birthDate?: string
     type: TypeOfAction
+    ageRange?: string
 }
 
 const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
@@ -39,6 +50,7 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
     const { setModal } = useShowModal()
     const dispatch = useAppDispatch()
     const { locale } = useParamsNext()
+    const dir = useDir()
     const { param } = useParams()
     const token = param(ParamsEnum.token)
     const today = new Date()
@@ -138,7 +150,7 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
                 }
                 error={errors?.phone?.message}
             />
-            <Controller
+            {/* <Controller
                 rules={{
                     required: {
                         message: t('ThisFieldIsRequired'),
@@ -161,6 +173,40 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
                     />
                 )}
                 name="birthDate"
+            /> */}
+
+            <Controller
+                name="ageRange"
+                control={control}
+                render={({ field: { onChange, value } }) => (
+                    <div className="-mt-1 w-full text-grayscale-950">
+                        <Label>{t('age-range-optional')}</Label>
+                        <Select
+                            value={value}
+                            onValueChange={onChange}
+                            dir={dir}
+                        >
+                            <SelectTrigger className="w-full">
+                                <SelectValue placeholder={t('select-range')} />
+                            </SelectTrigger>
+                            <SelectContent className="!z-[100]">
+                                <SelectGroup>
+                                    {Object.values(UserAgeRangeEnum).map(
+                                        (v) => (
+                                            <SelectItem
+                                                key={v}
+                                                value={v}
+                                                className="text-grayscale-950"
+                                            >
+                                                {v} {t('year')}
+                                            </SelectItem>
+                                        )
+                                    )}
+                                </SelectGroup>
+                            </SelectContent>
+                        </Select>
+                    </div>
+                )}
             />
 
             <Button

@@ -6,11 +6,15 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import { selectAuth } from '@/redux/auth/authSlice'
-import { Add } from 'iconsax-react'
+import { Add, CallCalling, MessageQuestion, Profile2User } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { useEffect, useState, type FC, type ReactNode } from 'react'
 import { shallowEqual, useSelector } from 'react-redux'
+
+// import ShowLocationMobile from '@/feature/customerCity/components/ShowLocationMobile'
+
+import CustomerPackageDelivery from '@/components/icons/CustomerPackageDelivery'
 
 interface MenuListProps {
     open: boolean
@@ -31,6 +35,7 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
         return (
             <li className="flex flex-row justify-start gap-4 rounded-2xl bg-primary-50 p-6">
                 <Image
+                    loading="lazy"
                     className="h-16 w-16"
                     height={64}
                     width={64}
@@ -115,7 +120,64 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
 
             <HeaderInfo />
 
-            {company?.title && (
+            <MenuSectionLayout>
+                <MenuTitleLayout>{company.title}</MenuTitleLayout>
+                <MenuItemLayout>
+                    <Link
+                        href={'/about-us'}
+                        className="flex flex-row items-center justify-start gap-2 text-base font-semibold font-yakanEnNum"
+                    >
+                        <Profile2User className="text-primary-600" />
+                        <span>
+                            {t.rich('about-us', {
+                                count: 4,
+                                num: (chunks) => (
+                                    <span
+                                        style={{
+                                            fontFamily: 'DM Sans',
+                                        }}
+                                    >
+                                        {chunks}
+                                    </span>
+                                ),
+                            })}
+                        </span>
+                    </Link>
+                </MenuItemLayout>
+                <MenuItemLayout>
+                    <Link
+                        href={'/contact-us'}
+                        className="flex flex-row items-center justify-start gap-2 text-base font-semibold"
+                    >
+                        <CallCalling className="text-primary-600" />
+                        {t('contact-us')}
+                    </Link>
+                </MenuItemLayout>
+
+                <MenuItemLayout>
+                    <a
+                        target="_blank"
+                        className="flex flex-row items-center justify-start gap-2 text-base font-semibold"
+                        href={'https://4sough.com/l/helpdesk/'}
+                    >
+                        <MessageQuestion className="text-primary-600" />
+                        {t('help-center')}
+                    </a>
+                </MenuItemLayout>
+                <MenuItemLayout>
+                    <Link
+                        href={{
+                            pathname: '/landing/seller',
+                        }}
+                        className="flex flex-row items-center justify-start gap-2 text-base font-semibold"
+                    >
+                        <CustomerPackageDelivery size={24} />{' '}
+                        {t('start-selling')}
+                    </Link>
+                </MenuItemLayout>
+            </MenuSectionLayout>
+
+            {mounted && userData?.status && (
                 <MenuSectionLayout>
                     <MenuTitleLayout>{company.title}</MenuTitleLayout>
                     <ul className="flex flex-col gap-1">

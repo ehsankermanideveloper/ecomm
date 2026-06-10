@@ -19,7 +19,7 @@ export const BUTTON_CLASSES = {
 // ============================================================================
 
 export const MENU_LABELS = {
-    WRITE_FEEDBACK: 'order-write-feedback', 
+    // WRITE_FEEDBACK: 'order-write-feedback', 
     VIEW_INVOICE: 'order-view-invoice',
     CANCEL_ORDER: 'order-cancel-order',
     SEND_RECEIPT: 'order-send-receipt',

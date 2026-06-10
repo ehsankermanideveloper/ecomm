@@ -50,6 +50,7 @@ export const DM_Sans = localFont({
     ],
     display: 'swap',
     variable: '--DM_Sans',
+    preload: false,
 })
 
 export const Yekan = localFont({
@@ -61,6 +62,11 @@ export const Yekan = localFont({
         },
         {
             path: './yekan/woff/YekanBakhFaNum-Light.woff',
+            weight: '200',
+            style: 'normal',
+        },
+        {
+            path: './yekan/woff/YekanBakhFaNum-Light.woff',
             weight: '300',
             style: 'normal',
         },
@@ -68,6 +74,11 @@ export const Yekan = localFont({
         {
             path: './yekan/woff/YekanBakhFaNum-Regular.woff',
             weight: '400',
+            style: 'normal',
+        },
+        {
+            path: './yekan/woff/YekanBakhFaNum-Regular.woff',
+            weight: '500',
             style: 'normal',
         },
 
@@ -91,13 +102,64 @@ export const Yekan = localFont({
             weight: '900',
             style: 'normal',
         },
+    ],
+    preload: false,
+    display: 'swap',
+    variable: '--Yekan',
+})
+export const YekanEnNum = localFont({
+    src: [
         {
-            path: './yekan/woff/YekanBakhFaNum-ExtraBlack.woff',
-            weight: '950',
+            path: './yekan/woff/YekanBakh-Thin.woff',
+            weight: '100',
+            style: 'normal',
+        },
+        {
+            path: './yekan/woff/YekanBakh-Light.woff',
+            weight: '200',
+            style: 'normal',
+        },
+        {
+            path: './yekan/woff/YekanBakh-Light.woff',
+            weight: '300',
+            style: 'normal',
+        },
+
+        {
+            path: './yekan/woff/YekanBakh-Regular.woff',
+            weight: '400',
+            style: 'normal',
+        },
+        {
+            path: './yekan/woff/YekanBakh-Regular.woff',
+            weight: '500',
+            style: 'normal',
+        },
+
+        {
+            path: './yekan/woff/YekanBakh-SemiBold.woff',
+            weight: '600',
+            style: 'normal',
+        },
+        {
+            path: './yekan/woff/YekanBakh-Bold.woff',
+            weight: '700',
+            style: 'normal',
+        },
+        {
+            path: './yekan/woff/YekanBakh-ExtraBold.woff',
+            weight: '800',
+            style: 'normal',
+        },
+        {
+            path: './yekan/woff/YekanBakh-Black.woff',
+            weight: '900',
             style: 'normal',
         },
     ],
-    variable: '--Yekan',
+    preload: false,
+    display: 'swap',
+    variable: '--YekanEnNum',
 })
 
 export const Vazirmatn = localFont({
@@ -105,6 +167,11 @@ export const Vazirmatn = localFont({
         {
             path: './Vazirmatn/static/Vazirmatn-Thin.ttf',
             weight: '100',
+            style: 'normal',
+        },
+        {
+            path: './Vazirmatn/static/Vazirmatn-Thin.ttf',
+            weight: '200',
             style: 'normal',
         },
         {
@@ -146,5 +213,7 @@ export const Vazirmatn = localFont({
             style: 'normal',
         },
     ],
+    preload: false,
+    display: 'swap',
     variable: '--Vazirmatn',
 })

@@ -192,14 +192,13 @@ const GalleryDesktop: FC<IProps> = ({ galleries, productName, productSSR }) => {
                             { 'border-primary-500': selectedIndex === idx }
                         )}
                     >
-                        <span className="block h-full w-full">
-                            <Image
-                                src={gallery.file.link}
-                                alt={gallery.file?.altText || productName || ''}
-                                fill
-                                className="object-cover"
-                            />
-                        </span>
+                         <Image
+                   loading="lazy"
+                            src={gallery.file.link}
+                            alt={gallery.file?.altText || productName || ''}
+                            fill
+                            className="object-cover"
+                        />
                     </button>
                 ))}
 
@@ -235,7 +234,9 @@ const GalleryDesktop: FC<IProps> = ({ galleries, productName, productSSR }) => {
                     onMouseLeave={handleMouseLeave}
                     onMouseMove={handleMouseMove}
                 >
-                    <Image
+                     <Image
+                   loading="lazy"
+                       
                         src={selectedGallery?.file?.link}
                         alt={
                             selectedGallery?.file?.altText || productName || ''
@@ -293,11 +294,12 @@ const GalleryDesktop: FC<IProps> = ({ galleries, productName, productSSR }) => {
                     className="absolute left-3 top-3 z-10 rounded-full bg-base-white p-3 text-grayscale-950 shadow-sm hover:bg-gray-50"
                 >
                     <Maximize4 size="20" />
+                    
                 </button>
             </div>
 
             <ShowAllDialog
-                productSSR={productSSR}
+                productName={productName}
                 open={isDialogOpen}
                 galleries={galleries.map((item) => item.file)}
                 onOpenChange={setIsDialogOpen}

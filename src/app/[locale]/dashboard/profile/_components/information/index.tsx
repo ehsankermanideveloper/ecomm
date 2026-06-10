@@ -1,17 +1,17 @@
 'use client'
-import EditBirthDateForm from '@/app/[locale]/dashboard/profile/_components/EditBirthDateForm'
 import EditFirstLastName from '@/app/[locale]/dashboard/profile/_components/EditFirstLastName'
 import EditPhoneNumber from '@/app/[locale]/dashboard/profile/_components/editPhoneNumber'
 import SellerPortalShowField from '@/app/[locale]/dashboard/profile/_components/SellerPortalShowField'
 import AvatarUpload from '@/components/avatarUpload'
-import ShowDateAndTime from '@/components/ShowDateAndTime'
 import useResponsive from '@/lib/useResponsive'
 import useUserData from '@/queries/user/useUserData'
 import { Calendar1, Danger, Edit, IconProps, Sms, User } from 'iconsax-react'
 import { Phone } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { FC } from 'react'
+import EditAgeRangeForm from '../EditAgeRangeForm'
 import { SectionDivider } from '../SectionDivider'
+import EditEmail from '../editEmail'
 
 interface IInformation {
     className?: string
@@ -63,6 +63,13 @@ export const Information: FC<IInformation> = ({ className }) => {
         size: 20,
     }
 
+    const isValidUrl = (src?: string) =>
+        src?.startsWith('http://') || src?.startsWith('https://')
+
+    const imageSrc = isValidUrl(userData?.avatarUrl ?? '')
+        ? userData?.avatarUrl
+        : '/images/icons/user.svg'
+
     return (
         <>
             <div className="space-y-5 max-md:rounded-2xl max-md:bg-white max-md:p-4 max-md:pb-0">
@@ -77,7 +84,7 @@ export const Information: FC<IInformation> = ({ className }) => {
                     onFileSelect={(e) => {
                         if (e.link) handleUserAvatar(e.link)
                     }}
-                    url={userData?.avatarUrl ?? ''}
+                    url={imageSrc!}
                 />
 
                 <SectionDivider title={t('person-info')}>
@@ -95,7 +102,7 @@ export const Information: FC<IInformation> = ({ className }) => {
                                   )
                                 : t('edit-personal-information')
                         }
-                        className='[&_span[datatype="title"]]:w-48'
+                        className='[&_span[datatype="title"]]:md:w-48'
                     />
                     {/* <ShowField
                     className="col-span-12 lg:col-span-6"
@@ -104,6 +111,36 @@ export const Information: FC<IInformation> = ({ className }) => {
                     status={userData?.verifiedIdNumber}
                     editForm={EditIdNumber}
                 /> */}
+
+                    <SellerPortalShowField
+                        Icon={<Sms {...iconProps} />}
+                        label={t('email')}
+                        value={userData?.email ?? ''}
+                        status={userData?.verifiedEmail}
+                        editForm={({ handleClose }) =>
+                            userData?.email ? (
+                                <EditPhoneNumber
+                                    handleClose={handleClose}
+                                    mode="email"
+                                />
+                            ) : (
+                                <EditEmail handleClose={handleClose} />
+                            )
+                        }
+                        // sellerPortal={sellerPortal}
+                        modalName={
+                            isDesktop
+                                ? getModalIcon(
+                                      !!sellerPortal,
+                                      <Edit size={20} />
+                                  )
+                                : userData?.email
+                                  ? t('edit-email')
+                                  : t('add-email')
+                        }
+                        className='[&_span[datatype="title"]]:md:w-48'
+                    />
+
                     <SellerPortalShowField
                         Icon={<Phone {...iconProps} />}
                         valueStyle={{ direction: 'ltr' }}
@@ -116,7 +153,7 @@ export const Information: FC<IInformation> = ({ className }) => {
                                 mode="phone"
                             />
                         )}
-                        sellerPortal={sellerPortal}
+                        // sellerPortal={sellerPortal}
                         modalName={
                             isDesktop
                                 ? getModalIcon(
@@ -125,58 +162,9 @@ export const Information: FC<IInformation> = ({ className }) => {
                                   )
                                 : t('edit-phone-number')
                         }
-                        className='[&_span[datatype="title"]]:w-48'
-                    />
-                    <SellerPortalShowField
-                        Icon={<Sms {...iconProps} />}
-                        label={t('email')}
-                        value={userData?.email ?? ''}
-                        status={userData?.verifiedEmail}
-                        editForm={({ handleClose }) => (
-                            <EditPhoneNumber
-                                handleClose={handleClose}
-                                mode="email"
-                            />
-                        )}
-                        sellerPortal={sellerPortal}
-                        modalName={
-                            isDesktop
-                                ? getModalIcon(
-                                      !!sellerPortal,
-                                      <Edit size={20} />
-                                  )
-                                : t('edit-email')
-                        }
-                        className='[&_span[datatype="title"]]:w-48'
+                        className='[&_span[datatype="title"]]:md:w-48'
                     />
                     {/* <SellerPortalShowField
-                    Icon={<Calendar1 {...iconProps} />}
-                    label={
-                        userData?.hasPassword
-                            ? t('password-change')
-                            : t('password-create')
-                    }
-                    value={'************'}
-                    editForm={
-                        userData?.hasPassword
-                            ? ChangePasswordForm
-                            : CreatePasswordForm
-                    }
-                    sellerPortal={sellerPortal}
-                    modalName={
-                        <div className="flex aspect-square w-11 items-center justify-center rounded-full bg-warning-100">
-                            <Lock size={20} className="text-warning-600" />
-                        </div>
-                    }
-                    className='[&_span[datatype="title"]]:w-48'
-                /> */}
-                    {/* <ShowField
-                    className="col-span-12 lg:col-span-6"
-                    label="Your Bank Account"
-                    value={'AE03 0671 2345 6789 0123 456'}
-                    status={VerifyStatus.REJECTED}
-                /> */}
-                    <SellerPortalShowField
                         Icon={<Calendar1 {...iconProps} />}
                         label={t('birthday-your')}
                         value={
@@ -195,18 +183,32 @@ export const Information: FC<IInformation> = ({ className }) => {
                                   )
                                 : t('edit-date-of-birth')
                         }
-                        className='[&_span[datatype="title"]]:w-48'
+                        className='[&_span[datatype="title"]]:md:w-48'
+                    /> */}
+
+                    <SellerPortalShowField
+                        Icon={<Calendar1 {...iconProps} />}
+                        label={t('age-range-optional')}
+                        value={
+                            userData?.ageRange
+                                ? userData?.ageRange?.replace(
+                                      '_',
+                                      ` ${t('to')} `
+                                  )
+                                : ''
+                        }
+                        editForm={EditAgeRangeForm}
+                        sellerPortal={sellerPortal}
+                        modalName={
+                            isDesktop
+                                ? getModalIcon(
+                                      !!sellerPortal,
+                                      <Edit size={20} />
+                                  )
+                                : t('age-range')
+                        }
+                        className='[&_span[datatype="title"]]:md:w-48'
                     />
-                    {/* <ShowField
-                    className="col-span-12 lg:col-span-6 "
-                    label="Tax Code"
-                    value={''}
-                /> */}
-                    {/* <ShowField
-                    className="col-span-12 lg:col-span-6"
-                    label="Your Job"
-                    value={''}
-                /> */}
                 </SectionDivider>
             </div>
         </>

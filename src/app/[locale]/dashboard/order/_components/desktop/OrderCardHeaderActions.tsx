@@ -1,8 +1,9 @@
 'use client'
 
 import { More } from 'iconsax-react'
+import ResponsiveModal from '@/components/modals/responsive-modal'
 import { useLocale, useTranslations } from 'next-intl'
-import { useParams, usePathname } from 'next/navigation'
+import { useParams } from 'next/navigation'
 import { useMemo, useState } from 'react'
 
 import PopoverCustom from '@/components/popover'
@@ -10,14 +11,23 @@ import ShowPrice from '@/components/showPrice'
 import { PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { formatDateByLocale } from '@/lib/formatDate'
 import { Link } from '@/navigation'
-import { PaymentStatusEnum, ResultOrder } from '@/queries/order/type'
+import { ResultOrder } from '@/queries/order/type'
+import { buildInvoiceFromOrder } from '../../[type]/details/[code]/_hooks/useOrderData'
 import { getDefaultBankTransferAmount } from '../../_utils/getDefaultBankTransferAmount'
+import {
+    canRetryStripePayment,
+    isBankTransferPayment,
+    isCancelActionDisabled,
+    isPaymentPendingTab,
+    shouldShowCancelAction,
+} from '../../_utils/payment-state'
 
 import { Button } from '@/components/ui/button'
-import { formatDateStandard } from '@/lib/utils'
+import { cn, formatDateStandard } from '@/lib/utils'
 import BankTransferReceiptModal from '../shared/BankTransferReceiptModal'
 import CancelOrderDialog from '../shared/cancel-order/CancelOrderModal'
 import InvoiceModal, { InvoiceData } from '../shared/InvoiceModal'
+import StripePaymentModal from '../shared/StripePaymentModal'
 import WriteReviewModal from '../shared/WriteReviewModal'
 
 interface OrderCardHeaderActionsProps extends ResultOrder {
@@ -26,17 +36,16 @@ interface OrderCardHeaderActionsProps extends ResultOrder {
 
 const OrderCardHeaderActions = (props: OrderCardHeaderActionsProps) => {
     const t = useTranslations()
+    const tBankReceipt = useTranslations('bankTransferReceipt')
     const locale = useLocale()
-    const pathname = usePathname()
     const params = useParams()
-    const isCancelledPage = pathname?.includes('CANCELLED')
-    const isPaymentPendingPage = pathname?.includes('PAYMENT_PENDING')
-    const isPendingPage = pathname?.includes('PENDING')
 
     // Modal states
     const [isInvoiceModalOpen, setIsInvoiceModalOpen] = useState(false)
     const [isWriteReviewModalOpen, setIsWriteReviewModalOpen] = useState(false)
     const [isBankTransferModalOpen, setIsBankTransferModalOpen] =
+        useState(false)
+    const [isStripePaymentModalOpen, setIsStripePaymentModalOpen] =
         useState(false)
     const [isCancelOrderModalOpen, setIsCancelOrderModalOpen] = useState(false)
 
@@ -54,118 +63,26 @@ const OrderCardHeaderActions = (props: OrderCardHeaderActionsProps) => {
         onCancelSuccess,
     } = props
 
-    // Build invoice data from order props
-    const invoiceData: InvoiceData | undefined = useMemo(() => {
-        // Determine payment status
-        let status: 'paid' | 'pending' | 'overdue' = 'pending'
-        if (paymentStatus === PaymentStatusEnum.PAID) {
-            status = 'paid'
-        } else if (paymentStatus === PaymentStatusEnum.NOT_PAID) {
-            status = 'overdue'
-        }
-
-        // Calculate due date (7 days from issue date)
-        const issueDate = new Date(createdAt)
-        const dueDate = new Date(issueDate)
-        dueDate.setDate(dueDate.getDate() + 7)
-
-        // Build customer address
-        const customerAddress = destination
-            ? `${destination.postalAddress}, ${destination.city.name}, ${destination.state.name}`
-            : ''
-
-        // Build invoice items
-        const invoiceItems = (items || []).map((item) => ({
-            description:
-                item.productInstance?.title || item.product?.modelName || '',
-            subText:
-                item.productInstance?.fieldsValue
-                    ?.map((f) => `${f.field?.name}: ${f.value}`)
-                    .join(', ') || '',
-            quantity: item.qty || 1,
-            unitPrice: item.productInstance?.price || 0,
-            amount: (item.productInstance?.price || 0) * (item.qty || 1),
-        }))
-
-        // Calculate totals
-        const total = cart?.invoice?.total?.fixed?.value
-            ? Number(cart.invoice.total.fixed.value)
-            : 0
-        const totalDue = paymentDue?.remaining?.paymentDue?.fixed?.value
-            ? Number(paymentDue.remaining.paymentDue.fixed.value)
-            : total
-
-        return {
-            invoiceNumber: orderCode || '',
-            status,
-            issueDate: formatDateByLocale(createdAt, locale),
-            dueDate: formatDateByLocale(dueDate.toISOString(), locale),
-            customerName: `${user?.firstName || ''} ${user?.lastName || ''}`,
-            customerAddress,
-            customerPhone: user?.phone || '',
-            items: invoiceItems,
-            total,
-            totalDue,
-            email: user?.email || undefined,
-        }
-    }, [
-        createdAt,
+    const canRetryOnlinePayment = canRetryStripePayment({
+        paymentMethod,
+        paymentType,
         paymentStatus,
-        destination,
-        items,
-        cart,
-        paymentDue,
-        orderCode,
-        user,
-        locale,
-    ])
+    })
+    const isAwaitingPaymentTab = isPaymentPendingTab(props)
+    const canShowBankTransferReceiptAction =
+        isAwaitingPaymentTab && isBankTransferPayment(props)
+    const canShowCancelAction = shouldShowCancelAction(props)
 
-    // Determine the payment/refund state for display
-    const paymentState = useMemo(() => {
-        if (!paymentDue?.remaining) return null
-
-        const {
-            paymentDue: dueAmount,
-            pending: pendingAmount,
-            confirmed: confirmedAmount,
-        } = paymentDue.remaining
-
-        // For cancelled orders, check refund states first
-        if (isCancelledPage) {
-            // Refund Issued: when refund has been confirmed
-            if (confirmedAmount?.fixed?.value) {
-                return {
-                    type: 'refund-issued',
-                    label: t('order-refund-issued-label'),
-                    price: confirmedAmount,
-                    colorClass: 'text-success-500',
-                }
-            }
-            // Refund Due: when refund is pending
-            if (pendingAmount?.fixed?.value) {
-                return {
-                    type: 'refund-due',
-                    label: t('order-refund-due-label'),
-                    price: pendingAmount,
-                    colorClass: 'text-warning-500',
-                }
-            }
-        }
-
-        // Payment Due: for non-cancelled orders or when no refund state applies
-        if (dueAmount?.fixed?.value) {
-            return {
-                type: 'payment-due',
-                label: t('order-payment-due-label'),
-                price: dueAmount,
-                colorClass: 'text-success-500',
-            }
-        }
-
-        return null
-    }, [paymentDue, isCancelledPage, t])
+    const invoiceData: InvoiceData | undefined = useMemo(() => {
+        const { onCancelSuccess: _omit, ...order } = props
+        return buildInvoiceFromOrder(order, (dateString) =>
+            formatDateByLocale(dateString || '', locale)
+        )
+    }, [props, locale])
 
     const menu = useMemo(() => {
+        const isCancelDisabled = isCancelActionDisabled(props)
+
         return (
             <PopoverCustom>
                 <PopoverTrigger className="flex items-center gap-2 bg-transparent ps-0 text-base-black hover:bg-transparent data-[state=open]:bg-transparent">
@@ -188,25 +105,30 @@ const OrderCardHeaderActions = (props: OrderCardHeaderActionsProps) => {
                                 {t('order-view-details')}
                             </Link>
                         </li>
-                        <li
+                        {/* <li
                             className="cursor-pointer py-2 px-3 text-sm text-grayscale-900 hover:bg-primary-50"
                             onClick={() => setIsWriteReviewModalOpen(true)}
                         >
                             {t('order-write-feedback')}
-                        </li>
+                        </li> */}
                         <li
                             className="cursor-pointer py-2 px-3 text-sm text-grayscale-900 hover:bg-primary-50"
                             onClick={() => setIsInvoiceModalOpen(true)}
                         >
                             {t('order-view-invoice')}
                         </li>
-                        {!isCancelledPage &&
-                            (isPaymentPendingPage || isPendingPage) && (
+                        {canShowCancelAction && (
                                 <li
-                                    className="cursor-pointer py-2 px-3 text-sm text-grayscale-900 hover:bg-primary-50"
-                                    onClick={() =>
+                                    className={cn(
+                                        'py-2 px-3 text-sm',
+                                        isCancelDisabled
+                                            ? 'cursor-not-allowed text-grayscale-400'
+                                            : 'cursor-pointer text-grayscale-900 hover:bg-primary-50'
+                                    )}
+                                    onClick={() => {
+                                        if (isCancelDisabled) return
                                         setIsCancelOrderModalOpen(true)
-                                    }
+                                    }}
                                 >
                                     {t('order-cancel-order')}
                                 </li>
@@ -218,13 +140,7 @@ const OrderCardHeaderActions = (props: OrderCardHeaderActionsProps) => {
     }, [
         params.type,
         orderCode,
-        isCancelledPage,
-        isPaymentPendingPage,
-        isPendingPage,
-        createdAt,
-        paymentMethod,
-        paymentType,
-        cart?.invoice?.total,
+        canShowCancelAction,
         t,
     ])
 
@@ -241,23 +157,36 @@ const OrderCardHeaderActions = (props: OrderCardHeaderActionsProps) => {
                         </span>
                     </div>
                     <div className="flex items-center gap-2">
-                        {isPaymentPendingPage && (
-                            <Button
-                                variant="secondary"
-                                className="h-[30px] text-xs"
-                                onClick={() => setIsBankTransferModalOpen(true)}
-                                disabled={
-                                    !paymentDue?.remaining?.paymentDue?.fixed
-                                        ?.value ||
-                                    Number(
-                                        paymentDue?.remaining?.paymentDue?.fixed
-                                            ?.value
-                                    ) === 0
-                                }
-                            >
-                                {t('order-upload-bank-transfer-receipt')}
-                            </Button>
-                        )}
+                        {isAwaitingPaymentTab &&
+                            (canRetryOnlinePayment ? (
+                                <Button
+                                    variant="secondary"
+                                    className="h-[30px] text-xs"
+                                    onClick={() =>
+                                        setIsStripePaymentModalOpen(true)
+                                    }
+                                >
+                                    {t('pay')}
+                                </Button>
+                            ) : canShowBankTransferReceiptAction ? (
+                                <Button
+                                    variant="secondary"
+                                    className="h-[30px] text-xs"
+                                    onClick={() =>
+                                        setIsBankTransferModalOpen(true)
+                                    }
+                                    disabled={
+                                        !paymentDue?.remaining?.paymentDue?.fixed
+                                            ?.value ||
+                                        Number(
+                                            paymentDue?.remaining?.paymentDue
+                                                ?.fixed?.value
+                                        ) === 0
+                                    }
+                                >
+                                    {t('order-upload-bank-transfer-receipt')}
+                                </Button>
+                            ) : null)}
                         <div className="flex h-[30px] w-[30px] cursor-pointer items-center justify-center rounded-md bg-grayscale-100">
                             {menu}
                         </div>
@@ -313,11 +242,27 @@ const OrderCardHeaderActions = (props: OrderCardHeaderActionsProps) => {
             )}
 
             {/* Bank Transfer Receipt Modal */}
-            <BankTransferReceiptModal
-                orderCode={orderCode}
+            <ResponsiveModal
                 open={isBankTransferModalOpen}
+                onOpenChange={setIsBankTransferModalOpen}
                 onClose={() => setIsBankTransferModalOpen(false)}
-                defaultAmount={getDefaultBankTransferAmount(props)}
+                modalName={tBankReceipt('title')}
+                desktopWidth="max-w-lg"
+                desktopHeight="max-h-[90vh]"
+            >
+                {({ handleClose }) => (
+                    <BankTransferReceiptModal
+                        orderCode={orderCode}
+                        onClose={handleClose}
+                        defaultAmount={getDefaultBankTransferAmount(props)}
+                    />
+                )}
+            </ResponsiveModal>
+
+            <StripePaymentModal
+                open={isStripePaymentModalOpen}
+                onOpenChange={setIsStripePaymentModalOpen}
+                orderCode={orderCode}
             />
 
             {/* Cancel Order Modal */}
@@ -328,6 +273,7 @@ const OrderCardHeaderActions = (props: OrderCardHeaderActionsProps) => {
                 createdAt={createdAt}
                 paymentMethod={paymentMethod}
                 paymentType={paymentType}
+                paymentStatus={paymentStatus}
                 total={cart?.invoice?.total}
                 onCancelSuccess={onCancelSuccess}
             />

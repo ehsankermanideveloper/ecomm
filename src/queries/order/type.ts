@@ -41,6 +41,7 @@ export type OrderItems = {
         id?: string
         title?: string
         name?: string
+        code?: string
         slug?: string
         uniqueSlug?: string
         price?: number
@@ -70,6 +71,7 @@ export type OrderItems = {
     product?: {
         id?: string
         modelName?: string
+        code?: string
         name?: string
         galleries?: {
             id?: string
@@ -82,8 +84,8 @@ export type OrderItems = {
     store?: {
         name?: string
         code?: string
-    },
-    link?:string
+    }
+    link?: string
 }
 
 export type AddressOrder = {
@@ -219,6 +221,19 @@ export type RefundDeductions = {
     customDeductions?: CustomDeduction[]
 }
 
+/** Legacy: plain number; new API: nested fixed value like invoice totals */
+export type RefundMoneyField =
+    | number
+    | string
+    | {
+          min?: unknown
+          max?: unknown
+          fixed?: {
+              value?: number | string
+              currency?: Currency
+          }
+      }
+
 export type Refunds = {
     id: string
     createdAt: string
@@ -227,7 +242,7 @@ export type Refunds = {
     orderId: string
     type: 'full' | 'partial'
     method: string
-    amount: number
+    amount: RefundMoneyField
     deductions?: RefundDeductions
     transactionCode?: string | null
     transactionDate?: string | null
@@ -235,9 +250,12 @@ export type Refunds = {
     status: string
     processedBy?: string | null
     notes?: string | null
-    orderPaidAmount: number
-    issuedRefund: number
+    orderPaidAmount: RefundMoneyField
+    issuedRefund: RefundMoneyField
+    paidRefund: RefundMoneyField
     refundedOrderItemIds?: string[] | null
+    customerBankAccountId?: string | null
+    refundCatalogPaymentMethodId?: string | null
     currency?: {
         name: string
         symbol: string
@@ -342,7 +360,7 @@ export type ResultOrder = {
     }
     instanceStatusType: number
     paymentType: string
-  
+
     status: OrderStatus
     cart?: Cart
     paymentMethod: PaymentMethod
@@ -360,6 +378,7 @@ export type ResultOrder = {
     stepper?: Stepper
     refunds?: Refunds
     canChangePaymentMethod?: boolean
+    canChooseRefundPaymentMethod?: boolean
 }
 
 export type Orders = {

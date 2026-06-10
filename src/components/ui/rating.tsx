@@ -48,7 +48,7 @@ export function Rating({
     className,
     size = 20,
 }: RatingProps) {
-    const uniqueId = React.useId()
+    const uniqueId = React.useId().replaceAll(':', '')
     const [hoverValue, setHoverValue] = React.useState<number | null>(null)
 
     const handleClick = (index: number) => {
@@ -115,12 +115,7 @@ export function Rating({
                 </defs>
             </svg>
 
-            <div
-                className={cn(
-                    'flex flex-row items-center gap-1',
-                    className
-                )}
-            >
+            <div className={cn('flex flex-row items-center gap-1', className)}>
                 {Array.from({ length: max }).map((_, i) => {
                     const index = i + 1
                     const fillPercent = getStarFill(i)
@@ -144,7 +139,7 @@ export function Rating({
 
                     const starStyle = {
                         fill: `url(#star-gradient-${uniqueId}-${i})`,
-                        stroke: fillPercent > 0 ? '#C69B08' : '#C9D0D8',
+                        stroke: fillPercent > 0 ? '#F2581C' : '#D3D3D3',
                     }
 
                     return readOnly ? (

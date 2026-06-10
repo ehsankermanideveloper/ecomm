@@ -16,7 +16,10 @@ import { Dialog, DialogContent, DialogTrigger } from '../ui/dialog'
 function decodeHtmlEntities(html: string): string {
     if (!html) return html
     if (typeof globalThis.DOMParser !== 'undefined') {
-        return new DOMParser().parseFromString(html, 'text/html').documentElement.textContent ?? html
+        return (
+            new DOMParser().parseFromString(html, 'text/html').documentElement
+                .textContent ?? html
+        )
     }
     return html
         .replace(/&amp;/g, '&')
@@ -126,12 +129,12 @@ const CategoryMenu: FC<CategoryMenuProps> = ({ categoryTree }) => {
                     <DialogContent
                         aria-describedby={t('category')}
                         dir={dir}
-                        className="top-[7rem] w-screen max-w-none m-0 translate-y-0 rounded-none border-none bg-transparent shadow-none [&_button.absolute]:hidden"
+                        className="top-[7rem] m-0 w-screen max-w-none translate-y-0 rounded-none border-none bg-transparent shadow-none [&_button.absolute]:hidden"
                     >
                         <ContainerPrimary className="flex">
                             <div
                                 className="flex h-[38rem] max-w-full items-start overflow-hidden rounded-2xl bg-white p-6 pe-0"
-                                ref={containerRef} 
+                                ref={containerRef}
                             >
                                 <ul
                                     className={cn(
@@ -140,10 +143,9 @@ const CategoryMenu: FC<CategoryMenuProps> = ({ categoryTree }) => {
                                     )}
                                 >
                                     {categories?.map((item) => {
-                                        const name =
-                                            decodeHtmlEntities(
-                                                item?.name ?? ''
-                                            )
+                                        const name = decodeHtmlEntities(
+                                            item?.name ?? ''
+                                        )
                                         return (
                                             <li
                                                 key={item?.id}
@@ -172,7 +174,14 @@ const CategoryMenu: FC<CategoryMenuProps> = ({ categoryTree }) => {
                                                         handleCategory(item)
                                                     }}
                                                 >
-                                                    <Image
+                                                     <Image
+                   loading="lazy"
+                                                        className={
+                                                            activeCategory?.category ===
+                                                            item?.id
+                                                                ? 'invert'
+                                                                : ''
+                                                        }
                                                         unoptimized
                                                         src={
                                                             item.icon
@@ -197,10 +206,9 @@ const CategoryMenu: FC<CategoryMenuProps> = ({ categoryTree }) => {
                                 {subCategories?.length ? (
                                     <ul className="h-full w-[300px] overflow-y-auto border-e px-6 pb-6 lg:w-[300px] xl:w-[380px]">
                                         {subCategories?.map((item) => {
-                                            const name =
-                                                decodeHtmlEntities(
-                                                    item?.name ?? ''
-                                                )
+                                            const name = decodeHtmlEntities(
+                                                item?.name ?? ''
+                                            )
 
                                             return (
                                                 <li
@@ -261,10 +269,9 @@ const CategoryMenu: FC<CategoryMenuProps> = ({ categoryTree }) => {
                                         </p>
                                         <ul className="grid grid-cols-4 items-start gap-4">
                                             {subSubCategories?.map((item) => {
-                                                const name =
-                                                    decodeHtmlEntities(
-                                                        item?.name ?? ''
-                                                    )
+                                                const name = decodeHtmlEntities(
+                                                    item?.name ?? ''
+                                                )
                                                 return (
                                                     <li key={item?.id}>
                                                         <button
@@ -277,7 +284,8 @@ const CategoryMenu: FC<CategoryMenuProps> = ({ categoryTree }) => {
                                                                 )
                                                             }
                                                         >
-                                                            <Image
+                                                             <Image
+                   loading="lazy"
                                                                 unoptimized
                                                                 src={
                                                                     item?.image

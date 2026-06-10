@@ -39,6 +39,7 @@ export type FavoritesResultType = {
     product: {
         id: string
         name: string
+        code:string
         modelName: string
         wishListItems: {
             id: string

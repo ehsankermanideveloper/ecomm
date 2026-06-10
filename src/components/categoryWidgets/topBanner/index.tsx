@@ -7,7 +7,8 @@ interface TopBannerProps {}
 const TopBanner: FC<TopBannerProps> = ({}) => {
     return (
         <div className="grid grid-cols-12 grid-rows-12 justify-between gap-2 lg:grid-rows-3 lg:gap-6">
-            <Image
+             <Image
+                   loading="lazy"
                 className="col-span-3 row-span-3 hidden w-full rounded-xl lg:inline-block"
                 src={'/images/category/image1.png'}
                 priority={false}
@@ -31,7 +32,8 @@ const TopBanner: FC<TopBannerProps> = ({}) => {
                     Shop Now
                 </Link>
             </section>
-            <Image
+             <Image
+                   loading="lazy"
                 className="col-span-6 row-span-6 w-full rounded-xl lg:hidden"
                 src={'/images/category/image1.png'}
                 priority={false}
@@ -40,7 +42,8 @@ const TopBanner: FC<TopBannerProps> = ({}) => {
                 height={370}
             />
 
-            <Image
+             <Image
+                   loading="lazy"
                 src={'/images/category/image2.png'}
                 className="col-span-6 row-span-6 w-full rounded-xl lg:col-span-3 lg:row-span-3"
                 priority={false}

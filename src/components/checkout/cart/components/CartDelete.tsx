@@ -64,7 +64,7 @@ export default function CartDelete({ productId }: Props) {
                     size="icon"
                     onClick={() => setIsOpen(true)}
                 >
-                    <Trash className="h-5 w-5 text-[#df5d54]" />
+                    <Trash className="h-5 w-5 text-error-500" />
                 </Button>
             }
             component={

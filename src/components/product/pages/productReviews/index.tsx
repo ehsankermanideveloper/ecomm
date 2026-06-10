@@ -25,12 +25,14 @@ import CustomerRatings from '../../customerRatings'
 import CustomerImages from './CustomerImages'
 import CustomerImagesMobile from './CustomerImagesMobile'
 import ShowReviews from './ShowReviews'
+import useFilter, { FilterTypeEnum } from '@/queries/filters/useFilters'
+import { FilterType } from '@/components/productList/filters/types'
 
 interface ProductReviewsProps {
     productInstanceSlug: string
     size?: number
     className?: string
-    productSSR: GetProductBySlugResult
+    productSSR?: GetProductBySlugResult
 }
 
 const ProductReviews: FC<ProductReviewsProps> = ({
@@ -44,7 +46,8 @@ const ProductReviews: FC<ProductReviewsProps> = ({
 
     const t = useTranslations()
 
-    // Reset showAllReviews when sortValue changes
+    const { data: filters } = useFilter(FilterTypeEnum.REVIEW_LIST)
+
     useEffect(() => {
         setShowAllReviews(false)
     }, [sortValue])
@@ -59,8 +62,8 @@ const ProductReviews: FC<ProductReviewsProps> = ({
 
     const imagesList = useMemo(() => {
         return (customersImagesData?.result ?? [])
-            .map((item) => item.files.map((file) => file))
-            .flat()
+            .map((item) => item?.files?.map((file) => file))
+            ?.flat()
     }, [customersImagesData])
 
     if (isFetching) {
@@ -133,8 +136,14 @@ const ProductReviews: FC<ProductReviewsProps> = ({
                                 <SelectValue placeholder="مرتب‌سازی" />
                             </SelectTrigger>
                             <SelectContent>
-                                <SelectItem value="10">جدیدترین</SelectItem>
-                                <SelectItem value="20">قدیمی‌ترین</SelectItem>
+                                {filters?.result?.sorts?.map((sort) => (
+                                    <SelectItem
+                                        key={sort.value}
+                                        value={sort.value.toString()}
+                                    >
+                                        {sort.name}
+                                    </SelectItem>
+                                ))}
                             </SelectContent>
                         </Select>
                     </div>

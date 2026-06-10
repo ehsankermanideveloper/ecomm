@@ -8,15 +8,13 @@ import { useEffect, useState } from 'react'
 
 import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
+import useUserData from '@/queries/user/useUserData'
+import { FavoritesResultType } from '@/queries/wishlists/getFavorite'
 import useFavorites from '@/queries/wishlists/useFavorites'
-import { selectAuth } from '@/redux/auth/authSlice'
 import { Loader2 } from 'lucide-react'
-import { shallowEqual, useSelector } from 'react-redux'
 import FavoriteDelete from './FavoriteDelete'
 import { ButtonFavoriteProps } from './type'
-import { cn } from '@/lib/utils'
-import { FavoritesResultType } from '@/queries/wishlists/getFavorite'
-import useUserData from '@/queries/user/useUserData'
 
 export default function ButtonFavorite({
     place,
@@ -72,7 +70,7 @@ export default function ButtonFavorite({
         },
     })
 
-    const handleFavoriteClick = (e: any) => {
+    const handleFavoriteClick = (e: React.MouseEvent<HTMLButtonElement>) => {
         e.preventDefault()
         e.stopPropagation()
         if (authStatus === 'succeeded' && user !== null && slug) {
@@ -100,7 +98,7 @@ export default function ButtonFavorite({
                     <Loader2 className="animate-spin text-primary-600" />
                 ) : (
                     <Heart
-                        color={status ? '#F02D3A' : '#747b8e'}
+                        color={status ? '#F02D3A' : '#404040'}
                         variant={status ? 'Bold' : 'Outline'}
                         className="aspect-square w-4 lg:w-6"
                     />

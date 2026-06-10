@@ -32,7 +32,9 @@ export default function AddToBasketCard({
         selectedInstanceCSR ?? productSSR?.suggestedProductInstances?.[0]
     const dataReview = useReviewRating(selectedInstance?.slug)
 
-    const selectedInstanceSSR=productSSR?.suggestedProductInstances?.filter(item=>item?.id===selectedInstanceCSR?.id)?.[0]
+    const selectedInstanceSSR = productSSR?.suggestedProductInstances?.filter(
+        (item) => item?.id === selectedInstanceCSR?.id
+    )?.[0]
 
     return (
         <div
@@ -88,7 +90,11 @@ export default function AddToBasketCard({
                         />
                     }
                 />
-                <ButtonAddToCart />
+                <ButtonAddToCart
+                    quantity={
+                        productSSR?.suggestedProductInstances?.[0]?.amount
+                    }
+                />
             </div>
             <Divider className="my-5" direction="horizontal" />
 

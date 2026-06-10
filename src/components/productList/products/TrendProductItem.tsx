@@ -1,5 +1,5 @@
 'use client'
-import type { FC } from 'react'
+import { use, type FC } from 'react'
 
 import ShowPrice from '@/components/showPrice'
 import { cn } from '@/lib/utils'
@@ -7,6 +7,8 @@ import { ProductPLP } from '@/queries/productList/getProductList'
 import Image from 'next/image'
 import { Link } from '@/navigation'
 import ColorBullets from '@/components/color__bullets'
+import { FormattedPrice } from '@/queries/types'
+import { useTranslations } from 'next-intl';
 
 interface ProductItemProps {
     product: ProductPLP
@@ -20,7 +22,15 @@ const TrendProductItem: FC<ProductItemProps> = ({
     className,
     direction = 'horizontal',
 }) => {
-    const { gallery, formattedPrice, slug, colorOptions, productName } = product
+    const t=useTranslations()
+    const {
+        gallery,
+        formattedPrice,
+        slug,
+        colorOptions,
+        productName,
+        productCode,
+    } = product
 
     return (
         <Link
@@ -45,6 +55,7 @@ const TrendProductItem: FC<ProductItemProps> = ({
                 )}
             >
                 <Image
+                    loading="lazy"
                     src={
                         gallery?.[0]?.url
                             ? `${gallery?.[0]?.url}&x-oss-process=image%2Fresize&h_=300&w_=300`
@@ -66,13 +77,13 @@ const TrendProductItem: FC<ProductItemProps> = ({
                 )}
             >
                 <ShowPrice
-                    price={formattedPrice}
+                    price={formattedPrice as FormattedPrice}
                     className={cn(
                         'truncate text-base font-bold text-grayscale-950 md:text-xl'
                     )}
                 />
                 <span className="line-clamp-2 h-[2.6em] text-start text-xs font-normal text-grayscale-700 md:text-sm">
-                    {productName}
+                    {` ${productName} ${t('code')}  ${productCode}`}
                 </span>
             </div>
         </Link>

@@ -1,8 +1,9 @@
 'use client'
-import { TypeOfAction } from '@/queries/auth'
 
-import { useSearchParams } from 'next/navigation'
-import { useMemo } from 'react'
+import { withRouteLoadingSuppressed } from '@/lib/routeTransitionLoadingGuard'
+import { TypeOfAction, UserAgeRangeEnum } from '@/queries/auth'
+import { usePathname, useRouter, useSearchParams } from 'next/navigation'
+import { useCallback, useMemo } from 'react'
 import { FormType } from '../AuthModal'
 import { InputType } from '../VerifyEmailOrMobile'
 
@@ -23,6 +24,7 @@ type ParamsType = {
     ttl?: number
     message?: string
     email?: string
+    ageRange: UserAgeRangeEnum
 }
 
 export enum ParamsEnum {
@@ -43,42 +45,68 @@ export enum ParamsEnum {
     ttl = 'ttl',
     message = 'message',
     email = 'email',
+    ageRange = 'ageRange',
+    requestTime = 'requestTime',
+}
+
+function removeAuthQueryParams(searchParams: URLSearchParams): URLSearchParams {
+    const next = new URLSearchParams(searchParams.toString())
+
+    for (const key of Object.values(ParamsEnum)) {
+        next.delete(key)
+    }
+
+    return next
 }
 
 const useParams = () => {
-    const setParamsFn = (params: Partial<ParamsType>) => {
-        if (typeof window !== 'undefined') {
-            const urlParams = new URLSearchParams(window?.location?.search)
-            Object.keys(params).forEach((key) => {
-                if (params[key as keyof ParamsType] !== undefined) {
-                    urlParams.set(
-                        key,
-                        params[key as keyof ParamsType] as string
-                    )
-                }
-            })
-            const newUrl = `${window.location.pathname}?${urlParams.toString()}`
-            window.history.replaceState(null, '', newUrl)
-        }
-    }
-
-    const params =typeof window !== 'undefined'? new URLSearchParams(window?.location?.search):[]
-    const paramsObj: Partial<ParamsType> = {}
-    params.forEach((value, key) => {
-        paramsObj[key as keyof ParamsType] = value as any
-    })
-
+    const pathname = usePathname()
+    const router = useRouter()
     const searchParams = useSearchParams()
+
+    const setParamsFn = useCallback(
+        (params: Partial<ParamsType>) => {
+            const urlParams = new URLSearchParams(searchParams.toString())
+
+            Object.entries(params).forEach(([key, value]) => {
+                if (value === undefined || value === null) return
+
+                urlParams.set(key, String(value))
+            })
+
+            const qs = urlParams.toString()
+            const href = qs ? `${pathname}?${qs}` : pathname
+
+            withRouteLoadingSuppressed(() => {
+                router.replace(href, { scroll: false })
+            })
+        },
+        [pathname, router, searchParams],
+    )
 
     const param = useMemo(
         () => (key: ParamsEnum) => searchParams.get(key),
-        [searchParams]
+        [searchParams],
     )
-    const clearParams = () => {
-        const url =typeof window !== 'undefined'? window.location.href.split('?')[0]:''
-        window.history.replaceState(null, '', url)
-    }
 
-    return { param, setParamsFn, clearParams }
+    const clearParams = useCallback(() => {
+        const urlParams = removeAuthQueryParams(
+            new URLSearchParams(searchParams.toString()),
+        )
+
+        const qs = urlParams.toString()
+        const href = qs ? `${pathname}?${qs}` : pathname
+
+        withRouteLoadingSuppressed(() => {
+            router.replace(href, { scroll: false })
+        })
+    }, [pathname, router, searchParams])
+
+    return {
+        param,
+        setParamsFn,
+        clearParams,
+    }
 }
+
 export default useParams

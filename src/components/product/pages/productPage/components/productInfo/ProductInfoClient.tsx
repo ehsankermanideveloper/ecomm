@@ -13,31 +13,36 @@ import useProductData, {
 import DeliverySection from './DeliverySection'
 import ProductTitle from './ProductTitle'
 import ShopSection from './ShopSection'
-import WarrantySection from './WarrantySection'
+import { u } from 'framer-motion/client';
+import { useTranslations } from 'next-intl';
+import WarrantySection from './WarrantySection';
 
 interface IProps {
     productSSR: GetProductBySlugResult
 }
 
 const ProductInfoClient: FC<IProps> = ({ productSSR }) => {
+    const t=useTranslations() 
     const { attributes, selectedInstance } = useProductData(productSSR)
     const product = productSSR?.product
 
-    const productName = productSSR?.product?.name || product?.name || ''
-    const productBrand =
+    const productName = productSSR?.product?.name
+        ? `${productSSR?.product?.name}  ${t('code')} ${productSSR?.product?.code}`
+        : ''
+    const brandTitle =
         productSSR?.product?.brand?.title || product?.brand?.title || ''
 
     const selectedInstanceSSR = productSSR?.suggestedProductInstances?.filter(
         (item) => item?.id === selectedInstance?.id
     )?.[0]
-    const productBrandCode =
-        productSSR?.product?.brand?.code ?? product?.brand?.code ?? ''
+    const productBrandSlug =
+        productSSR?.product?.brand?.slug ?? product?.brand?.slug
 
     return (
         <div className="flex flex-col gap-6">
             <ProductTitle
-                brand={productBrand}
-                brandCode={productBrandCode}
+                productBrandSlug={productBrandSlug}
+                brandTitle={brandTitle}
                 name={productName}
                 selectedInstance={selectedInstanceSSR}
                 suggestedInstance={selectedInstanceSSR}
@@ -72,7 +77,10 @@ const ProductInfoClient: FC<IProps> = ({ productSSR }) => {
                 </>
             )}
 
-            <ButtonAddToCart className="hidden w-full lg:flex" />
+            <ButtonAddToCart
+                quantity={productSSR?.suggestedProductInstances?.[0]?.amount}
+                className="hidden w-full lg:flex"
+            />
 
             <ShowProperties productSSR={productSSR} />
 

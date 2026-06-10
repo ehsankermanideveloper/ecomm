@@ -20,6 +20,7 @@ import {
 } from '@/components/ui/select'
 import { Textarea } from '@/components/ui/textarea'
 import useDir from '@/hooks/useDir'
+import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
 import { AddressType, useAddresses } from '@/queries/addresses/addresses'
 import { useCartActions } from '@/queries/cart/useCart'
@@ -64,6 +65,7 @@ const AddNewAddressModal = ({
     addToCart,
 }: AddNewAddressModalProps) => {
     const t = useTranslations()
+    const { isDesktop } = useResponsive()
     const { userData } = useUserData()
     const dir = useDir()
     const lastName = userData?.lastName
@@ -109,7 +111,10 @@ const AddNewAddressModal = ({
     } = useAddresses()
     const { partialAddInfo, partialAddInfoPending } = useCartActions()
     const afghanistanPhoneValidation = countries?.find(
-        (country) => country?.countryCode === 'AFN'
+        (country) =>
+            country?.countryCode === 'AFN' ||
+            country?.countryCode === 'AF' ||
+            country?.countryCode === 'AFG'
     )?.phoneValidation
 
     const form = useForm<CardAddress>({ defaultValues })
@@ -228,34 +233,15 @@ const AddNewAddressModal = ({
         e.currentTarget.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
     }
 
-    const HeaderComponent = () => (
-        <div className="relative flex flex-col px-4 py-3">
-            <div className="-mt-2 mb-2 flex aspect-square w-12 items-center justify-center rounded-full bg-primary-50 text-primary-600">
-                <div className="flex aspect-square w-9 items-center justify-center rounded-full bg-primary-100">
-                    <LocationAdd size={20} />
-                </div>
-            </div>
-            <div>
-                <p className="text-lg font-semibold">{t('address-add-new')}</p>
-                <p className="text-sm font-medium text-grayscale-700">
-                    {t('address-add-new-here')}
-                </p>
-            </div>
-        </div>
-    )
+    const isEditMode = Boolean(address?.id)
+    const desktopTitle = isEditMode
+        ? t('address-update')
+        : t('address-add-new')
 
-    const UpdateModalHeader = () => (
-        <div className="relative flex flex-col px-4 py-3">
-            <div className="-mt-2 mb-2 flex aspect-square w-12 items-center justify-center rounded-full bg-primary-50 text-primary-600">
-                <div className="flex aspect-square w-9 items-center justify-center rounded-full bg-primary-100">
-                    <LocationAdd size={20} />
-                </div>
-            </div>
-            <div>
-                <p className="text-lg font-semibold">{t('address-update')}</p>
-                <p className="text-sm font-medium text-grayscale-700">
-                    {t('address-add-new-here')}
-                </p>
+    const desktopHeaderIcon = (
+        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary-50 text-primary-600">
+            <div className="flex aspect-square w-7 items-center justify-center rounded-full bg-primary-100">
+                <LocationAdd size="20" />
             </div>
         </div>
     )
@@ -283,10 +269,33 @@ const AddNewAddressModal = ({
         <Form {...form}>
             <form
                 onSubmit={form.handleSubmit(onSubmit)}
-                className={cn('-mt-4 text-xs lg:space-y-2', className)}
+                className={cn(
+                    'relative w-full h-full text-xs',
+                    !isDesktop && 'flex h-full flex-col',
+                    className
+                )}
+                noValidate
             >
-                {address?.id ? <UpdateModalHeader /> : <HeaderComponent />}
-                <div className="grid grid-cols-1 gap-2 lg:grid-cols-2">
+                {isDesktop && <div className="mb-4">{desktopHeaderIcon}</div>}
+
+                <div
+                    className={cn(
+                        'min-h-0 flex flex-col gap-4',
+                        !isDesktop && 'flex-1 overflow-y-auto',
+                        isDesktop && 'gap-2'
+                    )}
+                >
+                    {isDesktop && (
+                        <h2 className="text-lg font-bold text-black">
+                            {desktopTitle}
+                        </h2>
+                    )}
+
+                    <p className="text-sm font-medium text-grayscale-700">
+                        {t('address-add-new-here')}
+                    </p>
+
+                    <div className="grid grid-cols-1 gap-2 lg:grid-cols-2">
                     <FormField
                         control={form.control}
                         name="countryId"
@@ -445,11 +454,11 @@ const AddNewAddressModal = ({
                             </FormItem>
                         )}
                     />
-                </div>
+                    </div>
 
-                <FormField
-                    control={form.control}
-                    name="additionalForAddress"
+                    <FormField
+                        control={form.control}
+                        name="additionalForAddress"
                     rules={{
                         required: t('address-require-message') as any,
                     }}
@@ -539,7 +548,7 @@ const AddNewAddressModal = ({
                         <FormField
                             control={form.control}
                             name="name"
-                            rules={{ required: t('name-required') as any }}
+                            rules={{ required: t('name-required') }}
                             render={({ field }) => (
                                 <FormItem>
                                     <FormLabel>{t('name')}</FormLabel>
@@ -563,12 +572,11 @@ const AddNewAddressModal = ({
                                 </FormItem>
                             )}
                         />
-
                         <FormField
                             control={form.control}
                             name="phone"
                             rules={{
-                                required: t('phone-require') as any,
+                                required: t('phone-require'),
                                 validate: (value) => {
                                     const rawValue = value?.trim() ?? ''
                                     const normalizedValue = rawValue
@@ -583,16 +591,14 @@ const AddNewAddressModal = ({
                                         afghanistanPhoneValidation?.regex
 
                                     if (!afghanistanPhoneRegex)
-                                        return t('phone-valid') as any
+                                        return t('phone-valid')
                                     return (
                                         RegExp(afghanistanPhoneRegex).test(
                                             normalizedValue
                                         ) ||
                                         (normalizedValue.startsWith('+93')
-                                            ? (t('phone-valid') as any)
-                                            : (t(
-                                                  'phone-valid-afghanistan'
-                                              ) as any))
+                                            ? t('phone-valid')
+                                            : t('phone-valid-afghanistan'))
                                     )
                                 },
                             }}
@@ -604,7 +610,6 @@ const AddNewAddressModal = ({
                                             placeholder={`+93 ${afghanistanPhoneValidation?.placeHolder ?? '701234567'}`}
                                             disabled={isRecipient}
                                             className={cn(
-                                                'rtl:text-right',
                                                 isRecipient &&
                                                     'bg-grayscale-50 text-grayscale-600'
                                             )}
@@ -696,13 +701,22 @@ const AddNewAddressModal = ({
                         )}
                     />
                 </div>
+                </div>
 
                 <div
                     className={cn(
-                        '-bottom-1 z-[101] flex justify-start gap-3 bg-white pb-2 pt-4'
+                        'z-[101] flex gap-3 bg-white pt-4',
+                        !isDesktop &&
+                            'sticky bottom-0 border-t border-grayscale-100 p-4',
+                        isDesktop && 'justify-start pb-2'
                     )}
                 >
-                    <Button variant="outline" type="button" onClick={onClose}>
+                    <Button
+                        variant="outline"
+                        type="button"
+                        onClick={onClose}
+                        className={cn(isDesktop ? 'flex-none px-6' : 'flex-1')}
+                    >
                         {t('cancel')}
                     </Button>
                     <Button
@@ -717,6 +731,7 @@ const AddNewAddressModal = ({
                             partialAddInfoPending ||
                             newAddress?.isPending
                         }
+                        className={cn(isDesktop ? 'flex-none px-6' : 'flex-1')}
                     >
                         {updateAddress?.isPending || partialAddInfoPending
                             ? t('saving')

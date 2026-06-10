@@ -13,7 +13,7 @@ const useFooterData = () => {
                 name: t('cancellation-policy'),
                 link: '/policy#cancellation',
             },
-            { name: t('FAQ'), link: '/faq' },
+            { name: t('FAQ'), link: 'https://4sough.com/l/helpdesk/' },
         ],
     }
     const socialNetworks = {
@@ -28,10 +28,16 @@ const useFooterData = () => {
             { name: t('telegram'), link: 'https://t.me/bsla_technologies' },
         ],
     }
+
     const company = {
         title: t('company'),
         items: [
-            { name: t('about-us'), link: '/about-us' },
+            {
+                name: t('about-us', {
+                    count: `<span class="toEnDigits"> 5 </span>`,
+                }),
+                link: '/about-us',
+            },
             { name: t('contact-us'), link: '/contact-us' },
         ],
     }

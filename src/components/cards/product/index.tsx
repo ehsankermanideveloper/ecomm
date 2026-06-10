@@ -2,16 +2,18 @@
 
 import ButtonFavorite from '@/components/buttons/favorite'
 import ColorBullets from '@/components/color__bullets'
+import Star from '@/components/icons/star'
 import Image from '@/components/image'
 import ProductDetailsCard from '@/components/productList/products/ProductDetailsCard'
+import ShowCities from '@/components/productList/products/ShowCities'
 import ShowPrice from '@/components/showPrice'
 import { useRouter } from '@/navigation'
 import { ProductPLP } from '@/queries/productList/getProductList'
+import { FormattedPrice } from '@/queries/types'
+import { useTranslations } from 'next-intl'
 import { Picture } from './Picture'
-import { RateReview } from './RateReview'
 import { Title } from './Title'
 import { VariantColor } from './VariantColor'
-import ShowCities from '@/components/productList/products/ShowCities'
 
 type Props = ProductPLP & { version?: 'v1.1' | 'v1' }
 
@@ -22,8 +24,12 @@ export default function CardProduct({
     formattedPrice,
     review,
     version,
+    activeStoreCount,
+    storeName,
     slug,
     productName,
+    productCode,
+
     title,
 }: Props) {
     const router = useRouter()
@@ -43,6 +49,7 @@ export default function CardProduct({
         }
     }
 
+    const t = useTranslations()
     if (version === 'v1.1') {
         return (
             <div
@@ -58,25 +65,46 @@ export default function CardProduct({
                     className="absolute bottom-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white p-0 max-lg:start-2 lg:end-3 lg:top-3 lg:h-11 lg:w-11 [&_svg]:w-5 [&_svg]:text-grayscale-950"
                 />
                 <Picture
-                    src={gallery?.[0]?.url || ''}
+                    src={
+                        gallery?.[0]?.url
+                            ? gallery?.[0]?.url +
+                              '&x-oss-process=image%2Fresize&h_=250&w_=250'
+                            : ''
+                    }
                     alt=""
                     className="max-w-80 bg-[#F2F2F2]"
                 >
                     <VariantColor colors={colorOptions || []} />
                 </Picture>
                 <div className="flex flex-1 flex-col gap-2">
-                    <Title title={productName} className="max-w-max truncate" />
-                    <ShowCities cities={cities ?? []} />
-                    {/* <Title
-                        title={productName}
-                        className="mb-auto max-w-max truncate text-xs lg:text-sm"
-                    /> */}
-                    <RateReview
-                        className="max-md:hidden"
-                        rate={review?.avg}
-                        reviewCount={review?.count}
+                    <Title
+                        title={`${productName} ${t('code')}  ${productCode}`}
+                        className="max-w-max truncate"
                     />
-                    <ShowPrice price={formattedPrice} />
+                    <ShowCities
+                        activeStoreCount={activeStoreCount}
+                        storeName={storeName}
+                        cities={cities ?? []}
+                    />
+
+                    <div className="flex flex-row items-center gap-2">
+                        <div className="flex items-center gap-1.5 text-xs font-normal text-grayscale-950 md:text-sm">
+                            <Star
+                                color="#F36C21"
+                                stroke="#F2581C"
+                                size="1rem"
+                                type="outline-2"
+                            />
+                            {review?.avg}
+                        </div>
+                        {/* {Number(review?.count) > 0 && (
+                            <span className="text-xs font-normal text-grayscale-700 md:text-sm">
+                                ({review?.count} {t('review')})
+                            </span>
+                        )} */}
+                    </div>
+
+                    <ShowPrice price={formattedPrice as FormattedPrice} />
                 </div>
             </div>
         )
@@ -90,7 +118,12 @@ export default function CardProduct({
         >
             <div className="col-span-12 max-w-64 overflow-hidden rounded-2xl lg:w-full">
                 <Image
-                    src={gallery?.[0]?.url || ''}
+                    src={
+                        gallery?.[0]?.url
+                            ? gallery?.[0]?.url +
+                              '&x-oss-process=image%2Fresize&h_=250&w_=250'
+                            : ''
+                    }
                     alt=""
                     priority={false}
                     width={360}
@@ -103,11 +136,13 @@ export default function CardProduct({
             </div>
 
             <ProductDetailsCard
+                activeStoreCount={activeStoreCount ?? 0}
+                storeName={storeName || ''}
                 cities={cities}
                 direction="horizontal"
                 formattedPrice={formattedPrice}
                 review={review}
-                title={productName}
+                title={`${productName} ${t('code')}  ${productCode}`}
             />
         </div>
     )

@@ -8,6 +8,10 @@ import { formatDateStandard } from '@/lib/utils'
 import useOrderDetails from '@/queries/order/useOrderDetails'
 import useBankTransfer from '@/queries/order/useBankTransfer'
 import { PaymentStatusEnum, ResultOrder } from '@/queries/order/type'
+import {
+    isCancelActionDisabled,
+    shouldShowCancelAction,
+} from '@/app/[locale]/dashboard/order/_utils/payment-state'
 import type { OrderStepperType } from '@/app/[locale]/dashboard/order/_components/shared'
 import {
     BankDetails,
@@ -202,11 +206,11 @@ export const useOrderMenuItems = (
         }
 
         items.push(
-            {
-                text: t('order-write-feedback'),
-                onClick: () => handleMenuAction('feedback'),
-                icon: ACTION_ICONS.feedback,
-            },
+            // {
+            //     text: t('order-write-feedback'),
+            //     onClick: () => handleMenuAction('feedback'),
+            //     icon: ACTION_ICONS.feedback,
+            // },
             {
                 text: t('order-view-invoice'),
                 onClick: () => handleMenuAction('invoice'),
@@ -215,17 +219,21 @@ export const useOrderMenuItems = (
         )
 
         // Only show cancel button if order is not cancelled, rejected, or delivered
-        const canCancel =
-            orderData?.instanceStatusType !== 3 && // CANCELLED
-            orderData?.instanceStatusType !== 4 && // REJECTED
-            orderData?.instanceStatusType !== 6 && // DELIVERED
-            orderData?.instanceStatusType !== 7 // RETURNED
+        const canCancel = shouldShowCancelAction(orderData)
+        const isCancelDisabled = isCancelActionDisabled(orderData)
 
         if (canCancel) {
             items.push({
                 text: t('order-cancel-order'),
-                onClick: () => handleMenuAction('cancel'),
+                onClick: () => {
+                    if (isCancelDisabled) return
+                    handleMenuAction('cancel')
+                },
                 icon: ACTION_ICONS.cancel,
+                disabled: isCancelDisabled,
+                className: isCancelDisabled
+                    ? 'cursor-not-allowed text-grayscale-400 hover:bg-transparent'
+                    : undefined,
             })
         }
 
@@ -240,6 +248,81 @@ export const useOrderMenuItems = (
 type DateFormatter = (dateString?: string | null) => string
 
 /**
+ * Build invoice payload for {@link InvoiceModal} from order API data.
+ * - Non-COD: issue date and due date both use {@link ResultOrder.createdAt}.
+ * - COD: issue date uses createdAt; due date uses {@link ResultOrder.deliveredAt} when available.
+ * - Reference number is left empty until the API provides it.
+ */
+export function buildInvoiceFromOrder(
+    orderData: ResultOrder,
+    formatDate: DateFormatter
+): InvoiceData {
+    const isCOD = orderData.paymentType === 'CASH_ON_DELIVERY'
+
+    const status =
+        orderData.statuses?.paymentStatusObject
+
+    const issueDateFormatted = formatDate(orderData.createdAt)
+    const dueDateFormatted = isCOD
+        ? orderData.deliveredAt
+            ? formatDate(orderData.deliveredAt)
+            : ''
+        : issueDateFormatted
+
+    const destination = orderData.destination
+    const customerAddress = destination
+        ? `${destination.postalAddress}, ${destination.city.name}, ${destination.state.name}`
+        : ''
+
+    const userFullName =
+        `${orderData.user?.firstName || ''} ${orderData.user?.lastName || ''}`.trim()
+    const customerName = (destination?.name || userFullName).trim()
+
+    const customerPhone = destination?.phone || orderData.user?.phone || ''
+
+    const items = (orderData.items || []).map((item) => ({
+        description:
+            item.productInstance?.title || item.product?.modelName || '',
+        subText:
+            item.productInstance?.fieldsValue
+                ?.map((f) => `${f.field?.name}: ${f.value}`)
+                .join(', ') || '',
+        quantity: item.qty || 1,
+        unitPrice: item.productInstance?.price || 0,
+        amount: (item.productInstance?.price || 0) * (item.qty || 1),
+    }))
+
+    const total = orderData.cart?.invoice?.total?.fixed?.value
+        ? Number(orderData.cart.invoice.total.fixed.value)
+        : 0
+
+    let totalDue = total
+    if (orderData.paymentDue?.remaining?.paymentDue?.fixed?.value) {
+        totalDue = Number(
+            orderData.paymentDue.remaining.paymentDue.fixed.value
+        )
+    }
+
+    const currencySymbol =
+        orderData.cart?.invoice?.currency?.symbol?.trim() || ''
+
+    return {
+        invoiceNumber: orderData.orderCode || '',
+        status,
+        issueDate: issueDateFormatted,
+        dueDate: dueDateFormatted,
+        customerName,
+        customerAddress,
+        customerPhone,
+        items,
+        total,
+        totalDue,
+        referenceNumber: '',
+        currencySymbol,
+    }
+}
+
+/**
  * Hook for building invoice data from order data
  */
 export const useInvoice = (
@@ -248,57 +331,6 @@ export const useInvoice = (
 ) => {
     return useMemo((): InvoiceData | undefined => {
         if (!orderData) return undefined
-
-        const status: 'paid' | 'pending' | 'overdue' =
-            orderData.paymentStatus === PaymentStatusEnum.PAID
-                ? 'paid'
-                : orderData.paymentStatus === PaymentStatusEnum.NOT_PAID
-                  ? 'overdue'
-                  : 'pending'
-
-        const issueDate = new Date(orderData.createdAt)
-        const dueDate = new Date(issueDate)
-        dueDate.setDate(dueDate.getDate() + 7)
-
-        const customerAddress = orderData.destination
-            ? `${orderData.destination.postalAddress}, ${orderData.destination.city.name}, ${orderData.destination.state.name}`
-            : ''
-
-        const items = (orderData.items || []).map((item) => ({
-            description:
-                item.productInstance?.title || item.product?.modelName || '',
-            subText:
-                item.productInstance?.fieldsValue
-                    ?.map((f) => `${f.field?.name}: ${f.value}`)
-                    .join(', ') || '',
-            quantity: item.qty || 1,
-            unitPrice: item.productInstance?.price || 0,
-            amount: (item.productInstance?.price || 0) * (item.qty || 1),
-        }))
-
-        const total = orderData.cart?.invoice?.total?.fixed?.value
-            ? Number(orderData.cart.invoice.total.fixed.value)
-            : 0
-
-        let totalDue = total
-        if (orderData.paymentDue?.remaining?.paymentDue?.fixed?.value) {
-            totalDue = Number(
-                orderData.paymentDue.remaining.paymentDue.fixed.value
-            )
-        }
-
-        return {
-            invoiceNumber: orderData.orderCode || '',
-            status,
-            issueDate: formatDate(orderData.createdAt),
-            dueDate: formatDate(dueDate.toISOString()),
-            customerName: `${orderData.user?.firstName || ''} ${orderData.user?.lastName || ''}`,
-            customerAddress,
-            customerPhone: orderData.user?.phone || '',
-            items,
-            total,
-            totalDue,
-            email: orderData.user?.email || undefined,
-        }
+        return buildInvoiceFromOrder(orderData, formatDate)
     }, [orderData, formatDate])
 }

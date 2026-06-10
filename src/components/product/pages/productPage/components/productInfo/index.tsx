@@ -12,30 +12,28 @@ import ShowProperties from '@/components/product/info/ShowProperties'
 import WarrantySection from './WarrantySection'
 import DeliverySection from './DeliverySection'
 import ShopSection from './ShopSection'
+import { useTranslations } from 'next-intl'
 
 interface IProps {
     productSSR: GetProductBySlugResult
 }
 
 const ProductInfo: FC<IProps> = ({ productSSR }) => {
-    const { attributes, suggestedInstance, selectedInstance } = useProductData()
+    const t = useTranslations()
+    const { attributes, selectedInstance } = useProductData()
     const product = productSSR?.product
-    const productName = productSSR?.product?.name || product?.name || ''
-    const productBrand =
-        productSSR?.product?.brand?.title || product?.brand?.title || ''
-    const productBrandCode =
-        productSSR?.product?.brand?.code ?? product?.brand?.code ?? ''
-    const selectedInstanceP =
-        selectedInstance ?? productSSR?.suggestedProductInstances?.[0]
+    const productName = `${productSSR?.product?.name}  ${t('code')} ${productSSR?.product?.code}`
+    const productBrandSlug =
+        productSSR?.product?.brand?.slug || product?.brand?.slug || ''
 
-         const selectedInstanceSSR=productSSR?.suggestedProductInstances?.filter(item=>item?.id===selectedInstance?.id)?.[0]
-
+    const selectedInstanceSSR = productSSR?.suggestedProductInstances?.filter(
+        (item) => item?.id === selectedInstance?.id
+    )?.[0]
 
     return (
         <section className="flex flex-col gap-6">
             <ProductTitle
-                brand={productBrand}
-                brandCode={productBrandCode}
+                productBrandSlug={productBrandSlug}
                 name={productName}
                 selectedInstance={selectedInstanceSSR}
                 suggestedInstance={selectedInstanceSSR}
@@ -70,7 +68,10 @@ const ProductInfo: FC<IProps> = ({ productSSR }) => {
                 </>
             )}
 
-            <ButtonAddToCart className="hidden w-full lg:flex" />
+            <ButtonAddToCart
+                quantity={productSSR?.suggestedProductInstances?.[0]?.amount}
+                className="hidden w-full lg:flex"
+            />
 
             <ShowProperties productSSR={productSSR} />
 

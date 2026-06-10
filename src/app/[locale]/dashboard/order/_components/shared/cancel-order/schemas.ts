@@ -11,7 +11,10 @@ export const bankDetailsSchema = z
         accountNumber: z
             .string()
             .min(1, 'شماره حساب الزامی است')
-            .min(6, 'شماره حساب باید حداقل ۶ رقم باشد'),
+            .regex(
+                /^\d{6,}$/,
+                'شماره حساب باید حداقل ۶ رقم و فقط شامل اعداد باشد'
+            ),
         bankId: z.string().min(1, 'انتخاب بانک الزامی است'),
 
         // فیلدهای اضافی
@@ -28,6 +31,6 @@ export const bankDetailsSchema = z
 
 export const cancelOrderSchema = z.object({
     reason: z.string().min(1, 'لطفاً دلیل لغو سفارش را انتخاب کنید'),
-    additionalNotes: z.string().min(1, 'یادداشت‌های اضافی الزامی است'),
+    additionalNotes: z.string().optional(),
     refundMethod: z.string().optional(),
 })

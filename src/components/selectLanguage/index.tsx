@@ -5,12 +5,12 @@ import useLocale, { LocaleCode } from '@/hooks/useLocale'
 import { cn } from '@/lib/utils'
 import { usePathname, useRouter } from '@/navigation'
 import { ArrowLeft2, Global } from 'iconsax-react'
-import { startTransition, useEffect, type FC } from 'react'
+import { useEffect, useState, useTransition, type FC } from 'react'
 
 import Image from '@/components/image'
 import useDir from '@/hooks/useDir'
 import useUserData from '@/queries/user/useUserData'
-import { useParams } from 'next/navigation'
+import { useParams, useSearchParams } from 'next/navigation'
 import ResponsiveModal from '../modals/responsive-modal'
 import {
     Select,
@@ -19,6 +19,9 @@ import {
     SelectItem,
     SelectTrigger,
 } from '../ui/select'
+import { useTranslations } from 'next-intl'
+import { RadioGroup, RadioGroupItem } from '../ui/radio-group'
+import { Label } from '../ui/label'
 
 interface SelectLanguageProps {
     variant?: 'secondary' | 'primary' | 'tertiary'
@@ -33,34 +36,60 @@ const SelectLanguage: FC<SelectLanguageProps> = ({
 }) => {
     const { locales, locale } = useLocale()
     const dir = useDir()
+    const t = useTranslations()
     const { replace } = useRouter()
     const pathname = usePathname()
     const params = useParams()
-    const { user, changeLanguage } = useUserData()
+    const searchParams = useSearchParams()
+    const { user, changeLanguage, refetch } = useUserData()
+    const [selectedLanguage, setSelectedLanguage] = useState<LocaleCode | null>(
+        null
+    )
+    const [isLocalePending, startLocaleTransition] = useTransition()
+    const isChangingLanguage = changeLanguage.isPending || isLocalePending
 
     const handleChangeLocale = async (thisLocale: LocaleCode) => {
         if (thisLocale)
-            startTransition(() => {
-                replace({ pathname, params } as any, { locale: thisLocale })
+            startLocaleTransition(() => {
+                const query = Object.fromEntries(searchParams.entries())
+
+                replace(
+                    { pathname, params, query } as any,
+                    { locale: thisLocale }
+                )
             })
     }
     const handleChange = (language: LocaleCode) => {
-        if (
-            user?.user?.defaultLanguage &&
-            user?.user?.defaultLanguage !== language
-        ) {
-            changeLanguage.mutate(language)
+        if (isChangingLanguage) return
+        setSelectedLanguage(language)
+
+        if (user?.user?.defaultLanguage) {
+            if (user?.user?.defaultLanguage !== language) {
+                changeLanguage.mutate(language, {
+                    onSuccess: ({ success }) => {
+                        if (success) {
+                            // handleChangeLocale(language)
+                            refetch()
+                        }
+                    },
+                    onSettled: () => {
+                        setSelectedLanguage(null)
+                    },
+                })
+            } else {
+                setSelectedLanguage(null)
+            }
         } else if (language !== locale?.localeCode) {
             handleChangeLocale(language)
-        } else return
+        } else {
+            setSelectedLanguage(null)
+        }
     }
 
     useEffect(() => {
-        if (
-            user?.user?.defaultLanguage &&
-            user?.user?.defaultLanguage !== locale?.localeCode
-        )
-            handleChangeLocale(user.user.defaultLanguage)
+        if (user?.user?.defaultLanguage)
+            if (user?.user?.defaultLanguage !== locale?.localeCode)
+                handleChangeLocale(user.user.defaultLanguage)
     }, [user?.user?.defaultLanguage])
 
     useEffect(() => {
@@ -86,34 +115,56 @@ const SelectLanguage: FC<SelectLanguageProps> = ({
                             />
                         </button>
                     }
-                    modalName={locale?.localeName}
+                    modalName={t('select-language')}
                 >
-                    <div className="grid grid-cols-1 gap-2">
+                    <RadioGroup
+                        value={locale?.localeCode}
+                        onValueChange={handleChange}
+                        className="grid grid-cols-1 gap-4"
+                        dir={dir}
+                    >
                         {locales?.map((language) => (
-                            <div key={language?.localeCode}>
-                                <button
-                                    type="button"
-                                    onClick={() =>
-                                        handleChange(
-                                            language?.localeCode as LocaleCode
-                                        )
-                                    }
-                                    className="flex items-center gap-1"
-                                >
-                                    <Image
+                            <Label
+                                key={language?.localeCode}
+                                className="flex w-full cursor-pointer items-center justify-between"
+                            >
+                                <div className="flex flex-col items-start text-start text-sm">
+                                    {/*  <Image
+                   loading="lazy"
                                         height={20}
                                         width={20}
                                         unoptimized
                                         src={language?.flagUrl as string}
-                                        alt=""
-                                    />
-                                    <span id="language-text">
+                                        alt={language?.localeName || ''}
+                                    /> */}
+                                    <span className="font-medium text-grayscale-950">
+                                        {language?.localeCode === 'fa-AF' &&
+                                            'Dari'}
+                                        {language?.localeCode === 'en' &&
+                                            'English'}
+                                        {language?.localeCode === 'ps' &&
+                                            'Pashto'}
+                                    </span>
+                                    <span id="language-text !text-grayscale-700 font-medium">
                                         {language?.localeName}
                                     </span>
-                                </button>
-                            </div>
+                                </div>
+                                <RadioGroupItem
+                                    value={language?.localeCode}
+                                    id={`lang-radio-${language?.localeCode}`}
+                                    disabled={isChangingLanguage}
+                                />
+                                {isChangingLanguage &&
+                                    selectedLanguage ===
+                                        language?.localeCode && (
+                                        <span
+                                            className="size-4 animate-spin rounded-full border-2 border-grayscale-300 border-t-grayscale-900"
+                                            aria-label="loading"
+                                        />
+                                    )}
+                            </Label>
                         ))}
-                    </div>
+                    </RadioGroup>
                 </ResponsiveModal>
             </div>
         )
@@ -126,6 +177,7 @@ const SelectLanguage: FC<SelectLanguageProps> = ({
                 value={locale?.localeCode}
                 dir={dir}
                 onValueChange={handleChange}
+                disabled={isChangingLanguage}
             >
                 <SelectTrigger
                     className={cn(
@@ -136,6 +188,7 @@ const SelectLanguage: FC<SelectLanguageProps> = ({
                 >
                     {isFlag && variant === 'primary' && (
                         <Image
+                            loading="lazy"
                             width={20}
                             height={20}
                             unoptimized
@@ -149,6 +202,12 @@ const SelectLanguage: FC<SelectLanguageProps> = ({
                     )}
 
                     {locale?.localeName}
+                    {isChangingLanguage && (
+                        <span
+                            className="size-4 animate-spin rounded-full border-2 border-grayscale-300 border-t-grayscale-900"
+                            aria-label="loading"
+                        />
+                    )}
                 </SelectTrigger>
 
                 <SelectContent className="z-[61]">
@@ -160,6 +219,7 @@ const SelectLanguage: FC<SelectLanguageProps> = ({
                             >
                                 <div className="flex items-center gap-1">
                                     <Image
+                                        loading="lazy"
                                         height={20}
                                         width={20}
                                         unoptimized

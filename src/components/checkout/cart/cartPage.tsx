@@ -38,7 +38,8 @@ const CartPage: FC<CartPageProps> = ({
                     className="flex flex-col items-center justify-start gap-2"
                 >
                     <div className="flex w-full justify-start gap-2">
-                        <Image
+                         <Image
+                   loading="lazy"
                             priority={false}
                             className="h-28 w-28 rounded-lg bg-gray-400"
                             src={
@@ -54,8 +55,9 @@ const CartPage: FC<CartPageProps> = ({
                                 <Link
                                     // @ts-expect-error
                                     href={`/product/${product.productInstance.slug}`}
+                                    className='font-yakanEnNum'
                                 >
-                                    {product?.productInstance?.product?.name}
+                                    {`${product?.productInstance?.product?.name}  ${t('code')} ${product?.productInstance?.product?.code}`}
                                 </Link>
                             </div>
                             <section>
@@ -96,7 +98,7 @@ const CartPage: FC<CartPageProps> = ({
         <>
             <div className="absolute top-2 flex aspect-square w-12 items-center justify-center rounded-full bg-error-50">
                 <div className="flex aspect-square w-8 items-center justify-center rounded-full bg-error-100">
-                    <Trash className="h-5 w-5 text-[#df5d54]" />
+                    <Trash className="h-5 w-5 text-error-500" />
                 </div>
             </div>
             <div className="flex flex-col gap-3 pt-10">

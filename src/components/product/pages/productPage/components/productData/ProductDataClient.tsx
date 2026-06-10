@@ -44,10 +44,7 @@ const ProductDataClient: FC<IProps> = ({
             <Services />
             <Separator />
 
-            <h2
-                id="product-details-heading"
-                className="text-xl font-bold text-grayscale-950"
-            >
+            <h2 className="text-xl font-bold text-grayscale-950 font-yakanEnNum">
                 {t('about-item')} ({productName})
             </h2>
 

@@ -12,19 +12,19 @@ import { notFound } from 'next/navigation'
 
 const apiBase = process.env.NEXT_PUBLIC_API_URL
 const SITE_ORIGIN = 'https://4sough.com'
+const REVALIDATE_12H = 60 * 60 * 12
 
-// ISR: revalidate product pages every hour; on-demand revalidation via tag 'product'
-export const revalidate = 60 * 60 * 24
-
-// ---------- generateStaticParams (ISR) ----------
+export const revalidate = REVALIDATE_12H
 
 export async function generateStaticParams() {
     try {
         const res = await fetch(`${apiBase}/v1/market/cache`, {
-            headers: { 'accept-language': 'fa-AF' },
-            next: { revalidate: 60 * 60 * 24, tags: ['product'] },
-        } as RequestInit)
+            // headers: { 'accept-language': 'fa-AF' },
+            next: { revalidate: REVALIDATE_12H, tags: ['products'] },
+        })
+
         if (!res.ok) return []
+
         const data = await res.json()
         const locales = routing?.locales ?? []
 
@@ -36,8 +36,6 @@ export async function generateStaticParams() {
         return []
     }
 }
-
-// ---------- data fetching ----------
 
 async function getProductData({
     slug,
@@ -58,21 +56,26 @@ async function getProductData({
 
     try {
         const res = await fetch(
-            `${apiBase}/v1/market/product/by-slug/${slug}${sortCityParam}`,
+            `${apiBase}/v1/market/product/by-slug/${slug}`,
             {
                 headers,
-                ...(effectiveSortCityId
-                    ? { cache: 'no-store' }
-                    : {
-                          next: { revalidate: 60 * 60 * 24, tags: ['product'] },
-                      }),
-            } as RequestInit
+                next: {
+                    revalidate: REVALIDATE_12H,
+                    tags: ['products', `product:${slug}`],
+                },
+            }
         )
 
-        if (res.status === 404) return { success: false, result: undefined }
+        if (res.status === 404) {
+            return { success: false, result: undefined }
+        }
+
+        if (!res.ok) {
+            return { success: false, result: undefined }
+        }
 
         const contentType = res.headers.get('content-type')
-        if (!contentType || !contentType.includes('application/json')) {
+        if (!contentType?.includes('application/json')) {
             return { success: false, result: undefined }
         }
 
@@ -102,10 +105,10 @@ export async function generateMetadata({
         }
     }
 
-    const title = p?.metaTitle || `خرید ${p?.name} - چهارسوق`
+    const title = p?.metaTitle || t("productMetaTitle", { name: p?.name })
     const description =
         p?.metaDescription ||
-        `خرید آنلاین ${p?.name} در افغانستان با بهترین قیمت از چهارسوق.`
+       t("productMetaDescription", { name: p?.name })
 
     const canonical =
         p?.seoCanonicalTag ||
@@ -115,14 +118,14 @@ export async function generateMetadata({
     const index = isProduction ? p?.seoIndex : false
 
     const ogImages = p?.galleries?.length
-        ? p.galleries.map((g: any) => ({
+        ? p?.galleries?.map((g: any) => ({
               url: g?.file?.link,
               alt: g?.file?.altText || p?.name,
           }))
         : []
 
     const keywords = p?.seoKeywords
-        ? p.seoKeywords.split(',').map((k: string) => k.trim())
+        ? p?.seoKeywords?.split(',').map((k: string) => k?.trim())
         : ['چهارسوق']
 
     return {
@@ -136,7 +139,7 @@ export async function generateMetadata({
         robots: { follow, index },
         openGraph: {
             type: 'website',
-            siteName: '4Sough',
+            siteName: t('websiteName'),
             locale: locale.replace('-', '_'),
             url: canonical,
             title,
@@ -152,8 +155,6 @@ export async function generateMetadata({
         keywords,
     }
 }
-
-// ---------- صفحه اصلی ----------
 
 export default async function ProductPageComponent({
     params,
@@ -172,22 +173,34 @@ export default async function ProductPageComponent({
         <>
             <BreadcrumbJsonLd
                 items={[
-                    { name: t('home-title'), path: '/' },
+                    {
+                        name: t('home-title'),
+                        href: '/',
+                    },
                     ...(res?.result?.product?.category?.hierarchyCategories?.map(
                         (category: any) => ({
                             name: category.name,
-                            path: `/search/${category.slug}`,
+                            href: {
+                                pathname: '/search/[slug]' as const,
+                                params: {
+                                    slug: category.slug,
+                                },
+                            },
                         })
                     ) || []),
                     {
-                        name: res?.result?.product?.name,
-                        path: `/product/${slug}`,
+                        name: `${res?.result?.product?.name} کد${res?.result?.product?.code}`,
+                        href: {
+                            pathname: '/product/[slug]',
+                            params: {
+                                slug,
+                            },
+                        },
                     },
                 ]}
             />
-            <ProductJsonLd data={res.result} />
-            
-            <ProductPage productSSR={res.result} />
+            <ProductJsonLd data={res?.result} />
+            <ProductPage productSSR={res?.result} productSlug={slug}/>
         </>
     )
 }

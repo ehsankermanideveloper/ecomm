@@ -22,12 +22,7 @@ export default function ProgressBar({
     const value = Math.min(100, Math.max(0, Number.isNaN(raw) ? 0 : raw))
 
     return (
-        <div
-            className={cn(
-                'flex w-full items-center gap-2',
-                className
-            )}
-        >
+        <div className={cn('flex w-full items-center gap-2', className)}>
             {title ? (
                 <span className="w-16 shrink-0 whitespace-nowrap text-end text-sm text-grayscale-700 lg:w-24">
                     {title}
@@ -36,7 +31,7 @@ export default function ProgressBar({
 
             <div
                 className={cn(
-                    'relative h-3 min-w-[80px] flex-1 rounded-full overflow-hidden',
+                    'relative h-3 min-w-[80px] flex-1 overflow-hidden rounded-full',
                     classNameBar
                 )}
                 style={{ backgroundColor: backgroundColor ?? '#d1d5db' }}

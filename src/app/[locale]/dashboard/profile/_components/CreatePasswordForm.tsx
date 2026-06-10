@@ -8,7 +8,7 @@ import { useMutation } from '@tanstack/react-query'
 import { CloseCircle, TickCircle } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useParams, useRouter } from 'next/navigation'
-import { FC, useEffect } from 'react'
+import { FC, useEffect, useMemo } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
 import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
@@ -22,6 +22,11 @@ interface IFormInput {
     confirmPassword: string
 }
 
+const emptyFormValues: IFormInput = {
+    newPassword: '',
+    confirmPassword: '',
+}
+
 const CreatePasswordForm: FC<CreatePasswordFormProps> = ({ handleClose }) => {
     const t = useTranslations()
     const { hideModal } = useShowModal()
@@ -29,10 +34,11 @@ const CreatePasswordForm: FC<CreatePasswordFormProps> = ({ handleClose }) => {
     const {
         register,
         handleSubmit,
-        setError,
         formState: { errors },
         watch,
-    } = useForm<IFormInput>()
+    } = useForm<IFormInput>({
+        defaultValues: useMemo(() => ({ ...emptyFormValues }), []),
+    })
     const router = useRouter()
     const { refetch: refetchUserData } = useUserData()
 
@@ -57,34 +63,34 @@ const CreatePasswordForm: FC<CreatePasswordFormProps> = ({ handleClose }) => {
 
     useEffect(() => {
         if (isSuccess && data?.success) {
-            refetchUserData()
             handleClose()
+            refetchUserData()
             router.push(`/${locale}/dashboard/profile`)
-        } else {
-            setError('newPassword', {
-                message: data?.snackbar?.message,
-            })
         }
-    }, [isSuccess, isError, data, error, router])
+    }, [isSuccess, data, error, router, refetchUserData, handleClose, locale])
 
-    const newPassword = watch('newPassword')
+    const newPassword = watch('newPassword') ?? ''
 
     const passwordLengthValid =
-        newPassword?.length >= 8 && newPassword?.length <= 100
+        newPassword.length >= 8 && newPassword.length <= 100
     const passwordUpperLowerValid =
-        /[A-Z]/.test(newPassword) && /[a-z]/.test(newPassword)
+        !!newPassword &&
+        /[A-Z]/.test(newPassword) &&
+        /[a-z]/.test(newPassword)
     const passwordNumberSpecialValid =
-        /[0-9]/.test(newPassword) || /[^A-Za-z0-9]/.test(newPassword)
+        !!newPassword &&
+        (/[0-9]/.test(newPassword) || /[^A-Za-z0-9]/.test(newPassword))
 
     const requiredSign = <span className="text-error-500">*</span>
     return (
         <form
             onSubmit={handleSubmit(onSubmit)}
-            className="z-20 flex w-full flex-col items-start justify-center gap-4 md:max-w-md"
+            autoComplete="off"
+            className="flex h-full w-full flex-col items-start justify-start gap-4 md:max-w-md"
         >
             <div>
                 <p className="text-lg font-semibold text-grayscale-950">
-                    {t('password-create')} {requiredSign}
+                    {t('password-create')}
                 </p>
                 <p className="text-sm font-medium text-grayscale-700">
                     {t('edit-description')}
@@ -96,19 +102,28 @@ const CreatePasswordForm: FC<CreatePasswordFormProps> = ({ handleClose }) => {
             </p> */}
 
             <InputPassword
+                disableAutocomplete
                 autoFocus
                 placeholder={t('password-placeholder')}
-                label={t('password-create')}
+                label={
+                    <>
+                        {t('password-create')}
+                        {requiredSign}
+                    </>
+                }
                 {...register('newPassword', {
                     required: t('password-required'),
                     validate: {
                         length: (value) =>
+                            !value ||
                             (value.length >= 8 && value.length <= 100) ||
                             t('password-character'),
                         upperLower: (value) =>
+                            !value ||
                             (/[A-Z]/.test(value) && /[a-z]/.test(value)) ||
                             t('password-include'),
                         numberSpecial: (value) =>
+                            !value ||
                             /[0-9]/.test(value) ||
                             /[^A-Za-z0-9]/.test(value) ||
                             t('password-special'),
@@ -117,54 +132,54 @@ const CreatePasswordForm: FC<CreatePasswordFormProps> = ({ handleClose }) => {
             />
             <section>
                 <span
-                    className={`flex flex-row gap-1 text-sm font-normal ${passwordLengthValid ? 'text-[#20BF86]' : 'text-[#3E5D66]'}`}
+                    className={`flex flex-row gap-1 text-sm font-normal ${passwordLengthValid ? 'text-success-500' : 'text-[#3E5D66]'}`}
                 >
                     {passwordLengthValid ? (
                         <TickCircle
                             variant="Bold"
-                            className="w-4 overflow-hidden rounded-full text-[#20BF86]"
+                            className="w-4 overflow-hidden rounded-full text-success-500"
                             size="1rem"
                         />
                     ) : (
                         <CloseCircle
                             variant="Bold"
-                            className="w-4 overflow-hidden rounded-full text-[#DF5D54]"
+                            className="w-4 overflow-hidden rounded-full text-error-500"
                             size="1rem"
                         />
                     )}
                     8-100 {t('characters')}
                 </span>
                 <span
-                    className={`flex flex-row gap-1 text-sm font-normal ${passwordUpperLowerValid ? 'text-[#20BF86]' : 'text-[#3E5D66]'}`}
+                    className={`flex flex-row gap-1 text-sm font-normal ${passwordUpperLowerValid ? 'text-success-500' : 'text-[#3E5D66]'}`}
                 >
                     {passwordUpperLowerValid ? (
                         <TickCircle
                             variant="Bold"
-                            className="w-4 overflow-hidden rounded-full text-[#20BF86]"
+                            className="w-4 overflow-hidden rounded-full text-success-500"
                             size="1rem"
                         />
                     ) : (
                         <CloseCircle
                             variant="Bold"
-                            className="w-4 overflow-hidden rounded-full text-[#DF5D54]"
+                            className="w-4 overflow-hidden rounded-full text-error-500"
                             size="1rem"
                         />
                     )}
                     {t('letter-upper-lower')}
                 </span>
                 <span
-                    className={`flex flex-row gap-1 text-sm font-normal ${passwordNumberSpecialValid ? 'text-[#20BF86]' : 'text-[#3E5D66]'}`}
+                    className={`flex flex-row gap-1 text-sm font-normal ${passwordNumberSpecialValid ? 'text-success-500' : 'text-[#3E5D66]'}`}
                 >
                     {passwordNumberSpecialValid ? (
                         <TickCircle
                             variant="Bold"
-                            className="w-4 overflow-hidden rounded-full text-[#20BF86]"
+                            className="w-4 overflow-hidden rounded-full text-success-500"
                             size="1rem"
                         />
                     ) : (
                         <CloseCircle
                             variant="Bold"
-                            className="w-4 overflow-hidden rounded-full text-[#DF5D54]"
+                            className="w-4 overflow-hidden rounded-full text-error-500"
                             size="1rem"
                         />
                     )}
@@ -173,12 +188,19 @@ const CreatePasswordForm: FC<CreatePasswordFormProps> = ({ handleClose }) => {
             </section>
 
             <InputPassword
+                disableAutocomplete
                 placeholder={t('password-placeholder')}
-                label={t('password-repeat')}
+                label={
+                    <>
+                        {t('password-repeat')}
+                        {requiredSign}
+                    </>
+                }
                 {...register('confirmPassword', {
                     required: t('password-required'),
                     validate: (value) =>
-                        value === watch('newPassword') || t('password-match'),
+                        value === (watch('newPassword') ?? '') ||
+                        t('password-match'),
                 })}
             />
             {errors.newPassword && (

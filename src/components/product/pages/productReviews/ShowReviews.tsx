@@ -1,5 +1,7 @@
 import { FC, Fragment, Dispatch, SetStateAction } from 'react'
 import { useTranslations } from 'next-intl'
+import { Lightbox } from '@/components/lightbox'
+import { useLightbox } from '@/components/lightbox/useLightbox'
 import ReviewItem from './ReviewItem'
 import { openReviewsCount } from '@/const/product'
 import { TReviewsWithDetailResult } from '@/queries/reviews/useReviewsWithDetails'
@@ -17,29 +19,42 @@ const ShowReviews: FC<IProps> = ({
     onShowAllReviewsChange,
 }) => {
     const t = useTranslations()
+    const { open, images, initialIndex, openLightbox, closeLightbox } =
+        useLightbox()
 
     const displayedReviews = showAllReviews
         ? reviews
         : reviews.slice(0, openReviewsCount)
 
     return (
-        <ul className="flex w-full flex-col gap-6">
-            {displayedReviews.map((review) => (
-                <Fragment key={review.id}>
-                    <ReviewItem review={review} />
-                    <ReviewItemMobile review={review} />
-                </Fragment>
-            ))}
+        <>
+            <Lightbox
+                open={open}
+                images={images}
+                initialIndex={initialIndex}
+                onClose={closeLightbox}
+            />
+            <ul className="flex w-full flex-col gap-6">
+                {displayedReviews.map((review) => (
+                    <Fragment key={review.id}>
+                        <ReviewItem review={review} onImageClick={openLightbox} />
+                        <ReviewItemMobile
+                            review={review}
+                            onImageClick={openLightbox}
+                        />
+                    </Fragment>
+                ))}
 
-            {reviews?.length > openReviewsCount && !showAllReviews && (
-                <button
-                    onClick={() => onShowAllReviewsChange(true)}
-                    className="mx-auto flex-none gap-2 text-base font-semibold text-primary-600 hover:no-underline md:my-6"
-                >
-                    {t('show-all-reviews')} ({reviews.length})
-                </button>
-            )}
-        </ul>
+                {reviews?.length > openReviewsCount && !showAllReviews && (
+                    <button
+                        onClick={() => onShowAllReviewsChange(true)}
+                        className="mx-auto flex-none gap-2 text-base font-semibold text-primary-600 hover:no-underline md:my-6"
+                    >
+                        {t('show-all-reviews')} ({reviews.length})
+                    </button>
+                )}
+            </ul>
+        </>
     )
 }
 

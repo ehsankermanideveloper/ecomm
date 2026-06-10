@@ -2,11 +2,9 @@
 
 import GoogleProvider from '@/appProviders/GoogleProvider'
 import Loading from '@/components/loading/Loading'
+import ResponsiveModal from '@/components/modals/responsive-modal'
 import { formatDateStandard } from '@/lib/utils'
 import { formatDateSafe } from '@/utils/date'
-import { useTranslations } from 'next-intl'
-import { useParams, useRouter } from 'next/navigation'
-import { useCallback, useMemo, useState } from 'react'
 import {
     MobileOrderDetailHeader,
     OrderActions,
@@ -14,161 +12,49 @@ import {
     OrderItems,
     OrderStepperSection,
     OrderSummary,
-    TimelineSection,
 } from '../../../_components'
 import {
     DeliveryAddress,
     InvoiceModal,
     RefundDetails,
 } from '../../../_components/details'
-import { CancelOrderModal, ChangePaymentMethodModal, StripePaymentModal } from '../../../_components/shared'
+import {
+    CancelOrderModal,
+    ChangePaymentMethodModal,
+    StripePaymentModal,
+} from '../../../_components/shared'
 import BankTransferReceiptModal from '../../../_components/shared/BankTransferReceiptModal'
 import PaymentDetailsModal from '../../../_components/shared/PaymentDetailsModal'
 import WriteReviewModal from '../../../_components/shared/WriteReviewModal'
-import { OrderDetailActionsDesktop, OrderDetailActionsMobile } from './_components/OrderDetailActions'
-import { useChangePaymentSubmit } from './_hooks/useChangePaymentSubmit'
-import { useModals } from './_hooks/useModals'
+import ChooseRefundPaymentMethodModal from '../../../_components/shared/reject-order/ChooseRefundPaymentMethodModal'
 import {
-    useFormatDate,
-    useInvoice,
-    useOrderData,
-    useOrderMenuItems,
-    useOrderStatus,
-    usePaymentHistory,
-    useStatusBadges,
-} from './_hooks/useOrderData'
-import { DEFAULT_TIMELINE_ENTRY } from './constants'
+    OrderDetailActionsDesktop,
+    OrderDetailActionsMobile,
+} from './_components/OrderDetailActions'
+import { useOrderDetailsPage } from './_hooks/useOrderDetailsPage'
+import { useTranslations } from 'next-intl'
 
 export default function OrderDetailsPage() {
-    const t = useTranslations()
-    // Get order code from URL
-    const params = useParams()
-    const router = useRouter()
-    const code = params.code as string
-    const locale = (params.locale as string) || 'fa-AF'
-    const [isStripePaymentModalOpen, setIsStripePaymentModalOpen] =
-        useState(false)
-
-    const { loading, orderData, refetch } = useOrderData(code)
-
-    // Custom hooks for data transformation
-    const { formatDate } = useFormatDate()
-    const statusBadges = useStatusBadges(orderData)
-    const paymentHistory = usePaymentHistory(orderData, formatDate)
-    const invoiceData = useInvoice(orderData, formatDate)
-
-    // Order status derived values
-    const { stepperData, isBankTransfer, isCashOnDelivery, isUnpaid } =
-        useOrderStatus(orderData)
-
-    // Check if order is delivered (instanceStatusType 6 = DELIVERED)
-    const isDelivered = orderData?.instanceStatusType === 6
-
-    // Check if order is refunded
-    const isRefunded =
-        orderData?.statuses?.paymentStatusObject?.value === 'REFUNDED'
-
-    // Button visibility conditions - computed for reusability
-    const isActiveOrder = !isRefunded && !isDelivered
-    // Show "Change Payment Method" only when API returns canChangePaymentMethod: true
-    const canChangePaymentMethod = orderData?.canChangePaymentMethod === true
-    const canShowSendReceipt =
-        isBankTransfer &&
-        isActiveOrder &&
-        !!orderData?.paymentDue?.remaining?.paymentDue?.fixed?.value &&
-        Number(orderData?.paymentDue?.remaining?.paymentDue?.fixed?.value) !== 0
-    const canShowViewInvoice = !!invoiceData
-
-    // Modals and actions from custom hook
-    const {
-        isInvoiceModalOpen,
-        setIsInvoiceModalOpen,
-        isBankTransferModalOpen,
-        setIsBankTransferModalOpen,
-        isWriteReviewModalOpen,
-        setIsWriteReviewModalOpen,
-        isCancelOrderModalOpen,
-        setIsCancelOrderModalOpen,
-        isPaymentDetailsModalOpen,
-        setIsPaymentDetailsModalOpen,
-        isChangePaymentModalOpen,
-        setIsChangePaymentModalOpen,
-        handleMenuAction,
-        handleViewInvoice,
-    } = useModals(invoiceData)
-
-    const { handleSubmit: handleChangePaymentSubmit, isRedirecting } =
-        useChangePaymentSubmit({
-            orderCode: code,
-            locale,
-            refetch,
-            onCloseModal: useCallback(
-                () => setIsChangePaymentModalOpen(false),
-                [setIsChangePaymentModalOpen]
-            ),
-            onStripeModalOpen: useCallback(
-                () => setIsStripePaymentModalOpen(true),
-                []
-            ),
-        })
-
-    const headerMenuItems = useOrderMenuItems(handleMenuAction, true, orderData)
-    const actionsMenuItems = useOrderMenuItems(
-        handleMenuAction,
-        false,
-        orderData
-    )
-
-    // Handlers
-    const handleMapClick = useCallback(() => {
-        // Handle map click
-    }, [])
-
-    const handleTimelineSubmit = useCallback(
-        (title: string, description: string) => {
-            // Handle timeline submission
-        },
-        []
-    )
-
-    const handleFileUpload = useCallback(() => {
-        // Handle file upload
-    }, [])
-
-    const handlePaymentDetailsClick = useCallback(() => {
-        setIsPaymentDetailsModalOpen(true)
-    }, [setIsPaymentDetailsModalOpen])
-
-    // Single props object for DeliveryAddress (mobile + desktop instances)
-    const deliveryAddressProps = useMemo(
-        () => ({
-            customerName: orderData?.cart?.address?.name || '',
-            address: orderData?.cart?.address?.postalAddress || '',
-            phone: orderData?.cart?.address?.phone || '',
-            email: '',
-            onMapClick: handleMapClick,
-            addressData: orderData?.cart?.address,
-        }),
-        [orderData?.cart?.address, handleMapClick]
-    )
+    const tBankReceipt = useTranslations('bankTransferReceipt')
+    const { page, order, flags, menus, actions, modals } = useOrderDetailsPage()
 
     // Show loading state
-    if (loading) {
+    if (page.loading) {
         return <Loading />
     }
 
     // Show error state if no order data
-    if (!orderData) {
+    if (!order.data) {
         return (
             <div className="flex h-full items-center justify-center">
-                <p className="text-grayscale-500">{t('order-error')}</p>
+                <p className="text-grayscale-500">{page.t('order-error')}</p>
             </div>
         )
     }
 
     return (
         <GoogleProvider>
-            {isRedirecting && <Loading />}
+            {page.isRedirecting && <Loading />}
             <div className="grid flex-1 grid-cols-12 lg:gap-5">
                 {/* Left Column - Main Order Details */}
                 <div className="order-2 col-span-12 flex flex-col gap-5 lg:order-1 lg:col-span-8">
@@ -176,105 +62,142 @@ export default function OrderDetailsPage() {
                     <div className="w-full rounded-2xl bg-white p-4">
                         <MobileOrderDetailHeader
                             className="lg:hidden"
-                            menuItems={headerMenuItems}
+                            menuItems={menus.headerMenuItems}
                         />
 
                         <div className="flex flex-col">
                             <div className="order-2 lg:order-none">
                                 <OrderDetailHeader
-                                    orderId={orderData.orderCode || ''}
-                                    statusBadges={statusBadges}
-                                    isDelivered={isDelivered}
+                                    orderId={order.data.orderCode || ''}
+                                    statusBadges={order.statusBadges}
+                                    isDelivered={flags.isDelivered}
                                     estimatedDelivery={
-                                        orderData.cart?.scheduleDate
+                                        order.data.cart?.scheduleDate
                                             ? formatDateStandard(
-                                                  orderData.cart.scheduleDate,
-                                                  locale
+                                                  order.data.cart.scheduleDate,
+                                                  page.locale
                                               )
                                             : ''
                                     }
                                     orderDate={formatDateStandard(
-                                        orderData.createdAt,
-                                        locale
+                                        order.data.createdAt,
+                                        page.locale
                                     )}
                                 />
                             </div>
                             <div className="order-1 lg:order-none">
                                 <OrderStepperSection
-                                    stepperData={stepperData}
-                                    currentStep={stepperData?.currentStep}
+                                    stepperData={order.stepperData}
+                                    currentStep={order.stepperData?.currentStep}
                                 />
                             </div>
                         </div>
 
                         <OrderItems
-                            items={orderData.items ?? []}
-                            orderStatusType={orderData.instanceStatusType}
+                            items={order.data.items ?? []}
+                            orderStatusType={order.data.instanceStatusType}
                         />
                     </div>
 
                     {/* Mobile Delivery Address */}
                     <div className="w-full rounded-2xl bg-white p-4 lg:hidden">
-                        <DeliveryAddress {...deliveryAddressProps} />
+                        <DeliveryAddress {...order.deliveryAddressProps} />
                     </div>
 
                     {/* Order Summary and Payment Section */}
                     <div className="w-full rounded-2xl bg-white p-4">
                         <OrderSummary
-                            orderData={orderData}
-                            paymentHistory={paymentHistory}
-                            onPaymentDetailsClick={handlePaymentDetailsClick}
-                            isCOD={isCashOnDelivery}
-                            isDelivered={isDelivered}
+                            orderData={order.data}
+                            paymentHistory={order.paymentHistory}
+                            onPaymentDetailsClick={
+                                actions.handlePaymentDetailsClick
+                            }
+                            isCOD={flags.isCashOnDelivery}
+                            isDelivered={flags.isDelivered}
                         />
 
                         {/* Desktop action buttons */}
                         <OrderDetailActionsDesktop
                             showSendReceipt={
-                                isActiveOrder && canShowSendReceipt
+                                flags.isActiveOrder &&
+                                (flags.canShowSendReceipt ||
+                                    flags.canRetryOnlinePayment)
+                            }
+                            primaryActionLabel={
+                                flags.canRetryOnlinePayment
+                                    ? page.t('pay')
+                                    : undefined
                             }
                             showChangePaymentMethod={
-                                isActiveOrder && canChangePaymentMethod
+                                flags.isActiveOrder &&
+                                flags.canChangePaymentMethod
                             }
-                            showViewInvoice={canShowViewInvoice}
-                            onViewInvoice={handleViewInvoice}
-                            onOpenSendReceipt={() =>
-                                setIsBankTransferModalOpen(true)
+                            showViewInvoice={flags.canShowViewInvoice}
+                            showCreateTicket={flags.canShowCreateTicket}
+                            onViewInvoice={actions.handleViewInvoice}
+                            onOpenSendReceipt={
+                                flags.canRetryOnlinePayment
+                                    ? actions.openStripePaymentModal
+                                    : actions.openBankTransferModal
                             }
-                            onOpenChangePayment={() =>
-                                setIsChangePaymentModalOpen(true)
-                            }
+                            onOpenChangePayment={actions.openChangePaymentModal}
+                            onOpenCreateTicket={actions.handleOpenCreateTicket}
                         />
                     </div>
 
-                    {isRefunded && orderData.refunds && (
+                    {flags.hasRefundData && (
                         <div className="w-full rounded-2xl bg-white p-4">
-                            {/* Refund Details Section - Only show when payment status is REFUNDED */}
-                            <RefundDetails refunds={orderData.refunds} />
+                            <RefundDetails
+                                refunds={order.data.refunds!}
+                                canChooseRefundPaymentMethod={
+                                    order.data.canChooseRefundPaymentMethod ===
+                                    true
+                                }
+                                invoiceCurrency={
+                                    order.data.cart?.invoice?.currency
+                                }
+                                onChooseRefundMethod={
+                                    actions.handleOpenChooseRefundMethod
+                                }
+                                onRefundDetailsClick={
+                                    actions.openRefundPaymentDetails
+                                }
+                            />
                         </div>
                     )}
 
                     {/* Timeline Section */}
-                    <TimelineSection
-                        onSubmit={handleTimelineSubmit}
-                        onFileUpload={handleFileUpload}
+                    {/* <TimelineSection
+                        onSubmit={actions.handleTimelineSubmit}
+                        onFileUpload={actions.handleFileUpload}
                         timelineEntry={DEFAULT_TIMELINE_ENTRY}
-                    />
+                    /> */}
 
                     {/* Mobile sticky action buttons */}
                     <OrderDetailActionsMobile
-                        showSendReceipt={isActiveOrder && canShowSendReceipt}
+                        showSendReceipt={
+                            flags.isActiveOrder &&
+                            (flags.canShowSendReceipt ||
+                                flags.canRetryOnlinePayment)
+                        }
+                        primaryActionLabel={
+                            flags.canRetryOnlinePayment
+                                ? page.t('pay')
+                                : undefined
+                        }
                         showChangePaymentMethod={
-                            isActiveOrder && canChangePaymentMethod
+                            flags.isActiveOrder && flags.canChangePaymentMethod
                         }
-                        showViewInvoice={canShowViewInvoice}
-                        onViewInvoice={handleViewInvoice}
-                        onOpenSendReceipt={() =>
-                            setIsBankTransferModalOpen(true)
+                        showViewInvoice={flags.canShowViewInvoice}
+                        showCreateTicket={flags.canShowCreateTicket}
+                        onViewInvoice={actions.handleViewInvoice}
+                        onOpenSendReceipt={
+                            flags.canRetryOnlinePayment
+                                ? actions.openStripePaymentModal
+                                : actions.openBankTransferModal
                         }
-                        onOpenChangePayment={() =>
-                            setIsChangePaymentModalOpen(true)
-                        }
+                        onOpenChangePayment={actions.openChangePaymentModal}
+                        onOpenCreateTicket={actions.handleOpenCreateTicket}
                     />
                 </div>
 
@@ -283,105 +206,127 @@ export default function OrderDetailsPage() {
                     {/* Support and Actions - Desktop Only */}
                     <div className="hidden lg:block">
                         <OrderActions
-                            onSupportClick={() => handleMenuAction('support')}
-                            menuItems={actionsMenuItems}
+                            onSupportClick={() =>
+                                actions.handleMenuAction('support')
+                            }
+                            menuItems={menus.actionsMenuItems}
                         />
                     </div>
 
                     {/* Desktop Delivery Address */}
                     <div className="hidden lg:block">
-                        <DeliveryAddress {...deliveryAddressProps} />
+                        <DeliveryAddress {...order.deliveryAddressProps} />
                     </div>
                 </div>
             </div>
 
             {/* ==================== Modals ==================== */}
 
+            <ChooseRefundPaymentMethodModal
+                orderCode={order.data.orderCode || ''}
+                open={modals.isChooseRefundMethodModalOpen}
+                onOpenChange={modals.setIsChooseRefundMethodModalOpen}
+                onClose={() => modals.setIsChooseRefundMethodModalOpen(false)}
+            />
+
             {/* Write Review Modal */}
             <WriteReviewModal
-                open={isWriteReviewModalOpen}
-                onClose={() => setIsWriteReviewModalOpen(false)}
+                open={modals.isWriteReviewModalOpen}
+                onClose={() => modals.setIsWriteReviewModalOpen(false)}
             />
 
             {/* Cancel Order Modal */}
-            {orderData && (
+            {order.data && (
                 <CancelOrderModal
-                    open={isCancelOrderModalOpen}
-                    onOpenChange={setIsCancelOrderModalOpen}
-                    orderCode={orderData.orderCode || ''}
-                    createdAt={orderData.createdAt}
-                    paymentMethod={orderData.paymentMethod}
-                    paymentType={orderData.paymentType}
-                    total={orderData.cart?.invoice?.total}
-                    onCancelSuccess={refetch}
+                    open={modals.isCancelOrderModalOpen}
+                    onOpenChange={modals.setIsCancelOrderModalOpen}
+                    orderCode={order.data.orderCode || ''}
+                    createdAt={order.data.createdAt}
+                    paymentMethod={order.data.paymentMethod}
+                    paymentType={order.data.paymentType}
+                    paymentStatus={order.data.paymentStatus}
+                    total={order.data.cart?.invoice?.total}
+                    onCancelSuccess={order.refetch}
                 />
             )}
 
             {/* Invoice Modal */}
-            {invoiceData && (
+            {order.invoiceData && (
                 <InvoiceModal
-                    open={isInvoiceModalOpen}
-                    onClose={() => setIsInvoiceModalOpen(false)}
-                    invoice={invoiceData}
+                    open={modals.isInvoiceModalOpen}
+                    onClose={() => modals.setIsInvoiceModalOpen(false)}
+                    invoice={order.invoiceData}
                 />
             )}
 
             {/* Bank Transfer Receipt Modal */}
-            <BankTransferReceiptModal
-                orderCode={code}
-                open={isBankTransferModalOpen}
-                onClose={() => setIsBankTransferModalOpen(false)}
-                onSuccess={refetch}
-                defaultAmount={
-                    orderData?.paymentDue?.remaining?.paymentDue?.fixed?.value
-                        ? String(
-                              orderData.paymentDue.remaining.paymentDue.fixed
-                                  .value
-                          )
-                        : undefined
-                }
-            />
+            <ResponsiveModal
+                open={modals.isBankTransferModalOpen}
+                onOpenChange={modals.setIsBankTransferModalOpen}
+                onClose={() => modals.setIsBankTransferModalOpen(false)}
+                modalName={tBankReceipt('title')}
+                desktopWidth="max-w-lg"
+                desktopHeight="max-h-[90vh]"
+            >
+                {({ handleClose }) => (
+                    <BankTransferReceiptModal
+                        orderCode={page.code}
+                        onClose={() => {
+                            order.refetch()
+                            handleClose()
+                        }}
+                        defaultAmount={
+                            order.data?.paymentDue?.remaining?.paymentDue?.fixed
+                                ?.value
+                                ? String(
+                                      order.data.paymentDue.remaining.paymentDue
+                                          .fixed.value
+                                  )
+                                : undefined
+                        }
+                    />
+                )}
+            </ResponsiveModal>
 
             {/* Payment Details Modal */}
             <PaymentDetailsModal
-                open={isPaymentDetailsModalOpen}
-                onClose={() => setIsPaymentDetailsModalOpen(false)}
-                orderCode={orderData?.orderCode}
+                open={modals.isPaymentDetailsModalOpen}
+                onClose={() => modals.setIsPaymentDetailsModalOpen(false)}
+                orderCode={order.data?.orderCode}
+                variant={modals.paymentDetailsVariant}
             />
 
             <StripePaymentModal
-                open={isStripePaymentModalOpen}
-                onOpenChange={setIsStripePaymentModalOpen}
-                orderCode={code}
-                refetch={refetch}
-                onPaymentSuccess={() => {
-                    setIsStripePaymentModalOpen(false)
-                    router.push(
-                        `/${locale}/checkout/paymentMethodConfirmed/${code}?method=STRIPE`
-                    )
-                }}
+                open={modals.isStripePaymentModalOpen}
+                onOpenChange={modals.setIsStripePaymentModalOpen}
+                orderCode={page.code}
+                refetch={order.refetch}
+                onPaymentSuccess={actions.handleStripePaymentSuccess}
             />
 
             {/* Change Payment Method Modal */}
-            {orderData && (
+            {order.data && (
                 <ChangePaymentMethodModal
-                    open={isChangePaymentModalOpen}
-                    onOpenChange={setIsChangePaymentModalOpen}
-                    orderCode={orderData.orderCode || ''}
-                    orderDate={formatDateSafe(orderData.createdAt, locale)}
+                    open={modals.isChangePaymentModalOpen}
+                    onOpenChange={modals.setIsChangePaymentModalOpen}
+                    orderCode={order.data.orderCode || ''}
+                    orderDate={formatDateSafe(
+                        order.data.createdAt,
+                        page.locale
+                    )}
                     currentPaymentMethodName={
-                        orderData.paymentMethod?.name ||
-                        orderData.paymentType ||
+                        order.data.paymentMethod?.name ||
+                        order.data.paymentType ||
                         ''
                     }
-                    currentPaymentType={orderData.paymentType}
-                    totalPrice={orderData.cart?.invoice?.total}
+                    currentPaymentType={order.data.paymentType}
+                    totalPrice={order.data.cart?.invoice?.total}
                     remainingAmountPrice={
-                        isCashOnDelivery
-                            ? orderData.cart?.invoice?.total
-                            : orderData.paymentDue?.remaining?.paymentDue
+                        flags.isCashOnDelivery
+                            ? order.data.cart?.invoice?.total
+                            : order.data.paymentDue?.remaining?.paymentDue
                     }
-                    onSubmit={handleChangePaymentSubmit}
+                    onSubmit={actions.handleChangePaymentSubmit}
                 />
             )}
         </GoogleProvider>

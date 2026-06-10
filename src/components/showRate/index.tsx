@@ -17,8 +17,8 @@ export default function ShowRate({ rate, total, className, sizeStar }: Props) {
         <div className={cn('flex items-center gap-2', className)}>
             <div className="flex items-center gap-1">
                 <Star
-                    color="#E5C60D"
-                    stroke="#C69B08"
+                    color="#F36C21"
+                    stroke="#F2581C"
                     size={sizeStar ?? '1.25rem'}
                     type="outline-2"
                 />
@@ -27,9 +27,9 @@ export default function ShowRate({ rate, total, className, sizeStar }: Props) {
                 </span>
             </div>
 
-            <span className="text-base font-normal text-grayscale-700">
+            {/* <span className="text-base font-normal text-grayscale-700">
                 ({total} {t('review')})
-            </span>
+            </span> */}
         </div>
     )
 }

@@ -1,6 +1,7 @@
 'use client'
 import useLoading from '@/hooks/useLoading'
 import { CartData, selectCart, setCart } from '@/redux/cart/cartSlice'
+import { openAddToCartSuccessModal } from '@/redux/modal/modalSlice'
 import { useAppDispatch, useAppSelector } from '@/redux/store'
 import { useMutation, useQuery } from '@tanstack/react-query'
 import { toast } from 'react-toastify'
@@ -8,6 +9,7 @@ import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
 import { getCartId, getCartIdFromCookies, newCartId } from './cartId'
 import { useEffect } from 'react'
+import useLocale from '@/hooks/useLocale'
 
 export interface CartItem {
     qty: number
@@ -147,6 +149,7 @@ export const mergeCartAPI = async ({
 
 export const getCartAPI = async (): Promise<Response<CartData>> => {
     const cartId = await getCartId()
+
     const response = await fetchWithAuth(`/v2/carts/${cartId}`, {
         method: 'GET',
     })
@@ -339,6 +342,7 @@ export enum TypeOfPlaceOrder {
     STRIPE = 'STRIPE',
     ON_DELIVERY = 'ON_DELIVERY',
     BANK_TRANSFER = 'BANK_TRANSFER',
+    NAQD_PAY = 'NAQD_PAY',
 }
 
 export enum PaymentIntentStatusEnum {
@@ -365,6 +369,7 @@ export type GetResponsePlaceOrderDataType = {
         amount: number
         currency: string
         error?: Record<string, any>
+        paymentUrl?: string
     }
 }
 type PlaceOrderResponseOffline = {
@@ -378,6 +383,7 @@ type PlaceOrderResponseOffline = {
         message?: string
         clientSecret?: string
         orderId?: string
+        paymentUrl?: string
     }
     type: TypeOfPlaceOrder
     orderCode: string
@@ -436,12 +442,18 @@ export const getSecretKeyByCartIdAPI =
 
 export const useCartActions = () => {
     const { setLoading } = useLoading()
+    const locale = useLocale()
     const dispatchFunc = useAppDispatch()
     const cartData = useAppSelector(selectCart)
 
-    const getData = useMutation({
-        mutationFn: getCartAPI,
+    const getData = useQuery({
+        queryKey: ['cart', locale?.locale],
+        queryFn: getCartAPI,
     })
+
+    // useEffect(() => {
+    //     getData.mutate()
+    // }, [locale?.locale])
 
     useEffect(() => {
         if (getData?.data?.success && getData?.data?.result) {
@@ -450,12 +462,12 @@ export const useCartActions = () => {
     }, [getData?.data?.result])
 
     const setCartData = async (cart: CartData) => {
-        getData?.mutate()
-        // dispatchFunc(setCart(cart))
+        // getData?.mutate()
+        dispatchFunc(setCart(cart))
     }
 
     const refetch = () => {
-        getData.mutate()
+        getData.refetch()
     }
 
     const addToCart = useMutation({
@@ -463,9 +475,13 @@ export const useCartActions = () => {
         onMutate: () => {
             setLoading(true)
         },
-        onSuccess: async (data) => {
+        onSuccess: async (data, variables) => {
             if (data?.success && data?.result) {
-                setCartData(data.result)
+                dispatchFunc(setCart(data.result))
+                // setCartData(data.result)
+                dispatchFunc(
+                    openAddToCartSuccessModal(variables.productInstanceId)
+                )
             } else toast.error(data?.snackbar?.message)
             setLoading(false)
         },

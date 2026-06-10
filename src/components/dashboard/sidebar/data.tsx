@@ -21,7 +21,7 @@ export const menuData = [
     },
     {
         icon: <Personalcard size="1.5rem" variant="Outline" />,
-        name: 'Profile management',
+        name: 'Profile',
         link: '/dashboard/profile',
     },
     {
@@ -36,7 +36,7 @@ export const menuData = [
     },
     {
         icon: <Star1 size="1.5rem" variant="Outline" />,
-        name: 'Reviews & Ratings',
+        name: 'My Reviews & Ratings',
         link: '/dashboard/reviews-ratings',
     },
     // {
@@ -69,12 +69,12 @@ export const menuData_ps = [
     },
     {
         icon: <Personalcard size="1.5rem" variant="Outline" />,
-        name: 'د پروفایل مدیریت',
+        name: 'پروفایل',
         link: '/dashboard/profile',
     },
     {
         icon: <Bag2 size="1.5rem" variant="Outline" />,
-        name: 'امر وکړئ او بیرته راشئ',
+        name: 'سپارښتنې او بېرته',
         link: '/dashboard/order',
     },
     {
@@ -116,7 +116,7 @@ export const menuData_fa = [
     },
     {
         icon: <Personalcard size="1.5rem" variant="Outline" />,
-        name: 'مدیریت پروفایل',
+        name: 'پروفایل',
         link: '/dashboard/profile',
     },
     {
@@ -131,7 +131,7 @@ export const menuData_fa = [
     },
     {
         icon: <Messages2 size="1.5rem" variant="Outline" />,
-        name: 'دیدگاه ها و امتیازها',
+        name: 'نظرات و امتیازها',
         link: '/dashboard/reviews-ratings',
     },
     // {
@@ -146,7 +146,7 @@ export const menuData_fa = [
     },
     {
         icon: <TaskSquare size="1.5rem" variant="Outline" />,
-        name: 'تیکت‌ها', 
+        name: 'تیکت‌ها',
         link: '/dashboard/tickets',
     },
     {

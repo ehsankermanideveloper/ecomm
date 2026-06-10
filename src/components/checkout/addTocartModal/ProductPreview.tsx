@@ -14,17 +14,22 @@ const ProductPreview: FC<IProps> = ({ product }) => {
 
     return (
         <div className="flex gap-4">
-            <Image
+             <Image
+                   loading="lazy"
                 className="h-[120px] w-[120px] rounded-2xl bg-[#f2f2f2]"
                 src={product?.productInstance?.gallery?.[0]?.file?.link ?? ''}
-                alt={product?.productInstance?.product?.name || ''}
+                alt={
+                    `${product?.productInstance?.product?.name}  ${t('code')} ${product?.productInstance?.product?.code}` ||
+                    ''
+                }
                 width={120}
                 height={120}
             />
 
             <div className="flex flex-col gap-1.5">
-                <span className="line-clamp-3 text-sm font-semibold text-grayscale-950">
-                    {product?.productInstance?.title}
+                <span className="line-clamp-3 text-sm font-semibold font-yakanEnNum text-grayscale-950">
+                    {`${product?.productInstance?.product?.name} ${t('code')}  ${product?.productInstance?.product?.code}`}
+                  
                 </span>
 
                 <div className="flex items-center gap-2">

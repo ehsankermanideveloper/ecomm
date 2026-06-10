@@ -1,6 +1,7 @@
 import { Locale } from '@/i18n/routing'
 import { GetProductBySlugResult } from '@/queries/product/useProductData'
 import { Response } from '@/queries/types'
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 
 const apiBase = process.env.NEXT_PUBLIC_API_URL
 
@@ -11,13 +12,9 @@ export async function getProductData({
     slug: string
     locale: Locale
 }): Promise<Response<GetProductBySlugResult>> {
-    const headers = new Headers()
-    headers.set('Accept-Language', locale)
-
     try {
-        const res = await fetch(`${apiBase}/v1/market/product/by-slug/${slug}`, {
-            headers,
-            next: { revalidate: 60 * 60, tags: ['product'] },
+        const res = await fetchWithAuth(`/v1/market/product/by-slug/${slug}`, {
+            next: { tags: [`product-${slug}-${locale}`] },
         })
 
         if (res.status === 404) return { success: false, result: undefined }

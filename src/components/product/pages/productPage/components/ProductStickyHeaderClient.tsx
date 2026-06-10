@@ -1,6 +1,6 @@
 'use client'
 
-import { FC } from 'react'
+import { FC, use } from 'react'
 import Image from 'next/image'
 
 import useReviewRating from '@/hooks/useReviewRating'
@@ -10,17 +10,23 @@ import ShowPrice from '@/components/showPrice'
 import useProductData, {
     GetProductBySlugResult,
 } from '@/queries/product/useProductData'
+import { Link } from '@/navigation'
+import { useTranslations } from 'next-intl';
 
 interface IProps {
     isVisible: boolean
     productSSR: GetProductBySlugResult
 }
 
-const ProductStickyHeaderClient: FC<IProps> = ({ isVisible }) => {
-    const { product, selectedInstance } = useProductData()
-    const previewImage = selectedInstance?.gallery?.[0]?.file?.link
-
+const ProductStickyHeaderClient: FC<IProps> = ({ isVisible, productSSR }) => {
+    const t=useTranslations()
+    const { selectedInstance } = useProductData()
+    const product = productSSR?.product
     const data = useReviewRating(selectedInstance?.slug || '')
+
+    const selectedInstanceSSR = productSSR?.suggestedProductInstances?.filter(
+        (item) => item?.id === selectedInstance?.id
+    )?.[0]
 
     return (
         <div
@@ -28,34 +34,35 @@ const ProductStickyHeaderClient: FC<IProps> = ({ isVisible }) => {
         >
             <div className="flex w-full max-w-[82rem] items-center justify-between">
                 <div className="flex items-center gap-4">
-                    {previewImage ? (
-                        <Image
-                            className="h-[64px] w-[64px] rounded-lg border border-grayscale-200 bg-[#F2F2F2]"
-                            src={previewImage}
-                            alt={
-                                selectedInstance?.gallery?.[0]?.file?.altText ||
-                                selectedInstance?.name ||
-                                ''
-                            }
-                            width={64}
-                            height={64}
-                        />
-                    ) : (
-                        <div
-                            className="h-[64px] w-[64px] rounded-lg border border-grayscale-200 bg-[#F2F2F2]"
-                            aria-hidden="true"
-                        />
-                    )}
+                    <Image
+                        loading="lazy"
+                        className="h-[64px] w-[64px] rounded-lg border border-grayscale-200 bg-[#F2F2F2]"
+                        src={
+                            selectedInstanceSSR?.gallery?.[0]?.file?.link ||
+                            '/images/placeholder.png'
+                        }
+                        alt={
+                            selectedInstanceSSR?.gallery?.[0]?.file?.altText ||
+                            selectedInstanceSSR?.name ||
+                            ''
+                        }
+                        width={64}
+                        height={64}
+                    />
 
                     <div className="flex flex-col gap-1">
-                        <span className="text-xs font-semibold text-warning-600 underline">
+                        <Link
+                            //@ts-ignore
+                            href={`/brand/${product?.brand?.slug}`}
+                            className="text-xs font-semibold text-warning-600 underline"
+                        >
                             {product?.brand?.title}
-                        </span>
-                        <span className="text-base font-semibold text-grayscale-950">
-                            {product?.name}
+                        </Link>
+                        <span className="text-base font-semibold text-grayscale-950 font-yakanEnNum">
+                            {`${product?.name}  ${t('code')} ${product?.code}`}
                         </span>
                         <ReviewCount
-                            rate={Number(data?.result?.avg) ?? 0}
+                            rate={Number(data?.result?.avg ?? 0)}
                             number={data?.result?.total ?? 0}
                             sizeStar={16}
                         />
@@ -67,7 +74,10 @@ const ProductStickyHeaderClient: FC<IProps> = ({ isVisible }) => {
                         price={selectedInstance?.formattedPrice}
                         className="text-xl font-bold text-grayscale-950"
                     />
-                    <ButtonAddToCart className="" />
+                    <ButtonAddToCart
+                        className=""
+                        quantity={productSSR?.suggestedProductInstances?.[0]?.amount}
+                    />
                 </div>
             </div>
         </div>

@@ -28,13 +28,9 @@ export default function ModalAddToCart({
 
     return (
         <section className="flex flex-col gap-5 pb-20 lg:pb-0">
-            <div className="flex flex-col gap-4 px-6">
-                <div className="flex w-fit items-center justify-center rounded-full bg-success-50 p-3">
-                    <TickCircle
-                        size="2.5rem"
-                        variant="Outline"
-                        className="rounded-full bg-success-100 p-2 text-success-500"
-                    />
+            <div className="flex flex-col gap-4 px-6 pt-2">
+                <div className="flex h-12 w-12 items-center justify-center rounded-full border-8 border-success-50 bg-success-100 text-success-500">
+                    <TickCircle size="20" variant="Outline" />
                 </div>
 
                 <div className="flex flex-col gap-1">
@@ -53,15 +49,15 @@ export default function ModalAddToCart({
                 {!!product && <ProductPreview product={product} />}
 
                 <div className="fixed bottom-0 end-0 start-0 flex gap-2 bg-base-white p-4 shadow-sm lg:hidden">
-                    <Button
-                        asChild
-                        variant="outline"
-                        className="w-full border-grayscale-300 text-sm font-semibold text-grayscale-700"
-                    >
-                        <Link className="w-full" href={'/cart'}>
+                    <Link className="w-full" href={'/cart'}>
+                        <Button
+                            onClick={() => setOpen(false)}
+                            variant="outline"
+                            className="w-full border-grayscale-300 text-sm font-semibold text-grayscale-700"
+                        >
                             {t('cart-view')}
-                        </Link>
                     </Button>
+                        </Link>
 
                     <Button
                         className="w-full text-sm font-semibold"
@@ -72,21 +68,24 @@ export default function ModalAddToCart({
                 </div>
 
                 <div className="hidden flex-col gap-5 lg:flex">
-                    <Button asChild className="w-full text-sm font-semibold">
-                        <Link href={{ pathname: '/cart' }}>
+                    <Link href={{ pathname: '/cart' }}>
+                        <Button
+                            className="w-full text-sm font-semibold"
+                            onClick={() => setOpen(false)}
+                        >
                             {t('checkout')} ({cartItems?.length})
-                        </Link>
                     </Button>
+                        </Link>
 
-                    <Button
-                        asChild
-                        variant="outline"
-                        className="w-full border-grayscale-300 text-sm font-semibold text-grayscale-700"
-                    >
-                        <Link href={'/cart'}>
+                    <Link href={'/cart'}>
+                        <Button
+                            onClick={() => setOpen(false)}
+                            variant="outline"
+                            className="w-full border-grayscale-300 text-sm font-semibold text-grayscale-700"
+                        >
                             {t('cart-view')}
-                        </Link>
                     </Button>
+                        </Link>
                 </div>
             </div>
             <Separator />

@@ -2,7 +2,7 @@
 // Order Details Types
 // ============================================================================
 
-import { FormattedPrice } from '@/queries/order/type'
+import { FormattedPrice, PaymentStatusObject } from '@/queries/order/type'
 
 // ============================================================================
 // UI Types
@@ -25,6 +25,8 @@ export interface MenuItem {
     text: string
     onClick: () => void
     icon?: React.ComponentType<{ size?: number | string; className?: string }>
+    disabled?: boolean
+    className?: string
 }
 
 // ============================================================================
@@ -71,7 +73,7 @@ export interface InvoiceItem {
  */
 export interface InvoiceData {
     invoiceNumber: string
-    status: 'paid' | 'pending' | 'overdue'
+    status?: PaymentStatusObject
     issueDate: string
     dueDate: string
     customerName: string
@@ -80,9 +82,10 @@ export interface InvoiceData {
     items: InvoiceItem[]
     total: number
     totalDue: number
-    website?: string
-    email?: string
-    phone?: string
+    /** Intentionally empty until provided by API */
+    referenceNumber: string
+    /** e.g. cart invoice currency symbol from API */
+    currencySymbol: string
 }
 
 // ============================================================================

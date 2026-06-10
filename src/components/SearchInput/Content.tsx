@@ -1,10 +1,10 @@
 'use client'
 
 import { cn } from '@/lib/utils'
-import { useRouter } from '@/navigation'
+import { usePathname, useRouter } from '@/navigation'
 import { Add } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
-import { usePathname, useSearchParams } from 'next/navigation'
+import { useSearchParams } from 'next/navigation'
 import { FormEvent, useEffect, useRef, useState, type FC } from 'react'
 import { useDebounceValue } from 'usehooks-ts'
 import Suggestions from './Suggestions'
@@ -87,7 +87,7 @@ const Content: FC<ContentProps> = ({
                     ref={searchRef}
                     className="h-10 w-full truncate bg-transparent placeholder:text-xs hover:bg-transparent focus:outline-none lg:placeholder:text-base"
                     placeholder={t(
-                        'Search-Any-things-at-Chaharsough-online-Store'
+                        'search-in-4sough'
                     )}
                     onFocus={() => setOpenSuggestions?.(true)}
                     onChange={(e) => {

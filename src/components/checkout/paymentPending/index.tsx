@@ -2,6 +2,11 @@
 
 import ContainerPrimary from '@/components/containers/primary'
 
+import {
+    BankTransferReceiptModal,
+    CreateStripePaymentLink,
+} from '@/app/[locale]/dashboard/order/_components'
+import { getDefaultBankTransferAmount } from '@/app/[locale]/dashboard/order/_utils/getDefaultBankTransferAmount'
 import { CreateTicket } from '@/components/ticketing'
 import { Button } from '@/components/ui/button'
 import useOrderDetails from '@/queries/order/useOrderDetails'
@@ -11,13 +16,9 @@ import { ArrowLeft, Danger, ExportCurve, Messages3 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import OrderSummaryView from '../cart/OrderSummaryView'
-import BankPaymentConfirmation from './BankPaymentConfirmation'
 import PaymentPendingSkeleton from './PaymentPendingSkeleton'
-import {
-    BankTransferReceiptModal,
-    CreateStripePaymentLink,
-} from '@/app/[locale]/dashboard/order/_components'
-import { getDefaultBankTransferAmount } from '@/app/[locale]/dashboard/order/_utils/getDefaultBankTransferAmount'
+import Modal2 from '@/components/modals/modal2'
+import { ResponsiveModal } from '@/components/modals/responsive-modal'
 // import BankPaymentConfirmation from './BankPaymentConfirmation'
 
 export default function PaymentPending({
@@ -66,23 +67,37 @@ export default function PaymentPending({
                     </Button>
                 }
             />
-            <BankTransferReceiptModal
-                orderCode={orderCode as string}
-                onSuccess={refetch}
-                defaultAmount={getDefaultBankTransferAmount(result)}
-                showSuccessModal={false}
+            <ResponsiveModal
                 trigger={
                     <Button
-                        size={'sm'}
+                        disabled={
+                            Number(
+                                result?.paymentDue?.remaining?.paymentDue?.fixed
+                                    ?.value
+                            ) <= 0
+                        }
+                        size="sm"
                         type="button"
-                        variant={'default'}
-                        className="lg-w-fit col-span-2 w-full gap-2 lg:col-span-1"
+                        variant="default"
+                        className="w-full gap-2 lg:order-3 lg:w-fit"
                     >
-                        <ExportCurve variant="Outline" size={16} />{' '}
+                        <ExportCurve variant="Outline" size={16} />
+
                         {t('upload-receipt')}
                     </Button>
                 }
-            />
+                onClose={() => refetch()}
+                desktopWidth="max-w-lg"
+                desktopHeight="max-h-[90vh]"
+            >
+                {({ handleClose }) => (
+                    <BankTransferReceiptModal
+                        orderCode={orderCode}
+                        onClose={handleClose}
+                        defaultAmount={getDefaultBankTransferAmount(result)}
+                    />
+                )}
+            </ResponsiveModal>
         </div>
     )
     return (

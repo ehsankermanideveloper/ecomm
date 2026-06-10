@@ -1,3 +1,4 @@
+import { ShowFieldValue } from '@/app/[locale]/dashboard/order/_components'
 import { CartData } from '@/redux/cart/cartSlice'
 import { ShoppingBag, TicketDiscount } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
@@ -15,6 +16,8 @@ const DiscountPriveiw: FC<DiscountPriveiwProps> = ({
           Number(discountCode?.discount?.value)
         : (summary?.discount?.fixed?.value as number)
     const symbol = total?.fixed?.currency?.symbol
+
+    console.log('discountPrice', discountPrice)
     return (
         <div className="w-full space-y-2 text-sm">
             <p className="font-semibold text-grayscale-600">
@@ -31,13 +34,23 @@ const DiscountPriveiw: FC<DiscountPriveiwProps> = ({
                             {!discountPrice ? (
                                 t('discount-no')
                             ) : (
-                                <span
-                                    className="flex items-center gap-1"
-                                    dir="ltr"
-                                >
-                                    - <span>{symbol}</span>{' '}
-                                    <span>{discountPrice}</span>
-                                </span>
+                                <ShowFieldValue
+                                    fieldValue={
+                                        discountPrice != 0 ? (
+                                            <div className="flex gap-1 text-sm font-semibold">
+                                                <span>{symbol}</span>
+                                                <span>
+                                                    -
+                                                    {Number(
+                                                        discountPrice || 0
+                                                    ).toLocaleString()}
+                                                </span>
+                                            </div>
+                                        ) : (
+                                            0
+                                        )
+                                    }
+                                />
                             )}
                         </span>
                     </div>

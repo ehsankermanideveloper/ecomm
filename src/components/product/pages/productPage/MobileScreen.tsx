@@ -21,6 +21,7 @@ import SimilarProduct from '../../similarProduct'
 import dynamic from 'next/dynamic'
 import { Skeleton } from '@/components/ui/skeleton'
 import { Suspense } from 'react'
+import { useTranslations } from 'next-intl'
 
 const ButtonAddToCart = dynamic(
     () => import('@/components/buttons/addToCart'),
@@ -55,6 +56,7 @@ export default function MobileScreen({
     faqList,
     videoLink,
 }: IProps) {
+    const t = useTranslations()
     const relatedSlug =
         product?.category?.hierarchyCategories &&
         product.category.hierarchyCategories.length > 1
@@ -65,7 +67,7 @@ export default function MobileScreen({
         <section className="flex flex-col gap-5 px-4 pb-16 lg:hidden">
             <ProductGallery
                 productSSR={productSSR}
-                productName={productSSR?.product?.name ?? ''}
+                productName={`${productSSR?.product?.name}  ${t('code')} ${productSSR?.product?.code}`}
                 galleries={
                     selectedInstance?.gallery ??
                     productSSR?.product?.galleries ??
@@ -85,6 +87,7 @@ export default function MobileScreen({
             <ProductInfoClient productSSR={productSSR} />
 
             <ProductData
+                productCode={product?.code || ''}
                 productName={product?.name || ''}
                 highlights={highlights}
                 description={description}
@@ -126,7 +129,12 @@ export default function MobileScreen({
                     className="text-base font-bold text-grayscale-950"
                 />
 
-                <ButtonAddToCart className="w-fit px-4" />
+                <ButtonAddToCart
+                    quantity={
+                        productSSR?.suggestedProductInstances?.[0]?.amount
+                    }
+                    className="w-fit px-4"
+                />
             </div>
         </section>
     )

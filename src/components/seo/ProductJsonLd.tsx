@@ -170,7 +170,7 @@ export async function ProductJsonLd({ data }: IProductJsonLd) {
     const jsonLd: WithContext<Product> = {
         '@context': 'https://schema.org',
         '@type': 'Product',
-        name: product.name,
+        name: `${product?.name}  ${product?.code}`,
         ...(images?.length ? { image: images } : {}),
         ...(aggregateRating ? { aggregateRating } : {}),
         offers,

@@ -60,7 +60,8 @@ export default function CardProductSkincare(props: Props) {
                 href={`/product/${id}/${title}`}
                 className="relative block overflow-hidden rounded-2xl"
             >
-                <Image
+                 <Image
+                   loading="lazy"
                     src={image || ''}
                     priority={false}
                     alt=""

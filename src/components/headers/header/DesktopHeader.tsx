@@ -25,7 +25,8 @@ export default function DesktopHeader({
                 <>
                     <li key={item?.id} className="w-full pe-6">
                         <Link href={`/search/${item?.slug}`}>
-                            <Image
+                             <Image
+                   loading="lazy"
                                 unoptimized
                                 src={item.icon?.link as string}
                                 alt=""
@@ -53,14 +54,12 @@ export default function DesktopHeader({
     )
 
     return (
-        <>
-            <div className="sticky top-0 z-50 hidden flex-col lg:flex">
-                <HeadUp locale={locale} />
-            </div>
-            <div className="z-10 hidden flex-col lg:flex">
+        <div className="sticky top-0 z-50 hidden flex-col lg:flex">
+            <HeadUp locale={locale} />
+            <section className="z-40 flex flex-col">
                 {categories}
                 <MegaMenu categoryTree={categoryTree} />
-            </div>
-        </>
+            </section>
+        </div>
     )
 }

@@ -1,92 +1,116 @@
+import { format as formatGregorian, formatDistanceToNow } from 'date-fns'
+import { format as formatJalali } from 'date-fns-jalali'
+import { toZonedTime } from 'date-fns-tz'
+
+import { faIR } from 'date-fns/locale'
+import { enUS } from 'date-fns/locale'
+
 import { Locale } from '@/i18n/routing'
-import { format, getMonth } from 'date-fns-jalali'
 
-// Afghan (Dari/Persian Afghanistan) month names
-const dariMonths = [
-    'حمل',
-    'ثور',
-    'جوزا',
-    'سرطان',
-    'اسد',
-    'سنبله',
-    'میزان',
-    'عقرب',
-    'قوس',
-    'جدی',
-    'دلو',
-    'حوت',
-]
+const JALALI_MONTHS: Record<Locale, string[]> = {
+    'fa-AF': [
+        'حمل',
+        'ثور',
+        'جوزا',
+        'سرطان',
+        'اسد',
+        'سنبله',
+        'میزان',
+        'عقرب',
+        'قوس',
+        'جدی',
+        'دلو',
+        'حوت',
+    ],
+    ps: [
+        'وری',
+        'غویی',
+        'غبرګولی',
+        'چنګاښ',
+        'زمری',
+        'وږی',
+        'تله',
+        'لړم',
+        'لیندۍ',
+        'مرغومی',
+        'سلواغه',
+        'کب',
+    ],
+    en: [],
+}
 
-// Pashto month names
-const pashtoMonths = [
-    'وری',
-    'غویی',
-    'غبرګولی',
-    'چنګاښ',
-    'زمری',
-    'وږی',
-    'تله',
-    'لړم',
-    'لیندۍ',
-    'مرغومی',
-    'سلواغه',
-    'کب',
-]
+function parseDate(input: string | number | Date): Date {
+    const d = input instanceof Date ? input : new Date(input)
+    if (isNaN(d.getTime())) throw new Error('Invalid date')
+    return d
+}
 
-// Latin/English month names
-const latinMonths = [
-    'January',
-    'February',
-    'March',
-    'April',
-    'May',
-    'June',
-    'July',
-    'August',
-    'September',
-    'October',
-    'November',
-    'December',
-]
+function toPersianDigits(input: string) {
+    return input.replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[+d])
+}
+
+function getFormatter(locale: Locale) {
+    const isJalali = locale === 'fa-AF' || locale === 'ps'
+
+    return {
+        isJalali,
+        localeObj: locale === 'en' ? enUS : faIR,
+    }
+}
 
 /**
- * Format date using Afghan month names
- * @param date - The date to format (string, Date, or number)
- * @param formatStr - The format string (default: 'dd MMMM yyyy')
- * @param locale - The locale to use: 'dari' (default), 'pashto', or 'latin'
- * @returns Formatted date string with Afghan month names
+ * گرفتن اجزای جلالی واقعی
  */
+function getJalaliParts(date: Date) {
+    return {
+        day: formatJalali(date, 'dd'),
+        monthIndex: parseInt(formatJalali(date, 'MM')) - 1,
+        year: formatJalali(date, 'yyyy'),
+    }
+}
+
+function formatRelative(date: Date, locale: Locale) {
+    const { localeObj } = getFormatter(locale)
+
+    let result = formatDistanceToNow(date, {
+        addSuffix: true,
+        locale: localeObj,
+    })
+
+    return locale === 'en' ? result : toPersianDigits(result)
+}
+
 export function formatDate(
-    date: string | Date | number,
-    formatStr: string = 'dd MMMM yyyy',
-    locale: Locale = 'fa-AF'
+    input: string | number | Date,
+    locale: Locale = 'fa-AF',
+    options: {
+        format?: string
+        timeZone?: string
+    } = {}
 ): string {
-    const parsedDate = new Date(date)
+    const { format = 'dd MMMM yyyy', timeZone } = options
 
-    // Get month index from jalali date
-    const monthIndex = getMonth(parsedDate)
+    const date = parseDate(input)
+    const zonedDate = timeZone ? toZonedTime(date, timeZone) : date
 
-    // Select month names based on locale
-    let monthNames: string[]
-    switch (locale) {
-        case 'ps':
-            monthNames = pashtoMonths
-            break
-        case 'en':
-            monthNames = latinMonths
-            break
-        case 'fa-AF':
-        default:
-            monthNames = dariMonths
-            break
+    if (format === 'relative') {
+        return formatRelative(zonedDate, locale)
     }
 
-    const monthName = monthNames[monthIndex]
+    const { isJalali, localeObj } = getFormatter(locale)
 
-    // Replace MMMM with selected month name
-    if (formatStr.includes('MMMM')) {
-        formatStr = formatStr.replace('MMMM', monthName)
+    // ✅ جلالی (کاملاً کنترل شده)
+    if (isJalali) {
+        const { day, monthIndex, year } = getJalaliParts(zonedDate)
+        const month = JALALI_MONTHS[locale][monthIndex]
+
+        let result = `${day} ${month} ${year}`
+
+        return toPersianDigits(result)
     }
 
-    return format(parsedDate, formatStr)
+    // ✅ میلادی
+    return formatGregorian(zonedDate, format, {
+        locale: localeObj,
+    })
 }

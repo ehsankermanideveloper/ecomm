@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils'
 import { Eye, EyeSlash } from 'iconsax-react'
-import { forwardRef, useState } from 'react'
+import { forwardRef, useState, type FocusEventHandler } from 'react'
 
 import { InputHTMLAttributes, ReactNode } from 'react'
 
@@ -10,11 +10,38 @@ export type InputWithActionButton = {
     error?: string
     className?: string
     placeholder?: string
+    /** Prevents browser/password-manager autofill (profile change/create flows). */
+    disableAutocomplete?: boolean
 } & InputHTMLAttributes<HTMLInputElement>
 
 const InputPassword = forwardRef<HTMLInputElement, InputWithActionButton>(
-    ({ label, button, error, className, placeholder, ...rest }, ref) => {
+    (
+        {
+            label,
+            button,
+            error,
+            className,
+            placeholder,
+            disableAutocomplete,
+            onFocus,
+            autoComplete,
+            readOnly,
+            ...rest
+        },
+        ref
+    ) => {
         const [type, setType] = useState<'password' | 'text'>('password')
+        const [blockAutofill, setBlockAutofill] = useState(
+            Boolean(disableAutocomplete)
+        )
+
+        const handleFocus: FocusEventHandler<HTMLInputElement> = (event) => {
+            if (disableAutocomplete) {
+                setBlockAutofill(false)
+            }
+            onFocus?.(event)
+        }
+
         return (
             <div
                 className={cn('relative flex w-full flex-col gap-1', className)}
@@ -28,11 +55,21 @@ const InputPassword = forwardRef<HTMLInputElement, InputWithActionButton>(
                     <input
                         type={type}
                         className="h-10 w-full font-normal text-grayscale-950 placeholder:text-[#5F8D98] focus-within:outline-none"
+                        placeholder={placeholder}
                         ref={ref}
-                        placeholder={
-                            type === 'password' ? '***********' : placeholder
-                        }
                         {...rest}
+                        autoComplete={
+                            disableAutocomplete ? 'off' : autoComplete
+                        }
+                        readOnly={
+                            disableAutocomplete ? blockAutofill : readOnly
+                        }
+                        onFocus={handleFocus}
+                        data-lpignore={disableAutocomplete ? 'true' : undefined}
+                        data-1p-ignore={disableAutocomplete ? true : undefined}
+                        data-form-type={
+                            disableAutocomplete ? 'other' : undefined
+                        }
                     />
                     {type === 'password' ? (
                         <Eye

@@ -2,17 +2,16 @@
 import CardProduct from '@/components/cards/product'
 import Carousel from '@/components/carousels/carousel'
 import ContainerPrimary from '@/components/containers/primary'
-import useIdGen from '@/hooks/useIdGen'
 
 import ProductDetailsItem from '@/components/productList/products/ProductDetailsItem'
+import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
 import { ProductPLP } from '@/queries/productList/getProductList'
 import { BannerData, WidgetsType } from '@/queries/widgets/getWidgetsData'
-import { ReactNode, useMemo, type ComponentProps } from 'react'
+import { ReactNode, useId, useMemo, type ComponentProps } from 'react'
 import { SwiperSlide } from 'swiper/react'
 import { SwiperOptions } from 'swiper/types'
 import DiscountCountdown from './DiscountCountdown'
-import useResponsive from '@/lib/useResponsive'
 
 type Props = WidgetsType<ProductPLP> & {
     className?: string
@@ -46,7 +45,7 @@ export default function CarouselProducts({
     countdownProps,
     style = '1',
 }: Props) {
-    const id = useIdGen()
+    const id = useId().replaceAll(':', '')
     const { isDesktop } = useResponsive()
 
     const titleNode = useMemo(() => {
@@ -129,7 +128,7 @@ export default function CarouselProducts({
                     data?.map((product) => (
                         <SwiperSlide
                             key={product?.productId}
-                            className="h-auto! space-y-4"
+                            className="!h-auto space-y-4"
                         >
                             {style === '1' && (
                                 <CardProduct {...product} version="v1.1" />

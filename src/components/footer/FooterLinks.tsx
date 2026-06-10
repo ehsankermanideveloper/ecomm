@@ -4,15 +4,15 @@ import { type FC } from 'react'
 import { Locale } from '@/i18n/routing'
 import formatAfghanPhoneNumber from '@/lib/formatAfghanPhoneNumber'
 import { Link } from '@/navigation'
+import { SupportResult } from '@/queries/settings/useSupport'
+import useUserData from '@/queries/user/useUserData'
 import { Apple, Call, Clock, Sms, Whatsapp } from 'iconsax-react'
 import { useLocale, useTranslations } from 'next-intl'
-import ContainerPrimary from '../containers/primary'
-import { Button } from '../ui/button'
-import useFooterData from './useFooterData'
-import useSupport, { SupportResult } from '@/queries/settings/useSupport'
-import useUserData from '@/queries/user/useUserData'
+import Image from 'next/image'
 import useShowModal from '../ShowModalWithRedux/useShowModal'
+import ContainerPrimary from '../containers/primary'
 import Android from '../icons/android'
+import useFooterData from './useFooterData'
 import { cn } from '@/lib/utils'
 
 interface FooterLinksProps {
@@ -21,7 +21,7 @@ interface FooterLinksProps {
 
 const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
     const t = useTranslations()
-    const { data } = useSupport()
+
     const supportPhone = supportData?.phone
     const supportEmail = supportData?.email
 
@@ -42,13 +42,18 @@ const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
                                 (
                                     item: { link: string; name: string },
                                     index: number
-                                ) => (
-                                    <li key={`useful-item-${index}`}>
-                                        <a href={`/${locale}${item?.link}`}>
-                                            {item.name}
-                                        </a>
-                                    </li>
-                                )
+                                ) =>
+                                    item.link.startsWith('http') ? (
+                                        <li key={`useful-item-${index}`}>
+                                            <a href={item?.link}>{item.name}</a>
+                                        </li>
+                                    ) : (
+                                        <li key={`useful-item-${index}`}>
+                                            <a href={`/${locale}${item?.link}`}>
+                                                {item.name}
+                                            </a>
+                                        </li>
+                                    )
                             )}
                         </ul>
                     </div>
@@ -88,24 +93,22 @@ const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
                     <div className="md:col-span-1 lg:col-span-1">
                         <TitleList title={company.title} />
                         <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
-                            {company.items?.map(
-                                (
-                                    item: { link: string; name: string },
-                                    index: number
-                                ) => (
-                                    <li key={`company-item-${index}`}>
-                                        <Link
-                                            style={{
-                                                fontFamily:
-                                                    'DM Sans, sans-serif',
-                                            }}
-                                            href={item.link as any}
-                                        >
-                                            {item.name}
-                                        </Link>
-                                    </li>
-                                )
-                            )}
+                            <li>
+                                <Link
+                                    href={'/about-us'}
+                                    className="font-yakanEnNum"
+                                >
+                                    {t.rich('about-us', {
+                                        count: 4,
+                                        num: (chunks) => <span>{chunks}</span>,
+                                    })}
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href={'/contact-us'}>
+                                    {t('contact-us')}
+                                </Link>
+                            </li>
                         </ul>
                     </div>
 
@@ -143,9 +146,7 @@ const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
                                 <a
                                     href={`mailto:${supportEmail}`}
                                     rel="noopener noreferrer"
-                                    style={{
-                                        fontFamily: `var(--DM_Sans)`,
-                                    }}
+                                    className="font-yakanEnNum"
                                 >
                                     {supportEmail}
                                 </a>
@@ -197,7 +198,10 @@ const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
                                 rel="noopener noreferrer"
                             >
                                 <div className="flex w-[200px] items-center gap-2 rounded-lg py-3">
-                                    <img
+                                    <Image
+                                        loading="lazy"
+                                        height={32}
+                                        width={32}
                                         src="/images/magazine.png"
                                         alt="4Sough Magazine"
                                         className="h-8 w-8 rounded object-cover"

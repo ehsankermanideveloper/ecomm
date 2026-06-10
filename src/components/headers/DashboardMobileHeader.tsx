@@ -1,5 +1,7 @@
 'use client'
 
+import useLocale from '@/hooks/useLocale';
+import { cn } from '@/lib/utils';
 import { ArrowRight, CloseCircle, SearchNormal1 } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
@@ -12,6 +14,7 @@ interface DashboardMobileHeaderProps {
     title?: string
     searchPlaceholder?: string
     showSearchIcon?: boolean
+    showBackButton?: boolean
 }
 
 export default function DashboardMobileHeader({
@@ -21,7 +24,9 @@ export default function DashboardMobileHeader({
     title,
     searchPlaceholder,
     showSearchIcon = true,
+    showBackButton = true,
 }: DashboardMobileHeaderProps) {
+    const {locale}=useLocale()
     const router = useRouter()
     const t = useTranslations()
     const [showSearch, setShowSearch] = useState(false)
@@ -45,41 +50,18 @@ export default function DashboardMobileHeader({
     }
 
     return (
-        <div className="flex items-center">
+        <div className={`flex w-full flex-col ${isSearchVisible ? 'gap-3' : ''}`}>
             <div className="flex w-full items-center justify-between gap-2">
-                <button onClick={handleBack} aria-label="Go back" type="button">
-                    <ArrowRight className="text-grayscale-950" size={20} />
-                </button>
-                {isSearchVisible ? (
-                    <div className="flex flex-1 items-center gap-2 rounded-[0.5rem] bg-grayscale-50 px-3 py-1.5">
-                        <SearchNormal1
-                            className="text-grayscale-500"
-                            size={16}
-                        />
-                        <input
-                            className="h-8 w-full truncate bg-transparent text-sm placeholder:text-xs focus:outline-none"
-                            placeholder={
-                                searchPlaceholder ?? t('order-search-placeholder')
-                            }
-                            value={searchValue}
-                            onChange={(e) => onSearchChange(e.target.value)}
-                            autoFocus
-                        />
-                        {searchValue && (
-                            <button
-                                onClick={clearSearch}
-                                className="text-grayscale-500 hover:text-grayscale-700"
-                                type="button"
-                            >
-                                <CloseCircle size={14} />
-                            </button>
-                        )}
-                    </div>
+                {showBackButton ? (
+                    <button onClick={handleBack} aria-label="Go back" type="button">
+                        <ArrowRight className={cn("text-grayscale-950", locale?.direction === 'ltr' && 'rotate-180')} size={20} />
+                    </button>
                 ) : (
-                    <h3 className="text-lg font-bold text-grayscale-950">
-                        {title ?? t('order-history')}
-                    </h3>
+                    <div className="w-5" />
                 )}
+                <h3 className="text-lg font-bold text-grayscale-950">
+                    {title ?? t('order-history')}
+                </h3>
                 {showSearchIcon ? (
                     <button
                         onClick={toggleSearch}
@@ -102,6 +84,30 @@ export default function DashboardMobileHeader({
                     <div className="w-5" />
                 )}
             </div>
+
+            {isSearchVisible && (
+                <div className="flex w-full items-center gap-2 rounded-[0.5rem] bg-grayscale-50 px-3 py-1.5">
+                    <SearchNormal1 className="text-grayscale-500" size={16} />
+                    <input
+                        className="h-8 w-full truncate bg-transparent text-sm placeholder:text-xs focus:outline-none"
+                        placeholder={
+                            searchPlaceholder ?? t('order-search-placeholder')
+                        }
+                        value={searchValue}
+                        onChange={(e) => onSearchChange(e.target.value)}
+                        autoFocus
+                    />
+                    {searchValue && (
+                        <button
+                            onClick={clearSearch}
+                            className="text-grayscale-500 hover:text-grayscale-700"
+                            type="button"
+                        >
+                            <CloseCircle size={14} />
+                        </button>
+                    )}
+                </div>
+            )}
         </div>
     )
 }

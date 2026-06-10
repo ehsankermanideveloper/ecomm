@@ -5,19 +5,16 @@ import {
     Product,
     SuggestedInstanceProps,
 } from '@/components/product/type'
-import { getCustomerCityIdFromCookie } from '@/feature/customerCity'
 import {
     clearOptions,
     setError,
     setOption,
-    setProduct,
 } from '@/redux/product/productOptionsSlice'
 import { RootState } from '@/redux/store'
-import { useQuery } from '@tanstack/react-query'
 import { useParams } from 'next/navigation'
-import { useEffect, useMemo } from 'react'
+import { useMemo } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import fetchWithAuthWithoutTranslate from '../fetchWithAuth/fetchWithAuth&WithoutTranslate'
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
 
 export type GetProductBySlugResult = {
@@ -46,9 +43,7 @@ type GetProductBySlugClientResult = {
 export const getProductBySlugClient = async (
     slug: string
 ): Promise<Response<GetProductBySlugClientResult>> => {
-    const response = await fetchWithAuthWithoutTranslate(
-        `/v1/market/product/base-info/${slug}`
-    )
+    const response = await fetchWithAuth(`/v1/market/product/base-info/${slug}`)
     return response.json()
 }
 
@@ -99,9 +94,17 @@ export default function useProductData(productSSR?: GetProductBySlugResult) {
     const dispatch = useDispatch()
     const { slug } = useParams()
 
-    useEffect(() => {
-        if (productSSR) dispatch(setProduct(productSSR))
-    }, [productSSR, slug])
+    const clearSelectedOptions = () => {
+        dispatch(clearOptions())
+    }
+
+    // useEffect(() => {
+    //     if (productSSR) dispatch(setProduct(productSSR))
+
+    //     return () => {
+    //         clearSelectedOptions()
+    //     }
+    // }, [productSSR, slug])
 
     const optionField = useSelector(
         (state: RootState) => state?.productOption?.optionField
@@ -119,18 +122,6 @@ export default function useProductData(productSSR?: GetProductBySlugResult) {
     const productData = useSelector(
         (state: RootState) => state?.productOption?.productData
     )
-
-    const effectiveSortCityId = getCustomerCityIdFromCookie()
-    
-    const { data, isLoading, isError } = useQuery({
-        queryKey: ['', slug],
-        refetchOnMount: false,
-        queryFn: async () => await getProductBySlugClient(slug as string),
-    })
-
-    const clearSelectedOptions = () => {
-        dispatch(clearOptions())
-    }
 
     const selectedInstances = useMemo(() => {
         if (!suggestedProductInstances) return []
@@ -209,35 +200,17 @@ export default function useProductData(productSSR?: GetProductBySlugResult) {
         }
     }
 
-    useEffect(() => {
-        if (productData?.product.isSimpleProduct) clearSelectedOptions()
-    }, [slug])
-
-    const productSuggestedPrice =
-        data?.result?.suggestedProductInstances?.filter(
-            (item) => item.id === selectedInstance?.id
-        )?.[0]?.formattedPrice
-
-    const productSuggestedQuantity = (id?: string) => {
-        if (!id) return 0
-        return (
-            data?.result?.suggestedProductInstances?.filter(
-                (item) => item.id === id
-            )?.[0]?.amount ?? 0
-        )
-    }
+    // useEffect(() => {
+    //     if (productData?.product.isSimpleProduct) clearSelectedOptions()
+    // }, [slug])
 
     return {
-        productSuggestedQuantity,
-        productSuggestedPrice,
         defaultInstance: suggestedProductInstances?.[0],
         product: productData?.product,
         attributes: productData?.attributes,
         suggestedInstance: selectedInstance,
         selectedProducts: sellers,
         sellers: sellers,
-        isLoading,
-        isError,
         selectedInstances,
         availableAttributes,
         selectedInstance,

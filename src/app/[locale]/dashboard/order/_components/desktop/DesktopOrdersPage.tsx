@@ -20,9 +20,10 @@ const EmptyOrdersState = ({ onShopNow }: { onShopNow: () => void }) => {
 
     return (
         <div className="flex w-full flex-1 flex-col items-center justify-center gap-4 py-20">
-            <Image
+             <Image
+                   loading="lazy"
                 alt="Placeholder Order"
-                src="/images/dashboard/placeholder-order-svg"
+                src="/images/dashboard/placeholder-order.svg"
                 width={250}
                 height={200}
                 priority={false}

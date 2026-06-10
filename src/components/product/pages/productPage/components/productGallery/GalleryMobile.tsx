@@ -39,18 +39,17 @@ export default function GalleryMobile({
                         key={`slider-product-mobile-${index}`}
                         className="overflow-hidden rounded-2xl bg-[#f2f2f2] p-2"
                     >
-                        <figure className="h-full w-full">
-                            <Image
-                                src={item?.file?.link}
-                                priority={false}
-                                width={600}
-                                height={600}
-                                h_={500}
-                                w_={500}
-                                className="mx-auto h-full w-auto"
-                                alt={item.file?.altText || productName || ''}
-                            />
-                        </figure>
+                         <Image
+                   loading="lazy"
+                            src={item?.file?.link}
+                            priority={false}
+                            width={600}
+                            height={600}
+                            h_={500}
+                            w_={500}
+                            className="mx-auto h-full w-auto"
+                            alt={item.file?.altText || productName || ''}
+                        />
                     </SwiperSlide>
                 ))}
 

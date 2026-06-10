@@ -16,6 +16,7 @@ import useUserData from '@/queries/user/useUserData'
 import { useCartActions } from '@/queries/cart/useCart'
 import { useRouter } from 'next/navigation'
 import ShowCities from './ShowCities'
+import { FormattedPrice } from '@/queries/types'
 
 interface ProductItemProps {
     product: ProductPLP
@@ -33,7 +34,7 @@ const ProductDetailsItem: FC<ProductItemProps> = ({
         gallery,
         formattedPrice,
         slug,
-        productId,
+        productCode,
         productName,
         productInstanceIds,
         review,
@@ -112,7 +113,10 @@ const ProductDetailsItem: FC<ProductItemProps> = ({
                 </div>
 
                 <Image
-                    src={gallery?.[0]?.url as string}
+                    src={
+                        (gallery?.[0]?.url as string) +
+                        '&x-oss-process=image%2Fresize&h_=250&w_=250'
+                    }
                     width={310}
                     height={310}
                     h_={300}
@@ -131,28 +135,33 @@ const ProductDetailsItem: FC<ProductItemProps> = ({
                 )}
             >
                 <span className="line-clamp-2 h-[2.6em] text-start text-xs font-semibold leading-tight text-grayscale-950 md:h-[3em] lg:text-base">
-                    {productName}
+                    {`${productName} ${t('code')}  ${productCode}`}
                 </span>
-                <ShowCities cities={product.cities ?? []} />
+                <ShowCities
+                    cities={product.cities ?? []}
+                    activeStoreCount={product?.activeStoreCount}
+                    storeName={product?.storeName}
+                />
 
                 <div className="flex flex-row items-center gap-2">
                     <div className="flex items-center gap-1.5 text-xs font-normal text-grayscale-950 md:text-sm">
                         <Star
-                            color="#E5C60D"
-                            stroke="#C69B08"
+                            color="#F36C21"
+                            stroke="#F2581C"
                             size="1rem"
                             type="outline-2"
                         />
                         {review?.avg}
                     </div>
-
-                    <span className="text-xs font-normal text-grayscale-700 md:text-sm">
-                        ({review?.count} {t('reviews')})
-                    </span>
+                    {Number(review?.count) > 0 && (
+                        <span className="text-xs font-normal text-grayscale-700 md:text-sm">
+                            ({review?.count} {t('review')})
+                        </span>
+                    )}
                 </div>
 
                 <ShowPrice
-                    price={formattedPrice}
+                    price={formattedPrice as FormattedPrice}
                     className={cn(
                         'truncate text-base font-bold text-grayscale-950 md:text-2xl'
                     )}

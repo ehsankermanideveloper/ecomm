@@ -1,11 +1,19 @@
 'use client'
 import { cn } from '@/lib/utils'
 import { BannerData } from '@/queries/widgets/getWidgetsData'
-import Image from 'next/image'
+import Image from '@/components/image'
 import Title from '../carousels/carousel/Title'
 import ContainerPrimary from '../containers/primary'
 import { Skeleton } from '../ui/skeleton'
 import useResponsive from '@/lib/useResponsive'
+import {
+    A11y,
+    Autoplay,
+    EffectFade,
+    Keyboard,
+    Pagination,
+} from 'swiper/modules'
+import { Swiper, SwiperSlide } from 'swiper/react'
 
 type ServicesWidgetProps = {
     data: BannerData[]
@@ -20,29 +28,32 @@ export default function ServicesWidget({
     title,
     subTitle,
 }: ServicesWidgetProps) {
-    const { isDesktop } = useResponsive()
     return (
         <ContainerPrimary>
             {title && <Title title={title} subTitle={subTitle} />}
-            <div
-                className={cn(
-                    'grid grid-cols-2 gap-6 max-lg:mt-4 lg:grid-cols-4',
-                    className
-                )}
-            >
+            <div className="grid grid-cols-4 items-start justify-between md:gap-6">
                 {data?.map((item) => (
                     <div
                         key={item?.id}
-                        className="col-span-1 flex flex-col items-center gap-3"
+                        className="col-span-1 flex flex-col items-center gap-2 rounded-xl lg:h-20 lg:flex-row lg:bg-[linear-gradient(90deg,#EEF4FF_0%,#FFFFFF_100%)] lg:p-3"
                     >
-                        <Image
-                            width={isDesktop ? 72 : 60}
-                            height={isDesktop ? 72 : 60}
-                            src={item?.data?.img?.desktop?.file?.link}
-                            alt={item.data?.img?.desktop?.caption as string}
-                            unoptimized
-                        />
-                        <span className="text-sm font-semibold text-grayscale-900 lg:text-base">
+                        <div className="flex h-14 w-14 items-center justify-center rounded-full border-0 border-primary-50 bg-primary-100">
+                            <Image
+                                loading="lazy"
+                                width={56}
+                                height={56}
+                                unoptimized
+                                w_={112}
+                                h_={112}
+                                sizes="56px"
+                                src={item?.data?.img?.desktop?.file?.link}
+                                alt={
+                                    (item.data?.img?.desktop
+                                        ?.caption as string) || ''
+                                }
+                            />
+                        </div>
+                        <span className="text-center text-xs font-semibold text-grayscale-900 lg:text-base">
                             {item.data?.img?.desktop?.caption}
                         </span>
                     </div>

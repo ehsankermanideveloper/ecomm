@@ -139,7 +139,7 @@ function BankAccountDetailsModalContent({
             modalName={isDesktop ? undefined : t('title')}
             desktopWidth="max-w-[480px]"
             desktopHeight="max-h-[85vh]"
-            contentClassName="flex flex-col h-full"
+            contentClassName="flex flex-col h-[100dvh] overflow-y-auto"
         >
             {({ handleClose }) => (
                 <form
@@ -176,16 +176,36 @@ function BankAccountDetailsModalContent({
                         {/* Mobile: Title */}
                         {!isDesktop && (
                             <div className="flex flex-col gap-1">
-                                <p className="text-lg font-semibold text-grayscale-950">
-                                    {t('title')}
-                                </p>
                                 <p className="text-sm text-grayscale-700">
                                     {t('description')}
                                 </p>
                             </div>
-                        )}
+                        )}  
 
-                        {/* Bank Name - Select from API */}
+                        {/* Account Name */}
+                        <FormField
+                            control={control}
+                            name="accountName"
+                            render={({ field }) => (
+                                <FormItem className="space-y-1">
+                                    <FormLabel className="text-sm text-grayscale-700">
+                                        {t('accountHolderName')}
+                                    </FormLabel>
+                                    <FormControl>
+                                        <Input
+                                            {...field}
+                                            placeholder={t(
+                                                'accountHolderNamePlaceholder'
+                                            )}
+                                            className="text-grayscale-950"
+                                        />
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+
+                         {/* Bank Name - Select from API */}
                         <FormField
                             control={control}
                             name="bankId"
@@ -222,29 +242,6 @@ function BankAccountDetailsModalContent({
                                             ))}
                                         </SelectContent>
                                     </Select>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-
-                        {/* Account Name */}
-                        <FormField
-                            control={control}
-                            name="accountName"
-                            render={({ field }) => (
-                                <FormItem className="space-y-1">
-                                    <FormLabel className="text-sm text-grayscale-700">
-                                        {t('accountHolderName')}
-                                    </FormLabel>
-                                    <FormControl>
-                                        <Input
-                                            {...field}
-                                            placeholder={t(
-                                                'accountHolderNamePlaceholder'
-                                            )}
-                                            className="text-grayscale-950"
-                                        />
-                                    </FormControl>
                                     <FormMessage />
                                 </FormItem>
                             )}

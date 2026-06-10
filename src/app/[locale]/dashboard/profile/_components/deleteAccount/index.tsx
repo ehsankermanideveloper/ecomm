@@ -1,7 +1,7 @@
 'use client'
 import { UserStatusEnum } from '@/app/[locale]/dashboard/profile/_components/badge.status'
 import { UserDeletionRequestStatusEnum } from '@/_types/user'
-import AccountDeletionPanel from '@/components/dashboard/deleteAccount/AccountDeletonPanel'
+import AccountDeletionPanel from '@/components/dashboard/deleteAccount/AccountDeletionPanel'
 import { BadgeStatus } from '@/app/[locale]/dashboard/profile/_components/badge.status'
 import { Button } from '@/components/ui/button'
 import useLocaleDateFNS from '@/hooks/useLocaleDateFNS'
@@ -22,10 +22,13 @@ export const AccountDelete: FC<IAccountDelete> = ({ className }) => {
     const router = useRouter()
     const t = useTranslations()
     const { refetch, userData } = useUserData()
-    const { date, time } = useLocaleDateFNS(new Date(), {
-        dateFormat: 'd MMMM, yyyy',
-        timeFormat: 'HH:mm',
-    })
+    const { date, time } = useLocaleDateFNS(
+        new Date(userData?.createdAt as string),
+        {
+            dateFormat: 'd MMMM, yyyy',
+            timeFormat: 'HH:mm',
+        }
+    )
 
     const { cancelDeletion } = useProfile()
 
@@ -33,7 +36,7 @@ export const AccountDelete: FC<IAccountDelete> = ({ className }) => {
         cancelDeletion.mutateAsync(undefined, {
             onSuccess: (res) => {
                 if (res.success) {
-                    router.push('/')
+                    // router.push('/')
                     refetch()
                 }
 
@@ -49,21 +52,7 @@ export const AccountDelete: FC<IAccountDelete> = ({ className }) => {
                 className
             )}
         >
-            {userData?.deletionRequestStatus !==
-                UserDeletionRequestStatusEnum.CANCELED && (
-                <AccountDeletionPanel
-                    createdAt="2022-09-05T16:01:00Z"
-                    endsAt={new Date(
-                        Date.now() +
-                            (userData?.deletionRequestRemaining ||
-                            userData?.deletionRequestRemaining == 0
-                                ? Number(userData?.deletionRequestRemaining) *
-                                  1000
-                                : 15 * 60 * 1000)
-                    ).toISOString()}
-                    onCancel={() => /* call your API */ {}}
-                />
-            )}
+            <AccountDeletionPanel />
 
             <div className="flex items-end justify-between max-md:flex-col max-md:items-start max-md:justify-start max-md:gap-4">
                 <div className="space-y-3">
@@ -91,7 +80,7 @@ export const AccountDelete: FC<IAccountDelete> = ({ className }) => {
                     UserDeletionRequestStatusEnum.CANCELED ? (
                     <Button
                         type="button"
-                        className="text bg-error-50 text-error-500 max-md:ms-auto"
+                        className="bg-error-50 text-sm font-medium text-error-500"
                         variant={'ghost'}
                         onClick={handleCancelRequest}
                         disabled={cancelDeletion.isPending}
@@ -102,10 +91,15 @@ export const AccountDelete: FC<IAccountDelete> = ({ className }) => {
                 ) : (
                     <Button
                         type="button"
-                        className="bg-error-50 text-xs font-semibold text-error-500 max-md:ms-auto"
+                        className={cn(
+                            'bg-error-50 text-sm font-medium text-error-500 max-md:ms-auto',
+                            userData?.status === UserStatusEnum.DELETED
+                                ? 'hidden'
+                                : ''
+                        )}
                         onClick={() => router.push('/dashboard/profile/delete')}
                     >
-                        {t('close-my-account')}
+                        {t('delete-account')}
                     </Button>
                 )}
             </div>

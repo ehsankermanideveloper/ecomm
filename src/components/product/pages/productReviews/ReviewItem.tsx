@@ -1,6 +1,7 @@
 import { FC } from 'react'
 import { useTranslations } from 'next-intl'
 import { User } from 'iconsax-react'
+import Image from 'next/image'
 
 import { TReviewsWithDetailResult } from '@/queries/reviews/useReviewsWithDetails'
 import LikeDislike from './LikeDislike'
@@ -9,10 +10,15 @@ import { Rating } from '@/components/ui/rating'
 
 interface IProps {
     review: TReviewsWithDetailResult
+    onImageClick: (images: string[], index: number) => void
 }
 
-const ReviewItem: FC<IProps> = ({ review }) => {
+const ReviewItem: FC<IProps> = ({ review, onImageClick }) => {
     const t = useTranslations()
+    const reviewImages =
+        review.galleries
+            ?.map((gallery) => gallery?.file?.link)
+            .filter((img): img is string => Boolean(img)) ?? []
 
     return (
         <div className="hidden gap-16 border-b border-grayscale-200 pb-6 last:border-none md:flex">
@@ -24,11 +30,17 @@ const ReviewItem: FC<IProps> = ({ review }) => {
                     <ShowDateAndTime date={review.createdDate} showDate />
                 </span>
 
-                <div className="flex items-center gap-2 text-grayscale-950">
-                    <User size="20" />
-                    <span className="text-sm font-semibold">
-                        {review?.user?.firstName} {review?.user?.lastName}
-                    </span>
+                <div className="flex flex-row items-center gap-2 text-grayscale-950">
+                    <User size="20" className="-mt-[2px]" />
+                    {review?.user ? (
+                        <span className="text-sm font-semibold">
+                            {review?.user?.firstName} {review?.user?.lastName}
+                        </span>
+                    ) : (
+                        <span className="text-sm font-semibold">
+                            {t('4Sough-user')}
+                        </span>
+                    )}
                 </div>
 
                 {review.fieldsValue.length > 0 && (
@@ -77,9 +89,11 @@ const ReviewItem: FC<IProps> = ({ review }) => {
                 )}
 
                 <div className="flex flex-col gap-2">
-                    <span className="text-sm font-semibold text-grayscale-950">
-                        {t('send-with')}
-                    </span>
+                    {review?.orderInfo[0]?.storeName && (
+                        <span className="text-sm font-semibold text-grayscale-950">
+                            {t('sold-by')}
+                        </span>
+                    )}
                     <span className="text-sm font-normal text-grayscale-700">
                         {review?.orderInfo[0]?.storeName}
                     </span>
@@ -106,6 +120,28 @@ const ReviewItem: FC<IProps> = ({ review }) => {
                         {review.content}
                     </span>
                 </div>
+
+                {reviewImages.length > 0 && (
+                    <div className="flex flex-col gap-1">
+                        <div className="flex items-center gap-2">
+                            {reviewImages.map((src, i) => (
+                                <div
+                                    key={`${review.id}-image-${i}`}
+                                    className="relative flex h-14 w-14 cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-grayscale-200 bg-grayscale-200 p-2"
+                                    onClick={() => onImageClick(reviewImages, i)}
+                                >
+                                    <Image
+                                        loading="lazy"
+                                        src={src}
+                                        width={48}
+                                        height={48}
+                                        alt=""
+                                    />
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                )}
 
                 <div className="flex items-center gap-6">
                     <span className="text-sm font-normal text-grayscale-700">

@@ -56,7 +56,8 @@ export default function Card({
                 href={`/${locale}/product/${id}/${title}`}
                 className="relative block overflow-hidden rounded-2xl"
             >
-                <Image
+                 <Image
+                   loading="lazy"
                     width={200}
                     height={200}
                     src={image}

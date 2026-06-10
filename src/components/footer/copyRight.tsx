@@ -16,7 +16,7 @@ const Telegram = () => (
         viewBox="0 0 512 512"
         className="overflow-hidden rounded"
     >
-        <rect width="512" height="512" rx="15%" fill="#2f3237 " />
+        <rect width="512" height="512" rx="15%" fill="#0B0B0B " />
         <path fill="#c8daea" d="M199 404c-11 0-10-4-13-14l-32-105 245-144" />
         <path fill="#a9c9dd" d="M199 404c7 0 11-4 16-8l45-43-56-34" />
         <path
@@ -40,9 +40,12 @@ const CopyRight: FC<CopyRightProps> = ({}) => {
     return (
         <div className="border-t border-grayscale-300 bg-grayscale-200">
             <ContainerPrimary className="flex flex-row items-center justify-between py-4 text-sm">
-                <div className="flex items-center gap-3">
+                <div
+                    className="flex items-center gap-3 "
+                    
+                >
                     <LogoWithText />
-                    <span>{data?.result?.copyRight}</span>
+                    <span className='font-yakanEnNum'>{data?.result?.copyRight}</span>
                 </div>
                 <div className="flex items-center">
                     <div className="flex items-center gap-4 border-e border-grayscale-700 px-3 text-grayscale-950">

@@ -19,7 +19,7 @@ export default function ProductGrid({
         >
             {items.map((item) => (
                 <ProductItem
-                    key={item.slug}
+                    key={item.productId}
                     className={cn(
                         direction === 'horizontal'
                             ? 'col-span-12 sm:col-span-6 lg:col-span-4'

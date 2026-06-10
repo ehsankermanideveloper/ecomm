@@ -41,7 +41,8 @@ export default function ReviewCommentCard({
 
             <div className="flex gap-5">
                 <div>
-                    <Image
+                     <Image
+                   loading="lazy"
                         src={
                             (product?.galleries?.[0]?.file?.link as string) ||
                             ''
@@ -54,8 +55,8 @@ export default function ReviewCommentCard({
                     />
                 </div>
                 <div className="flex flex-1 flex-col gap-5">
-                    <p className="text-xl text-grayscale-950">
-                        {productInstance?.title ?? product?.name ?? ''}
+                    <p className="text-xl text-grayscale-950 font-yakanEnNum">
+                        {`${product?.name}  ${t('code')} ${product?.code}`}
                     </p>
 
                     {status === 0 && (

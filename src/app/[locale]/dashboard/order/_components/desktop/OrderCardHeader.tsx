@@ -17,13 +17,13 @@ export default function OrderCardHeaderStatus(order: ResultOrder) {
             case OrderTabEnum.CANCELLED:
                 return {
                     icon: CloseCircle,
-                    color: '#DF5D54',
+                    color: '#F25046',
                     label: t('order-canceled'),
                 }
             case OrderTabEnum.RETURNED:
                 return {
                     icon: CloseCircle,
-                    color: '#DF5D54',
+                    color: '#F25046',
                     label: t('order-returned'),
                 }
             case OrderTabEnum.DELIVERED:

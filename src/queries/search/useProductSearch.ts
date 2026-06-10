@@ -8,7 +8,6 @@ import { Response } from '../types'
 export type ProductListDataType = Response<ResultPLP>
 
 export default function useProductSearch({
-    slug,
     q,
     url,
     query,
@@ -16,7 +15,7 @@ export default function useProductSearch({
     keyword,
     enabled = true,
 }: {
-    slug?:string,
+    slug?: string
     q: string | null
     url?: string | null
     query: string
@@ -28,10 +27,15 @@ export default function useProductSearch({
     const normalizedKeyword = keyword?.trim() ? keyword : null
 
     return useInfiniteQuery<ProductListDataType>({
-
         queryKey: [
             'productSearch',
-            { q, query, url: normalizedUrl, sort, keyword: normalizedKeyword },
+            {
+                q,
+                query,
+                url: normalizedUrl,
+                sort,
+                keyword: normalizedKeyword,
+            },
         ],
         queryFn: async ({ pageParam }): Promise<ProductListDataType> => {
             const offset = Number(pageParam ?? 0)
@@ -45,16 +49,18 @@ export default function useProductSearch({
                 keyword: normalizedKeyword ?? undefined,
             })
         },
+
         initialPageParam: 0,
         getPreviousPageParam: (firstPage) =>
             (firstPage?.pagination?.currentPage ?? 1) - 1,
+        placeholderData: keepPreviousData,
         getNextPageParam: (lastPage) =>
             lastPage &&
             lastPage.pagination &&
             lastPage.pagination.currentPage !== undefined
                 ? lastPage.pagination.currentPage + 1
                 : null,
-        placeholderData: keepPreviousData,
+
         enabled,
     })
 }

@@ -2,28 +2,41 @@
 import GoogleProvider from '@/appProviders/GoogleProvider'
 import AddNewAddressBtn from '@/components/checkout/address/components/AddNewAddressBtn'
 import AddressCart from '@/components/checkout/address/components/ChooseAnAddress/AddressCart'
+import Loading from '@/components/loading'
 import LayoutMobile from '@/components/mobileLayout'
 import { cn } from '@/lib/utils'
 import { AddressType, useAddresses } from '@/queries/addresses/addresses'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
-import DeliveryAddress from '@/app/[locale]/dashboard/order/_components/details/DeliveryAddress'
 
 type Props = {
     className?: string
 }
 export default function Addresses({ className }: Props) {
     const t = useTranslations()
-    const { addresses: addressList } = useAddresses()
+    const { addresses: addressList, isAddressesPending } = useAddresses()
     const addresses = addressList?.result ?? []
 
     const defaultAddress = addresses?.find((a) => a.isDefault === true)
     const otherAddress = addresses?.filter((a) => a.isDefault === false) ?? []
+
+    if (isAddressesPending)
+        return (
+            <LayoutMobile
+                title={t('locations')}
+                backUrl="/dashboard/overview"
+                className={cn(className, 'bg-white !px-4 !py-2')}
+            >
+                <div className="flex h-full min-h-96 items-center justify-center">
+                    <Loading type="circle" className="h-12 w-12" />
+                </div>
+            </LayoutMobile>
+        )
     return (
         <LayoutMobile
             title={t('locations')}
             backUrl="/dashboard/overview"
-            className={cn(className,'bg-white !px-4 !py-2' )}
+            className={cn(className, 'bg-white !px-4 !py-2')}
         >
             <GoogleProvider>
                 <div className="flex h-full flex-col gap-6 rounded-2xl bg-white py-7">
@@ -40,7 +53,8 @@ export default function Addresses({ className }: Props) {
 
                     {!addresses?.length ? (
                         <div className="flex h-[60vh] flex-col items-center justify-center gap-4">
-                            <Image
+                             <Image
+                   loading="lazy"
                                 src="/images/dashboard/noAddress.svg"
                                 alt=""
                                 width={250}

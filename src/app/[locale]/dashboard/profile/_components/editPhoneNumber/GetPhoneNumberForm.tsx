@@ -101,7 +101,7 @@ const GetPhoneNumberForm: FC<GetPhoneNumberFormProps> = ({
                         name="email"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel>{t('email')}</FormLabel>
+                                <FormLabel>{t('new-email')}</FormLabel>
                                 <FormControl>
                                     <Input
                                         {...field}
@@ -148,15 +148,16 @@ const GetPhoneNumberForm: FC<GetPhoneNumberFormProps> = ({
                     </p>
                 </div>
             )}
-            <div className="flex w-full flex-col">
+            <div className="flex w-full flex-col border">
                 <InputWithActionButton
-                    className="w-full [&_input]:text-start"
+                    className="w-full [&_input]:placeholder:text-start"
                     placeholder={t('enter-new-phone-number-placeholder')}
                     label={t('enter-new-phone-number')}
                     autoFocus
                     {...phoneForm.register('PhoneNumber', {
                         validate: validatePhone,
                     })}
+                    dir="ltr"
                 />
                 {phoneForm.formState.errors.PhoneNumber && (
                     <span className="text-red-500">

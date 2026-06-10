@@ -1,3 +1,4 @@
+'use client'
 import { FC } from 'react'
 import { Dislike, Like1 } from 'iconsax-react'
 import { useQueryClient } from '@tanstack/react-query'
@@ -14,6 +15,7 @@ interface IProps {
     dislikeCount: number
     reviewId: string
     userReaction: TReviewsWithDetailResult['userReaction']
+    onSuccess?: () => void
 }
 
 const LikeDislike: FC<IProps> = ({
@@ -21,6 +23,7 @@ const LikeDislike: FC<IProps> = ({
     dislikeCount,
     reviewId,
     userReaction,
+    onSuccess,
 }) => {
     const queryClient = useQueryClient()
     const { setModal } = useShowModal()
@@ -54,6 +57,7 @@ const LikeDislike: FC<IProps> = ({
                             }
                         }
                     )
+                    onSuccess?.()
                 }
             },
         })

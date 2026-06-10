@@ -42,15 +42,18 @@ export default function CategoriesPromotionalStaticBanner({
                         key={image?.id}
                         //@ts-ignore
                         href={image?.data?.href}
-                        className="col-span-12 overflow-hidden rounded-2xl lg:col-span-6"
+                        className="relative col-span-12 overflow-hidden lg:col-span-6"
                     >
                         <Image
-                            className=""
                             width={1000}
-                            height={500}
+                            height={700}
+                            w_={1200}
+                            h_={900}
+                            sizes="(min-width: 1024px) min(calc(50vw - 2.5rem), 640px), 100vw"
+                            priority={index < 2}
                             alt={`Categories Promotional Banner ${index}`}
                             src={image?.data?.img?.desktop?.file?.link}
-                            unoptimized
+                            className="rounded-2xl"
                         />
                     </Link>
                 ))}
@@ -75,28 +78,28 @@ export default function CategoriesPromotionalStaticBanner({
     return (
         <ContainerPrimary className="">
             {title && <Title title={title} className="-mb-6 mt-8" />}
-            <div
-                className={`hero-carousel ${className}`}
-                style={{
-                    aspectRatio: isDesktop ? '24/5' : '12/8',
-                }}
-            >
+
+            <div className={className}>
                 <Swiper
                     {...swiperProps}
                     pagination={{
                         type: 'bullets',
                     }}
+                    className="[&_.swiper-slide]:w-[646px] ltr:[&_.swiper-slide]:mr-[12px] rtl:[&_.swiper-slide]:ml-[12px]"
                 >
                     {data?.map((s, idx) => {
                         const image = (
                             <Image
+                                loading={idx === 0 ? 'eager' : 'lazy'}
                                 className="mx-1 my-auto flex h-auto w-full rounded-2xl"
-                                src={s?.data?.img?.desktop?.file?.link}
+                                src={s?.data?.img?.mobile?.file?.link}
                                 alt={`slide-${idx + 1}`}
-                                loading="lazy"
                                 width={1200}
                                 height={900}
-                                unoptimized
+                                w_={1200}
+                                h_={900}
+                                sizes="(max-width: 1023px) 90vw, 646px"
+                                priority={idx === 0}
                             />
                         )
 

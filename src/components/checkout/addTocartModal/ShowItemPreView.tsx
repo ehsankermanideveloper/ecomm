@@ -37,10 +37,11 @@ const ShowItemPreView: FC<ShowItemPreViewProps> = ({
                 className
             )}
         >
-            <Image
+             <Image
+                   loading="lazy"
                 className="col-span-2 my-auto h-auto w-full"
                 src={product?.productInstance?.gallery?.[0]?.file?.link ?? ''}
-                alt={product?.productInstance?.product?.name || ''}
+                alt={`${product?.productInstance?.product?.name}  ${t('code')} ${product?.productInstance?.product?.code}` || ''}
                 priority={false}
                 width={200}
                 height={200}
@@ -48,8 +49,8 @@ const ShowItemPreView: FC<ShowItemPreViewProps> = ({
             <section className="col-span-10 mt-4 flex w-full flex-col gap-2">
                 <div className="flex flex-col justify-between gap-1 text-base font-bold text-base-black lg:text-lg">
                     <span className="flex flex-col">
-                        <span className="max-w-[200px] truncate lg:max-w-[300px]">
-                            {product?.productInstance?.title}
+                        <span className="max-w-[200px] truncate lg:max-w-[300px] font-yakanEnNum ">
+                            {`${product?.productInstance?.product?.name}  ${t('code')} ${product?.productInstance?.product?.code}`}
                         </span>
                         {/* <span className="text-base font-light text-[#101622]">
                             {product?.productInstance?.product?.modelName}

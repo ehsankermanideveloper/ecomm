@@ -3,6 +3,7 @@
 // ============================================================================
 
 import { useState, useCallback } from 'react'
+import type { PaymentDetailsModalVariant } from '../../../../_components/shared/PaymentDetailsModal'
 import { InvoiceData } from '../types'
 import {
     I24Support,
@@ -10,6 +11,8 @@ import {
     ReceiptText,
     CloseCircle,
 } from 'iconsax-react'
+
+export type MenuAction = 'support' | 'feedback' | 'invoice' | 'cancel'
 
 /**
  * Icons for menu actions
@@ -24,23 +27,43 @@ export const ACTION_ICONS = {
 /**
  * Hook for managing modals state and actions in order details page
  */
-export const useModals = (invoiceData?: InvoiceData | undefined) => {
+export const useModals = (
+    invoiceData?: InvoiceData | undefined,
+    onSupportClick?: () => void
+) => {
     const [isInvoiceModalOpen, setIsInvoiceModalOpen] = useState(false)
     const [isBankTransferModalOpen, setIsBankTransferModalOpen] =
         useState(false)
     const [isWriteReviewModalOpen, setIsWriteReviewModalOpen] = useState(false)
     const [isCancelOrderModalOpen, setIsCancelOrderModalOpen] = useState(false)
-    const [isPaymentDetailsModalOpen, setIsPaymentDetailsModalOpen] =
+    const [isPaymentDetailsModalOpen, setIsPaymentDetailsModalOpenInternal] =
         useState(false)
+    const [paymentDetailsVariant, setPaymentDetailsVariant] =
+        useState<PaymentDetailsModalVariant>('payment')
+
+    const setIsPaymentDetailsModalOpen = useCallback((next: boolean) => {
+        setIsPaymentDetailsModalOpenInternal(next)
+        if (!next) {
+            setPaymentDetailsVariant('payment')
+        }
+    }, [])
+
+    const openPaymentDetailsModal = useCallback(
+        (variant: PaymentDetailsModalVariant = 'payment') => {
+            setPaymentDetailsVariant(variant)
+            setIsPaymentDetailsModalOpenInternal(true)
+        },
+        []
+    )
     const [isChangePaymentModalOpen, setIsChangePaymentModalOpen] =
         useState(false)
 
     const handleSupportClick = useCallback(() => {
-        // TODO: Implement support contact
-    }, [])
+        onSupportClick?.()
+    }, [onSupportClick])
 
     const handleMenuAction = useCallback(
-        (action: string) => {
+        (action: MenuAction) => {
             switch (action) {
                 case 'support':
                     handleSupportClick()
@@ -53,6 +76,8 @@ export const useModals = (invoiceData?: InvoiceData | undefined) => {
                     break
                 case 'cancel':
                     setIsCancelOrderModalOpen(true)
+                    break
+                default:
                     break
             }
         },
@@ -76,6 +101,8 @@ export const useModals = (invoiceData?: InvoiceData | undefined) => {
         setIsCancelOrderModalOpen,
         isPaymentDetailsModalOpen,
         setIsPaymentDetailsModalOpen,
+        paymentDetailsVariant,
+        openPaymentDetailsModal,
         isChangePaymentModalOpen,
         setIsChangePaymentModalOpen,
         handleSupportClick,

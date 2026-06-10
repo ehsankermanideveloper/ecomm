@@ -23,19 +23,19 @@ export interface MobileFilterLayoutProps {
 
 export function MobileFilterLayout({
     className,
-
     children,
-
     icon,
 }: MobileFilterLayoutProps) {
     const t = useTranslations()
     const title = t('filters')
     const { filters: selectedFilters } = useFilterQuery()
 
-    const { attributes, brands } = selectedFilters
-    const selected = attributes.length + brands?.length > 0
+    const { attributes, brands, cityIds } = selectedFilters
+    const selectedNumber =
+        attributes.length + brands?.length + cityIds.length || 0
+    const selected = selectedNumber > 0
 
-    const text = `${t('filters')} (${attributes.length + brands?.length})`
+    const text = `${t('filters')} (${selectedNumber})`
 
     return (
         <Drawer>
@@ -45,7 +45,7 @@ export function MobileFilterLayout({
                     className="flex w-fit flex-row items-center justify-between gap-1 bg-white px-2 py-1 font-normal"
                     style={
                         selected
-                            ? { backgroundColor: '#2f3237', color: '#fff' }
+                            ? { backgroundColor: '#0B0B0B', color: '#fff' }
                             : {}
                     }
                 >
@@ -59,7 +59,7 @@ export function MobileFilterLayout({
                         <span className="flex flex-row items-center justify-center gap-4 text-xl font-bold text-[#212121]">
                             {title}
                             {/* <button
-                                className="cursor-pointer text-base font-medium text-[#DF5D54] underline"
+                                className="cursor-pointer text-base font-medium text-error-500 underline"
                                 onClick={clear}
                             >
                                 {t('clear-all')}

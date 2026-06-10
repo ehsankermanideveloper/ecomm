@@ -3,6 +3,7 @@ import { LocaleCode } from '@/hooks/useLocale'
 import { getSession } from '@/utils/session'
 import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { Response } from '../types'
+import { UserAgeRangeEnum } from '../auth'
 
 export enum ThemeEnum {
     SYSTEM = 'system',
@@ -31,6 +32,7 @@ export type UpdateUserDataProps = {
     email?: string
     signInPreference?: 'otp'
     theme?: ThemeEnum
+    ageRange?: UserAgeRangeEnum | string
 }
 export type UpdateUserDataResultProps = {
     success: boolean
@@ -72,6 +74,7 @@ export const verifyEmailOrPhoneAPI = async (
 export type ChangePasswordProps = {
     password: string
     newPassword: string
+    refreshToken:string
 }
 
 export type ChangePasswordResponseType = {
@@ -100,7 +103,7 @@ export const changePasswordAPI = async (
 
 export const changeLanguageAPI = async (
     language: LocaleCode
-): Promise<null> => {
+): Promise<Response<null>> => {
     const response = await fetchWithAuth(
         `/v1/user/change-language/${language}`,
         {

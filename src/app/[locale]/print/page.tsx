@@ -32,7 +32,36 @@ export default function Page() {
     const code = searchQuery.get('code') as string
 
     const contentRef = useRef<HTMLDivElement>(null)
-    const reactToPrintFn = useReactToPrint({ contentRef })
+
+    // تنظیمات بهبودیافته برای پرینت در موبایل
+    const reactToPrintFn = useReactToPrint({
+        contentRef,
+        pageStyle: `
+            @page {
+                size: A4;
+                margin: 12mm;
+            }
+            @media print {
+                body {
+                    -webkit-print-color-adjust: exact;
+                    print-color-adjust: exact;
+                }
+                /* حذف موقعیت‌های fixed/absolute که در پرینت موبایل مشکل ایجاد می‌کنند */
+                .fixed, .absolute, .sticky {
+                    position: static !important;
+                }
+                /* رفع مشکل overflow و اطمینان از نمایش کامل محتوا */
+                .overflow-y-auto, .overflow-auto, .overflow-hidden {
+                    overflow: visible !important;
+                }
+                /* اطمینان از عرض کامل محتوا در چاپ */
+                .print-force-full-width {
+                    width: 100% !important;
+                    max-width: 100% !important;
+                }
+            }
+        `,
+    })
 
     const [result, setResult] = useState<ResultOrder>()
 
@@ -59,7 +88,6 @@ export default function Page() {
                     .then((res) => res.json())
                     .then((data: Response<ResultOrder>) => {
                         if (data.success) {
-                            // handlePrint()
                             setResult(data.result)
                         } else {
                             toast.error(data.snackbar?.message)
@@ -73,15 +101,16 @@ export default function Page() {
     }, [token, code, refreshToken])
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-white">
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-white print:static print:block">
             {result && (
-                <ContainerPrimary className="!max-w-xl px-0 py-10">
+                <ContainerPrimary className="!max-w-xl px-0 py-10 print:!max-w-full print:!p-0">
                     <div
                         ref={contentRef}
                         dir={dir}
                         className="relative h-full overflow-y-auto px-4 print:mx-auto print:block print:h-auto print:max-w-xl print:overflow-auto print:p-6"
                     >
-                        <div className="hidden text-clip py-2 text-center print:block">
+                        {/* هدر مخصوص چاپ */}
+                        <div className="hidden py-2 text-center text-clip print:block">
                             <h2 className="text-xl">{t('websiteName')}</h2>
                             <a
                                 href="https://4sough.com"
@@ -90,7 +119,9 @@ export default function Page() {
                                 https://4sough.com
                             </a>
                         </div>
+
                         <div className="flex flex-col rounded-b-xl px-6 print:bg-transparent">
+                            {/* خلاصه سفارش */}
                             <div className="flex flex-col gap-6 border-b border-gray-200 py-6 last:border-none">
                                 <p className="text-xl font-bold text-grayscale-950">
                                     {t('order-summary')}
@@ -131,6 +162,8 @@ export default function Page() {
                                     ))}
                                 </div>
                             </div>
+
+                            {/* آیتم‌های سفارش */}
                             <div className="flex flex-col gap-3 border-b border-gray-200 py-6 last:border-none">
                                 <p className="mb-3 hidden font-bold text-grayscale-950 underline underline-offset-4 print:block">
                                     {t('order-items')}
@@ -140,7 +173,8 @@ export default function Page() {
                                         key={item.id}
                                         className="flex gap-3"
                                     >
-                                        <Image
+                                         <Image
+                   loading="lazy"
                                             width={100}
                                             height={100}
                                             src={
@@ -177,6 +211,8 @@ export default function Page() {
                                     </section>
                                 ))}
                             </div>
+
+                            {/* اطلاعات مالی */}
                             <div className="flex flex-col gap-4 border-b border-gray-200 py-6 last:border-none">
                                 <ShowFieldValue
                                     fieldTitle={t('subtotal')}
@@ -235,6 +271,8 @@ export default function Page() {
                                 </div>
                             </div>
                         </div>
+
+                        {/* دکمه‌های عملیات (در چاپ مخفی می‌شوند) */}
                         <div className="sticky bottom-0 left-0 right-0 z-10 mt-4 flex w-full items-center justify-start gap-2 bg-white px-5 pt-3 print:hidden">
                             <button
                                 type="button"

@@ -11,6 +11,7 @@ import ProductListTitle from './products/ProductListTitle'
 
 export interface ProductsListProps {
     title?: string
+    titleFilter?: string
     description: string
     search?: string
     initialData?: Response<ResultPLP>
@@ -22,6 +23,7 @@ const ProductsList: FC<ProductsListProps> = ({
     title = '',
     initialData,
     initialFilters,
+    titleFilter,
 }) => {
     return (
         <div className="grid w-full grid-cols-12 gap-3">
@@ -33,7 +35,10 @@ const ProductsList: FC<ProductsListProps> = ({
                             Arrow={true}
                             icon={<FilterSearch className="ms-2" />}
                         >
-                            <FilterSidebar />
+                            <FilterSidebar
+                                initialFilters={initialFilters}
+                                title={titleFilter}
+                            />
                         </MobileFilterLayout>
                         <RowFilterSection className="my-0 lg:flex" />
                     </div>
@@ -44,6 +49,7 @@ const ProductsList: FC<ProductsListProps> = ({
             <FilterSidebar
                 className="col-span-3 hidden lg:flex"
                 initialFilters={initialFilters}
+                title={titleFilter}
             />
 
             <section className="col-span-12 lg:col-span-9">

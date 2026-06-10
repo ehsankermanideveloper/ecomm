@@ -10,34 +10,41 @@ import ShowPrice from '@/components/showPrice'
 import ShowRate from '@/components/showRate'
 import { Button } from '@/components/ui/button'
 import useReviewRating from '@/hooks/useReviewRating'
-import useProductData, {
-    GetProductBySlugResult,
-} from '@/queries/product/useProductData'
+import { GetProductBySlugResult } from '@/queries/product/useProductData'
+import { useQuery } from '@tanstack/react-query'
+import { getProductData } from '@/queries/product/getProductData'
 
 export default function ReviewPageComponent({
     slug,
-    productSSR,
 }: {
     slug: string
-    productSSR: GetProductBySlugResult
+    productSSR?: GetProductBySlugResult
 }) {
     const t = useTranslations()
     const router = useRouter()
 
-    const { selectedInstance } = useProductData()
     const dataReview = useReviewRating(slug)
-     const selectedInstanceSSR=productSSR?.suggestedProductInstances?.filter(item=>item?.id===selectedInstance?.id)?.[0]
 
+    const { data: product } = useQuery({
+        queryKey: ['reviews', slug],
+        queryFn: async () => await getProductData({ slug, locale: 'en' }),
+    })
+    const productSSR = product?.result
 
+    const selectedInstanceSSR = productSSR?.suggestedProductInstances?.[0]
     return (
         <>
             <ContainerPrimary className="hidden lg:block">
-                <div className="flex gap-4 rounded-3xl bg-grayscale-50 p-4">
+                <div className="mt-4 flex gap-4 rounded-3xl bg-grayscale-50 p-4">
                     <Image
+                        loading="lazy"
                         className="rounded-2xl border border-grayscale-200 bg-[#F2F2F2]"
-                        src={selectedInstanceSSR?.gallery?.[0]?.file?.link ?? ''}
+                        src={
+                            selectedInstanceSSR?.gallery?.[0]?.file?.link ?? ''
+                        }
                         alt={
-                            selectedInstanceSSR?.gallery?.[0]?.file?.altText ?? ''
+                            selectedInstanceSSR?.gallery?.[0]?.file?.altText ??
+                            ''
                         }
                         width={160}
                         height={160}
@@ -45,12 +52,12 @@ export default function ReviewPageComponent({
 
                     <div className="flex flex-1 flex-col gap-2">
                         <span className="text-md line-clamp-2 font-semibold text-grayscale-950">
-                            {selectedInstanceSSR?.title}
+                            {productSSR?.product?.name&&`${productSSR?.product?.name} ${t('code')} ${productSSR?.product?.code}`}
                         </span>
 
-                        <span className="line-clamp-2 text-sm text-grayscale-700">
-                            {selectedInstanceSSR?.name}
-                        </span>
+                        {/* <span className="line-clamp-2 text-sm text-grayscale-700">
+                            {`${productSSR?.product?.name} ${t('code')} ${productSSR?.product?.code}`}
+                        </span> */}
 
                         <ShowRate
                             rate={dataReview?.result?.avg ?? 0}
@@ -68,7 +75,7 @@ export default function ReviewPageComponent({
 
                         <ShowPrice
                             className="text-lg font-bold"
-                            price={selectedInstance?.formattedPrice}
+                            price={selectedInstanceSSR?.formattedPrice}
                         />
                     </div>
 

@@ -19,6 +19,8 @@ import ProductInfoClient from './components/productInfo/ProductInfoClient'
 import ProductStickyHeaderClient from './components/ProductStickyHeaderClient'
 import Sellers from './components/sellers'
 import ShowPriceOnMobile from './components/ShowPriceOnMobile'
+import { getTranslations } from 'next-intl/server';
+
 const ButtonAddToCart = dynamic(
     () => import('@/components/buttons/addToCart'),
     {
@@ -29,9 +31,11 @@ const ButtonAddToCart = dynamic(
 
 interface IProps {
     productSSR: GetProductBySlugResult
+    productSlug: string
 }
 
-export default function ProductPage({ productSSR }: IProps) {
+export default async function ProductPage({ productSSR, productSlug }: IProps) {
+     const t = await getTranslations()
     const product = productSSR?.product
     const suggestedInstance = (productSSR
         ?.suggestedProductInstances?.[0] as SuggestedInstanceProps) || {
@@ -69,7 +73,7 @@ export default function ProductPage({ productSSR }: IProps) {
         sku: null,
         productIdentifier: null,
     }
-    const selectedInstance = suggestedInstance
+
     const sellers =
         productSSR?.suggestedProductInstances?.filter(
             (s) =>
@@ -91,11 +95,26 @@ export default function ProductPage({ productSSR }: IProps) {
             ? product.category.hierarchyCategories.slice(-2, -1)[0]?.slug || ''
             : ''
 
-    const breadcrumbData =
-        product?.category?.hierarchyCategories?.map((category) => ({
+    const productBreadcrumbTitle = product?.name
+        ? product?.code
+            ? `${product.name}`
+            : product.name
+        : decodeURIComponent(productSlug)
+
+    const breadcrumbItems = [
+        ...(product?.category?.hierarchyCategories?.map((category) => ({
             title: category.name,
-            url: `/search/${category.slug}`,
-        })) ?? []
+            href: {
+                pathname: '/search/[slug]' as const,
+                params: {
+                    slug: category.slug,
+                },
+            },
+        })) ?? []),
+        {
+            title: productBreadcrumbTitle,
+        },
+    ]
 
     return (
         <section className="relative flex flex-col gap-6 lg:pb-6">
@@ -106,7 +125,7 @@ export default function ProductPage({ productSSR }: IProps) {
 
             <div className="mx-auto grid w-full max-w-[82rem] grid-cols-12 gap-6 max-xl:px-4">
                 <div className="col-span-12 pt-6">
-                    <Breadcrumb data={breadcrumbData} />
+                    <Breadcrumb data={breadcrumbItems} />
                 </div>
 
                 <section
@@ -115,11 +134,14 @@ export default function ProductPage({ productSSR }: IProps) {
                 >
                     <ProductGallery
                         productSSR={productSSR}
-                        productName={productSSR?.product?.name ?? ''}
+                        productName={
+                            productSSR?.product?.name
+                                ? `${productSSR?.product?.name}  ${t('code')} ${productSSR?.product?.code}`
+                                : ''
+                        }
                         galleries={
-                            selectedInstance?.gallery ??
-                            productSSR?.suggestedProductInstances[0].gallery ??
-                            []
+                            productSSR?.suggestedProductInstances?.[0]
+                                .gallery ?? []
                         }
                     />
                 </section>
@@ -136,7 +158,8 @@ export default function ProductPage({ productSSR }: IProps) {
                     aria-label="Product details"
                 >
                     <ProductData
-                        productName={product?.name || ''}
+                        productCode={product?.code}
+                        productName={product?.name}
                         highlights={highlights}
                         description={description}
                         fieldsValue={fieldsValue}
@@ -172,8 +195,13 @@ export default function ProductPage({ productSSR }: IProps) {
             <LastViewedProducts categorySlug={product?.category?.slug} />
 
             <div className="fixed bottom-0 end-0 start-0 z-10 flex flex-col items-start gap-2 bg-base-white p-4 shadow-sm lg:hidden">
-                <ShowPriceOnMobile />
-                <ButtonAddToCart className="w-fit px-4" />
+                <ShowPriceOnMobile productSSR={productSSR} />
+                <ButtonAddToCart
+                    className="w-fit px-4"
+                    quantity={
+                        productSSR?.suggestedProductInstances?.[0]?.amount
+                    }
+                />
             </div>
         </section>
     )

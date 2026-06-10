@@ -1,0 +1,132 @@
+'use client'
+import SkeletonProductList from '@/components/productList/SkeletonProductList'
+import ProductGrid from '@/components/productList/products/ProductGrid'
+import { Button } from '@/components/ui/button'
+import useFilterQuery from '@/hooks/useFilterQuery'
+import { cn } from '@/lib/utils'
+import { useRouter } from '@/navigation'
+import { ResultPLP } from '@/queries/productList/getProductList'
+import { Response } from '@/queries/types'
+import { selectProductListCartDirection } from '@/redux/productListCartDirection/productListCartDirectionSlice'
+import { useTranslations } from 'next-intl'
+import Image from 'next/image'
+import { useSearchParams } from 'next/navigation'
+import { useEffect, type FC } from 'react'
+import { useInView } from 'react-intersection-observer'
+import { useSelector } from 'react-redux'
+import { useGetProductList } from '../../_hooks/useProducts'
+import { useDebounceValue } from 'usehooks-ts'
+const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE
+
+export interface ProductsProps {
+    description: string
+    className?: string
+    storeId?: string
+    initialData?: Response<ResultPLP>
+}
+
+const Products: FC<ProductsProps> = ({ className, initialData, storeId }) => {
+    const router = useRouter()
+    const searchParams = useSearchParams()
+    const t = useTranslations()
+
+    const [q] = useDebounceValue(searchParams.get('search') as string, 500)
+
+    const { ref, inView } = useInView()
+    const direction = useSelector(selectProductListCartDirection)
+
+    const { query, sort } = useFilterQuery()
+
+    const { data, fetchNextPage, isLoading, isFetchingNextPage } =
+        useGetProductList({
+            query,
+            storeId,
+            sort,
+            q,
+        })
+
+    useEffect(() => {
+        if (inView) fetchNextPage?.()
+    }, [inView])
+
+    // Use initialData if available and no client data yet
+    const currentData = data?.pages?.length
+        ? data
+        : initialData
+          ? { pages: [initialData] }
+          : data
+
+    const productCount = currentData?.pages[0]?.pagination?.total ?? 0
+    const items = currentData?.pages ?? []
+
+    const isProduct = (items?.[0]?.result?.products ?? [])?.length > 0
+    const count = items?.length * Number(size)
+    const isButton = size && count > 0 && count < productCount && isProduct
+
+    const currentItems =
+        items?.flatMap((page) => page?.result?.products ?? []) ?? []
+
+    useEffect(() => {
+        if (!inView) return
+        if (!isButton) return
+        if (isFetchingNextPage) return
+
+        fetchNextPage()
+    }, [inView, isButton, isFetchingNextPage, fetchNextPage])
+
+    if (isLoading && !initialData)
+        return (
+            <SkeletonProductList className="col-span-12 px-0 pb-20 lg:col-span-9 lg:px-0" />
+        )
+
+    return (
+        <div className={cn('flex w-full flex-col gap-6', className)}>
+            {!isProduct ? (
+                <div className="flex flex-col items-center justify-center gap-4">
+                    <Image
+                        src={'/images/dashboard/NotFoundProduct.png'}
+                        alt="NotFoundProduct"
+                        priority={false}
+                        width={350}
+                        height={280}
+                    />
+                    <p className="text-xl font-semibold text-grayscale-950">
+                        {t('noResultsSearch', { q })}
+                    </p>
+                    <p className="text-sm font-medium text-grayscale-700">
+                        {t('noResultsSearchDescription')}
+                    </p>
+
+                    <Button
+                        type="button"
+                        className="mt-4 rounded-lg bg-primary-600 px-4 py-2 text-base font-semibold"
+                        onClick={() => router.replace('/', { scroll: true })}
+                    >
+                        {t('go-to-home')}
+                    </Button>
+
+                    {/* <Button
+                        type="button"
+                        variant={'link'}
+                        className="text-base font-semibold text-primary-600 underline"
+                        onClick={() => router.push('/search')}
+                    >
+                        {t('see-all-departments')}
+                    </Button> */}
+                </div>
+            ) : (
+                <ProductGrid items={currentItems} direction={direction} />
+            )}
+
+            {isButton && (
+                <section ref={ref} className="mx-auto w-full">
+                    <SkeletonProductList
+                        numberOfItems={Number(size) || 6}
+                        className="col-span-12 px-0"
+                    />
+                </section>
+            )}
+        </div>
+    )
+}
+export default Products

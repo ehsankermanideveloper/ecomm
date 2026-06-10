@@ -112,7 +112,7 @@ export default function ProductPageMobile({
 
                     <ButtonAddToCart
                         className="h-10 w-48"
-                        // productInstanceId={suggestedInstance?.id}
+                        quantity={suggestedInstance?.amount}
                     />
                 </div>
             </div>

@@ -1,8 +1,11 @@
 import { Children } from '@/_types'
+import { Suspense } from 'react'
 import Providers from '@/appProviders/Providers'
 import CopyRight from '@/components/footer/copyRight'
 import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google'
+import RouteTransitionLoading from '@/components/loading/RouteTransitionLoading'
 import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
+import AddToCartSuccessModalHost from '@/components/checkout/addTocartModal/AddToCartSuccessModalHost'
 import ShowModalWithRedux from '@/components/ShowModalWithRedux/ShowModalWithRedux'
 
 import { Locale, routing } from '@/i18n/routing'
@@ -19,7 +22,7 @@ import CreateTicketWithRedux from '@/components/ticketing/components/CreateTicke
 import { altLang } from '@/lib/altLang'
 import { getCategoryTree } from '@/queries/categories/useMegaCategories'
 import { notFound } from 'next/navigation'
-import { DM_Sans, Vazirmatn, Yekan } from '../fonts'
+import { DM_Sans, Vazirmatn, Yekan, YekanEnNum } from '../fonts'
 
 type Props = {
     params: { locale: Locale }
@@ -129,43 +132,42 @@ export default async function LocaleLayout({
     // Providing all messages to the client
     // side is the easiest way to get started
     const messages = await getMessages()
-    let categoryTree: Awaited<ReturnType<typeof getCategoryTree>> = {
-        success: false,
-        result: [],
-    }
-    try {
-        categoryTree = await getCategoryTree()
-    } catch {
-        // API may be unavailable at build time; use empty tree
-    }
+  
 
     const isRTL = ['fa-AF', 'fa', 'ps'].includes(locale)
+    
     return (
         <html
             lang={locale}
             dir={isRTL ? 'rtl' : 'ltr'}
-            className={` ${DM_Sans.variable} ${Yekan.variable} ${Vazirmatn.variable}`}
+            className={` ${DM_Sans.variable} ${Yekan.variable} ${Vazirmatn.variable} ${YekanEnNum.variable} font-`}
         >
-            {process.env.NEXT_PUBLIC_TAGMANAGER_ID && (
-                <GoogleTagManager
-                    gtmId={process.env.NEXT_PUBLIC_TAGMANAGER_ID}
-                />
-            )}
-
-            {process.env.NEXT_PUBLIC_ANALYTICS_ID && (
-                <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_ANALYTICS_ID} />
-            )}
-
             <body style={{ position: 'relative' }}>
+                {process.env.NEXT_PUBLIC_TAGMANAGER_ID && (
+                    <GoogleTagManager
+                        gtmId={process.env.NEXT_PUBLIC_TAGMANAGER_ID}
+                    />
+                )}
+
+                {process.env.NEXT_PUBLIC_ANALYTICS_ID && (
+                    <GoogleAnalytics
+                        gaId={process.env.NEXT_PUBLIC_ANALYTICS_ID}
+                    />
+                )}
+
                 <NextIntlClientProvider messages={messages}>
                     <Providers>
                         <MainLayout
-                            categoryTree={categoryTree?.result ?? []}
+                           
                             locale={locale}
                         >
                             <CreateTicketWithRedux />
+                            <Suspense fallback={null}>
+                                <RouteTransitionLoading />
+                            </Suspense>
                             <SpinnerMainPage />
                             <ShowModalWithRedux />
+                            <AddToCartSuccessModalHost />
                             {children}
                         </MainLayout>
                         <div className="hidden lg:block">

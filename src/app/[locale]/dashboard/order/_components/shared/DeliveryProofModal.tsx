@@ -6,8 +6,10 @@ import { TruckTick } from 'iconsax-react'
 import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 import useResponsive from '@/lib/useResponsive'
-import { useMemo } from 'react'
-import { formatDateStandard } from '@/lib/utils'
+import { useMemo, useRef } from 'react'
+import { formatDateTimeStandard } from '@/lib/utils'
+import { Button } from '@/components/ui/button'
+import { useReactToPrint } from 'react-to-print'
 
 // ============================================================================
 // Types (matches API: GET /v1/orders/proof-of-delivery/:orderCode)
@@ -44,7 +46,7 @@ const DeliveryProofModal = ({
 }: DeliveryProofModalProps) => {
     const t = useTranslations()
     const { isDesktop: responsiveIsDesktop } = useResponsive()
-    const locale=useLocale();
+    const locale = useLocale()
 
     const isDesktop = useMemo(() => responsiveIsDesktop, [responsiveIsDesktop])
 
@@ -60,10 +62,10 @@ const DeliveryProofModal = ({
 
               {
                   key: t('order-delivery-proof-delivery-date'),
-                  value: formatDateStandard(data.deliveredAt,locale),
+                  value: formatDateTimeStandard(data.deliveredAt, locale),
               },
               {
-                  key: t('order-delivery-proof-recipient-name'),
+                  key: t('order-delivery-proof-deliver-to'),
                   value: data.deliveredTo,
               },
               {
@@ -81,6 +83,15 @@ const DeliveryProofModal = ({
           ]
         : []
 
+        const contentRef = useRef<HTMLDivElement>(null);
+        const reactToPrintFn = useReactToPrint({
+          contentRef,
+          pageStyle: `
+                 
+                  body {direction: rtl;text-align: right; border:1px solid rgb(152 162 179); border-radius:12px; padding:2rem;}
+                  `,
+        });
+
     return (
         <ResponsiveModal
             open={open}
@@ -91,7 +102,8 @@ const DeliveryProofModal = ({
             contentClassName="flex flex-col h-full"
         >
             {({ handleClose }) => (
-                <div className="flex flex-col gap-4 p-4">
+                <>
+                <div className="flex flex-col gap-4" ref={contentRef}>
                     {isLoading ? (
                         <div className="flex min-h-[120px] items-center justify-center text-grayscale-500">
                             {t('loading')}
@@ -165,7 +177,8 @@ const DeliveryProofModal = ({
                                         {t('order-delivery-proof-image-title')}
                                     </p>
                                     <div className="relative aspect-video w-full overflow-hidden rounded-lg">
-                                        <Image
+                                         <Image
+                   loading="lazy"
                                             src={data.proofImage}
                                             alt={t(
                                                 'order-delivery-proof-image-alt'
@@ -179,6 +192,12 @@ const DeliveryProofModal = ({
                         </>
                     )}
                 </div>
+                    <div className='mt-6'>
+                        <Button variant={'secondary'} onClick={()=>reactToPrintFn()}>
+                           {t("order-delivery-proof-print-delivery-receipt")}
+                        </Button>
+                    </div>
+                </>
             )}
         </ResponsiveModal>
     )

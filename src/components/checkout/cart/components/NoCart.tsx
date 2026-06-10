@@ -7,7 +7,8 @@ export default function NoCart() {
     const t = useTranslations()
     return (
         <div className="mx-auto flex flex-col items-center gap-4 py-20">
-            <Image
+             <Image
+                   loading="lazy"
                 src="/images/cart-empty.png"
                 alt="Empty cart"
                 width={248}

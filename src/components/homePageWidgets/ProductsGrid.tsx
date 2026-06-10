@@ -10,6 +10,7 @@ import { FC, useId } from 'react'
 import { SwiperSlide } from 'swiper/react'
 import CarouselProducts from '../carousels/products'
 import ContainerPrimary from '../containers/primary'
+import { useTranslations } from 'next-intl'
 
 interface IProductGridProps extends WidgetsType<ProductPLP> {
     className?: string
@@ -17,7 +18,8 @@ interface IProductGridProps extends WidgetsType<ProductPLP> {
 }
 
 export const ProductGrid: FC<IProductGridProps> = (props) => {
-    const id = useId()
+    const id = useId().replaceAll(':', '')
+    const t = useTranslations()
     const { isDesktop } = useResponsive()
 
     // Convert: 3 products per slide
@@ -28,16 +30,16 @@ export const ProductGrid: FC<IProductGridProps> = (props) => {
 
     const responsive = {
         320: {
-            slidesPerView: 1.2,
-            spaceBetween: 24,
+            slidesPerView: 1.5,
+            spaceBetween: 12,
         },
         768: {
-            slidesPerView: 2.8,
-            spaceBetween: 30,
+            slidesPerView: 2.5,
+            spaceBetween: 12,
         },
         1024: {
             slidesPerView: 4,
-            spaceBetween: 48,
+            spaceBetween: 12,
         },
     }
 
@@ -58,7 +60,7 @@ export const ProductGrid: FC<IProductGridProps> = (props) => {
                 }}
                 responsive={responsive}
                 className="lg:!px-0"
-                unmountClassName="[&_.swiper-slide]:w-[292px] ltr:[&_.swiper-slide]:mr-[48px] rtl:[&_.swiper-slide]:ml-[48px]"
+                unmountClassName="[&_.swiper-slide]:w-[319px] ltr:[&_.swiper-slide]:mr-[12px] rtl:[&_.swiper-slide]:ml-[12px]"
             >
                 {data?.map((products, index) => (
                     <SwiperSlide key={'products-' + id + index}>
@@ -70,26 +72,28 @@ export const ProductGrid: FC<IProductGridProps> = (props) => {
                                 }}
                                 key={'product-' + id + i}
                                 className={cn(
-                                    'relative mb-2 block h-[78px] before:absolute before:bottom-0 before:left-0 before:h-px before:w-[calc(100%-88px)] lg:mb-4 lg:h-[88px]',
-                                    i === 2
-                                        ? 'before:bg-transparent'
-                                        : 'before:bg-grayscale-100'
+                                    'relative mb-3 flex items-center rounded-lg bg-[#F7F7F7] px-2.5 py-3'
                                 )}
                             >
                                 <div className="flex items-start gap-3 lg:items-center lg:gap-4">
                                     <Image
+                                        loading="lazy"
                                         src={
-                                            product?.gallery?.[0]?.url as string
+                                            (product?.gallery?.[0]
+                                                ?.url as string) +
+                                            '&x-oss-process=image%2Fresize&h_=250&w_=250'
                                         }
                                         className="inline-block h-[72px] w-[72px] rounded-xl"
                                         width={72}
                                         height={72}
                                         h_={72}
                                         w_={72}
+                                        sizes="72px"
                                         alt=""
+                                        unoptimized
                                     />
-                                    <h3 className="line-clamp-1 block text-nowrap text-sm text-grayscale-950">
-                                        {product?.productName}
+                                    <h3 className="line-clamp-2 block text-sm text-grayscale-950">
+                                        {`${product?.productName} ${t('code')}  ${product?.productCode}`}
                                     </h3>
                                 </div>
                             </Link>

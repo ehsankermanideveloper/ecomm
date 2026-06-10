@@ -7,6 +7,8 @@ export type ProductWaiting = {
     productInstance: {
         id: string
         title: string
+        name:string
+        code:string
         slug: string
         reviews: []
         store: {
@@ -44,7 +46,7 @@ async function getWaitingReviewProducts(
     page: number = 1,
     size: number = 10
 ): Promise<Response<ProductWaiting[]>> {
-    const offset = (page - 1) * size
+    const offset = (page - 1) 
     const params = new URLSearchParams({
         page: String(page),
         offset: String(offset),

@@ -70,19 +70,23 @@ const AddNewAddressBtn: FC<AddNewAddressBtnProps> = ({
             onClose={() => setIsOpen(false)}
             desktopWidth="max-w-[40rem]"
             desktopHeight="max-h-[92vh]"
+            mobileBodyScroll
             className="z-[99]"
             contentClassName="flex flex-col h-full"
         >
             {(props) => (
-                <div className="w-full pb-5 lg:pb-0">
+                <div className="flex h-full w-full flex-col">
                     <AddNewAddressModal
                         onClose={() => {
                             props.handleClose()
                             setIsOpen(false)
-                            getData.mutate()
+                            getData.refetch()
                             refetch()
                         }}
-                        className="px-4"
+                        className={cn(
+                            'h-full',
+                            isDesktop ? 'px-4' : 'px-0'
+                        )}
                         addToCart={addToCart}
                     />
                 </div>

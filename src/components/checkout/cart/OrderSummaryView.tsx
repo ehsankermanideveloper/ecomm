@@ -70,7 +70,8 @@ export default function OrderSummaryView({ orderCode }: Props) {
                                     key={item.id}
                                     className="flex items-start gap-3"
                                 >
-                                    <Image
+                                     <Image
+                   loading="lazy"
                                         width={100}
                                         height={100}
                                         src={
@@ -81,8 +82,8 @@ export default function OrderSummaryView({ orderCode }: Props) {
                                         className="aspect-square w-20 rounded-lg bg-grayscale-300"
                                     />
                                     <div className="relative flex w-full flex-col items-start gap-2">
-                                        <p className="relative max-w-44 overflow-hidden truncate text-xs font-semibold text-grayscale-950 lg:text-sm print:max-w-none">
-                                            {item?.product?.name}
+                                        <p className="relative max-w-44 font-yakanEnNum overflow-hidden truncate text-xs font-semibold text-grayscale-950 lg:text-sm print:max-w-none">
+                                            {`${item?.product?.name}  ${t('code')} ${item?.product?.code}`}
                                         </p>
                                         <ShowItemProperties
                                             fieldsValue={
@@ -109,60 +110,131 @@ export default function OrderSummaryView({ orderCode }: Props) {
                         <div className="flex flex-col gap-4 border-b border-gray-200 py-6 last:border-none">
                             <ShowFieldValue
                                 fieldTitle={t('subtotal')}
-                                fieldValue={`${
-                                    result?.cart?.invoice?.subTotal?.fixed
-                                        ?.currency?.symbol
-                                } ${result?.cart?.invoice?.subTotal?.fixed?.value}`}
+                                fieldValue={
+                                    <div className="flex gap-1 text-sm">
+                                        <span>
+                                            {
+                                                result?.cart?.invoice?.subTotal
+                                                    ?.fixed?.currency?.symbol
+                                            }
+                                        </span>
+                                        <span>
+                                            {
+                                                Number(
+                                                    result?.cart?.invoice
+                                                        ?.subTotal?.fixed?.value
+                                                ).toLocaleString()
+                                            }
+                                        </span>
+                                    </div>
+                                }
                             />
                             <ShowFieldValue
                                 fieldTitle={t('order-discount')}
                                 fieldValue={
                                     result?.cart?.invoice?.discount?.fixed
-                                        ?.value != 0
-                                        ? `-${
-                                              result?.cart?.invoice?.discount
-                                                  ?.fixed?.currency?.symbol
-                                          }${
-                                              result?.cart?.invoice?.discount
-                                                  ?.fixed?.value
-                                          }`
-                                        : 0
+                                        ?.value != 0 ? (
+                                        <div className="flex gap-1 text-sm">
+                                            <span>
+                                                {
+                                                    result?.cart?.invoice
+                                                        ?.discount?.fixed
+                                                        ?.currency?.symbol
+                                                }
+                                            </span>
+                                            <span>
+                                                {
+                                                    -Number(
+                                                        result?.cart?.invoice
+                                                            ?.discount?.fixed
+                                                            ?.value || 0
+                                                    ).toLocaleString()
+                                                }
+                                            </span>
+                                        </div>
+                                    ) : (
+                                        0
+                                    )
                                 }
                             />
                             <ShowFieldValue
                                 fieldTitle={t('vat')}
                                 fieldValue={
                                     result?.cart?.invoice?.vat?.fixed?.value !=
-                                    0
-                                        ? `${
-                                              result?.cart?.invoice?.vat?.fixed
-                                                  ?.currency?.symbol
-                                          } ${
-                                              result?.cart?.invoice?.vat?.fixed
-                                                  ?.value
-                                          }`
-                                        : 0
+                                    0 ? (
+                                        <div className="flex gap-1 text-sm">
+                                            <span>
+                                                {
+                                                    result?.cart?.invoice?.vat
+                                                        ?.fixed?.currency
+                                                        ?.symbol
+                                                }
+                                            </span>
+                                            <span>
+                                                {
+                                                    Number(
+                                                        result?.cart?.invoice
+                                                            ?.vat?.fixed
+                                                            ?.value || 0
+                                                    ).toLocaleString()
+                                                }
+                                            </span>
+                                        </div>
+                                    ) : (
+                                        0
+                                    )
                                 }
                             />
                             <ShowFieldValue
                                 fieldTitle={t('shipping')}
                                 fieldValue={
-                                    <ShowPrice
-                                        price={
-                                            result.cart?.invoice
-                                                ?.shipmentAndHandling
-                                        }
-                                    />
+                                    result.cart?.invoice?.shipmentAndHandling
+                                        ?.fixed?.value &&
+                                    Number(
+                                        result.cart?.invoice
+                                            ?.shipmentAndHandling?.fixed?.value
+                                    ) > 0 ? (
+                                        <div className="flex gap-1 text-sm">
+                                            <span>
+                                                {
+                                                    result.cart?.invoice
+                                                        ?.shipmentAndHandling
+                                                        ?.fixed?.currency
+                                                        ?.symbol
+                                                }
+                                            </span>
+                                            <span>
+                                                {
+                                                    Number(
+                                                        result.cart?.invoice
+                                                            ?.shipmentAndHandling
+                                                            ?.fixed?.value || 0
+                                                    ).toLocaleString()
+                                                }
+                                            </span>
+                                        </div>
+                                    ) : (
+                                        0
+                                    )
+                                    // <ShowPrice
+                                    //     price={
+                                    //         result.cart?.invoice
+                                    //             ?.shipmentAndHandling
+                                    //     }
+                                    // />
                                 }
                             />
                             <div className="flex justify-between text-lg font-semibold text-success-600">
                                 <span>{t('Order-Total')}</span>
                                 <span>
+                                    {Number(
+                                        result?.cart?.invoice?.total?.fixed
+                                            ?.value
+                                    ).toLocaleString()}{' '}
                                     {
                                         result?.cart?.invoice?.total?.fixed
                                             ?.currency?.symbol
-                                    }{' '}
-                                    {result?.cart?.invoice?.total?.fixed?.value}
+                                    }
                                 </span>
                             </div>
                         </div>

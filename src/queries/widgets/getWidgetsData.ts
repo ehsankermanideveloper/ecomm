@@ -147,7 +147,7 @@ export interface FirstFullBanners extends WidgetsType<ProductPLP> {
     typeName?: 'first_full_banners'
 }
 export interface LatestInChaharSough extends WidgetsType<ProductPLP> {
-    typeName?: 'latest_in_chahar_sough'
+    typeName?: 'latest_in_chahar_sough' | 'MAIN_DISCOUNTED_PRODUCTS'
 }
 export interface HotProductTorToday extends WidgetsType<ProductPLP> {
     typeName?: 'hot_product_for_today'
@@ -187,6 +187,9 @@ export interface FirstFourBanners extends WidgetsType<BannerData> {
 }
 export interface FirstThreeBanners extends WidgetsType<BannerData> {
     typeName?: 'first_three_in_row_banners'
+}
+export interface SecondThreeBanners extends WidgetsType<BannerData> {
+    typeName?: 'second_three_in_row_banners'
 }
 export interface NewArrivalProducts extends WidgetsType<ProductPLP> {
     typeName?: 'new_arrival_products'
@@ -239,6 +242,7 @@ export type WidgetsDataType = {
     digitalProductBanners?: DigitalProductBanners
     firstFourBanners?: FirstFourBanners
     firstThreeBanners?: FirstThreeBanners
+    secondThreeBanners?: SecondThreeBanners
     newArrivalProducts?: NewArrivalProducts
     winterChoices?: WinterChoices
     customerFavorites?: CustomerFavorites
@@ -271,6 +275,7 @@ export type WidgetsResultType =
     | DigitalProductBanners
     | FirstFourBanners
     | FirstThreeBanners
+    | SecondThreeBanners
     | NewArrivalProducts
     | WinterChoices
     | CustomerFavorites
@@ -282,7 +287,7 @@ export type WidgetsResultType =
 const apiUrl = process.env.NEXT_PUBLIC_API_URL
 
 /** ISR: revalidate every 5 minutes. Tags allow on-demand revalidation via revalidateTag('widgets') or revalidateTag(`widgets-${locale}`). */
-const WIDGETS_REVALIDATE_SECONDS = 5 * 60
+const WIDGETS_REVALIDATE_SECONDS = 30 * 60
 
 const emptyWidgetsData: WidgetsDataType = {
     mostPopularProductsWidget: null,
@@ -308,7 +313,6 @@ export default async function getWidgetsData({
 }: {
     locale?: Locale
 }): Promise<WidgetsDataType> {
-   
     const effectiveSortCityId = getCustomerCityIdFromServerCookies()
     const sortCityParam = effectiveSortCityId
         ? `?sortCityId=${encodeURIComponent(effectiveSortCityId)}`
@@ -317,13 +321,11 @@ export default async function getWidgetsData({
         const widgetsResponse: Response<WidgetsResultType[]> = await fetch(
             `${apiUrl}/v1/market/widgets/${sortCityParam}`,
             {
-            headers: {
-                'Accept-Language': locale,
-            },
-            ...(effectiveSortCityId
-                ? { cache: 'no-store' }
-                : { next: { revalidate: WIDGETS_REVALIDATE_SECONDS } }),
-        } as RequestInit
+                headers: {
+                    'Accept-Language': locale,
+                },
+                ...{ next: { revalidate: WIDGETS_REVALIDATE_SECONDS } },
+            } as RequestInit
         ).then((r) => r?.json())
 
         const widgets = widgetsResponse?.result || []
@@ -361,7 +363,8 @@ export default async function getWidgetsData({
         )
         const latestInChaharSough = widgets.find(
             (widget): widget is LatestInChaharSough =>
-                widget?.typeName === 'latest_in_chahar_sough'
+                widget?.typeName === 'latest_in_chahar_sough' ||
+                widget?.typeName === 'MAIN_DISCOUNTED_PRODUCTS'
         )
         const hotProductsOfTheWeek = widgets.find(
             (widget): widget is HotProductsOfTheWeek =>
@@ -406,6 +409,10 @@ export default async function getWidgetsData({
         const firstThreeBanners = widgets.find(
             (widget): widget is FirstThreeBanners =>
                 widget?.typeName === 'first_three_in_row_banners'
+        )
+        const secondThreeBanners = widgets.find(
+            (widget): widget is SecondThreeBanners =>
+                widget?.typeName === 'second_three_in_row_banners'
         )
         const superMarketBanners = widgets.find(
             (widget): widget is SuperMarketBanners =>
@@ -462,6 +469,7 @@ export default async function getWidgetsData({
             serviceBanners: serviceBanners ?? null,
             carouselFaqSection: carouselFaqSection ?? null,
             firstThreeBanners,
+            secondThreeBanners,
             newArrivalProducts,
             winterChoices,
             customerFavorites,

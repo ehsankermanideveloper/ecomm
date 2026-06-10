@@ -1,8 +1,8 @@
 'use client'
 import { useQuery } from '@tanstack/react-query'
+import fetchWithAuth from '../fetchWithAuth/fetchWithAuth'
 import { ProductPLP } from '../productList/getProductList'
 import { Response } from '../types'
-import fetchWithAuthWithoutTranslate from '../fetchWithAuth/fetchWithAuth&WithoutTranslate'
 
 export type TTrendingProductProps = {
     categoryId?: string
@@ -28,7 +28,7 @@ export const trendingProductApi = async ({
     offset = 0,
     size = 20,
 }: TTrendingProductProps): Promise<Response<TTrendingProductResult>> => {
-    return fetchWithAuthWithoutTranslate(
+    return fetchWithAuth(
         `/v1/market/trending-products?offset=${offset}&size=${size}&categoryId=${categoryId}`,
         {
             headers: locale ? { 'Accept-Language': locale } : {},

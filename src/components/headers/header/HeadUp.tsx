@@ -23,7 +23,7 @@ const HeadUp: FC<HeadUpProps> = ({ className, locale }) => {
     })
 
     return (
-        <div className={`bg-white sticky top-0 z-50 w-full border-b py-4 ${className}`}>
+        <div className={`w-full border-b bg-white py-4 ${className}`}>
             <ContainerPrimary className={`flex justify-between gap-2`}>
                 <div className="flex w-full max-w-[40rem] flex-row justify-start gap-6">
                     <LogoWithText />

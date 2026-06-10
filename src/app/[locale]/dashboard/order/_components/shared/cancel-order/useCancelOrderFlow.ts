@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { toast } from 'react-toastify'
 import { useQueryClient } from '@tanstack/react-query'
+import { shouldRequireRefundMethod } from '@/app/[locale]/dashboard/order/_utils/payment-state'
 
 import useCancelOrder, {
     CancelOrderRequest,
@@ -29,6 +30,7 @@ export type CancelOrderFormValues = z.infer<typeof cancelOrderSchema>
 interface UseCancelOrderFlowProps {
     orderCode: string
     paymentType?: string
+    paymentStatus?: string
     open?: boolean
     onOpenChange?: (open: boolean) => void
     onBankDetailsSubmit?: (bankDetails: BankDetailsData) => void
@@ -71,6 +73,7 @@ interface UseCancelOrderFlowReturn {
 export const useCancelOrderFlow = ({
     orderCode,
     paymentType,
+    paymentStatus,
     open,
     onOpenChange,
     onBankDetailsSubmit,
@@ -118,10 +121,10 @@ export const useCancelOrderFlow = ({
     )
 
     // hasRefundMethods: true if paymentMethodsList has items
-    const hasRefundMethods = useMemo(
-        () => paymentMethodsList.length > 0,
-        [paymentMethodsList]
-    )
+    const hasRefundMethods = useMemo(() => {
+        if (!shouldRequireRefundMethod(paymentStatus)) return false
+        return paymentMethodsList.length > 0
+    }, [paymentMethodsList, paymentStatus])
 
     const isSubmitting = cancelOrderMutation.isPending
     const isVerifyingOTP = verifyOTPMutation.isPending
@@ -236,13 +239,38 @@ export const useCancelOrderFlow = ({
         [orderCode]
     )
 
-    // Helper: Handle successful cancel order response
+    // Helper: Finalize successful cancellation and refresh related data
+    const finalizeCancellationSuccess = useCallback(() => {
+        setShowOTPModal(false)
+        setShowBankDetailsModal(false)
+        if (pendingBankDetails) {
+            onBankDetailsSubmit?.(pendingBankDetails)
+        }
+        onOpenChange?.(false)
+        onCancelSuccess?.()
+
+        // Invalidate all order queries to refresh data
+        const ORDER_QUERY_KEYS = ['Orders', 'orders-Status', 'orderDetails'] as const
+        ORDER_QUERY_KEYS.forEach((key) => {
+            queryClient.invalidateQueries({
+                queryKey: [key],
+            })
+        })
+    }, [
+        pendingBankDetails,
+        onBankDetailsSubmit,
+        onOpenChange,
+        onCancelSuccess,
+        queryClient,
+    ])
+
+    // Helper: Handle successful cancel order response for OTP-based flow
     const handleCancelOrderSuccess = useCallback(() => {
         toast.success(t('order-cancel-otp-sent'))
         isTransitioningRef.current = true
         setShowOTPModal(true)
         onOpenChange?.(false)
-    }, [t, setShowOTPModal, onOpenChange])
+    }, [t, onOpenChange])
 
     // Helper: Check if bank details are needed for the selected payment method
     const needsBankDetails = useCallback(
@@ -275,7 +303,8 @@ export const useCancelOrderFlow = ({
                 cancelOrderMutation.mutate(cancelData, {
                     onSuccess: (response) => {
                         if (isSuccessResponse(response)) {
-                            handleCancelOrderSuccess()
+                            toast.success(t('order-cancel-success'))
+                            finalizeCancellationSuccess()
                         } else {
                             toast.error(getErrorMessage(response))
                         }
@@ -387,24 +416,7 @@ export const useCancelOrderFlow = ({
                     onSuccess: (response) => {
                         if (isSuccessResponse(response)) {
                             toast.success(t('order-cancel-success'))
-                            setShowOTPModal(false)
-                            setShowBankDetailsModal(false)
-                            if (pendingBankDetails) {
-                                onBankDetailsSubmit?.(pendingBankDetails)
-                            }
-                            onOpenChange?.(false)
-                            onCancelSuccess?.()
-                            // Invalidate all order queries to refresh data
-                            const ORDER_QUERY_KEYS = [
-                                'Orders',
-                                'orders-Status',
-                                'orderDetails',
-                            ] as const
-                            ORDER_QUERY_KEYS.forEach((key) => {
-                                queryClient.invalidateQueries({
-                                    queryKey: [key],
-                                })
-                            })
+                            finalizeCancellationSuccess()
                         } else {
                             toast.error(getErrorMessage(response))
                         }
@@ -423,8 +435,8 @@ export const useCancelOrderFlow = ({
             getErrorMessage,
             isSuccessResponse,
             t,
-            queryClient,
             handleMutationError,
+            finalizeCancellationSuccess,
         ]
     )
 

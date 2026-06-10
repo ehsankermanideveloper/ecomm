@@ -180,7 +180,7 @@ input[type='number'] {
 }
 
 .pagination-style-2 .swiper-pagination-bullet {
-    @apply h-2 w-2 rounded-xl bg-[#C9D0D8] duration-200 lg:h-3 lg:w-3;
+    @apply h-2 w-2 rounded-xl bg-[#D3D3D3] duration-200 lg:h-3 lg:w-3;
 }
 
 .pagination-style-2 .swiper-pagination-bullet-active {
@@ -230,13 +230,13 @@ table tr:nth-child(even) {
     background-color: #f9fafb; /* رنگ پس‌زمینه برای سطرهای زوج */
 }
 
-.editor-output h1 {
+ h1 {
     font-size: 2em;
     font-weight: bold;
     margin: 1em 0;
 }
 
-.editor-output h2 {
+ h2 {
     font-size: 1.5em;
     font-weight: bold;
     margin: 0.75em 0;
@@ -247,7 +247,7 @@ table tr:nth-child(even) {
     font-weight: 700;
 }
 .calendarToday {
-    background-color: #edf0f2 !important;
+    background-color: #F5F5F5 !important;
 }
 
 .ql-container.ql-snow {
@@ -315,7 +315,7 @@ a[href^='tel:*'] {
     background-color: seagreen;
     border-radius: 50%;
     position: absolute;
-    right: 6px;
+    right: 3px;
     top:0;
     z-index: 1;
 }
@@ -326,6 +326,9 @@ a[href^='tel:*'] {
     height: 100%;
     background-color: rgba(116, 123, 142,0.5);
     position: absolute;
-    right: 12px;
+    right: 9px;
     top:5px
+}
+.toEnDigits {
+  font-family: Yekan, 'DM Sans', sans-serif;
 }

@@ -17,6 +17,7 @@ import {
     updateUserDataAPI,
 } from './getUserData'
 import { useCartActions } from '../cart/useCart'
+import { useRouter } from 'next/navigation'
 
 export const refetchToken = async (): Promise<string | boolean> => {
     try {
@@ -36,6 +37,7 @@ export const refetchToken = async (): Promise<string | boolean> => {
 }
 
 export default function useUserData() {
+    const { push } = useRouter()
     const data = useSelector(selectAuth)
     const queryClient = useQueryClient()
     const { getData: getCartData, cart } = useCartActions()
@@ -44,9 +46,9 @@ export default function useUserData() {
     const userData = useQuery({
         queryKey: ['userData'],
         queryFn: getUserDataInit,
-        refetchInterval: false,
-        refetchOnMount: false,
-        refetchOnWindowFocus: false,
+        // refetchInterval: false,
+        // refetchOnMount: false,
+        // refetchOnWindowFocus: false,
     })
 
     useEffect(() => {
@@ -71,9 +73,10 @@ export default function useUserData() {
             queryKey: ['userData'],
         })
 
-        getCartData.mutate()
+        getCartData.refetch()
 
         if (refreshToken) await clearCartIdFromCookies()
+        push('/')
     }
 
     const { mutateAsync: updateUserData, isPending: updateUserPending } =
@@ -91,9 +94,6 @@ export default function useUserData() {
         })
     const changeLanguage = useMutation({
         mutationFn: changeLanguageAPI,
-        onSuccess: () => {
-            refetch()
-        },
     })
 
     return {

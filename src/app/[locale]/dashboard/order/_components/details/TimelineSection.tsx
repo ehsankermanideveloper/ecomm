@@ -31,7 +31,7 @@ const TimelineSection = ({
     const t = useTranslations()
 
     return (
-        <div className="w-full rounded-2xl bg-white p-3">
+        <div className="w-full rounded-2xl bg-white p-5">
             <h3 className="mb-4 text-lg font-semibold text-grayscale-900">
                 {t('order-timeline-title')}
             </h3>
@@ -57,13 +57,14 @@ const TimelineSection = ({
                     <span>{t('order-timeline-attach-file')}</span>
                 </Button>
             </div>
-            <div className="orderDetailDescription relative flex flex-col pr-12">
+            <div className="orderDetailDescription relative flex flex-col pr-8">
                 <div className="flex flex-col gap-3">
                     <p className="text-xs font-semibold text-grayscale-700">
                         {timelineEntry.date}
                     </p>
                     <div className="flex items-center gap-3">
-                        <Image
+                         <Image
+                   loading="lazy"
                             className="overflow-hidden rounded-[50%]"
                             src={timelineEntry.userAvatar}
                             alt={t('order-timeline-user-avatar-alt')}
@@ -90,7 +91,8 @@ const TimelineSection = ({
                                     key={index}
                                     className="flex h-[56px] w-[56px] items-center justify-center rounded-xl border border-grayscale-200 bg-grayscale-100"
                                 >
-                                    <Image
+                                     <Image
+                   loading="lazy"
                                         src={image}
                                         alt={t('order-timeline-product-image-alt')}
                                         width={30}

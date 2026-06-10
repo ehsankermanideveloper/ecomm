@@ -1,3 +1,4 @@
+import { withSentryConfig } from '@sentry/nextjs'
 import createNextIntlPlugin from 'next-intl/plugin'
 import withPWA from 'next-pwa'
 
@@ -17,8 +18,23 @@ const domains = sites ? sites.split(',') : []
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     output: 'standalone',
+    webpack: (config) => {
+        config.module.rules.unshift({
+            test: /\.(woff2?|ttf|otf|eot)$/i,
+            type: 'asset/resource',
+        })
+        return config
+    },
     images: {
+        formats: ['image/webp', 'image/avif'],
+        // unoptimized: true,
         remotePatterns: [
+            {
+                protocol: 'https',
+                hostname: 'placehold.co',
+                port: '',
+                pathname: '/**',
+            },
             {
                 protocol: 'https',
                 hostname: 'api.4sough.shop',
@@ -89,4 +105,20 @@ const nextConfig = {
     },
 }
 
-export default withNextIntl(withPWAConfig(nextConfig))
+const withPlugins = withNextIntl(withPWAConfig(nextConfig))
+
+export default withSentryConfig(
+    withPlugins,
+    {
+        org: 'sentry',
+        project: 'frontend-4sough-store',
+        url: 'https://log.bsla.dev',
+        silent: !process.env.CI,
+        authToken: process.env.SENTRY_AUTH_TOKEN,
+        telemetry: false,
+    },
+    {
+        hideSourceMaps: true,
+        disableLogger: true,
+    }
+)

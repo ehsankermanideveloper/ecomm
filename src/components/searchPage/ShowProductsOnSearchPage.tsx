@@ -14,16 +14,18 @@ import { Response } from '@/queries/types'
 import { selectProductListCartDirection } from '@/redux/productListCartDirection/productListCartDirectionSlice'
 import { useAppSelector } from '@/redux/store'
 import type { FetchNextPageOptions, InfiniteData } from '@tanstack/react-query'
+import Breadcrumb from '../breadcrumb'
+import ContainerPrimary from '../containers/primary'
 import SkeletonProductList from '../productList/SkeletonProductList'
+import LoadingFilter from '../productList/filters/Loadingfilter'
 import ProductGrid from '../productList/products/ProductGrid'
+import { Skeleton } from '../ui/skeleton'
 const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE
 
 export interface ProductsProps {
     description?: string
     title?: string
     className?: string
-    initialData?: Response<ResultPLP> | null
-    hasInitialProducts?: boolean
     searchData?: InfiniteData<ProductListDataType> | undefined
     fetchNextPage: (options?: FetchNextPageOptions) => Promise<unknown>
     isLoading: boolean
@@ -33,8 +35,7 @@ const ShowProductsOnSearchPage: FC<ProductsProps> = ({
     className,
     description,
     title,
-    initialData,
-    hasInitialProducts,
+
     searchData,
     fetchNextPage,
     isLoading,
@@ -50,16 +51,8 @@ const ShowProductsOnSearchPage: FC<ProductsProps> = ({
 
     const activeData = searchData
 
-    useEffect(() => {
-        if (inView) fetchNextPage()
-    }, [inView, fetchNextPage])
-
     // Use initialData if available and no client data yet
-    const currentData = activeData?.pages?.length
-        ? activeData
-        : initialData
-          ? { pages: [initialData] }
-          : activeData
+    const currentData = activeData
 
     const productCount = currentData?.pages[0]?.pagination?.total ?? 0
     const items: Array<Response<ResultPLP>> = currentData?.pages ?? []
@@ -68,13 +61,49 @@ const ShowProductsOnSearchPage: FC<ProductsProps> = ({
     const count = items?.length * Number(size)
     const isButton = size && count > 0 && count < productCount && isProduct
 
+    useEffect(() => {
+        if (!inView) return
+        if (!isButton) return
+        if (isLoading) return
+
+        fetchNextPage()
+    }, [inView, isButton, isLoading, fetchNextPage])
     const currentItems = items.flatMap(
         (page: Response<ResultPLP>) => page?.result?.products ?? []
     )
 
-    if (isLoading && !initialData)
+    if (isLoading)
         return (
-            <SkeletonProductList className="col-span-12 px-0 pb-20 lg:col-span-9 lg:px-0" />
+            <ContainerPrimary className="relative flex flex-col lg:gap-8">
+                <Breadcrumb className="col-span-12 my-2 lg:my-4" data={[]} />
+                <section className="grid grid-cols-4 gap-4">
+                    <section className="col-span-1">
+                        <LoadingFilter />
+                    </section>
+                    <section className="col-span-3 flex flex-col gap-4">
+                        <div className="flex w-full items-center justify-between">
+                            {/* سمت چپ: آیکن‌ها و دراپ‌داون */}
+                            <div className="flex items-center gap-3">
+                                {/* آیکون لیست */}
+                                <Skeleton className="h-7 w-7 rounded-md" />
+
+                                {/* آیکون گرید */}
+                                <Skeleton className="h-7 w-7 rounded-md" />
+
+                                {/* دراپ‌داون مرتب‌سازی */}
+                                <Skeleton className="h-10 w-32 rounded-md" />
+
+                                {/* متن "مرتب‌سازی بر اساس:" */}
+                                <Skeleton className="h-5 w-28" />
+                            </div>
+
+                            {/* عنوان دسته‌بندی */}
+                            <Skeleton className="h-6 w-40" />
+                        </div>
+                        <SkeletonProductList />
+                    </section>
+                </section>
+            </ContainerPrimary>
         )
 
     return (
@@ -82,6 +111,7 @@ const ShowProductsOnSearchPage: FC<ProductsProps> = ({
             {!isProduct ? (
                 <div className="flex flex-col items-center justify-center gap-4">
                     <Image
+                        loading="lazy"
                         src={'/images/dashboard/NotFoundProduct.png'}
                         alt="NotFoundProduct"
                         priority={false}
@@ -102,29 +132,19 @@ const ShowProductsOnSearchPage: FC<ProductsProps> = ({
                     >
                         {t('go-to-home')}
                     </Button>
-
-                    {/* <Button
-                        type="button"
-                        variant={'link'}
-                        className="text-base font-semibold text-primary-600 underline"
-                        onClick={() => router.push('/search')}
-                    >
-                        {t('see-all-departments')}
-                    </Button> */}
                 </div>
             ) : (
-                <ProductGrid items={currentItems} direction={direction} />
+                <>
+                    <ProductGrid items={currentItems} direction={direction} />
+                </>
             )}
-
             {isButton && (
-                <Button
-                    variant="ghost"
-                    className="mx-auto"
-                    ref={ref}
-                    onClick={() => fetchNextPage()}
-                >
-                    {`${t('Load-more')}...`}
-                </Button>
+                <section ref={ref} className="mx-auto w-full">
+                    <SkeletonProductList
+                        numberOfItems={Number(size) || 6}
+                        className="col-span-12 px-0"
+                    />
+                </section>
             )}
         </div>
     )

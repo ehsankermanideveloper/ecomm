@@ -33,7 +33,8 @@ export default function ReviewWaitingCard({
             )}
         >
             <div>
-                <Image
+                 <Image
+                   loading="lazy"
                     src={product?.product?.galleries?.[0]?.file?.link}
                     priority={false}
                     alt=""
@@ -45,7 +46,7 @@ export default function ReviewWaitingCard({
             <div className="flex flex-1 flex-col gap-3">
                 <div className="flex w-full flex-col gap-6">
                     <p className="text-xl text-grayscale-950">
-                        {product?.productInstance?.title}
+                        {`${product?.productInstance?.name} ${t('code')}  ${product?.productInstance?.code}`}
                     </p>
 
                     <div className="flex justify-between text-xs text-grayscale-500">

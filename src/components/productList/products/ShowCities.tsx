@@ -4,14 +4,22 @@ import { useTranslations } from 'next-intl'
 import type { FC } from 'react'
 import type { Cities } from '@/queries/productList/getProductList'
 import { cn } from '@/lib/utils'
+import useSelectedCity from '@/feature/customerCity/hooks/useSelectedCity'
 
 export interface ShowCitiesProps {
     cities: Cities[]
+    activeStoreCount?: number
+    storeName?: string
     className?: string
 }
 
-const ShowCities: FC<ShowCitiesProps> = ({ cities, className }) => {
+const ShowCities: FC<ShowCitiesProps> = ({
+    cities,
+    storeName,
+    className,
+}) => {
     const t = useTranslations()
+    const { city } = useSelectedCity()
 
     if (!cities?.length) return null
 
@@ -21,7 +29,7 @@ const ShowCities: FC<ShowCitiesProps> = ({ cities, className }) => {
     const citiesDisplay =
         otherCount === 0
             ? firstCityName
-            : `${firstCityName} & ${otherCount} ${t('otherCitiesLabel')}`
+            : `${firstCityName} ${t('and')} ${otherCount} ${t('otherCitiesLabel')}`
 
     return (
         <div
@@ -31,10 +39,29 @@ const ShowCities: FC<ShowCitiesProps> = ({ cities, className }) => {
             )}
         >
             <span className="font-medium text-grayscale-700">
-                {t('store')}:
-            </span>
-            <span className="cursor-pointer font-medium text-error-600 underline decoration-error-600 underline-offset-2">
-                {citiesDisplay}
+                {city?.id === cities[0]?.id || cities?.length === 1 ? (
+                    <span className="text-xs text-error-600">
+                        <span className="text-grayscale-950">
+                            {t('stuck-on')}{' '}
+                        </span>
+                        {t.rich('store-in-city', {
+                            store: () => (
+                                <span className="cursor-pointer">
+                                    {storeName}
+                                </span>
+                            ),
+                            city: () => (
+                                <span className="cursor-pointer">
+                                    {citiesDisplay}
+                                </span>
+                            ),
+                        })}
+                    </span>
+                ) : (
+                    t.rich('stuck-on-stores', {
+                        count: () => <span>{cities?.length}</span>,
+                    })
+                )}
             </span>
         </div>
     )

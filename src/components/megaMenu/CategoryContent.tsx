@@ -7,7 +7,8 @@ interface CategoryContentProps {}
 const CategoryContent: FC<CategoryContentProps> = ({}) => {
     return (
         <div className="flex w-full flex-col items-start gap-4 px-6 pt-8">
-            <Image
+             <Image
+                   loading="lazy"
                 className="m-auto"
                 src="/category/category1.png"
                 priority={false}

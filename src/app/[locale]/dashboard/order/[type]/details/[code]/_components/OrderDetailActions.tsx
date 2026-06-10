@@ -6,11 +6,14 @@ import { FC } from 'react'
 
 export type OrderDetailActionsProps = {
     showSendReceipt?: boolean
+    primaryActionLabel?: string
     showChangePaymentMethod?: boolean
     showViewInvoice?: boolean
+    showCreateTicket?: boolean
     onViewInvoice: () => void
     onOpenSendReceipt: () => void
     onOpenChangePayment?: () => void
+    onOpenCreateTicket?: () => void
 }
 
 const PRIMARY_BTN_CLASS = 'bg-primary-50 text-sm text-primary-500'
@@ -22,33 +25,47 @@ const VIEW_INVOICE_BTN_CLASS =
  */
 export const OrderDetailActionsDesktop: FC<OrderDetailActionsProps> = ({
     showSendReceipt,
+    primaryActionLabel,
     showChangePaymentMethod,
     showViewInvoice,
+    showCreateTicket,
     onViewInvoice,
     onOpenSendReceipt,
     onOpenChangePayment,
+    onOpenCreateTicket,
 }) => {
     const t = useTranslations()
     const hasAny =
-        showViewInvoice || showSendReceipt || showChangePaymentMethod
+        showViewInvoice ||
+        showSendReceipt ||
+        showChangePaymentMethod ||
+        showCreateTicket
     if (!hasAny) return null
 
     return (
         <div className="hidden items-center justify-end gap-2 lg:flex">
-            {showChangePaymentMethod && (
+            {/* {showChangePaymentMethod && (
                 <Button
                     className={PRIMARY_BTN_CLASS}
                     onClick={onOpenChangePayment}
                 >
                     {t('order-change-payment-method')}
                 </Button>
-            )}
+            )} */}
             {showSendReceipt && (
                 <Button
                     className={PRIMARY_BTN_CLASS}
                     onClick={onOpenSendReceipt}
                 >
-                    {t('order-send-receipt')}
+                    {primaryActionLabel || t('order-send-receipt')}
+                </Button>
+            )}
+            {showCreateTicket && (
+                <Button
+                    className={PRIMARY_BTN_CLASS}
+                    onClick={onOpenCreateTicket}
+                >
+                    {t('order-ticket')}
                 </Button>
             )}
             <Button
@@ -67,15 +84,21 @@ export const OrderDetailActionsDesktop: FC<OrderDetailActionsProps> = ({
  */
 export const OrderDetailActionsMobile: FC<OrderDetailActionsProps> = ({
     showSendReceipt,
+    primaryActionLabel,
     showChangePaymentMethod,
     showViewInvoice,
+    showCreateTicket,
     onViewInvoice,
     onOpenSendReceipt,
     onOpenChangePayment,
+    onOpenCreateTicket,
 }) => {
     const t = useTranslations()
     const hasAny =
-        showViewInvoice || showSendReceipt || showChangePaymentMethod
+        showViewInvoice ||
+        showSendReceipt ||
+        showChangePaymentMethod ||
+        showCreateTicket
     if (!hasAny) return null
 
     return (
@@ -93,15 +116,23 @@ export const OrderDetailActionsMobile: FC<OrderDetailActionsProps> = ({
                         className={`w-full ${PRIMARY_BTN_CLASS}`}
                         onClick={onOpenSendReceipt}
                     >
-                        {t('order-send-receipt')}
+                        {primaryActionLabel || t('order-send-receipt')}
                     </Button>
                 )}
-                {showChangePaymentMethod && (
+                {/* {showChangePaymentMethod && (
                     <Button
                         className={`w-full ${PRIMARY_BTN_CLASS}`}
                         onClick={onOpenChangePayment}
                     >
                         {t('order-change-payment-method')}
+                    </Button>
+                )} */}
+                {showCreateTicket && (
+                    <Button
+                        className={`w-full ${PRIMARY_BTN_CLASS}`}
+                        onClick={onOpenCreateTicket}
+                    >
+                        {t('order-ticket')}
                     </Button>
                 )}
             </div>
