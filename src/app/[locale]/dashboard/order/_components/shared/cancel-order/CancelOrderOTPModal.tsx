@@ -68,12 +68,19 @@ const CancelOrderOTPModal: FC<CancelOrderOTPModalProps> = ({
         setValue,
         setError,
         clearErrors,
+        reset,
         formState: { errors },
     } = useForm<IFormInput>({
         defaultValues: {
             code: '',
         },
     })
+
+    useEffect(() => {
+        return () => {
+            reset()
+        }
+    }, [open])
 
     const code = watch('code')
 
@@ -149,11 +156,19 @@ const CancelOrderOTPModal: FC<CancelOrderOTPModalProps> = ({
 
                         {/* Description */}
                         <p className="text-sm leading-relaxed text-grayscale-700">
-                            {t('order-cancel-otp-description-start')}
-                            <span className="font-medium text-primary-600">
-                                {formatPhoneNumber(phoneNumber)}
-                            </span>
-                            {t('order-cancel-otp-description-end')}
+                            <>
+                                {t(
+                                    'We-have-sent-you-a-One-Time-Password-(OTP)-to'
+                                )}
+
+                                <span className="font-medium text-primary-600">
+                                    {formatPhoneNumber(phoneNumber)}
+                                </span>
+
+                                {t(
+                                    'Enter-the-6-digit-code-below-to-verify-and-complete-your-account-setup'
+                                )}
+                            </>
                         </p>
                         <Divider />
 

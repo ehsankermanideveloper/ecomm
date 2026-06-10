@@ -101,7 +101,7 @@ const GetPhoneNumberForm: FC<GetPhoneNumberFormProps> = ({
                         name="email"
                         render={({ field }) => (
                             <FormItem>
-                                <FormLabel>{t('email')}</FormLabel>
+                                <FormLabel>{t('new-email')}</FormLabel>
                                 <FormControl>
                                     <Input
                                         {...field}

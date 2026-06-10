@@ -1,27 +1,106 @@
-// app/[locale]/search/[slug]/page.tsx
-
+import { BreadcrumbItem } from '@/components/breadcrumb'
+import { CategoryJsonLd } from '@/components/seo/CategoryJsonLd '
+import ContainerPrimary from '@/components/containers/primary'
 import { getCustomerCityIdFromServerCookies } from '@/feature/customerCity/cookie.server'
+import { routing } from '@/i18n/routing'
+import { altLang } from '@/lib/altLang'
+import { getPathname } from '@/navigation'
 import { ResultPLP } from '@/queries/productList/getProductList'
 import { Response } from '@/queries/types'
+import { getTranslations } from 'next-intl/server'
+import { notFound } from 'next/navigation'
+import { cache } from 'react'
 import BrandPage from '../_components/brandPage/index'
-import ContainerPrimary from '@/components/containers/primary'
 
-export const revalidate = 24 * 60 * 60 // ISR فعال برای کل صفحه
+export const revalidate = 24 * 60 * 60
 
 interface IBrandData {
-    name: string
+    name: string | null
     slug: string
-    title: string
-    description: string
+    title: string | null
+    description: string | null
     authorId: string
     logoId: string
-    metaTitle: string
-    metaDescription: string
-    seoKeywords: string
+    metaTitle: string | null
+    metaDescription: string | null
+    seoKeywords: string | null
 }
 
 const apiBase = process.env.NEXT_PUBLIC_API_URL
 const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE || 12
+const BRANDS_LIST_PAGE_SIZE = 500
+
+type IBrandListItem = {
+    name?: string | null
+    title?: string | null
+    slug?: string
+}
+
+function getBrandDisplayName(
+    brand: IBrandData | undefined,
+    slug: string,
+    listBrand?: IBrandListItem | null,
+    productList?: ResultPLP
+): string {
+    const filterBrand = productList?.filters?.brands?.[0]
+
+    return (
+        brand?.name?.trim() ||
+        brand?.title?.trim() ||
+        listBrand?.name?.trim() ||
+        listBrand?.title?.trim() ||
+        filterBrand?.title?.trim() ||
+        filterBrand?.name?.trim() ||
+        slug
+    )
+}
+
+async function fetchBrandFromListBySlug({
+    locale,
+    slug,
+}: {
+    locale: string
+    slug: string
+}): Promise<IBrandListItem | null> {
+    let pageIndex = 0
+
+    while (true) {
+        const data: Response<IBrandListItem[]> | undefined = await fetch(
+            `${apiBase}/v1/brands?offset=${pageIndex}&size=${BRANDS_LIST_PAGE_SIZE}`,
+            {
+                headers: { 'Accept-Language': locale },
+                next: { revalidate: 24 * 60 * 60 },
+            }
+        ).then((r) => r.json())
+
+        const match = data?.result?.find((item) => item.slug === slug)
+        if (match) return match
+
+        const pageLength = data?.result?.length ?? 0
+        if (!pageLength || pageLength < BRANDS_LIST_PAGE_SIZE) break
+        pageIndex += 1
+    }
+
+    return null
+}
+
+const getBrandFromListBySlug = cache(fetchBrandFromListBySlug)
+
+
+async function resolveBrandDisplayName({
+    brand,
+    slug,
+    locale,
+    productList,
+}: {
+    brand: IBrandData
+    slug: string
+    locale: string
+    productList?: ResultPLP
+}): Promise<string> {
+    const listBrand = await getBrandFromListBySlug({ locale, slug })
+    return getBrandDisplayName(brand, slug, listBrand, productList)
+}
 
 async function fetchBrand({
     locale,
@@ -64,119 +143,79 @@ async function fetchInitialProducts({
     ).then((r) => r.json())
 }
 
-/* --------------------------------------------------
-   ساخت استاتیک مسیرها با تمام کتگوری‌ها
--------------------------------------------------- */
+export async function generateMetadata({
+    params,
+}: {
+    params: { slug: string; locale: string }
+}) {
+    const { slug, locale } = params
+    const t = await getTranslations({ locale })
 
-// export async function generateStaticParams() {
-//     const apiBase = process.env.NEXT_PUBLIC_API_URL
+    const brandData = await fetchBrand({ locale, slug })
+    const brand = brandData?.result
+    if (!brand) return notFound()
 
-//     try {
-//         const res = await fetch(`${apiBase}/v1/categories?offset=0&size=500`, {
-//             cache: 'no-store',
-//         })
+    const displayName = await resolveBrandDisplayName({
+        brand,
+        slug,
+        locale,
+    })
 
-//         if (!res.ok) {
-//             console.error('❌ categories API failed in build')
-//             return [] // مهم
-//         }
+    const title =
+        brand.metaTitle?.trim() ||
+        t('brandMetaTitle', { name: displayName })
+    const description =
+        brand.metaDescription?.trim() ||
+        t('brandMetaDescription', { name: displayName })
 
-//         const data = await res.json()
+    const canonical =
+        locale === routing.defaultLocale
+            ? `/brand/${slug}`
+            : `/${locale}/brand/${slug}`
 
-//         if (!data?.result) {
-//             console.error('❌ categories result is empty')
-//             return []
-//         }
+    const keywords = brand.seoKeywords
+        ? brand.seoKeywords.split(',').map((k) => k.trim())
+        : ['چهارسوق']
 
-//         return data.result.flatMap((cat: any) => [
-//             { slug: cat.slug, locale: 'fa' },
-//             { slug: cat.slug, locale: 'en' },
-//         ])
-//     } catch (err) {
-//         console.error('❌ generateStaticParams error:', err)
-//         return [] // مهم
-//     }
-// }
-
-/* --------------------------------------------------
-   متادیتا
--------------------------------------------------- */
-
-// export async function generateMetadata({
-//     params,
-// }: {
-//     params: { slug: string; locale: string }
-// }) {
-//     const { slug, locale } = params
-
-//     const t = await getTranslations({ locale })
-
-//     const brandData = await fetchBrand(params)
-//     const brand = brandData?.result
-//     if (!brand) return notFound()
-
-//     const title = brand?.metaTitle || `خرید ${brand?.name} - چهارسوق`
-//     const description =
-//         brand?.metaDescription ||
-//         `خرید آنلاین ${brand?.name} در افغانستان با بهترین قیمت از چهارسوق.`
-
-//     // const canonical = category.seoCanonicalTag
-//     //     ? category.seoCanonicalTag
-//     //     : locale === routing.defaultLocale
-//     //       ? `/brand/${slug}`
-//     //       : `/${locale}/brand/${slug}`
-
-//     const keywords = brand?.seoKeywords
-//         ? brand?.seoKeywords.split(',').map((k) => k.trim())
-//         : ['چهارسوق']
-
-//     return {
-//         title,
-//         description,
-//         alternates: {
-//             // canonical,
-//             languages: altLang(`/brand/${slug}`),
-//         },
-//         // robots: {
-//         //     follow: isProduction ? category.seoFollow : false,
-//         //     index: isProduction ? category.seoIndex : false,
-//         // },
-//         openGraph: {
-//             type: 'website',
-//             // url: canonical,
-//             title,
-//             description,
-//             locale,
-//             siteName: t('websiteName'),
-//             images: [
-//                 {
-//                     url: '/logo.svg',
-//                     width: 1042,
-//                     height: 1042,
-//                     alt: title,
-//                 },
-//             ],
-//         },
-//         twitter: {
-//             card: 'summary_large_image',
-//             title,
-//             description,
-//             images: [
-//                 {
-//                     url: '/logo.svg',
-//                     width: 1042,
-//                     height: 1042,
-//                     alt: title,
-//                 },
-//             ],
-//         },
-//         keywords,
-//     }
-// }
-
-/* --------------------------------------------------
-   صفحه اصلی PLP
--------------------------------------------------- */
+    return {
+        title,
+        description,
+        alternates: {
+            canonical,
+            languages: altLang(`/brand/${slug}`),
+        },
+        openGraph: {
+            type: 'website',
+            url: canonical,
+            title,
+            description,
+            locale,
+            siteName: t('websiteName'),
+            images: [
+                {
+                    url: '/logo.svg',
+                    width: 1042,
+                    height: 1042,
+                    alt: title,
+                },
+            ],
+        },
+        twitter: {
+            card: 'summary_large_image',
+            title,
+            description,
+            images: [
+                {
+                    url: '/logo.svg',
+                    width: 1042,
+                    height: 1042,
+                    alt: title,
+                },
+            ],
+        },
+        keywords,
+    }
+}
 
 export default async function Page({
     params,
@@ -194,63 +233,75 @@ export default async function Page({
               ? sortParam[0]
               : undefined
 
-    const brandData = await fetchBrand(params)
-    // const initialProducts = await fetchInitialProducts({ ...params, sort })
+    const brandData = await fetchBrand({ locale, slug })
+    const brand = brandData?.result
+    if (!brand) return notFound()
 
-    // if (!brandData?.result || !initialProducts?.result) {
-    //     return notFound()
-    // }
+    const initialProducts = await fetchInitialProducts({
+        locale,
+        slug,
+        sort,
+    })
 
-    // const canonical = getPathname({
-    //     locale,
-    //     href: { pathname: `/brand/[slug]`, params: { slug } },
-    // })
+    const displayName = await resolveBrandDisplayName({
+        brand,
+        slug,
+        locale,
+        productList: initialProducts?.result,
+    })
+    const t = await getTranslations({ locale })
+    const metaDescription =
+        brand.metaDescription?.trim() ||
+        t('brandMetaDescription', { name: displayName })
 
-    // const breadcrumbData = {
-    //     title: brandData?.result?.name,
-    //     url: getPathname({
-    //         locale,
-    //         href: {
-    //             pathname: `/brand/[slug]`,
-    //             params: { slug: brandData?.result?.slug },
-    //         },
-    //     }),
-    // }
+    const canonical = getPathname({
+        locale,
+        href: { pathname: '/brand/[slug]', params: { slug } },
+    })
 
-    // const baseUrl = 'https://4sough.com'
+    const breadcrumbData: BreadcrumbItem[] = [
+        {
+            title: displayName,
+        },
+    ]
 
-    // const breadcrumb = {
-    //     name: brandData?.result?.title,
-    //     item: `${baseUrl}/brand/${brandData?.result?.slug}`,
-    // }
+    const baseUrl = 'https://4sough.com'
+
+    const breadcrumb = [
+        {
+            name: displayName,
+            item: `${baseUrl}${canonical}`,
+        },
+    ]
+
+    const products = initialProducts?.result?.products ?? []
 
     return (
         <>
-            {/* <CategoryJsonLd
-                title={brandData.result.name}
-                description={brandData.result.metaDescription || ''}
+            <CategoryJsonLd
+                title={displayName}
+                description={metaDescription}
                 url={canonical}
-                breadcrumb={[]}
-                itemList={initialProducts?.result?.map(
-                    (product, index) => ({
-                        position: index + 1,
-                        url:
-                            baseUrl +
-                            getPathname({
-                                locale,
-                                href: {
-                                    pathname: `/product/[slug]`,
-                                    params: { slug: product?.slug },
-                                },
-                            }),
-                    })
-                )}
-                numberOfItems={initialProducts.result.products.length || 0}
-            /> */}
+                breadcrumb={breadcrumb}
+                itemList={products.map((product, index) => ({
+                    position: index + 1,
+                    url:
+                        baseUrl +
+                        getPathname({
+                            locale,
+                            href: {
+                                pathname: '/product/[slug]',
+                                params: { slug: product.slug },
+                            },
+                        }),
+                }))}
+                numberOfItems={products.length}
+            />
             <ContainerPrimary className="relative flex flex-col lg:gap-8">
                 <BrandPage
-                    title={brandData?.result?.title ?? ''}
-                    // initialData={initialProducts}
+                    title={displayName}
+                    breadcrumbData={breadcrumbData}
+                    initialData={initialProducts}
                     initialFetchSort={sort ?? ''}
                 />
             </ContainerPrimary>

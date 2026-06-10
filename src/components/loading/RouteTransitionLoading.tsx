@@ -1,7 +1,8 @@
 'use client'
 
 import useLoading from '@/hooks/useLoading'
-import { usePathname, useSearchParams } from 'next/navigation'
+import { isRouteTransitionLoadingSuppressed } from '@/lib/routeTransitionLoadingGuard'
+import { usePathname } from 'next/navigation'
 import { useCallback, useEffect, useRef } from 'react'
 
 const SHOW_DELAY_MS = 180
@@ -9,19 +10,56 @@ const FORCE_STOP_MS = 30000
 const DRAG_THRESHOLD_PX = 8
 const IGNORE_CLICK_AFTER_DRAG_MS = 350
 
-const getCurrentUrlKey = () => {
-    return `${window.location.pathname}${window.location.search}`
+/**
+ * Clicks on controls inside linked cards should not be treated as route navigation.
+ * Do NOT include [role="button"] here, because real links may use role="button".
+ */
+const CLIENT_ACTION_SELECTOR =
+    'button, input, select, textarea, [data-no-route-loading]'
+
+const normalizePathname = (pathname: string) => {
+    if (!pathname) return '/'
+
+    if (pathname.length > 1 && pathname.endsWith('/')) {
+        return pathname.slice(0, -1)
+    }
+
+    return pathname
 }
 
-const getUrlKey = (url: URL) => {
-    return `${url.pathname}${url.search}`
+const getCurrentPathKey = () => {
+    return normalizePathname(window.location.pathname)
+}
+
+const getPathKey = (url: URL) => {
+    return normalizePathname(url.pathname)
+}
+
+const isClientActionClick = (target: HTMLElement | null) => {
+    if (!target) return false
+
+    return Boolean(target.closest(CLIENT_ACTION_SELECTOR))
+}
+
+/**
+ * Route transition loading should only run when the pathname changes.
+ * Query string and hash changes are ignored.
+ */
+const isPathnameNavigation = (
+    nextUrl: URL,
+    currentPathname: string = window.location.pathname,
+) => {
+    return getPathKey(nextUrl) !== normalizePathname(currentPathname)
 }
 
 const isModifiedClick = (event: MouseEvent) => {
     return event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
 }
 
-const isInternalAnchorNavigation = (anchor: HTMLAnchorElement) => {
+const isInternalAnchorNavigation = (
+    anchor: HTMLAnchorElement,
+    currentPathname?: string,
+) => {
     const href = anchor.getAttribute('href')
 
     if (!href) return false
@@ -41,17 +79,12 @@ const isInternalAnchorNavigation = (anchor: HTMLAnchorElement) => {
 
         if (url.origin !== window.location.origin) return false
 
-        const currentUrl = getCurrentUrlKey()
-        const nextUrl = getUrlKey(url)
-
-        if (nextUrl === currentUrl) return false
-
-        const onlyHashChanged =
-            url.pathname === window.location.pathname &&
-            url.search === window.location.search &&
-            url.hash
-
-        if (onlyHashChanged) return false
+        /**
+         * Important:
+         * If only query string or hash changes, pathname is the same.
+         * In that case, global route loading should not start.
+         */
+        if (!isPathnameNavigation(url, currentPathname)) return false
 
         return true
     } catch {
@@ -62,9 +95,8 @@ const isInternalAnchorNavigation = (anchor: HTMLAnchorElement) => {
 export default function RouteTransitionLoading() {
     const { setLoading } = useLoading()
     const pathname = usePathname()
-    const searchParams = useSearchParams()
 
-    const currentUrlRef = useRef('')
+    const currentPathRef = useRef('')
     const showTimerRef = useRef<number | null>(null)
     const forceStopTimerRef = useRef<number | null>(null)
 
@@ -117,14 +149,14 @@ export default function RouteTransitionLoading() {
 
                 if (url.origin !== window.location.origin) return
 
-                const nextUrlKey = getUrlKey(url)
-                const currentUrlKey = currentUrlRef.current || getCurrentUrlKey()
+                const currentPath =
+                    currentPathRef.current || getCurrentPathKey()
 
-                if (nextUrlKey === currentUrlKey) return
+                if (!isPathnameNavigation(url, currentPath)) return
 
                 startLoading()
             } catch {
-                // ignore invalid urls
+                // Ignore invalid URLs
             }
         },
         [startLoading],
@@ -143,12 +175,14 @@ export default function RouteTransitionLoading() {
         }, IGNORE_CLICK_AFTER_DRAG_MS)
     }, [])
 
+    /**
+     * This effect runs when the real pathname changes.
+     * Query string changes do not trigger loading stop/start logic anymore.
+     */
     useEffect(() => {
-        const search = searchParams?.toString()
-        currentUrlRef.current = `${pathname}${search ? `?${search}` : ''}`
-
+        currentPathRef.current = normalizePathname(pathname)
         stopLoading()
-    }, [pathname, searchParams, stopLoading])
+    }, [pathname, stopLoading])
 
     useEffect(() => {
         const onPointerDown = (event: PointerEvent) => {
@@ -189,6 +223,10 @@ export default function RouteTransitionLoading() {
             markIgnoreNextClick()
         }
 
+        /**
+         * This capture listener only blocks the accidental click generated after dragging.
+         * It does not start loading.
+         */
         const onCaptureClick = (event: MouseEvent) => {
             if (!ignoreNextClickRef.current && !isDraggingRef.current) return
 
@@ -197,7 +235,6 @@ export default function RouteTransitionLoading() {
 
             if (!anchor) return
 
-            // این click در واقع نتیجه drag بوده، نه کلیک واقعی برای navigation
             event.preventDefault()
             event.stopPropagation()
 
@@ -205,26 +242,48 @@ export default function RouteTransitionLoading() {
             isDraggingRef.current = false
         }
 
+        /**
+         * Main click listener.
+         * Important:
+         * Do not check event.defaultPrevented here.
+         * Next Link may prevent the default browser navigation for client-side routing.
+         */
         const onDocumentClick = (event: MouseEvent) => {
             if (event.button !== 0) return
             if (isModifiedClick(event)) return
             if (ignoreNextClickRef.current || isDraggingRef.current) return
 
             const target = event.target as HTMLElement | null
-            const anchor = target?.closest('a[href]') as HTMLAnchorElement | null
+
+            if (isClientActionClick(target)) return
+
+            const anchor = target?.closest(
+                'a[href]',
+            ) as HTMLAnchorElement | null
 
             if (!anchor) return
-            if (!isInternalAnchorNavigation(anchor)) return
+
+            const currentPath = currentPathRef.current || getCurrentPathKey()
+
+            if (!isInternalAnchorNavigation(anchor, currentPath)) return
 
             const nextUrl = new URL(anchor.href, window.location.href)
-            const nextUrlKey = getUrlKey(nextUrl)
 
-            if (nextUrlKey === currentUrlRef.current) return
+            if (!isPathnameNavigation(nextUrl, currentPath)) return
 
             startLoading()
         }
 
         const onPopState = () => {
+            const nextPath = getCurrentPathKey()
+            const currentPath = currentPathRef.current || nextPath
+
+            /**
+             * If only query string changed through back/forward,
+             * do not start global route loading.
+             */
+            if (nextPath === currentPath) return
+
             startLoading()
         }
 
@@ -232,14 +291,20 @@ export default function RouteTransitionLoading() {
         const originalReplaceState = window.history.replaceState
 
         window.history.pushState = function (...args) {
-            const url = args[2]
-            startLoadingForUrl(url)
+            if (!isRouteTransitionLoadingSuppressed()) {
+                const url = args[2]
+                startLoadingForUrl(url)
+            }
+
             return originalPushState.apply(window.history, args)
         }
 
         window.history.replaceState = function (...args) {
-            const url = args[2]
-            startLoadingForUrl(url)
+            if (!isRouteTransitionLoadingSuppressed()) {
+                const url = args[2]
+                startLoadingForUrl(url)
+            }
+
             return originalReplaceState.apply(window.history, args)
         }
 
@@ -248,10 +313,7 @@ export default function RouteTransitionLoading() {
         document.addEventListener('pointerup', onPointerUp, true)
         document.addEventListener('pointercancel', onPointerCancel, true)
 
-        // فقط برای block کردن click بعد از drag
         document.addEventListener('click', onCaptureClick, true)
-
-        // برای شروع loading، دیگر capture نگذار
         document.addEventListener('click', onDocumentClick)
 
         window.addEventListener('popstate', onPopState)

@@ -95,11 +95,10 @@ const EnterPasswordForm: FC<EnterPasswordFormProps> = ({ redirect = true }) => {
                 clearParams()
                 setLoading(false)
                 hideModal()
-
-                hideModal()
             }
         },
         onError: (error) => {
+            setLoading(false)
             setError('password', {
                 type: 'manual',
                 message: error?.message,

@@ -2,6 +2,7 @@
 
 import ShowDateAndTime from '@/components/ShowDateAndTime'
 import useUrl from '@/hooks/useUrl'
+import { withRouteLoadingSuppressed } from '@/lib/routeTransitionLoadingGuard'
 import useNotificationId from '@/queries/notifications/useNotificationId'
 import { format } from 'date-fns'
 import { useSearchParams } from 'next/navigation'
@@ -19,7 +20,11 @@ export default function NotificationModal() {
     const url = useUrl()
 
     const handleClose = () => {
-        if (typeof window !== undefined) window.history.pushState(null, '', url)
+        if (typeof window !== 'undefined') {
+            withRouteLoadingSuppressed(() => {
+                window.history.pushState(null, '', url)
+            })
+        }
     }
 
     return (

@@ -172,6 +172,23 @@ const deleteAddressApi = async (id: string): Promise<Response<null>> => {
     return response.json()
 }
 
+const deleteAddressFromCartApi = async ({
+    addressId,
+    cartId,
+}: {
+    addressId: string
+    cartId: string
+}): Promise<Response<null>> => {
+    const response = await fetchWithAuth(
+        `/v2/carts/${cartId}/address/${addressId}`,
+        {
+            method: 'DELETE',
+            headers: { 'Content-Type': 'application/json' },
+        }
+    )
+    return response.json()
+}
+
 const defaultAddressApi = async (addressId: string): Promise<Response<null>> =>
     await fetchWithAuth(`/v1/locations/addresses/set-default/${addressId}`, {
         method: 'PATCH',
@@ -239,6 +256,12 @@ export const useAddresses = () => {
             toast.error('Something went wrong!')
         },
     })
+    const deleteAddressFromCart = useMutation({
+        mutationFn: deleteAddressFromCartApi,
+        onError: () => {
+            toast.error('Something went wrong!')
+        },
+    })
 
     const { data: countries } = useQuery({
         queryKey: ['countries'],
@@ -296,5 +319,6 @@ export const useAddresses = () => {
         updateAddress,
         refetch,
         defaultAddress,
+        deleteAddressFromCart,
     }
 }

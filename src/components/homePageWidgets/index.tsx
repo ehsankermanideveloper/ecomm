@@ -6,7 +6,7 @@ import CarouselCategories from '../carousels/categories'
 import CarouselCategoriesGroup from '../carousels/categories-bottom'
 import CarouselLoadingSsr from '../carousels/products/CarouselLoadingSsr'
 import SpecialProducts from '../carousels/special-products'
-import AccountDeletionPanel from '../dashboard/deleteAccount/AccountDeletonPanel'
+import AccountDeletionPanel from '../dashboard/deleteAccount/AccountDeletionPanel'
 
 import BannerGrid from './BannerGrid'
 import CategoriesPromotionalStaticBanner from './CategoriesPromotionalStaticBanner'

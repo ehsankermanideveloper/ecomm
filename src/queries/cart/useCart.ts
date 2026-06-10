@@ -702,8 +702,25 @@ export const useCartActions = () => {
         },
     })
 
-    const acknowledgeChanges = useMutation({
+     const acknowledgeChanges = useMutation({
         mutationFn: acknowledgeChangesAPI,
+        onSuccess: async (data) => {
+            if (data?.success && data?.result) {
+                setCartData(data.result)
+            } else {
+                toast.error(data?.snackbar?.message)
+                refetch()
+            }
+            setLoading(false)
+        },
+        onError: () => {
+            refetch()
+            setLoading(false)
+        },
+    })
+
+    const addRecipientInfo = useMutation({
+        mutationFn: addRecipientInfoAPI,
         onSuccess: async (data) => {
             if (data?.success && data?.result) {
                 setCartData(data.result)
@@ -739,6 +756,7 @@ export const useCartActions = () => {
         secretKeyByCartId,
         setCartData,
         acknowledgeChanges,
+        addRecipientInfo,
         loading:cartData?.isLoading
     }
 }

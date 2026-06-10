@@ -55,13 +55,16 @@ async function getProductData({
         : ''
 
     try {
-        const res = await fetch(`${apiBase}/v1/market/product/by-slug/${slug}`, {
-            headers,
-            next: {
-                revalidate: REVALIDATE_12H,
-                tags: ['products', `product:${slug}`],
-            },
-        })
+        const res = await fetch(
+            `${apiBase}/v1/market/product/by-slug/${slug}`,
+            {
+                headers,
+                next: {
+                    revalidate: REVALIDATE_12H,
+                    tags: ['products', `product:${slug}`],
+                },
+            }
+        )
 
         if (res.status === 404) {
             return { success: false, result: undefined }
@@ -102,10 +105,10 @@ export async function generateMetadata({
         }
     }
 
-    const title = p?.metaTitle || `خرید ${p?.name} - چهارسوق`
+    const title = p?.metaTitle || t("productMetaTitle", { name: p?.name })
     const description =
         p?.metaDescription ||
-        `خرید آنلاین ${p?.name} در افغانستان با بهترین قیمت از چهارسوق.`
+       t("productMetaDescription", { name: p?.name })
 
     const canonical =
         p?.seoCanonicalTag ||
@@ -136,7 +139,7 @@ export async function generateMetadata({
         robots: { follow, index },
         openGraph: {
             type: 'website',
-            siteName: '4Sough',
+            siteName: t('websiteName'),
             locale: locale.replace('-', '_'),
             url: canonical,
             title,
@@ -170,21 +173,34 @@ export default async function ProductPageComponent({
         <>
             <BreadcrumbJsonLd
                 items={[
-                    { name: t('home-title'), path: '/' },
+                    {
+                        name: t('home-title'),
+                        href: '/',
+                    },
                     ...(res?.result?.product?.category?.hierarchyCategories?.map(
                         (category: any) => ({
                             name: category.name,
-                            path: `/search/${category.slug}`,
+                            href: {
+                                pathname: '/search/[slug]' as const,
+                                params: {
+                                    slug: category.slug,
+                                },
+                            },
                         })
                     ) || []),
                     {
-                        name: `${res?.result?.product?.name}  ${t('code')} ${res?.result?.product?.code}`,
-                        path: `/product/${slug}`,
+                        name: `${res?.result?.product?.name} کد${res?.result?.product?.code}`,
+                        href: {
+                            pathname: '/product/[slug]',
+                            params: {
+                                slug,
+                            },
+                        },
                     },
                 ]}
             />
             <ProductJsonLd data={res?.result} />
-            <ProductPage productSSR={res?.result} />
+            <ProductPage productSSR={res?.result} productSlug={slug}/>
         </>
     )
 }

@@ -115,7 +115,7 @@ export default function Cart({ step }: { step: StepKey }) {
         }
     }
 
-    const { addresses } = useAddresses()
+    const { addresses, isAddressesPending } = useAddresses()
 
     const [isLoading, setIsLoading] = useState<boolean>(false)
 

@@ -11,10 +11,10 @@ import {
 import { login } from '@/redux/auth/authSlice'
 import { useAppDispatch } from '@/redux/store'
 
-import { useMutation } from '@tanstack/react-query'
 import useLoading from '@/hooks/useLoading'
 import { cn } from '@/lib/utils'
 import useUserData from '@/queries/user/useUserData'
+import { useMutation } from '@tanstack/react-query'
 import { useTranslations } from 'next-intl'
 import { FC, useEffect, useRef, useState } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
@@ -32,8 +32,6 @@ import TitlePage from './components/TitlePage'
 import useParams, { ParamsEnum } from './hooks/useParams'
 import { useCountdown } from './hooks/useTimeLeft'
 import { InputType } from './VerifyEmailOrMobile'
-
-import useQueryParamsNoReload from '@/hooks/useQueryParams'
 
 interface GetVerificationCodeFormProps {
     redirect?: boolean
@@ -66,10 +64,8 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = () => {
      */
     const submittedRef = useRef(false)
 
+    const { param, clearParams, setParamsFn } = useParams()
     const isNetworkErrorRef = useRef(false)
-
-    const { param, clearParams } = useParams()
-    const { setParam } = useQueryParamsNoReload()
 
     const type =
         (param(ParamsEnum.type) as TypeOfAction) ?? TypeOfAction.SIGNUP_V2
@@ -161,31 +157,19 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = () => {
 
             if (type === TypeOfAction.SIGNUP_V2) {
                 if (inputType === AuthUserNameInputType.PHONE) {
-                    setParam([
-                        {
-                            name: 'formType',
-                            value: FormType.signupWithEmailField,
-                        },
-                        {
-                            name: 'token',
-                            value: token?.accessToken,
-                        },
-                    ])
+                    setParamsFn({
+                        formType: FormType.signupWithEmailField,
+                        token: token?.accessToken,
+                    })
 
                     return
                 }
 
                 if (inputType === AuthUserNameInputType.EMAIL) {
-                    setParam([
-                        {
-                            name: 'formType',
-                            value: FormType.signupWithMobileField,
-                        },
-                        {
-                            name: 'token',
-                            value: token?.accessToken,
-                        },
-                    ])
+                    setParamsFn({
+                        formType: FormType.signupWithMobileField,
+                        token: token?.accessToken,
+                    })
 
                     return
                 }
@@ -195,12 +179,9 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = () => {
                 if (inputType === AuthUserNameInputType.PHONE) {
                     dispatch(login(token))
 
-                    setParam([
-                        {
-                            name: 'formType',
-                            value: FormType.AddEmailAddress,
-                        },
-                    ])
+                    setParamsFn({
+                        formType: FormType.AddEmailAddress,
+                    })
 
                     return
                 }
@@ -305,12 +286,9 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = () => {
                                     if (userData?.phone || userData?.email)
                                         return
 
-                                    setParam([
-                                        {
-                                            name: 'formType',
-                                            value: FormType.getUserName,
-                                        },
-                                    ])
+                                    setParamsFn({
+                                        formType: FormType.getUserName,
+                                    })
                                 }}
                             >
                                 {` ${emailOrPhoneNumber} `}
@@ -368,12 +346,9 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = () => {
                         if (secondsLeft === 0) {
                             setShowMessage(false)
 
-                            setParam([
-                                {
-                                    name: 'formType',
-                                    value: FormType.captchaCode,
-                                },
-                            ])
+                            setParamsFn({
+                                formType: FormType.captchaCode,
+                            })
                         } else {
                             setShowMessage(true)
                         }

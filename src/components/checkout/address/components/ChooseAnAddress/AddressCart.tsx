@@ -59,8 +59,9 @@ export default function AddressCart({
 
     const isSelect = type === 'select' && addressId === id
     const isPreview = type === 'preview'
+    const { cart } = useCartActions()
 
-    const { deleteAddress, refetch: refetchAddress } = useAddresses()
+    const { deleteAddressFromCart, refetch: refetchAddress } = useAddresses()
     const { partialAddInfo, refetch: refetchCart } = useCartActions()
 
     const getMapUrl = useCallback(
@@ -71,23 +72,25 @@ export default function AddressCart({
 
     const handleDelete = useCallback(
         (onClose?: () => void) => {
-            if (addressId)
-                deleteAddress.mutateAsync(addressId).then(async (res) => {
-                    if (res?.success) {
-                        setActionType(undefined)
-                        onClose?.()
-                        await refetchAddress()
-                        await refetchCart()
-                    } else {
-                        setActionType(undefined)
-                    }
+            if (addressId && cart?.id)
+                deleteAddressFromCart
+                    .mutateAsync({ addressId, cartId: cart?.id })
+                    .then(async (res) => {
+                        if (res?.success) {
+                            setActionType(undefined)
+                            onClose?.()
+                            await refetchAddress()
+                            await refetchCart()
+                        } else {
+                            setActionType(undefined)
+                        }
 
-                    toast[res?.success ? 'success' : 'error'](
-                        res?.snackbar?.message
-                    )
-                })
+                        toast[res?.success ? 'success' : 'error'](
+                            res?.snackbar?.message
+                        )
+                    })
         },
-        [addressId, deleteAddress, refetchAddress, refetchCart]
+        [addressId, deleteAddressFromCart, refetchAddress, refetchCart]
     )
 
     const handleSelectAddress = useCallback(
@@ -183,11 +186,11 @@ export default function AddressCart({
                 description={t('address-delete-massage')}
                 cancelText={t('cancel')}
                 confirmText={
-                    deleteAddress.isPending
+                    deleteAddressFromCart.isPending
                         ? t('deleting')
                         : t('address-delete')
                 }
-                isConfirming={deleteAddress.isPending}
+                isConfirming={deleteAddressFromCart.isPending}
                 onConfirm={() =>
                     handleDelete(() => {
                         setActionType(undefined)
@@ -200,9 +203,10 @@ export default function AddressCart({
                 onClose={() => {
                     setActionType(undefined)
                 }}
-                modalName={isDesktop ? undefined : t('Edit-Address')}
+                modalName={isDesktop ? undefined : t('address-update')}
                 desktopWidth="max-w-[40rem]"
                 desktopHeight="max-h-[92vh]"
+                mobileBodyScroll
                 className="z-[99]"
                 contentClassName="flex flex-col h-full"
             >
@@ -214,7 +218,7 @@ export default function AddressCart({
                             setActionType(undefined)
                             await refetchCart()
                         }}
-                        className="h-full px-4"
+                        className={cn('h-full', isDesktop ? 'px-4' : 'px-0')}
                     />
                 )}
             </ResponsiveModal>

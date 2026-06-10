@@ -4,7 +4,8 @@ import { Response } from '../types'
 export type CreateReviewProps = {
     title: string
     content: string
-    rating: number
+    /** Required for dashboard (orderItem) reviews; omitted for PDP product reviews. */
+    rating?: number
     positivePoints: string[]
     negativePoints: string[]
     tags: string[]

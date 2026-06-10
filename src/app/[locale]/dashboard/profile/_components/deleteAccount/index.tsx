@@ -1,7 +1,7 @@
 'use client'
 import { UserStatusEnum } from '@/app/[locale]/dashboard/profile/_components/badge.status'
 import { UserDeletionRequestStatusEnum } from '@/_types/user'
-import AccountDeletionPanel from '@/components/dashboard/deleteAccount/AccountDeletonPanel'
+import AccountDeletionPanel from '@/components/dashboard/deleteAccount/AccountDeletionPanel'
 import { BadgeStatus } from '@/app/[locale]/dashboard/profile/_components/badge.status'
 import { Button } from '@/components/ui/button'
 import useLocaleDateFNS from '@/hooks/useLocaleDateFNS'

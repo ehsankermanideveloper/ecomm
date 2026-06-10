@@ -1,8 +1,9 @@
 import { Children } from '@/_types'
+import { Suspense } from 'react'
 import Providers from '@/appProviders/Providers'
 import CopyRight from '@/components/footer/copyRight'
 import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google'
-// import RouteTransitionLoading from '@/components/loading/RouteTransitionLoading'
+import RouteTransitionLoading from '@/components/loading/RouteTransitionLoading'
 import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
 import AddToCartSuccessModalHost from '@/components/checkout/addTocartModal/AddToCartSuccessModalHost'
 import CartStatusChangesModalHost from '@/components/checkout/cartStatusChangesModal/CartStatusChangesModalHost'
@@ -164,7 +165,9 @@ export default async function LocaleLayout({
                             locale={locale}
                         >
                             <CreateTicketWithRedux />
-                            {/* <RouteTransitionLoading /> */}
+                            <Suspense fallback={null}>
+                                <RouteTransitionLoading />
+                            </Suspense>
                             <SpinnerMainPage />
                             <ShowModalWithRedux />
                             <AddToCartSuccessModalHost />

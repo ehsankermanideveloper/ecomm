@@ -17,6 +17,7 @@ import {
     updateUserDataAPI,
 } from './getUserData'
 import { useCartActions } from '../cart/useCart'
+import { useRouter } from 'next/navigation'
 
 export const refetchToken = async (): Promise<string | boolean> => {
     try {
@@ -36,6 +37,7 @@ export const refetchToken = async (): Promise<string | boolean> => {
 }
 
 export default function useUserData() {
+    const { push } = useRouter()
     const data = useSelector(selectAuth)
     const queryClient = useQueryClient()
     const { getData: getCartData } = useCartActions()
@@ -75,6 +77,7 @@ export default function useUserData() {
         getCartData()
 
         if (refreshToken) await clearCartIdFromCookies()
+        push('/')
     }
 
     const { mutateAsync: updateUserData, isPending: updateUserPending } =
