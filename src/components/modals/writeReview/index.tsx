@@ -4,25 +4,31 @@ import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import type { SuggestedInstanceProps } from '@/components/product/type'
 import { Button } from '@/components/ui/button'
 import useUrl from '@/hooks/useUrl'
-import type { Locale } from '@/i18n/routing'
 import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
-import { getProductData } from '@/queries/product/getProductData'
 import addReview, { CreateReviewProps } from '@/queries/reviews/addReview'
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
 import { Messages2 } from 'iconsax-react'
-import { useLocale, useTranslations } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import { useEffect, useMemo } from 'react'
 import { useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
 import { CheckBox, TextArea, UploadImage } from '../../form'
 import Rating from '../../rating'
+import {
+    mapReviewContextProductName,
+    mapReviewContextToSuggestedInstance,
+} from './mapReviewContext'
 import ProductPreview from './ProductPreview'
+import useReviewContext from './useReviewContext'
 
 export type ModalWriteReviewInitialProduct = {
     productInstanceId: string
     productId?: string
     preview?: Partial<SuggestedInstanceProps>
+    hasPurchased?: boolean
+    /** When false, rating is hidden. Omitted → show (same as review-context API). */
+    canSubmitRating?: boolean
 }
 
 export type ReviewTargetType = 'product' | 'orderItem'
@@ -66,18 +72,19 @@ export default function ModalWriteReview({
     showAffectPrice = true,
     isDesktop: isDesktopProp,
 }: Props) {
-    const locale = useLocale() as Locale
+    const MIN_REVIEW_TEXT_LENGTH = 5
     const { isDesktop: isDesktopHook } = useResponsive()
     const isDesktop = isDesktopProp ?? isDesktopHook
     const t = useTranslations()
     const url = useUrl()
     const queryClient = useQueryClient()
 
-    const { data } = useQuery({
-        queryKey: ['product-by-slug', slug, locale],
-        queryFn: () => getProductData({ slug, locale }),
+    const { data, isSuccess: isReviewContextSuccess } = useReviewContext({
+        slug,
         enabled: !initialProductData,
     })
+
+    const reviewContextResult = data?.result
 
     const suggestedInstance: SuggestedInstanceProps | undefined =
         initialProductData != null
@@ -85,9 +92,27 @@ export default function ModalWriteReview({
                   id: initialProductData.productInstanceId,
                   ...initialProductData.preview,
               } as SuggestedInstanceProps)
-            : data?.result?.suggestedProductInstances?.[0]
+            : reviewContextResult
+              ? mapReviewContextToSuggestedInstance(reviewContextResult)
+              : undefined
 
-    const productId = initialProductData?.productId ?? data?.result?.product?.id
+    const productId =
+        initialProductData?.productId ?? reviewContextResult?.productId
+
+    const productPreviewName =
+        initialProductData?.preview?.name ??
+        (reviewContextResult
+            ? mapReviewContextProductName(reviewContextResult, t('code'))
+            : undefined)
+
+    const canSubmitRating =
+        initialProductData?.canSubmitRating ??
+        reviewContextResult?.canSubmitRating
+
+    const isReviewContextReady =
+        initialProductData != null || isReviewContextSuccess
+
+    const showRatingSection = isReviewContextReady && canSubmitRating !== false
 
     const {
         register,
@@ -97,6 +122,7 @@ export default function ModalWriteReview({
         reset,
         formState: { errors },
     } = useForm<CreateReviewProps>({
+        mode: 'onChange',
         defaultValues: {
             title: '',
             content: '',
@@ -108,8 +134,44 @@ export default function ModalWriteReview({
             tags: [],
         },
     })
+
     const ratingValue = watch('rating') ?? 0
-    const canSubmitByRating = Number(ratingValue) > 0
+    const titleValue = watch('title') ?? ''
+    const contentValue = watch('content') ?? ''
+
+    const trimmedTitle = titleValue.trim()
+    const trimmedContent = contentValue.trim()
+    const hasAnyReviewText =
+        trimmedTitle.length > 0 || trimmedContent.length > 0
+
+    const isTitleLengthValid =
+        trimmedTitle.length === 0 ||
+        trimmedTitle.length >= MIN_REVIEW_TEXT_LENGTH
+
+    const isContentLengthValid =
+        trimmedContent.length === 0 ||
+        trimmedContent.length >= MIN_REVIEW_TEXT_LENGTH
+
+    const hasValidReviewText =
+        hasAnyReviewText && isTitleLengthValid && isContentLengthValid
+
+    const hasValidRating = showRatingSection && Number(ratingValue) > 0
+
+    const canSubmitForm =
+        isReviewContextReady &&
+        (showRatingSection
+            ? hasValidRating || hasValidReviewText
+            : hasValidReviewText)
+
+    const validateMinReviewText = (value?: string) => {
+        const length = value?.trim()?.length ?? 0
+
+        if (length > 0 && length < MIN_REVIEW_TEXT_LENGTH) {
+            return t('review-text-min-length', { min: MIN_REVIEW_TEXT_LENGTH })
+        }
+
+        return true
+    }
 
     const existingGalleryJson = JSON.stringify(
         initialReviewData?.existingGallery ?? []
@@ -117,11 +179,13 @@ export default function ModalWriteReview({
 
     const initialGalleryFileIds = useMemo((): { fileId: string }[] => {
         if (mode !== 'edit' || existingGalleryJson === '[]') return []
+
         try {
             const items = JSON.parse(existingGalleryJson) as Array<{
                 id: string
                 link: string
             }>
+
             return items.map((g) => ({ fileId: g.id }))
         } catch {
             return []
@@ -150,27 +214,60 @@ export default function ModalWriteReview({
             if (res.success) {
                 toast.success(res?.snackbar?.message)
                 queryClient.invalidateQueries({ queryKey: ['get-reviews'] })
+
                 if (typeof window !== 'undefined') {
                     window.history.pushState(null, '', url)
                 }
+
+                onClose()
             } else {
                 toast.error(res?.snackbar?.message)
             }
-            onClose()
         },
     })
 
     const submitForm = (formData: CreateReviewProps) => {
+        if (!isReviewContextReady) {
+            return
+        }
+
+        const title = formData.title?.trim() ?? ''
+        const content = formData.content?.trim() ?? ''
+        const hasText = title.length > 0 || content.length > 0
+
+        const textValid =
+            hasText &&
+            (title.length === 0 || title.length >= MIN_REVIEW_TEXT_LENGTH) &&
+            (content.length === 0 || content.length >= MIN_REVIEW_TEXT_LENGTH)
+
+        const ratingValid = showRatingSection && Number(formData.rating) > 0
+
+        const canSubmit = showRatingSection
+            ? ratingValid || textValid
+            : textValid
+
+        if (!canSubmit) {
+            return
+        }
+
+        const payload = { ...formData } as Partial<CreateReviewProps>
+
+        if (!showRatingSection) {
+            delete payload.rating
+        }
+
         if (reviewTarget === 'orderItem') {
             if (!orderItemId) {
                 toast.error(t('message-wrong'))
                 return
             }
+
             addReviewMutation.mutate({
-                ...formData,
+                ...(payload as CreateReviewProps),
                 orderItemId,
                 productId: undefined,
             })
+
             return
         }
 
@@ -178,8 +275,9 @@ export default function ModalWriteReview({
             toast.error(t('message-wrong'))
             return
         }
+
         addReviewMutation.mutate({
-            ...formData,
+            ...(payload as CreateReviewProps),
             productId,
             orderItemId: undefined,
         })
@@ -188,7 +286,7 @@ export default function ModalWriteReview({
     return (
         <div
             className={cn(
-                'relative w-full overflow-y-auto py-4 lg:h-full',
+                'relative min-h-0 w-full py-4 lg:h-full',
                 !isDesktop && 'flex h-full flex-col py-0'
             )}
         >
@@ -199,10 +297,12 @@ export default function ModalWriteReview({
                             <Messages2 />
                         </div>
                     </div>
+
                     <div className="flex flex-col gap-1">
                         <p className="text-lg font-semibold text-grayscale-950">
                             {t('writeAReview')}
                         </p>
+
                         <p className="text-sm text-grayscale-700">
                             {t('add-review-description')}
                         </p>
@@ -212,7 +312,7 @@ export default function ModalWriteReview({
 
             <div
                 className={cn(
-                    'flex flex-col gap-5',
+                    'flex min-h-0 flex-col gap-5',
                     !isDesktop && 'flex-1 overflow-y-auto'
                 )}
             >
@@ -222,68 +322,80 @@ export default function ModalWriteReview({
                             {t('add-review-description')}
                         </p>
                     )}
+
                     {!!suggestedInstance && (
                         <ProductPreview
-                            productName={`${data?.result?.product?.name} ${t('code')} ${data?.result?.product?.code}`}
+                            productName={productPreviewName}
                             product={suggestedInstance}
                             showAffectPrice={showAffectPrice}
                         />
                     )}
 
-                    <div className="flex flex-col gap-3">
-                        <span className="text-sm text-grayscale-950">
-                            {t('rate-it')}
-                        </span>
-                        <div className="flex items-center gap-6">
-                            <Rating
-                                {...register('rating', {
-                                    required: {
-                                        message: t('Please select rate'),
-                                        value: true,
-                                    },
-                                })}
-                                className="gap-5"
-                                setCount={(e) =>
-                                    setValue('rating', e as number, {
-                                        shouldValidate: true,
-                                    })
-                                }
-                                size="1.5rem"
-                                count={ratingValue}
-                                error={errors?.rating?.message}
-                            />
-                            {ratingValue > 0 && (
-                                <span className="text-sm text-grayscale-600">
-                                    {ratingValue} {t('star')}
-                                </span>
-                            )}
+                    {showRatingSection && (
+                        <div className="flex flex-col gap-3">
+                            <span className="text-sm text-grayscale-950">
+                                {t('rate-it')}
+                            </span>
+
+                            <div className="flex items-center gap-6">
+                                <Rating
+                                    {...register('rating', {
+                                        validate: (value) => {
+                                            if (Number(value) > 0) return true
+                                            if (hasValidReviewText) return true
+                                            return t('Please select rate')
+                                        },
+                                    })}
+                                    className="gap-5"
+                                    setCount={(e) =>
+                                        setValue('rating', e as number, {
+                                            shouldValidate: true,
+                                        })
+                                    }
+                                    size="1.5rem"
+                                    count={ratingValue}
+                                    error={errors?.rating?.message}
+                                />
+
+                                {ratingValue > 0 && (
+                                    <span className="text-sm text-grayscale-600">
+                                        {ratingValue} {t('star')}
+                                    </span>
+                                )}
+                            </div>
                         </div>
-                    </div>
+                    )}
 
                     <InputWithActionButton
-                        {...register('title')}
+                        {...register('title', {
+                            validate: validateMinReviewText,
+                        })}
                         label={t('comment-title')}
                         placeholder={t('comment-title-placeholder')}
                         error={errors?.title?.message}
                         name="title"
                         value={watch('title')}
+                        onChange={(e) =>
+                            setValue('title', e.currentTarget.value, {
+                                shouldValidate: true,
+                                shouldDirty: true,
+                            })
+                        }
                     />
 
                     <TextArea
                         {...register('content', {
-                            required: {
-                                message: t(
-                                    'Please write the content for your review'
-                                ),
-                                value: true,
-                            },
+                            validate: validateMinReviewText,
                         })}
                         label={t('comment-text')}
                         placeholder={t('comment-text-placeholder')}
                         name="content"
                         value={watch('content')}
                         onChange={(e) =>
-                            setValue('content', e.currentTarget.value)
+                            setValue('content', e.currentTarget.value, {
+                                shouldValidate: true,
+                                shouldDirty: true,
+                            })
                         }
                         rows={4}
                         error={errors?.content?.message}
@@ -318,7 +430,8 @@ export default function ModalWriteReview({
             <div
                 className={cn(
                     'mt-1 flex gap-3 px-6 py-4',
-                    !isDesktop && 'border-t border-grayscale-100',
+                    !isDesktop &&
+                        'sticky bottom-0 border-t border-grayscale-100 bg-white',
                     isDesktop && 'pt-3'
                 )}
             >
@@ -330,11 +443,12 @@ export default function ModalWriteReview({
                 >
                     {t('cancel')}
                 </Button>
+
                 <Button
                     loading={addReviewMutation.isPending}
                     type="submit"
                     onClick={handleSubmit(submitForm)}
-                    disabled={!canSubmitByRating || addReviewMutation.isPending}
+                    disabled={!canSubmitForm || addReviewMutation.isPending}
                     className={cn(isDesktop ? 'flex-none px-6' : 'flex-1')}
                 >
                     {mode === 'edit' ? t('comment-edit') : t('review-register')}
