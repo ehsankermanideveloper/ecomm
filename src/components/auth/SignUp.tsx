@@ -12,6 +12,10 @@ import { InputWithActionButton } from '../form/inputWithActionButton'
 import { PhoneNumberInput } from '../form/phoneNumberInput'
 
 import useDir from '@/hooks/useDir'
+import {
+    usePersonNameValidationMessages,
+    validatePersonName,
+} from '@/lib/validatePersonName'
 import { Button } from '../ui/button'
 import { Label } from '../ui/label'
 import {
@@ -41,6 +45,7 @@ interface IFormInput {
 
 const SignUp: FC<SignUpProps> = ({ className }) => {
     const t = useTranslations()
+    const personNameMessages = usePersonNameValidationMessages()
     // const { locale } = useParamsNext()
     const dir = useDir()
 
@@ -55,8 +60,10 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
         getValues,
         setError,
         handleSubmit,
-        formState: { errors },
-    } = useForm<IFormInput>()
+        formState: { errors, isValid },
+    } = useForm<IFormInput>({
+        mode: 'onChange',
+    })
 
     const { setParamsFn } = useParams()
 
@@ -141,6 +148,8 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                         message: t('ThisFieldIsRequired'),
                         value: true,
                     },
+                    validate: (v) =>
+                        validatePersonName(v, personNameMessages),
                 })}
                 error={errors?.firstName?.message}
             />
@@ -154,6 +163,8 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                         message: t('ThisFieldIsRequired'),
                         value: true,
                     },
+                    validate: (v) =>
+                        validatePersonName(v, personNameMessages),
                 })}
                 error={errors?.lastName?.message}
             />
@@ -170,7 +181,8 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                     setError('emailOrPhoneNumber', { message: '' })
                     setValue(
                         'emailOrPhoneNumber',
-                        `${e.country?.phonePrefix}${e.number}`
+                        `${e.country?.phonePrefix}${e.number}`,
+                        { shouldValidate: true }
                     )
                 }}
                 error={errors?.emailOrPhoneNumber?.message}
@@ -236,6 +248,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
 
             <Button
                 loading={isPending || sendingCode}
+                disabled={!isValid || isPending || sendingCode}
                 onClick={handleSubmit(onSubmit)}
                 type="button"
                 className="float-right mt-4 h-10 w-full rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:text-lg"
