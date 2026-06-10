@@ -112,7 +112,7 @@ export default function AppDownloadBanner() {
     // @ts-ignore
     navigator.getInstalledRelatedApps().then((apps: any[]) => {
       // if (apps?.length) setVisible(false)
-      // console.log({ apps })
+      
     })
   }
 

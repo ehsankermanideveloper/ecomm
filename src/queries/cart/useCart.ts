@@ -61,7 +61,7 @@ const addToCartAPI = async (
             return data
         })
         .catch((error) => {
-            console.log({ error })
+          
             return null
         })
     if (response) return response.json()
@@ -85,7 +85,7 @@ const deleteFromCartAPI = async (
             return data
         })
         .catch((error) => {
-            console.log({ error })
+          
             return null
         })
     if (response) return response.json()
@@ -115,7 +115,6 @@ const updateCartItemQuantityAPI = async ({
             return data
         })
         .catch((error) => {
-            console.log({ error })
             return null
         })
     if (response) return response.json()
@@ -164,7 +163,6 @@ export const getCartAPI = async (): Promise<Response<CartData>> => {
             return data
         })
         .catch((error) => {
-            console.log({ error })
             return null
         })
 
@@ -278,7 +276,6 @@ const partialAddInfoAPI = async (
             return data
         })
         .catch((error) => {
-            console.log({ error })
             return null
         })
     if (response) return response.json()
@@ -307,7 +304,6 @@ const addDiscountCartApi = async ({
             return data
         })
         .catch((error) => {
-            console.log({ error })
             return null
         })
     if (response) return response.json()
@@ -331,7 +327,6 @@ const deleteDiscountCartApi = async (): Promise<Response<CartData> | null> => {
             return data
         })
         .catch((error) => {
-            console.log({ error })
             return null
         })
     if (response) return response.json()
@@ -433,7 +428,6 @@ export const getSecretKeyByCartIdAPI =
                 return data
             })
             .catch((error) => {
-                console.log({ error })
                 return null
             })
         if (response) return response.json()
@@ -506,7 +500,6 @@ export const useCartActions = () => {
             setLoading(false)
         },
         onError: (error: any) => {
-            console.log(error.message)
         },
     })
     const updateCartItemQuantity = useMutation({
@@ -537,7 +530,6 @@ export const useCartActions = () => {
             setLoading(false)
         },
         onError: (error: any) => {
-            console.log(error.message)
         },
     })
 
@@ -553,7 +545,6 @@ export const useCartActions = () => {
             setLoading(false)
         },
         onError: (error: any) => {
-            console.log(error.message)
         },
     })
     const { mutateAsync: partialAddInfo, isPending: partialAddInfoPending } =
@@ -585,7 +576,6 @@ export const useCartActions = () => {
             // await getData()
         },
         onError: (error: any) => {
-            console.log(error.message)
         },
     })
     const secretKeyByCartId = useMutation({
