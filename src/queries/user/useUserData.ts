@@ -40,8 +40,9 @@ export default function useUserData() {
     const { push } = useRouter()
     const data = useSelector(selectAuth)
     const queryClient = useQueryClient()
-    const { getData: getCartData, cart } = useCartActions()
+    const { getData: getCartData } = useCartActions()
     const dispatch = useAppDispatch()
+
 
     const userData = useQuery({
         queryKey: ['userData'],
@@ -73,7 +74,7 @@ export default function useUserData() {
             queryKey: ['userData'],
         })
 
-        getCartData.refetch()
+        getCartData()
 
         if (refreshToken) await clearCartIdFromCookies()
         push('/')
@@ -101,6 +102,7 @@ export default function useUserData() {
         user: data?.user,
         status: data?.status,
         userData: data?.user?.user,
+        isUserReady: userData.isFetched,
         refetch,
         updateUserData,
         updateUserPending,

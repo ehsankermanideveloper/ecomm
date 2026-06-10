@@ -22,7 +22,7 @@ const ShowItemQuantity: FC<ShowItemQuantityProps> = ({
     className,
 }) => {
     const [qty, setQty] = useState(0)
-    const { updateCartItemQuantity } = useCartActions()
+    const { updateCartItemQuantity,updateCartItemQuantityPending } = useCartActions()
 
     const handleUpdateQuantity = ({
         itemId,
@@ -31,11 +31,9 @@ const ShowItemQuantity: FC<ShowItemQuantityProps> = ({
         itemId: string
         qty: number
     }) => {
-        updateCartItemQuantity.mutate({ itemId, qty })
+        updateCartItemQuantity({ itemId, qty })
     }
-    useEffect(() => {
-        if (!updateCartItemQuantity?.data?.success) setQty(product?.qty)
-    }, [updateCartItemQuantity?.data?.success])
+  
 
     useEffect(() => {
         setQty(product?.qty)
@@ -97,7 +95,7 @@ const ShowItemQuantity: FC<ShowItemQuantityProps> = ({
             </Button>
             <Button
                 textLoading={false}
-                loading={updateCartItemQuantity.isPending}
+                loading={updateCartItemQuantityPending}
                 data-testid="qty"
                 variant="outline"
                 size="icon"

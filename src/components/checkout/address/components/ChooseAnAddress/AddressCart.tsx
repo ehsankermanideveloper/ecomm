@@ -14,6 +14,8 @@ import Image from 'next/image'
 import { useCallback, useState } from 'react'
 import { toast } from 'react-toastify'
 import AddNewAddressModal from '../AddNewAddressModal'
+
+import ReceiverInfo from './ReciverInfo'
 const googleApiKey = process.env.NEXT_PUBLIC_GOOGLE_API_MAP
 
 type Props = {
@@ -285,7 +287,9 @@ export default function AddressCart({
                     </div>
                 </div>
 
-                {isSelect && <DeliveryDescription />}
+                {isSelect && <ReceiverInfo />}
+
+                {/* {isSelect && <DeliveryDescription />} */}
                 {isPreview && <DeliveryDescription />}
             </div>
         </>

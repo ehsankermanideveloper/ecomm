@@ -14,11 +14,12 @@ import {
     ShoppingCart,
     Truck,
 } from 'iconsax-react'
-import { useParams } from 'next/navigation'
+
 import type { FC, ReactNode } from 'react'
 import DiscountCart from '../address/components/DiscountCart'
 import PaymentNotice from './components/PaymentNotice'
 import DiscountPriveiw from './components/DiscountPriveiw'
+import { StepKey } from './Cart'
 
 interface OrderSummaryProps {
     className?: string
@@ -28,6 +29,7 @@ interface OrderSummaryProps {
     onClickHandle?: () => void
     summary?: CartData['summary']
     isLoading?: boolean
+    step: StepKey
 }
 
 const OrderSummary: FC<OrderSummaryProps> = ({
@@ -38,10 +40,11 @@ const OrderSummary: FC<OrderSummaryProps> = ({
     onClickHandle,
     summary,
     isLoading = false,
+    step,
 }) => {
     const t = useTranslations()
     const translateCheckout = useTranslations()
-    const { step } = useParams()
+
     const { isDesktop } = useResponsive()
     const { cart } = useCartActions()
 
@@ -83,22 +86,22 @@ const OrderSummary: FC<OrderSummaryProps> = ({
         </span>
     )
 
-    const ButtonText = (step: string): { text: string; icon: ReactNode } => {
+    const ButtonText = (step: StepKey): { text: string; icon: ReactNode } => {
         switch (step) {
-            case 'cart':
+            case StepKey.cart:
                 return {
                     text: t('Proceed-to-Checkout'),
                     icon: <ShoppingCart />,
                 }
-            case 'address':
+            case StepKey.address:
                 return {
                     text: t('Confirm-Shipping-Address'),
                     icon: <Location />,
                 }
 
-            case 'delivery':
+            case StepKey.delivery:
                 return { text: t('Confirm-Delivery-Method'), icon: <Truck /> }
-            case 'payment':
+            case StepKey.payment:
                 return { text: t('Place-Your-Order'), icon: <BoxTick /> }
             default:
                 return {
@@ -107,7 +110,13 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                 }
         }
     }
-    const ActionButton = ({ className }: { className?: string }) => {
+    const ActionButton = ({
+        className,
+        step,
+    }: {
+        className?: string
+        step: StepKey
+    }) => {
         return (
             <div className="flex w-full flex-col justify-start gap-1">
                 <Button
@@ -125,8 +134,8 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                     )}
                     onClick={onClickHandle}
                 >
-                    <span>{ButtonText(step as string)?.icon}</span>
-                    <span>{ButtonText(step as string)?.text}</span>
+                    <span>{ButtonText(step)?.icon}</span>
+                    <span>{ButtonText(step)?.text}</span>
                 </Button>
                 {!cart?.setting?.canPlaceOrder && (
                     <span className="flex flex-row items-start justify-start gap-1 text-[10px] text-error-600 lg:text-xs">
@@ -196,7 +205,9 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                     />
                 </section>
 
-                {isDesktop && <ActionButton className="flex py-3" />}
+                {isDesktop && (
+                    <ActionButton step={step} className="flex py-3" />
+                )}
 
                 {(cart?.summary?.discount?.fixed?.value as number) > 0 && (
                     <p className="-mt-3 flex w-full items-center gap-1 text-sm font-semibold text-grayscale-950">
@@ -222,7 +233,7 @@ const OrderSummary: FC<OrderSummaryProps> = ({
                     className="m-0 flex-col items-start justify-start"
                     value={`${total?.fixed?.currency?.symbol}${total?.fixed?.value}`}
                 />
-                <ActionButton />
+                <ActionButton step={step} />
             </div>
         </>
     )

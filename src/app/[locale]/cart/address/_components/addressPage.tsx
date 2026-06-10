@@ -1,0 +1,317 @@
+'use client'
+
+import ContainerPrimary from '@/components/containers/primary'
+import HeaderMobile from '@/components/mobileLayout/headerMobile'
+import StepHorizontal from '@/components/step/StepHorizontal'
+
+import StepVertical from '@/components/step/StepVertical'
+import AuthLayout from '@/layout/AuthLayout'
+import useResponsive from '@/lib/useResponsive'
+
+import { dashboardCTX } from '@/appProviders'
+import AddNewAddressBtn from '@/components/checkout/address/components/AddNewAddressBtn'
+import AddressStep from '@/components/checkout/cart/components/AddressStep'
+import OrderSummary from '@/components/checkout/cart/OrderSummary'
+import HeaderMobileMinimal from '@/components/headers/HeaderMobileMinimal/HeaderMobileMinimal'
+import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
+import { cn } from '@/lib/utils'
+import { useAddresses } from '@/queries/addresses/addresses'
+import {
+    AddRecipientInfoAPIProps,
+    useCartActions,
+} from '@/queries/cart/useCart'
+import useUserData from '@/queries/user/useUserData'
+import { selectModalState } from '@/redux/modal/modalSlice'
+import { useTranslations } from 'next-intl'
+import { useParams, useRouter } from 'next/navigation'
+import { useCallback, useContext, useEffect, useRef, useState } from 'react'
+import { FormProvider, useForm } from 'react-hook-form'
+import { useSelector } from 'react-redux'
+import Check from '@/components/icons/check'
+import {
+    CheckoutSkeleton,
+    CheckoutStepsSkeleton,
+} from '@/components/checkout/cart/CheckoutSkeleton'
+import { StepKey, STEPS } from '@/components/checkout/cart/Cart';
+
+
+
+enum HeaderContent {
+    'cart' = '',
+    'address' = 'Select Shipping Address',
+    'delivery' = 'Select Delivery Method',
+    'payment' = 'Select Payment Method',
+}
+
+
+
+export default function Address({ step }: { step: StepKey }) {
+    const { setModal } = useShowModal()
+    const { component } = useSelector(selectModalState)
+    const { locale } = useParams()
+    const { status: userStatus } = useUserData()
+    const router = useRouter()
+    const { isDesktop, mounted } = useResponsive()
+
+
+    const t = useTranslations()
+    const { cart, refetch, addRecipientInfo } = useCartActions()
+    const [currentStep, setCurrentStep] = useState<StepKey>(StepKey.cart)
+    const stepRefs = useRef<(HTMLDivElement | null)[]>([])
+
+    const { setHeader } = useContext(dashboardCTX) || {}
+    const prevStepRef = useRef<string | undefined>(undefined)
+
+    const methods = useForm<AddRecipientInfoAPIProps>({
+        defaultValues: {
+            recipient: {
+                isRecipientMyself: false,
+                name: cart?.address?.name,
+                phone: cart?.address?.phoneFormatted,
+            },
+
+            deliveryDescription: cart?.address?.deliveryDescription || '',
+        },
+    })
+
+    useEffect(() => {
+        if (prevStepRef.current !== (step as string | undefined)) {
+            prevStepRef.current = step as string | undefined
+            refetch()
+        }
+    }, [step])
+
+    useEffect(() => {
+        refetch()
+    }, [])
+
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            if (
+                ['address', 'delivery', 'payment'].includes(step as string) &&
+                userStatus !== 'succeeded' &&
+                component !== 'auth'
+            ) {
+                setModal('auth', '/cart')
+            }
+        }, 500)
+        return () => {
+            clearTimeout(timer)
+        }
+    }, [step, userStatus])
+
+    useEffect(() => {
+        if (setHeader) setHeader({ title: '', backUrl: '' })
+    }, [setHeader])
+
+    const handleScrollToStep = (index: number) => {
+        const ref = stepRefs.current[index]
+        if (ref && isDesktop) {
+            ref.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start',
+            })
+        }
+    }
+
+    const { addresses } = useAddresses()
+
+    const [passedSteps, setPassedSteps] = useState<Set<StepKey>>(new Set())
+
+    const navigateToStep = (step: StepKey) => {
+        router.push(`/${locale}/cart/${step}`, { scroll: false })
+        setPassedSteps((prev) => new Set(prev).add(currentStep))
+    }
+
+    useEffect(() => {
+        if (currentStep) {
+            const stepIndex = STEPS[currentStep].index
+            setPassedSteps(
+                new Set(
+                    Object.keys(STEPS)
+                        .filter(
+                            (key) => STEPS[key as StepKey].index < stepIndex
+                        )
+                        .map((key) => key as StepKey)
+                )
+            )
+        }
+    }, [currentStep])
+
+    const handleCheckout = useCallback(async () => {
+        try {
+            const nextStep = STEPS[currentStep].next
+            if (nextStep) navigateToStep(nextStep)
+        } catch (error) {
+            console.error('Error in checkout:', error)
+        }
+    }, [currentStep, cart?.paymentMethodId])
+
+    const onSubmit = async (data: any) => {
+        if (cart?.address?.id) {
+            addRecipientInfo.mutate(
+                { addressId: cart?.address?.id, data },
+                {
+                    onSuccess: (data) => {
+                        if (data?.success) handleCheckout()
+                    },
+                }
+            )
+        }
+    }
+
+    const stepComponents = [
+        {
+            title: t('cart'),
+            subtitle: t('cart-review'),
+            component: '',
+            count: cart?.cartItems?.length,
+            stepKey: 'cart' as StepKey,
+        },
+        {
+            title: (
+                <div className="flex items-center">
+                    {t('shipping-address')}
+                    {addresses?.result && addresses?.result?.length > 0 && (
+                        <>
+                            <span className="font-medium">
+                                ({addresses?.result?.length} {t('addresses')})
+                            </span>
+                            {currentStep === 'address' && (
+                                <AddNewAddressBtn
+                                    addToCart
+                                    className="me-5 ms-auto"
+                                />
+                            )}
+                        </>
+                    )}
+                </div>
+            ),
+            subtitle: t('address-select'),
+            component: '',
+            stepKey: 'address' as StepKey,
+        },
+        {
+            title: t('delivery-method'),
+            subtitle: t('delivery-method-select'),
+            component: '<DeliveryShipping />',
+            stepKey: 'delivery' as StepKey,
+        },
+        {
+            title: t('payment'),
+            subtitle: t('payment-select'),
+            component: '<SelectPayment />',
+            stepKey: 'payment' as StepKey,
+        },
+    ]
+
+    useEffect(() => {
+        if (step !== currentStep) {
+            stepComponents?.map((step, index) => {
+                if (step.stepKey === currentStep) {
+                    handleScrollToStep(index)
+                }
+            })
+            if (!step) setCurrentStep(StepKey.cart)
+            else setCurrentStep(step as StepKey)
+        }
+    }, [step])
+
+    return (
+        <FormProvider {...methods}>
+            <form
+                onSubmit={methods.handleSubmit(onSubmit)}
+                className={cn(
+                    !isDesktop &&
+                        currentStep !== 'cart' &&
+                        'fixed bottom-0 left-0 right-0 top-0 z-[51] overflow-y-auto bg-white'
+                )}
+            >
+                {currentStep === 'cart' ? (
+                    <HeaderMobileMinimal />
+                ) : (
+                    <HeaderMobile
+                        component={
+                            <span className="w-full text-center text-base font-semibold text-grayscale-950">
+                                {HeaderContent[currentStep]}
+                            </span>
+                        }
+                    />
+                )}
+                <ContainerPrimary className="relative flex w-full flex-col gap-6 pb-60 lg:flex-row lg:items-start lg:pt-16">
+                    <div className="sticky top-0 z-30 flex flex-1 justify-center border-b border-grayscale-200 bg-white pb-10 pt-20 lg:relative lg:top-0 lg:flex-col lg:border-b-0 lg:pb-0 lg:pt-0">
+                        {mounted ? (
+                            stepComponents?.map(
+                                ({ title, subtitle, count, stepKey }, index) =>
+                                    isDesktop ? (
+                                        <StepVertical
+                                            ref={(el: HTMLDivElement) => {
+                                                stepRefs.current[index] = el
+                                            }}
+                                            key={`vertical-${stepKey}`}
+                                            titleStep={
+                                                <>
+                                                    {title}
+                                                    {stepKey === currentStep &&
+                                                        count !== undefined && (
+                                                            <span className="font-normal underline">
+                                                                ({count}{' '}
+                                                                {t('items')})
+                                                            </span>
+                                                        )}
+                                                </>
+                                            }
+                                            subtitle={subtitle}
+                                            active={currentStep === stepKey}
+                                            finish={passedSteps.has(stepKey)}
+                                            onChangeActive={() => {
+                                                navigateToStep(stepKey)
+                                            }}
+                                            component={<AddressStep />}
+                                            disable={passedSteps.has(stepKey)}
+                                            className="last:border-none"
+                                        />
+                                    ) : (
+                                        <StepHorizontal
+                                            key={`horizontal-${stepKey}`}
+                                            title={t(stepKey)}
+                                            active={currentStep === stepKey}
+                                            finish={passedSteps.has(stepKey)}
+                                            onChangeActive={() =>
+                                                navigateToStep(stepKey)
+                                            }
+                                            disable={passedSteps.has(stepKey)}
+                                            className="last:min-w-0"
+                                        />
+                                    )
+                            )
+                        ) : (
+                            <CheckoutStepsSkeleton />
+                        )}
+                    </div>
+
+                    {!isDesktop && (
+                        <div className="my-5">
+                            <AuthLayout>
+                                {currentStep === 'address' && <AddressStep />}
+                            </AuthLayout>
+                        </div>
+                    )}
+
+                    <OrderSummary
+                        step={currentStep}
+                        className="relative mt-10 w-full lg:sticky lg:top-10 lg:mt-0 lg:!max-w-[26.31rem]"
+                        disabledButton={
+                            addresses?.result?.length === 0 ||
+                            !cart?.cartItems?.length ||
+                            (currentStep === 'address' && !cart?.address?.id)
+                        }
+                        submit
+                        summary={cart?.summary}
+                        isLoading={addRecipientInfo?.isPending}
+                    />
+                </ContainerPrimary>
+            </form>
+        </FormProvider>
+    )
+}

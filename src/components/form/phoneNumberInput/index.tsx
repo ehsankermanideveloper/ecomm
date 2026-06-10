@@ -14,6 +14,7 @@ import { CountryType } from '@/queries/addresses/addresses'
 import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
 import { Response } from '@/queries/types'
 import { useQuery } from '@tanstack/react-query'
+import { set } from 'date-fns'
 import { useTranslations } from 'next-intl'
 import {
     forwardRef,
@@ -40,6 +41,8 @@ export type PhoneNumberInputProps = {
     classNameError?: string
     classNameInput?: string
     value?: string
+    defaultValue?: string
+    defaultPhonePrefix?: string
 } & InputHTMLAttributes<HTMLInputElement>
 
 const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
@@ -55,6 +58,8 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
             className,
             classNameLabel,
             classNameError,
+            defaultValue,
+            defaultPhonePrefix = '+93',
             classNameInput,
             ...rest
         },
@@ -67,6 +72,8 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
         const errorMessage = t('phone-valid')
         const dir = useDir()
 
+        console.log({ defaultPhonePrefix, defaultValue, number, country })
+
         const { data: countries, isSuccess } = useQuery({
             queryKey: ['countries'],
             queryFn: async (): Promise<Response<CountryType[]>> => {
@@ -76,9 +83,27 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
         })
 
         useEffect(() => {
+            if (defaultValue) {
+                const rawValue = defaultValue?.trim() ?? ''
+                setNumber(rawValue)
+            }
+        }, [defaultValue])
+
+        useEffect(() => {
+            if (defaultPhonePrefix) {
+                const defaultCountry = countries?.result?.filter(
+                    (item) => item.phonePrefix === defaultPhonePrefix
+                )?.[0]
+
+                if (defaultCountry) setCountry(defaultCountry)
+            }
+        }, [defaultPhonePrefix])
+
+        useEffect(() => {
             if (isSuccess) {
                 const defaultCountry = countries?.result?.filter(
-                    (item) => item.countryCode === 'AF'||item.countryCode === 'AFN'
+                    (item) =>
+                        item.countryCode === 'AF' || item?.countryCode === 'AFN'
                 )?.[0]
 
                 if (defaultCountry) setCountry(defaultCountry)
@@ -106,7 +131,12 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                 className={cn('relative flex w-full flex-col gap-1', className)}
             >
                 {label && (
-                    <Label className={cn(classNameLabel)}>
+                    <Label
+                        className={cn(
+                            'text-sm font-semibold text-grayscale-700',
+                            classNameLabel
+                        )}
+                    >
                         {label}
                         {required && <span className="text-error-600">*</span>}
                     </Label>
@@ -145,9 +175,10 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                             </SelectGroup>
                         </SelectContent>
                     </Select>
+
                     <input
                         name="phoneNumber"
-                        value={value}
+                        value={number}
                         onChange={(e) => setNumber(e.target.value)}
                         className="h-10 w-full font-normal text-grayscale-950 placeholder:text-[#5F8D98] focus-within:outline-none"
                         type="tel"
