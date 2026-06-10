@@ -36,6 +36,7 @@ import CartPage from './cartPage'
 import NoCart from './components/NoCart'
 import OrderSummary from './OrderSummary'
 import PaymentPendingSkeleton from '../paymentPending/PaymentPendingSkeleton'
+import CartStatusChangesModalHost from '../cartStatusChangesModal/CartStatusChangesModalHost'
 import { CheckoutSkeleton } from './CheckoutSkeleton'
 
 export enum StepKey {
@@ -65,9 +66,9 @@ export default function Cart({ step }: { step: StepKey }) {
     const { locale } = useParams()
     const { status: userStatus } = useUserData()
     const router = useRouter()
-    const { isDesktop } = useResponsive()
+    const { isDesktop, mounted } = useResponsive()
     const t = useTranslations()
-    const { cart, refetch, getData } = useCartActions()
+    const { cart, refetch, loading } = useCartActions()
     const [currentStep, setCurrentStep] = useState<StepKey>(StepKey.cart)
     const stepRefs = useRef<(HTMLDivElement | null)[]>([])
 
@@ -270,7 +271,7 @@ export default function Cart({ step }: { step: StepKey }) {
         }
     }, [step])
 
-    if (!cart?.cartItems?.length && getData?.isSuccess)
+    if (!cart?.cartItems?.length && !loading && mounted)
         return (
             <div className="bg-[#F5F5F5]">
                 <HeaderMobileMinimal />
@@ -288,7 +289,7 @@ export default function Cart({ step }: { step: StepKey }) {
                 </ContainerPrimary>
             </div>
         )
-    if (getData?.isSuccess)
+    if (cart?.cartItems?.length && mounted)
         return (
             <div
                 className={cn(
@@ -297,6 +298,7 @@ export default function Cart({ step }: { step: StepKey }) {
                         'fixed bottom-0 left-0 right-0 top-0 z-[51] overflow-y-auto'
                 )}
             >
+                <CartStatusChangesModalHost />
                 {currentStep === 'cart' ? (
                     <HeaderMobileMinimal />
                 ) : (

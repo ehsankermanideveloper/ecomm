@@ -4,13 +4,80 @@ import { Galleries } from '@/components/modals/product-gallery/type'
 import { FieldsValueProduct } from '@/components/product/type'
 import { AddressType } from '@/queries/addresses/addresses'
 import { FormattedPrice, PhoneNumber } from '@/queries/types'
-import { createSlice, PayloadAction } from '@reduxjs/toolkit'
+import { getCartAPI } from '@/queries/cart/cartApi'
+import { createAsyncThunk, createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { RootState } from '../store'
+
+export const getCart = createAsyncThunk(
+    'cart/getCart',
+    async (_, { rejectWithValue }) => {
+        const response = await getCartAPI()
+
+        if (response?.success && response?.result) {
+            return response.result
+        }
+
+        return rejectWithValue(
+            response?.snackbar?.message || 'Failed to fetch cart'
+        )
+    }
+)
+
+export enum StatusBannerValue {
+    INVENTORY_CHANGE = 'inventory_change',
+    PRICE_CHANGE = 'price_change',
+    DISCOUNT_CHANGE = 'discount_change',
+}
+
+export type StatusBannerVariant = 'warning' | 'success' | 'error' | 'info'
+
+export type InventoryChangeMetadata = {
+    oldQty: number
+    newQty: number
+    availableStock: number
+}
+
+export type PriceChangeMetadata = {
+    oldPrice: number
+    newPrice: number
+}
+
+export type DiscountChangeMetadata = {
+    oldDiscountPercent: number
+    newDiscountPercent: number
+    newFinalPrice: number
+}
+
+export type StatusBanner =
+    | {
+          value: StatusBannerValue.INVENTORY_CHANGE
+          title: string
+          description: string
+          variant: StatusBannerVariant
+          metadata: InventoryChangeMetadata
+      }
+    | {
+          value: StatusBannerValue.PRICE_CHANGE
+          title: string
+          description: string
+          variant: StatusBannerVariant
+          metadata: PriceChangeMetadata
+      }
+    | {
+          value: StatusBannerValue.DISCOUNT_CHANGE
+          title: string
+          description: string
+          variant: StatusBannerVariant
+          metadata: DiscountChangeMetadata
+      }
+
+export type StatusBanners = StatusBanner[]
 
 export interface CartItem {
     id: string
     qty: number
     productInstanceId: string
+    statusBanners?: StatusBanners
     productInstance: {
         title: string
         slug: string
@@ -169,6 +236,7 @@ export interface CartData {
 
 interface CartState {
     cart: CartData | null
+    changedItems?: CartItem[]
     isLoading: boolean
     error: string | null
 }
@@ -204,6 +272,7 @@ const cartSlice = createSlice({
     name: 'cart',
     initialState,
     reducers: {
+
         setLoading(state, action: PayloadAction<boolean>) {
             state.isLoading = action.payload
         },
@@ -211,14 +280,50 @@ const cartSlice = createSlice({
             state.error = action.payload
         },
         setCart(state, action: PayloadAction<CartData>) {
-            state.cart = action.payload
+            state.changedItems = action.payload?.cartItems?.filter(
+                (item) => item?.statusBanners && item?.statusBanners?.length > 0
+            )
+
+            state.cart = {
+                ...action.payload,
+            }
             state.error = ''
             state.isLoading = false
         },
+        dismissStatusBanners(state) {
+            if (!state.cart?.cartItems) return
+            state.changedItems = []
+        },
+    },
+    extraReducers: (builder) => {
+        builder
+            .addCase(getCart.pending, (state) => {
+                state.isLoading = true
+                state.error = null
+            })
+            .addCase(getCart.fulfilled, (state, action) => {
+                state.changedItems = action.payload?.cartItems?.filter(
+                    (item) =>
+                        item?.statusBanners && item?.statusBanners?.length > 0
+                )
+                state.cart = {
+                    ...action.payload,
+                }
+                state.error = null
+                state.isLoading = false
+            })
+            .addCase(getCart.rejected, (state, action) => {
+                state.isLoading = false
+                state.error =
+                    (action.payload as string) ||
+                    action.error.message ||
+                    'Failed to fetch cart'
+            })
     },
 })
 
-export const { setLoading, setError, setCart } = cartSlice.actions
+export const { setLoading, setError, setCart, dismissStatusBanners } =
+    cartSlice.actions
 
 export const selectCart = (state: RootState) => state.cart
 
