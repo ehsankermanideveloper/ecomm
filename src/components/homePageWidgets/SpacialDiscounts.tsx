@@ -58,7 +58,7 @@ export default function SpacialDiscounts({
                         className=""
                         width={260}
                         height={320}
-                        src={'/widgets-SpacialDiscounts/discount.webp'}
+                        src={'/widgets-SpacialDiscounts/discount.png'}
                         unoptimized
                     />
 
