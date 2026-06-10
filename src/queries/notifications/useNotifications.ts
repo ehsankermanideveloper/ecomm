@@ -22,7 +22,6 @@ export type NotificationsType = {
     subject: 'order_status_updated' | 'order_created' | 'new_login'
     type: 'order' | 'account'
     status: 'READ' | 'UNREAD'
-    priority: PriorityEnum
     priorityMetadata: {
         value: PriorityEnum
         title: 'متوسط'
