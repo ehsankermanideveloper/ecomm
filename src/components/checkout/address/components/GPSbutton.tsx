@@ -26,9 +26,7 @@ export default function GPSbutton({ className, onChangeValue }: Props) {
                     console.error('Error getting location:', error.message)
                 }
             )
-        } else {
-            console.log('Geolocation is not supported by this browser.')
-        }
+        } 
     }, ['geolocation'])
     return (
         <Button

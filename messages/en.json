@@ -536,6 +536,7 @@
     "store": "Store",
     "store-in-city": "Store <store></store> in <city></city>",
     "stuck-on-stores": "Available in <count></count> store",
+     "stuck-on-cities": "Available in <count></count> city",
     "otherCitiesLabel": "Other Cities",
     "stuck-on": "Available at",
     "menu": "Menu",
@@ -1236,5 +1237,7 @@
     "productMetaTitle": "Buy {name} - 4Sough",
     "productMetaDescription": "Buy {name} online in Afghanistan at the best price from 4Sough.",
     "brandMetaTitle": "Buy {name} products at great prices - 4Sough",
-    "brandMetaDescription": "Browse {name} products on 4Sough, compare prices and specifications, and shop online with cash on delivery."
+    "brandMetaDescription": "Browse {name} products on 4Sough, compare prices and specifications, and shop online with cash on delivery.",
+    "order-cancel-otp-description-start": "We have sent a one-time password (OTP) to ",
+    "order-cancel-otp-description-end": ". To verify and continue, enter the 6-digit code you received on your mobile."
 }

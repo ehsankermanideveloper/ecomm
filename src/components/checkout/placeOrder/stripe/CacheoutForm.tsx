@@ -100,7 +100,7 @@ const CheckoutForm = ({
                 }
             })
             .catch((err) => {
-                console.log(err)
+               
             })
     }
 
