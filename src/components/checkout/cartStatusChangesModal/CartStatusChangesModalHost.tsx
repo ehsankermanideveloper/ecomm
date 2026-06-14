@@ -37,7 +37,7 @@ export default function CartStatusChangesModalHost() {
             trigger={null}
             open={itemsWithBanners?.length > 0}
             onClose={() => handleDismiss()}
-            className="h-[95dvh] w-full gap-0 overflow-hidden rounded-2xl border-none p-0 lg:h-fit lg:max-h-[90vh] lg:w-[calc(100%-2rem)] lg:max-w-[42rem]"
+            className="h-[95dvh] z-[99] w-full gap-0 overflow-hidden rounded-2xl border-none p-0 lg:h-fit lg:max-h-[90vh] lg:w-[calc(100%-2rem)] lg:max-w-[42rem]"
         />
     )
 }
