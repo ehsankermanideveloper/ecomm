@@ -164,6 +164,7 @@ function festivalFormattedToPLP(
 
 export function dealToPLP(product: DiscountedProduct): ProductPLP {
     return {
+        activeStoreCount: product?.activeStoreCount,
         title: product.title,
         productName: product.productName,
         productCode: product.productCode,
@@ -198,6 +199,7 @@ export function catsWidget(
 ): ProductCategoryWidget {
     const rows = [...widget.data].sort((a, b) => a.priority - b.priority)
     const data: ProductPLP[] = rows.map((c) => ({
+        activeStoreCount: c?.activeStoreCount??0,
         slug: c.slug,
         name: c.name,
         image: c.image

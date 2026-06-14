@@ -8,7 +8,7 @@ import useSelectedCity from '@/feature/customerCity/hooks/useSelectedCity'
 
 export interface ShowCitiesProps {
     cities: Cities[]
-    activeStoreCount?: number
+    activeStoreCount: number
     storeName?: string
     className?: string
 }
@@ -17,11 +17,10 @@ const ShowCities: FC<ShowCitiesProps> = ({
     cities,
     storeName,
     className,
+    activeStoreCount,
 }) => {
     const t = useTranslations()
     const { city } = useSelectedCity()
-
-    if (!cities?.length) return null
 
     const firstCityName = cities[0]?.name ?? ''
     const otherCount = cities.length - 1
@@ -31,10 +30,26 @@ const ShowCities: FC<ShowCitiesProps> = ({
             ? firstCityName
             : `${firstCityName} ${t('and')} ${otherCount} ${t('otherCitiesLabel')}`
 
+    if (activeStoreCount && activeStoreCount > 1)
+        return (
+            <div
+                className={cn(
+                    'flex flex-wrap items-baseline gap-2 text-sm font-medium',
+                    className
+                )}
+            >
+                <span className="text-grayscale-950">{t('stuck-on')}:</span>
+                <span className="font-medium text-error-600">
+                    {activeStoreCount}
+                    {t.rich('city')}
+                </span>
+            </div>
+        )
+    if (!cities?.length) return null
     return (
         <div
             className={cn(
-                'flex flex-wrap items-baseline gap-1 text-sm',
+                'flex flex-wrap items-baseline gap-2 text-sm',
                 className
             )}
         >
@@ -42,7 +57,7 @@ const ShowCities: FC<ShowCitiesProps> = ({
                 {city?.id === cities[0]?.id || cities?.length === 1 ? (
                     <span className="text-xs text-error-600">
                         <span className="text-grayscale-950">
-                            {t('stuck-on')}{' '}
+                            {t('stuck-on')}:
                         </span>
                         {t.rich('store-in-city', {
                             store: () => (
