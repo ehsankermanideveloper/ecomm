@@ -6,7 +6,6 @@ import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google'
 import RouteTransitionLoading from '@/components/loading/RouteTransitionLoading'
 import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
 import AddToCartSuccessModalHost from '@/components/checkout/addTocartModal/AddToCartSuccessModalHost'
-import CartStatusChangesModalHost from '@/components/checkout/cartStatusChangesModal/CartStatusChangesModalHost'
 import ShowModalWithRedux from '@/components/ShowModalWithRedux/ShowModalWithRedux'
 
 import { Locale, routing } from '@/i18n/routing'
