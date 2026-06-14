@@ -32,18 +32,14 @@ import {
     CheckoutSkeleton,
     CheckoutStepsSkeleton,
 } from '@/components/checkout/cart/CheckoutSkeleton'
-import { StepKey, STEPS } from '@/components/checkout/cart/Cart';
-
-
-
+import { StepKey, STEPS } from '@/components/checkout/cart/Cart'
+import CartStatusChangesModalHost from '@/components/checkout/cartStatusChangesModal/CartStatusChangesModalHost'
 enum HeaderContent {
     'cart' = '',
     'address' = 'Select Shipping Address',
     'delivery' = 'Select Delivery Method',
     'payment' = 'Select Payment Method',
 }
-
-
 
 export default function Address({ step }: { step: StepKey }) {
     const { setModal } = useShowModal()
@@ -52,7 +48,6 @@ export default function Address({ step }: { step: StepKey }) {
     const { status: userStatus } = useUserData()
     const router = useRouter()
     const { isDesktop, mounted } = useResponsive()
-
 
     const t = useTranslations()
     const { cart, refetch, addRecipientInfo } = useCartActions()
@@ -227,6 +222,7 @@ export default function Address({ step }: { step: StepKey }) {
                         'fixed bottom-0 left-0 right-0 top-0 z-[51] overflow-y-auto bg-white'
                 )}
             >
+                <CartStatusChangesModalHost />
                 {currentStep === 'cart' ? (
                     <HeaderMobileMinimal />
                 ) : (
