@@ -357,11 +357,39 @@ export default function useFilterQuery(searchName?: string | null) {
 
     const [debouncedQuery] = useDebounceValue(immediateQuery, 800)
 
+    const numberOfFilters = () => {
+        const grouped = attributes?.reduce<Record<string, AttributeProps[]>>(
+            (acc, item) => {
+                if (!acc[item.f]) {
+                    acc[item.f] = []
+                }
+
+                acc[item.f].push(item)
+
+                console.log({ acc })
+                return acc
+            },
+            {}
+        )
+
+        const attributeNum = Object.keys(grouped)?.length ?? 0
+        const brandNum = brands?.length > 0 ? 1 : 0
+        const citiesNum = cityIds?.length > 0 ? 1 : 0
+        const priceNum = price?.max || price?.min ? 1 : 0
+
+        return (
+            Number(attributeNum ?? 0) +
+            Number(brandNum ?? 0) +
+            Number(citiesNum ?? 0) +
+            Number(priceNum ?? 0)
+        )
+    }
+
     // -------------------- return --------------------
 
     return {
         sort,
-
+        numberOfFilters: numberOfFilters(),
         setSort: (sortOption: string) => addFilter('sort', sortOption),
 
         param: (key: string) => searchParams.get(key),
@@ -405,7 +433,9 @@ export default function useFilterQuery(searchName?: string | null) {
         clearCategoryFilter: (category: string) =>
             setFiltersOnUrl({
                 ...filters,
-                categoryIds: filters?.categoryIds?.filter((b) => b !== category),
+                categoryIds: filters?.categoryIds?.filter(
+                    (b) => b !== category
+                ),
             }),
 
         clearAllAttributeFilter: () => clearFilter('attributes'),
