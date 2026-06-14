@@ -1,27 +1,46 @@
-import { useMutation } from '@tanstack/react-query'
+import fetchWithAuth from "@/queries/fetchWithAuth/fetchWithAuth";
+import { useMutation } from "@tanstack/react-query";
+import { Response } from "@/queries/types";
 
-const GOOGLE_MAPS_API_KEY = process.env.NEXT_PUBLIC_GOOGLE_API_MAP as string
-interface ReverseGeocodeProps {
-    lat: number
-    lng: number
-}
+type ReverseGeocodeProps = {
+  lat: number;
+  long: number;
+  cityId?: string;
+};
+
+type ReverseGeocodeResult = {
+  address: string;
+  location: {
+    country: {
+      name: string;
+      id: string;
+    };
+    state: {
+      name: string;
+      id: string;
+    };
+    city: {
+      name: string;
+      id: string;
+      zipCode: number;
+    };
+  };
+};
+
+const getAddressAPI = async ({
+  lat,
+  long,
+  cityId,
+}: ReverseGeocodeProps): Promise<Response<ReverseGeocodeResult>> => {
+  const response = await fetchWithAuth(
+    `/locations/maps/lat-lng?lat=${lat}&long=${long}${cityId ? "&cityId=" + cityId : ""}`
+  );
+
+  return response.json();
+};
 
 export default function useMapReverseGeocode() {
-    return useMutation({
-        mutationFn: async ({ lat, lng }: ReverseGeocodeProps) => {
-            try {
-                const response = await fetch(
-                    `https://maps.googleapis.com/maps/api/geocode/json?latlng=${lat},${lng}&key=${GOOGLE_MAPS_API_KEY}`
-                )
-                const data = await response.json()
-                if (data?.status === 'OK' && data.results.length > 0) {
-                    return data?.results[0].formatted_address
-                } else {
-                    return 'Address not found'
-                }
-            } catch (error) {
-                return 'Error retrieving address'
-            }
-        },
-    })
+  return useMutation({
+    mutationFn: getAddressAPI,
+  });
 }

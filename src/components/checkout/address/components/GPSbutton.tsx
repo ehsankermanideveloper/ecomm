@@ -17,16 +17,19 @@ export default function GPSbutton({ className, onChangeValue }: Props) {
                 (position) => {
                     mutateAsync({
                         lat: position.coords.latitude,
-                        lng: position.coords.longitude,
+                        long: position.coords.longitude,
                     }).then((res) => {
-                        if (onChangeValue) onChangeValue(res)
+                        if (onChangeValue && res?.result?.address)
+                            onChangeValue(res?.result?.address)
                     })
                 },
                 (error) => {
                     console.error('Error getting location:', error.message)
                 }
             )
-        } 
+        } else {
+            console.log('Geolocation is not supported by this browser.')
+        }
     }, ['geolocation'])
     return (
         <Button
