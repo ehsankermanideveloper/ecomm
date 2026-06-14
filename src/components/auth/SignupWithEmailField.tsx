@@ -8,6 +8,10 @@ import { Button } from '../ui/button'
 import useParams, { ParamsEnum } from './hooks/useParams'
 
 import { emailRegex } from '@/lib/regex'
+import {
+    usePersonNameValidationMessages,
+    validatePersonName,
+} from '@/lib/validatePersonName'
 import { TypeOfAction, UserAgeRangeEnum } from '@/queries/auth'
 import { signupAPI } from '@/queries/auth/SignUp'
 import { Response } from '@/queries/types'
@@ -50,6 +54,7 @@ interface IFormInput {
 
 const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
     const t = useTranslations()
+    const personNameMessages = usePersonNameValidationMessages()
     const { setModal } = useShowModal()
     const dir = useDir()
     const dispatch = useAppDispatch()
@@ -66,8 +71,10 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
         register,
         getValues,
         handleSubmit,
-        formState: { errors },
-    } = useForm<IFormInput>()
+        formState: { errors, isValid },
+    } = useForm<IFormInput>({
+        mode: 'onChange',
+    })
 
     // useTokenRedirect(token)
 
@@ -113,10 +120,15 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
         email,
         ageRange,
     }) => {
-        if (token && (!email || email?.length === 0))
-            mutate({ birthDate, firstName, lastName, token, ageRange })
-        else if (token && email)
-            mutate({ birthDate, firstName, lastName, email, token, ageRange })
+        const payload = {
+            birthDate,
+            firstName: firstName.trim(),
+            lastName: lastName.trim(),
+            token,
+            ageRange,
+        }
+        if (token && (!email || email?.length === 0)) mutate(payload)
+        else if (token && email) mutate({ ...payload, email })
     }
 
     const validateInput = (value?: string) => {
@@ -151,6 +163,8 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
                         message: t('ThisFieldIsRequired'),
                         value: true,
                     },
+                    validate: (v) =>
+                        validatePersonName(v, personNameMessages),
                 })}
                 error={errors?.firstName?.message}
             />
@@ -164,6 +178,8 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
                         message: t('ThisFieldIsRequired'),
                         value: true,
                     },
+                    validate: (v) =>
+                        validatePersonName(v, personNameMessages),
                 })}
                 error={errors?.lastName?.message}
             />
@@ -239,6 +255,8 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
             <Button
                 onClick={handleSubmit(onSubmit)}
                 type="button"
+                loading={isPending}
+                disabled={!isValid || isPending}
                 className="float-right mt-4 h-10 w-full rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:text-lg"
             >
                 {t('sign-up')}

@@ -292,6 +292,7 @@ export default function NewReviewTab({ searchValue = '' }: { searchValue?: strin
                                             ? undefined
                                             : t('writeAReview')
                                     }
+                                    mobileBodyScroll
                                     trigger={
                                         <Button
                                             className="flex w-[80%] md:w-full items-center justify-center gap-2 bg-primary-600 py-2.5 text-sm text-white hover:bg-primary-700"

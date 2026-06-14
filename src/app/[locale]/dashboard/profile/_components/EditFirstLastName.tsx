@@ -3,6 +3,10 @@ import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import { Button } from '@/components/ui/button'
 import useResponsive from '@/lib/useResponsive'
 import {
+    usePersonNameValidationMessages,
+    validatePersonName,
+} from '@/lib/validatePersonName'
+import {
     default as useUser,
     default as useUserData,
 } from '@/queries/user/useUserData'
@@ -21,6 +25,7 @@ interface IFormInput {
 
 const EditFirstLastName: FC<EditFirstLastNameProps> = ({ handleClose }) => {
     const t = useTranslations()
+    const personNameMessages = usePersonNameValidationMessages()
     const { isDesktop } = useResponsive()
     const { updateUserData, user: userData } = useUserData()
 
@@ -30,8 +35,9 @@ const EditFirstLastName: FC<EditFirstLastNameProps> = ({ handleClose }) => {
         register,
         handleSubmit,
         setValue,
-        formState: { errors },
+        formState: { errors, isValid },
     } = useForm<IFormInput>({
+        mode: 'onChange',
         defaultValues: {
             firstName: userData?.user?.firstName ?? '',
             lastName: userData?.user?.lastName ?? '',
@@ -40,13 +46,20 @@ const EditFirstLastName: FC<EditFirstLastNameProps> = ({ handleClose }) => {
 
     useEffect(() => {
         if (userData) {
-            setValue('firstName', userData?.user?.firstName ?? '')
-            setValue('lastName', userData?.user?.lastName ?? '')
+            setValue('firstName', userData?.user?.firstName ?? '', {
+                shouldValidate: true,
+            })
+            setValue('lastName', userData?.user?.lastName ?? '', {
+                shouldValidate: true,
+            })
         }
     }, [userData])
 
     const onSubmit: SubmitHandler<IFormInput> = async (data) => {
-        updateUserData(data)
+        updateUserData({
+            firstName: data.firstName.trim(),
+            lastName: data.lastName.trim(),
+        })
         refetch()
         handleClose?.()
     }
@@ -72,6 +85,8 @@ const EditFirstLastName: FC<EditFirstLastNameProps> = ({ handleClose }) => {
                 label={t('first-name')}
                 {...register('firstName', {
                     required: t('first-name-required'),
+                    validate: (v) =>
+                        validatePersonName(v, personNameMessages),
                 })}
                 error={errors?.firstName?.message}
             />
@@ -79,6 +94,8 @@ const EditFirstLastName: FC<EditFirstLastNameProps> = ({ handleClose }) => {
             <InputWithActionButton
                 {...register('lastName', {
                     required: t('last-name-required'),
+                    validate: (v) =>
+                        validatePersonName(v, personNameMessages),
                 })}
                 placeholder={t('last-name')}
                 label={t('last-name')}
@@ -87,6 +104,7 @@ const EditFirstLastName: FC<EditFirstLastNameProps> = ({ handleClose }) => {
             <Button
                 type="submit"
                 variant="default"
+                disabled={!isValid}
                 className="w-full rounded-xl max-md:mt-auto"
             >
                 {t('save')}

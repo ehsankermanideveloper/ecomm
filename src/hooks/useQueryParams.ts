@@ -1,5 +1,6 @@
 'use client'
 
+import { withRouteLoadingSuppressed } from '@/lib/routeTransitionLoadingGuard'
 import { useCallback, useEffect, useState } from 'react'
 
 interface SetParamProps {
@@ -32,7 +33,9 @@ export default function useQueryParamsNoReload() {
 
         const newUrl = search ? `${base}?${search}${hash}` : `${base}${hash}`
 
-        window.history.replaceState(null, '', newUrl)
+        withRouteLoadingSuppressed(() => {
+            window.history.replaceState(null, '', newUrl)
+        })
         setParams(newParams)
     }, [window])
 

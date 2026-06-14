@@ -9,12 +9,12 @@ const InputWithActionButton = forwardRef<
     return (
         <div
             className={cn(
-                'relative z-20 flex w-full flex-col gap-1',
+                'relative  flex w-full flex-col gap-1',
                 className
             )}
         >
             {label && (
-                <label className="text-sm font-semibold text-grayscale-950">
+                <label className="text-sm font-semibold text-grayscale-700">
                     {label}
                     {required && <span className="text-error-600">*</span>}
                 </label>
