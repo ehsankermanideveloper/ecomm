@@ -6,6 +6,7 @@ import Breadcrumb, { type BreadcrumbItem } from '@/components/breadcrumb'
 import { MobileFilterLayout } from '@/components/productList/filters/mobileFilterLayout'
 import ChangeProductDirectionItem from '@/components/productList/products/ChangeProductDirectionItem'
 import useFilterQuery from '@/hooks/useFilterQuery'
+import { normalizeRouteSlug } from '@/lib/normalizeRouteSlug'
 import type { ResultPLP } from '@/queries/productList/getProductList'
 import type { Response } from '@/queries/types'
 import { useTranslations } from 'next-intl'
@@ -30,7 +31,8 @@ export default function BrandPage({
     initialData,
     initialFetchSort = '',
 }: BrandPageProps) {
-    const { slug } = useParams()
+    const { slug: rawSlug } = useParams()
+    const slug = rawSlug ? normalizeRouteSlug(String(rawSlug)) : ''
 
     const { sort, query } = useFilterQuery()
     const t = useTranslations()
@@ -45,7 +47,7 @@ export default function BrandPage({
         isLoading,
     } = useBrandSearch({
         query,
-        slug: slug as string,
+        slug,
         initialData: canUseServerFirstPage ? initialData : undefined,
     })
 

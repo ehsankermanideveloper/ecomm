@@ -17,9 +17,10 @@ export default function GPSbutton({ className, onChangeValue }: Props) {
                 (position) => {
                     mutateAsync({
                         lat: position.coords.latitude,
-                        lng: position.coords.longitude,
+                        long: position.coords.longitude,
                     }).then((res) => {
-                        if (onChangeValue) onChangeValue(res)
+                        if (onChangeValue && res?.result?.address)
+                            onChangeValue(res?.result?.address)
                     })
                 },
                 (error) => {

@@ -4,6 +4,7 @@ import ContainerPrimary from '@/components/containers/primary'
 import { getCustomerCityIdFromServerCookies } from '@/feature/customerCity/cookie.server'
 import { routing } from '@/i18n/routing'
 import { altLang } from '@/lib/altLang'
+import { encodeSlugForApi, normalizeRouteSlug } from '@/lib/normalizeRouteSlug'
 import { getPathname } from '@/navigation'
 import { ResultPLP } from '@/queries/productList/getProductList'
 import { Response } from '@/queries/types'
@@ -73,7 +74,11 @@ async function fetchBrandFromListBySlug({
             }
         ).then((r) => r.json())
 
-        const match = data?.result?.find((item) => item.slug === slug)
+        const match = data?.result?.find(
+            (item) =>
+                item.slug &&
+                normalizeRouteSlug(item.slug) === normalizeRouteSlug(slug)
+        )
         if (match) return match
 
         const pageLength = data?.result?.length ?? 0
@@ -109,7 +114,7 @@ async function fetchBrand({
     slug: string
     locale: string
 }): Promise<Response<IBrandData> | undefined> {
-    return fetch(`${apiBase}/v1/brands/slug/${slug}`, {
+    return fetch(`${apiBase}/v1/brands/slug/${encodeSlugForApi(slug)}`, {
         headers: { 'Accept-Language': locale },
         next: { revalidate: 24 * 60 * 60 },
     }).then((r) => r.json())
@@ -135,7 +140,7 @@ async function fetchInitialProducts({
     const sortParam = sort ? `&sort=${encodeURIComponent(sort)}` : ''
 
     return fetch(
-        `${apiBase}/v1/brands/products/slug/${slug}?size=${size}&offset=0${sortCityParam}${sortParam}`,
+        `${apiBase}/v1/brands/products/slug/${encodeSlugForApi(slug)}?size=${size}&offset=0${sortCityParam}${sortParam}`,
         {
             headers: { 'Accept-Language': locale },
             next: { revalidate: 24 * 60 * 60 },
@@ -148,7 +153,8 @@ export async function generateMetadata({
 }: {
     params: { slug: string; locale: string }
 }) {
-    const { slug, locale } = params
+    const slug = normalizeRouteSlug(params.slug)
+    const { locale } = params
     const t = await getTranslations({ locale })
 
     const brandData = await fetchBrand({ locale, slug })
@@ -168,10 +174,14 @@ export async function generateMetadata({
         brand.metaDescription?.trim() ||
         t('brandMetaDescription', { name: displayName })
 
-    const canonical =
-        locale === routing.defaultLocale
-            ? `/brand/${slug}`
-            : `/${locale}/brand/${slug}`
+    const canonical = getPathname({
+        locale,
+        href: { pathname: '/brand/[slug]', params: { slug } },
+    })
+    const defaultLocaleBrandPath = getPathname({
+        locale: routing.defaultLocale,
+        href: { pathname: '/brand/[slug]', params: { slug } },
+    })
 
     const keywords = brand.seoKeywords
         ? brand.seoKeywords.split(',').map((k) => k.trim())
@@ -182,7 +192,7 @@ export async function generateMetadata({
         description,
         alternates: {
             canonical,
-            languages: altLang(`/brand/${slug}`),
+            languages: altLang(defaultLocaleBrandPath),
         },
         openGraph: {
             type: 'website',
@@ -224,7 +234,8 @@ export default async function Page({
     params: { slug: string; locale: string }
     searchParams?: { sort?: string | string[] }
 }) {
-    const { slug, locale } = params
+    const slug = normalizeRouteSlug(params.slug)
+    const { locale } = params
     const sortParam = searchParams?.sort
     const sort =
         typeof sortParam === 'string'

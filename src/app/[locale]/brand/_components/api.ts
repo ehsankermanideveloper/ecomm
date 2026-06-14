@@ -7,6 +7,7 @@ import { Response } from '@/queries/types'
 export type ProductListDataType = Response<ResultPLP>
 
 import { getCustomerCityIdFromCookie } from '@/feature/customerCity'
+import { encodeSlugForApi } from '@/lib/normalizeRouteSlug'
 import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
 
 type Props = {
@@ -38,7 +39,7 @@ export const getProductsByBrandSlug = async ({
     })
     if (sort) baseParams.set('sort', sort)
     const queryPrefix = query ? `${query}&` : ''
-    const searchUrl = `/v1/brands/products/slug/${slug}?${queryPrefix}${baseParams.toString()}${sortCityParam}`
+    const searchUrl = `/v1/brands/products/slug/${encodeSlugForApi(slug!)}?${queryPrefix}${baseParams.toString()}${sortCityParam}`
 
     return fetchWithAuth(searchUrl).then((r) => r.json())
 }
