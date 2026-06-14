@@ -32,9 +32,7 @@ import {
     CheckoutSkeleton,
     CheckoutStepsSkeleton,
 } from '@/components/checkout/cart/CheckoutSkeleton'
-import { StepKey, STEPS } from '@/components/checkout/cart/Cart';
-
-
+import { StepKey, STEPS } from '@/components/checkout/cart/Cart'
 
 enum HeaderContent {
     'cart' = '',
@@ -42,8 +40,6 @@ enum HeaderContent {
     'delivery' = 'Select Delivery Method',
     'payment' = 'Select Payment Method',
 }
-
-
 
 export default function Address({ step }: { step: StepKey }) {
     const { setModal } = useShowModal()
@@ -53,7 +49,6 @@ export default function Address({ step }: { step: StepKey }) {
     const router = useRouter()
     const { isDesktop, mounted } = useResponsive()
 
-
     const t = useTranslations()
     const { cart, refetch, addRecipientInfo } = useCartActions()
     const [currentStep, setCurrentStep] = useState<StepKey>(StepKey.cart)
@@ -62,17 +57,19 @@ export default function Address({ step }: { step: StepKey }) {
     const { setHeader } = useContext(dashboardCTX) || {}
     const prevStepRef = useRef<string | undefined>(undefined)
 
-    const methods = useForm<AddRecipientInfoAPIProps>({
-        defaultValues: {
+    const methods = useForm<AddRecipientInfoAPIProps>()
+
+    useEffect(() => {
+        methods.reset({
             recipient: {
-                isRecipientMyself: false,
+                isRecipientMyself: cart?.address?.isRecipientMyself ?? false,
                 name: cart?.address?.name,
                 phone: cart?.address?.phoneFormatted,
             },
 
             deliveryDescription: cart?.address?.deliveryDescription || '',
-        },
-    })
+        })
+    }, [cart?.address])
 
     useEffect(() => {
         if (prevStepRef.current !== (step as string | undefined)) {

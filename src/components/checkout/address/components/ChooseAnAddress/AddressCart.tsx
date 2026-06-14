@@ -264,8 +264,8 @@ export default function AddressCart({
                         loading="lazy"
                         src={getMapUrl(location?.latitude, location?.longitude)}
                         alt={`${label} map`}
-                        width={isSelect ? 128 : isPreview ? 120 : 80}
-                        height={isSelect ? 128 : isPreview ? 120 : 80}
+                        width={80}
+                        height={80}
                         className="hidden aspect-square rounded-lg object-cover lg:block"
                     />
 
@@ -277,8 +277,8 @@ export default function AddressCart({
                             <Location size={16} variant="Outline" />
                             <span>{`${city?.name}, ${country?.name} ${postalCode ?? ''}`}</span>
                         </div>
-                        {isSelect && <UserInfo />}
-                        {isPreview && <UserInfo />}
+                        {/* {isSelect && <UserInfo />} */}
+                        {/* {isPreview && <UserInfo />} */}
 
                         <MapPreviewMarker
                             addressName={postalAddress}

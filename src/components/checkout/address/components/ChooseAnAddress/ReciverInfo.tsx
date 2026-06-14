@@ -1,26 +1,68 @@
 import { Checkbox } from '@/components/ui/checkbox'
 import { useTranslations } from 'next-intl'
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useMemo } from 'react'
 
 import { InputWithActionButton } from '@/components/form/inputWithActionButton'
 import { PhoneNumberInput } from '@/components/form/phoneNumberInput'
 import { Textarea } from '@/components/ui/textarea'
 import { cn } from '@/lib/utils'
 import { useAddresses } from '@/queries/addresses/addresses'
-import { AddRecipientInfoAPIProps } from '@/queries/cart/useCart'
+import {
+    AddRecipientInfoAPIProps,
+    useCartActions,
+} from '@/queries/cart/useCart'
+import { PhoneNumber } from '@/queries/types'
 import useUserData from '@/queries/user/useUserData'
-import { Controller, useFormContext } from 'react-hook-form'
+import { Controller, useFormContext, useWatch } from 'react-hook-form'
+import { name } from 'next/dist/telemetry/ci-info'
+
+function getRecipientPhoneFromUser(
+    user?: {
+        phone?: string
+        phoneFormatted?: PhoneNumber
+    } | null
+): PhoneNumber | undefined {
+    if (user?.phoneFormatted?.phoneNumber) {
+        return {
+            phonePrefix: user.phoneFormatted.phonePrefix || '+93',
+            phoneNumber: user.phoneFormatted.phoneNumber,
+        }
+    }
+
+    const rawPhone = user?.phone?.trim()
+    if (!rawPhone) return undefined
+
+    const normalized = rawPhone.replace(/[\s-]/g, '')
+
+    if (normalized.startsWith('+93')) {
+        return { phonePrefix: '+93', phoneNumber: normalized.slice(3) }
+    }
+
+    if (normalized.startsWith('93') && normalized.length > 9) {
+        return { phonePrefix: '+93', phoneNumber: normalized.slice(2) }
+    }
+
+    return {
+        phonePrefix: '+93',
+        phoneNumber: normalized.replace(/^0+/, ''),
+    }
+}
 
 export default function ReceiverInfo() {
     const t = useTranslations()
     const { user, userData } = useUserData()
-
+    const { cart } = useCartActions()
     const lastName = userData?.lastName
     const firstName = userData?.firstName
-    const phone = userData?.phoneFormatted
-    const canGetRecipientInfoFromUserData = user?.isAfgPhone
-
-   
+    const phone = useMemo(
+        () => getRecipientPhoneFromUser(userData),
+        [
+            userData?.phone,
+            userData?.phoneFormatted?.phonePrefix,
+            userData?.phoneFormatted?.phoneNumber,
+        ]
+    )
+    const canGetRecipientInfoFromUserData = !!user?.isAfgPhone
 
     const { countries } = useAddresses()
 
@@ -33,37 +75,62 @@ export default function ReceiverInfo() {
 
     const { control, setValue, watch } =
         useFormContext<AddRecipientInfoAPIProps>()
+    const isRecipientMyself = useWatch({
+        control,
+        name: 'recipient.isRecipientMyself',
+    })
+
+    const fillRecipientFromUserData = useCallback(() => {
+        if (
+            !canGetRecipientInfoFromUserData ||
+            !watch('recipient.phone.phoneNumber')
+        )
+            return
+
+        if (firstName || lastName) {
+            setValue('recipient.isRecipientMyself', true)
+            setValue(
+                'recipient.name',
+                `${firstName ?? ''} ${lastName ?? ''}`.trim(),
+                { shouldDirty: true, shouldValidate: true }
+            )
+        }
+
+        if (phone) {
+            setValue('recipient.isRecipientMyself', true)
+            setValue('recipient.phone', phone, {
+                shouldDirty: true,
+                shouldValidate: true,
+            })
+        }
+    }, [canGetRecipientInfoFromUserData, firstName, lastName, phone, setValue])
 
     const onFocusScroll = (e: React.FocusEvent<HTMLElement>) => {
         e.currentTarget.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
     }
 
-    useEffect(() => {
-        if (
-            watch('recipient.isRecipientMyself') &&
-            canGetRecipientInfoFromUserData &&
-            phone
-        ) {
-            setValue('recipient.name', `${firstName} ${lastName}`.trim())
-            setValue('recipient.phone', phone)
-        }
-    }, [
-        watch('recipient.isRecipientMyself'),
-        canGetRecipientInfoFromUserData,
-        firstName,
-        lastName,
-        phone,
-    ])
+    // useEffect(() => {
+    //     if (canGetRecipientInfoFromUserData && phone) {
+    //         fillRecipientFromUserData()
+    //     }
+    // }, [
+    //     canGetRecipientInfoFromUserData,
+    //     phone,
+    //     fillRecipientFromUserData,
+    //     setValue,
+    // ])
 
     return (
         <div className="flex flex-col gap-2">
             <label className="flex items-center gap-2">
                 <Checkbox
-                    checked={watch('recipient.isRecipientMyself')}
+                    checked={!!isRecipientMyself}
                     disabled={!canGetRecipientInfoFromUserData}
-                    onCheckedChange={(checked) =>
-                        setValue('recipient.isRecipientMyself', !!checked)
-                    }
+                    onCheckedChange={(checked) => {
+                        const isChecked = !!checked
+                        setValue('recipient.isRecipientMyself', isChecked)
+                        if (isChecked) fillRecipientFromUserData()
+                    }}
                 />
                 <span className="text-grayscale-950">
                     {t('recipient-myself')}
@@ -80,9 +147,9 @@ export default function ReceiverInfo() {
                             error={error?.message}
                             label={t('name')}
                             placeholder={t('name-placeholder')}
-                            disabled={watch('recipient.isRecipientMyself')}
+                            disabled={!!isRecipientMyself}
                             className={cn(
-                                watch('recipient.isRecipientMyself') &&
+                                isRecipientMyself &&
                                     'bg-grayscale-50 text-grayscale-600'
                             )}
                             {...field}
@@ -120,22 +187,24 @@ export default function ReceiverInfo() {
                     }}
                     render={({ field, fieldState: { error } }) => (
                         <PhoneNumberInput
-                            defaultPhonePrefix={field?.value?.phonePrefix}
-                            defaultValue={field?.value?.phoneNumber}
+                            defaultPhonePrefix={
+                                field.value?.phonePrefix || phone?.phonePrefix
+                            }
+                             value={field.value?.phoneNumber}
                             onChangeValue={(value) => {
+                                console.log({value})
                                 field.onChange({
                                     phonePrefix: value?.country?.phonePrefix,
                                     phoneNumber: value?.number,
                                 })
-                                console.log({ value })
                             }}
                             error={error?.message}
                             label={t('phone-number')}
                             placeholder={`+93 ${afghanistanPhoneValidation?.placeHolder ?? '701234567'}`}
-                            disabled={watch('recipient.isRecipientMyself')}
+                            disabled={!!isRecipientMyself}
                             className={cn(
                                 'my-1',
-                                watch('recipient.isRecipientMyself') &&
+                                isRecipientMyself &&
                                     'bg-grayscale-50 text-grayscale-600'
                             )}
                             dir="ltr"

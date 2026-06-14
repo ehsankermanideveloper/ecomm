@@ -48,6 +48,7 @@ export type PhoneNumberInputProps = {
 const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
     (
         {
+            disabled,
             icon,
             required,
             label,
@@ -67,14 +68,16 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
     ) => {
         const t = useTranslations()
         const [country, setCountry] = useState<CountryType>()
-        const [number, setNumber] = useState<string>()
+        const [internalNumber, setInternalNumber] = useState('')
         const [errorState, setErrorState] = useState<string | false>(false)
         const errorMessage = t('phone-valid')
         const dir = useDir()
+        const isControlled = value !== undefined
+        // const displayValue = isControlled
+        //     ? (value ?? '')
+        //     : internalNumber || defaultValue || ''
 
-        console.log({ defaultPhonePrefix, defaultValue, number, country })
-
-        const { data: countries, isSuccess } = useQuery({
+        const { data: countries } = useQuery({
             queryKey: ['countries'],
             queryFn: async (): Promise<Response<CountryType[]>> => {
                 const response = await fetchWithAuth('/v1/locations/countries')
@@ -83,48 +86,51 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
         })
 
         useEffect(() => {
-            if (defaultValue) {
-                const rawValue = defaultValue?.trim() ?? ''
-                setNumber(rawValue)
+            if (!isControlled && defaultValue) {
+                setInternalNumber(defaultValue.trim())
+            } else if (value) {
+                setInternalNumber(value)
             }
-        }, [defaultValue])
+        }, [defaultValue, isControlled, value])
 
         useEffect(() => {
+            if (!countries?.result?.length) return
+
             if (defaultPhonePrefix) {
-                const defaultCountry = countries?.result?.filter(
+                const matchedCountry = countries.result.find(
                     (item) => item.phonePrefix === defaultPhonePrefix
-                )?.[0]
+                )
 
-                if (defaultCountry) setCountry(defaultCountry)
+                if (matchedCountry) {
+                    setCountry(matchedCountry)
+                    return
+                }
             }
-        }, [defaultPhonePrefix])
 
-        useEffect(() => {
-            if (isSuccess) {
-                const defaultCountry = countries?.result?.filter(
-                    (item) =>
-                        item.countryCode === 'AF' || item?.countryCode === 'AFN'
-                )?.[0]
+            const defaultCountry = countries.result.find(
+                (item) =>
+                    item.countryCode === 'AF' || item.countryCode === 'AFN'
+            )
 
-                if (defaultCountry) setCountry(defaultCountry)
-            }
-        }, [isSuccess])
+            if (defaultCountry) setCountry(defaultCountry)
+        }, [defaultPhonePrefix, countries?.result])
 
-        const handleChange = (number: string) => {
+        const propagateChange = (next: string) => {
+            if (!country) return
+
             if (
-                country?.phoneValidation?.regex &&
-                RegExp(country?.phoneValidation?.regex)?.test(
-                    country.phonePrefix + number
+                country.phoneValidation?.regex &&
+                !RegExp(country.phoneValidation.regex).test(
+                    country.phonePrefix + next
                 )
             ) {
-                setErrorState(false)
-                onChangeValue?.({ country, number })
-            } else setErrorState(errorMessage)
-        }
+                setErrorState(errorMessage)
+                return
+            }
 
-        useEffect(() => {
-            if (number && country) handleChange(number)
-        }, [country, number])
+            setErrorState(false)
+            onChangeValue?.({ country, number: next })
+        }
 
         return (
             <div
@@ -149,6 +155,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                     style={{ direction: 'ltr' }}
                 >
                     <Select
+                        disabled={disabled}
                         value={country?.id}
                         onValueChange={(e) => {
                             const selected = countries?.result?.filter(
@@ -177,9 +184,14 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                     </Select>
 
                     <input
+                        disabled={disabled}
                         name="phoneNumber"
-                        value={number}
-                        onChange={(e) => setNumber(e.target.value)}
+                        value={internalNumber}
+                        onChange={(e) => {
+                            const next = e.target.value
+                            setInternalNumber(next)
+                            propagateChange(next)
+                        }}
                         className="h-10 w-full font-normal text-grayscale-950 placeholder:text-[#5F8D98] focus-within:outline-none"
                         type="tel"
                         placeholder={country?.phoneValidation?.placeHolder}
