@@ -1,5 +1,6 @@
 'use client'
 import useHashUrl from '@/hooks/useHashUrl'
+import { withRouteLoadingSuppressed } from '@/lib/routeTransitionLoadingGuard'
 import useLargeScreen from '@/hooks/useLargeScreen'
 import useUrl from '@/hooks/useUrl'
 import { cn } from '@/lib/utils'
@@ -27,7 +28,11 @@ export default function Modal({
     const url = useUrl()
 
     const handleClose = () => {
-        if (typeof window !== undefined) window.history.pushState(null, '', url)
+        if (typeof window !== 'undefined') {
+            withRouteLoadingSuppressed(() => {
+                window.history.pushState(null, '', url)
+            })
+        }
     }
 
     useOnClickOutside(ref, handleClose)

@@ -92,13 +92,17 @@ export default function OTPCode({
                     {t('verification-code-title')}
                 </p>
                 <p className="text-grayscale-700">
-                    {t.rich('verification-code-message', {
-                        phone: () => (
-                            <span className="text-primary-500" dir="ltr">
-                                {userData?.phone}
-                            </span>
-                        ),
-                    })}
+                    <>
+                        {t('We-have-sent-you-a-One-Time-Password-(OTP)-to')}
+
+                        <span className="font-medium text-primary-600">
+                            {userData?.phone}
+                        </span>
+
+                        {t(
+                            'Enter-the-6-digit-code-below-to-verify-and-complete-your-account-setup'
+                        )}
+                    </>
                 </p>
             </div>
             <Controller

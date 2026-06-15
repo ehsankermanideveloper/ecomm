@@ -14,6 +14,7 @@ import { CountryType } from '@/queries/addresses/addresses'
 import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
 import { Response } from '@/queries/types'
 import { useQuery } from '@tanstack/react-query'
+import { set } from 'date-fns'
 import { useTranslations } from 'next-intl'
 import {
     forwardRef,
@@ -40,11 +41,14 @@ export type PhoneNumberInputProps = {
     classNameError?: string
     classNameInput?: string
     value?: string
+    defaultValue?: string
+    defaultPhonePrefix?: string
 } & InputHTMLAttributes<HTMLInputElement>
 
 const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
     (
         {
+            disabled,
             icon,
             required,
             label,
@@ -55,6 +59,8 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
             className,
             classNameLabel,
             classNameError,
+            defaultValue,
+            defaultPhonePrefix = '+93',
             classNameInput,
             ...rest
         },
@@ -62,12 +68,16 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
     ) => {
         const t = useTranslations()
         const [country, setCountry] = useState<CountryType>()
-        const [number, setNumber] = useState<string>()
+        const [internalNumber, setInternalNumber] = useState('')
         const [errorState, setErrorState] = useState<string | false>(false)
         const errorMessage = t('phone-valid')
         const dir = useDir()
+        const isControlled = value !== undefined
+        // const displayValue = isControlled
+        //     ? (value ?? '')
+        //     : internalNumber || defaultValue || ''
 
-        const { data: countries, isSuccess } = useQuery({
+        const { data: countries } = useQuery({
             queryKey: ['countries'],
             queryFn: async (): Promise<Response<CountryType[]>> => {
                 const response = await fetchWithAuth('/v1/locations/countries')
@@ -76,37 +86,63 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
         })
 
         useEffect(() => {
-            if (isSuccess) {
-                const defaultCountry = countries?.result?.filter(
-                    (item) => item.countryCode === 'AF'||item.countryCode === 'AFN'
-                )?.[0]
-
-                if (defaultCountry) setCountry(defaultCountry)
+            if (!isControlled && defaultValue) {
+                setInternalNumber(defaultValue.trim())
+            } else if (value) {
+                setInternalNumber(value)
             }
-        }, [isSuccess])
-
-        const handleChange = (number: string) => {
-            if (
-                country?.phoneValidation?.regex &&
-                RegExp(country?.phoneValidation?.regex)?.test(
-                    country.phonePrefix + number
-                )
-            ) {
-                setErrorState(false)
-                onChangeValue?.({ country, number })
-            } else setErrorState(errorMessage)
-        }
+        }, [defaultValue, isControlled, value])
 
         useEffect(() => {
-            if (number && country) handleChange(number)
-        }, [country, number])
+            if (!countries?.result?.length) return
+
+            if (defaultPhonePrefix) {
+                const matchedCountry = countries.result.find(
+                    (item) => item.phonePrefix === defaultPhonePrefix
+                )
+
+                if (matchedCountry) {
+                    setCountry(matchedCountry)
+                    return
+                }
+            }
+
+            const defaultCountry = countries.result.find(
+                (item) =>
+                    item.countryCode === 'AF' || item.countryCode === 'AFN'
+            )
+
+            if (defaultCountry) setCountry(defaultCountry)
+        }, [defaultPhonePrefix, countries?.result])
+
+        const propagateChange = (next: string) => {
+            if (!country) return
+
+            if (
+                country.phoneValidation?.regex &&
+                !RegExp(country.phoneValidation.regex).test(
+                    country.phonePrefix + next
+                )
+            ) {
+                setErrorState(errorMessage)
+                return
+            }
+
+            setErrorState(false)
+            onChangeValue?.({ country, number: next })
+        }
 
         return (
             <div
                 className={cn('relative flex w-full flex-col gap-1', className)}
             >
                 {label && (
-                    <Label className={cn(classNameLabel)}>
+                    <Label
+                        className={cn(
+                            'text-sm font-semibold text-grayscale-700',
+                            classNameLabel
+                        )}
+                    >
                         {label}
                         {required && <span className="text-error-600">*</span>}
                     </Label>
@@ -119,6 +155,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                     style={{ direction: 'ltr' }}
                 >
                     <Select
+                        disabled={disabled}
                         value={country?.id}
                         onValueChange={(e) => {
                             const selected = countries?.result?.filter(
@@ -145,10 +182,16 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                             </SelectGroup>
                         </SelectContent>
                     </Select>
+
                     <input
+                        disabled={disabled}
                         name="phoneNumber"
-                        value={value}
-                        onChange={(e) => setNumber(e.target.value)}
+                        value={internalNumber}
+                        onChange={(e) => {
+                            const next = e.target.value
+                            setInternalNumber(next)
+                            propagateChange(next)
+                        }}
                         className="h-10 w-full font-normal text-grayscale-950 placeholder:text-[#5F8D98] focus-within:outline-none"
                         type="tel"
                         placeholder={country?.phoneValidation?.placeHolder}

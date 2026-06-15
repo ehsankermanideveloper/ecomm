@@ -14,6 +14,8 @@ import Image from 'next/image'
 import { useCallback, useState } from 'react'
 import { toast } from 'react-toastify'
 import AddNewAddressModal from '../AddNewAddressModal'
+
+import ReceiverInfo from './ReciverInfo'
 const googleApiKey = process.env.NEXT_PUBLIC_GOOGLE_API_MAP
 
 type Props = {
@@ -201,9 +203,10 @@ export default function AddressCart({
                 onClose={() => {
                     setActionType(undefined)
                 }}
-                modalName={isDesktop ? undefined : t('Edit-Address')}
+                modalName={isDesktop ? undefined : t('address-update')}
                 desktopWidth="max-w-[40rem]"
                 desktopHeight="max-h-[92vh]"
+                mobileBodyScroll
                 className="z-[99]"
                 contentClassName="flex flex-col h-full"
             >
@@ -215,7 +218,7 @@ export default function AddressCart({
                             setActionType(undefined)
                             await refetchCart()
                         }}
-                        className="h-full px-4"
+                        className={cn('h-full', isDesktop ? 'px-4' : 'px-0')}
                     />
                 )}
             </ResponsiveModal>
@@ -261,8 +264,8 @@ export default function AddressCart({
                         loading="lazy"
                         src={getMapUrl(location?.latitude, location?.longitude)}
                         alt={`${label} map`}
-                        width={isSelect ? 128 : isPreview ? 120 : 80}
-                        height={isSelect ? 128 : isPreview ? 120 : 80}
+                        width={80}
+                        height={80}
                         className="hidden aspect-square rounded-lg object-cover lg:block"
                     />
 
@@ -274,8 +277,8 @@ export default function AddressCart({
                             <Location size={16} variant="Outline" />
                             <span>{`${city?.name}, ${country?.name} ${postalCode ?? ''}`}</span>
                         </div>
-                        {isSelect && <UserInfo />}
-                        {isPreview && <UserInfo />}
+                        {/* {isSelect && <UserInfo />} */}
+                        {/* {isPreview && <UserInfo />} */}
 
                         <MapPreviewMarker
                             addressName={postalAddress}
@@ -284,7 +287,9 @@ export default function AddressCart({
                     </div>
                 </div>
 
-                {isSelect && <DeliveryDescription />}
+                {isSelect && <ReceiverInfo />}
+
+                {/* {isSelect && <DeliveryDescription />} */}
                 {isPreview && <DeliveryDescription />}
             </div>
         </>

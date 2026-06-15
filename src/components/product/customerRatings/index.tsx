@@ -1,18 +1,18 @@
 'use client'
 import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
-import Modal2 from '@/components/modals/modal2'
+import ResponsiveModal from '@/components/modals/responsive-modal'
 import ModalWriteReview from '@/components/modals/writeReview'
 import ProgressbarProductRating from '@/components/progress/product-rating'
 import { Button } from '@/components/ui/button'
 import useLargeScreen from '@/hooks/useLargeScreen'
 import useReviewRating from '@/hooks/useReviewRating'
+import useResponsive from '@/lib/useResponsive'
 import { usePathname, useRouter } from '@/navigation'
 import { selectAuth } from '@/redux/auth/authSlice'
 import { useAppSelector } from '@/redux/store'
 import { useTranslations } from 'next-intl'
 import { useParams } from 'next/navigation'
 import { useState } from 'react'
-import { useMediaQuery } from 'usehooks-ts'
 import ReviewCount from '../reviewCount'
 
 export default function CustomerRatings({ total }: { total: number }) {
@@ -31,13 +31,18 @@ export default function CustomerRatings({ total }: { total: number }) {
     const data = useReviewRating(productInstanceSlug)
 
     const largeScreen = useLargeScreen()
-    const isLowerMd = useMediaQuery('(max-width: 768px)')
+    const { isDesktop } = useResponsive()
 
     const handleViewAll = () => {
         router.push({
             pathname: `/reviews/[slug]`,
             params: { slug: productInstanceSlug },
         })
+    }
+
+    const openWriteReview = () => {
+        if (user) setOpen(true)
+        else setModal('auth')
     }
 
     return (
@@ -53,15 +58,7 @@ export default function CustomerRatings({ total }: { total: number }) {
                             <p className="text-base font-normal text-grayscale-950">
                                 {t('Your-experience-is-valuable')}
                             </p>
-                            <Button
-                                type="button"
-                                onClick={() => {
-                                    if (user) setOpen(true)
-                                    else {
-                                        setModal('auth')
-                                    }
-                                }}
-                            >
+                            <Button type="button" onClick={openWriteReview}>
                                 {t('writeAReview')}
                             </Button>
                         </>
@@ -79,15 +76,7 @@ export default function CustomerRatings({ total }: { total: number }) {
                             />
 
                             <div className="my-2 flex gap-4 text-sm font-semibold md:hidden">
-                                <Button
-                                    type="button"
-                                    onClick={() => {
-                                        if (user) setOpen(true)
-                                        else {
-                                            setModal('auth')
-                                        }
-                                    }}
-                                >
+                                <Button type="button" onClick={openWriteReview}>
                                     {t('writeAReview')}
                                 </Button>
 
@@ -110,15 +99,7 @@ export default function CustomerRatings({ total }: { total: number }) {
                     )}
 
                     <div className="hidden gap-5 text-sm font-semibold md:flex">
-                        <Button
-                            type="button"
-                            onClick={() => {
-                                if (user) setOpen(true)
-                                else {
-                                    setModal('auth')
-                                }
-                            }}
-                        >
+                        <Button type="button" onClick={openWriteReview}>
                             {t('writeAReview')}
                         </Button>
                         {!isReviewPage && data?.result?.avg ? (
@@ -134,26 +115,30 @@ export default function CustomerRatings({ total }: { total: number }) {
                     </div>
                 </div>
 
-                {open && (
-                    <Modal2
-                        trigger={''}
-                        direction={isLowerMd ? 'bottom' : undefined}
-                        isDialog
-                        open={open}
-                        onClose={() => {
-                            setOpen(false)
-                        }}
-                        component={(props) => (
-                            <ModalWriteReview
-                                slug={productInstanceSlug}
-                                onClose={props.handleClose}
-                                showAffectPrice={false}
-                                maxImages={3}
-                            />
-                        )}
-                        className="w-full p-0 md:max-w-[640px]"
-                    />
-                )}
+                <ResponsiveModal
+                    open={open}
+                    onOpenChange={setOpen}
+                    onClose={() => setOpen(false)}
+                    modalName={isDesktop ? undefined : t('writeAReview')}
+                    mobileBodyScroll
+                    desktopWidth="max-w-[640px]"
+                    desktopHeight="max-h-[90vh]"
+                    className="w-full p-0"
+                    contentClassName="flex h-full flex-col"
+                >
+                    {({ handleClose }) => (
+                        <ModalWriteReview
+                            slug={productInstanceSlug}
+                            onClose={() => {
+                                handleClose()
+                                setOpen(false)
+                            }}
+                            showAffectPrice={false}
+                            maxImages={3}
+                            isDesktop={isDesktop}
+                        />
+                    )}
+                </ResponsiveModal>
 
                 {data?.result?.avg !== null && largeScreen && (
                     <ProgressbarProductRating

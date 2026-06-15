@@ -24,6 +24,8 @@ export type Cities = {
 }
 
 export type ProductPLP = {
+    activeStoreCount: number
+    storeName?: string
     name?: string
     title?: string
     image?: {

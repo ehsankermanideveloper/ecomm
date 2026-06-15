@@ -51,6 +51,7 @@ export interface FestivalFormattedPrice {
 export interface DiscountedProduct {
     title: string
     productId: string
+    activeStoreCount: number
     slug: string
     instanceCount: string
     totalPrice: string
@@ -94,6 +95,7 @@ interface MaxDiscount {
 }
 
 interface DiscountedCategory {
+    activeStoreCount: number
     id: string
     name: string
     slug: string
@@ -139,9 +141,7 @@ interface HeroBanner {
     id: string
     priority: number
     data: {
-        img:
-            | HeroMiddleBannerSide[]
-            | NestedDesktopMobile<HeroMiddleBannerSide>
+        img: HeroMiddleBannerSide[] | NestedDesktopMobile<HeroMiddleBannerSide>
         href: string | null
     }
 }
@@ -150,9 +150,7 @@ interface MiddleBanner {
     id: string
     priority: number
     data: {
-        img:
-            | HeroMiddleBannerSide[]
-            | NestedDesktopMobile<HeroMiddleBannerSide>
+        img: HeroMiddleBannerSide[] | NestedDesktopMobile<HeroMiddleBannerSide>
         href: string | null
     }
 }

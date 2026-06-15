@@ -10,6 +10,8 @@ import { FormattedPrice } from '@/queries/types'
 
 interface ProductDetailsCardProps {
     direction: ProductDirection
+    activeStoreCount: number
+    storeName: string
     title: string | ReactNode
     review: ProductPLP['review']
     cities: ProductPLP['cities']
@@ -20,6 +22,8 @@ interface ProductDetailsCardProps {
 const ProductDetailsCard: FC<ProductDetailsCardProps> = ({
     direction = 'horizontal',
     formattedPrice,
+    activeStoreCount,
+    storeName,
     cities,
     review,
     title,
@@ -37,7 +41,11 @@ const ProductDetailsCard: FC<ProductDetailsCardProps> = ({
             <p className="line-clamp-2 flex min-h-16 max-w-[80%] flex-row flex-wrap text-start text-xs font-medium text-grayscale-950 lg:text-lg">
                 {title}
             </p>
-            <ShowCities cities={cities ?? []} />
+            <ShowCities
+                activeStoreCount={activeStoreCount}
+                storeName={storeName}
+                cities={cities ?? []}
+            />
             <div className="flex flex-row justify-between">
                 <div className="flex flex-col items-end justify-center">
                     <div className="flex flex-row items-center gap-1.5 text-xs font-bold">

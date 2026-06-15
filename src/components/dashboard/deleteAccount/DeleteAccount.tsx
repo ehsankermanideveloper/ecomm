@@ -11,13 +11,15 @@ import useProfile from '@/queries/profile/useProfile'
 import useUserData from '@/queries/user/useUserData'
 import { ArrowLeft, Clock, Danger } from 'iconsax-react'
 import { useLocale, useTranslations } from 'next-intl'
-import { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { toast } from 'react-toastify'
 
 import ModalConfirmDeleteAccount from '@/app/[locale]/dashboard/profile/_components/deleteAccount/ModalConfirmDeleteAccount'
 import { useDeleteAccount } from '@/app/[locale]/dashboard/profile/_hooks/useDeleteAccount'
 import CancelOrderOTPModal from '@/app/[locale]/dashboard/order/_components/shared/cancel-order/CancelOrderOTPModal'
-import { formatRemainingTime } from './AccountDeletonPanel'
+import { formatRemainingTime } from './AccountDeletionPanel'
+import CountdownTimer from '@/components/downTimer'
+import { useCountdown } from '@/components/auth/hooks/useTimeLeft'
 
 export default function DeleteAccountPage() {
     const router = useRouter()
@@ -25,11 +27,28 @@ export default function DeleteAccountPage() {
     const t = useTranslations()
     const largeScreen = useLargeScreen()
 
-    const { user, refetch } = useUserData()
+    const { user, refetch, logoutUser } = useUserData()
+
+    React.useEffect(() => {
+        refetch()
+    }, [])
+
     const userData = user?.user
 
     const { cancelDeletion } = useProfile()
+    const { secondsLeft } = useCountdown({
+        seconds: userData?.deletionRequestRemaining || 0,
+    })
 
+    useEffect(() => {
+        if (
+            secondsLeft === 1 &&
+            userData?.deletionRequestStatus ===
+                UserDeletionRequestStatusEnum.PENDING_CONFIRMATION
+        ) {
+            logoutUser()
+        }
+    }, [secondsLeft])
     const [isModalOpen, setIsModalOpen] = useState(false)
 
     const {
@@ -109,6 +128,7 @@ export default function DeleteAccountPage() {
                 {/* =========================
                     حالت درخواست در حال بررسی
                 ========================== */}
+
                 {userData?.deletionRequestStatus ===
                 UserDeletionRequestStatusEnum.PENDING_CONFIRMATION ? (
                     <>
@@ -131,9 +151,7 @@ export default function DeleteAccountPage() {
                             </p>
                         </div> */}
 
-                        {Number(mm) === 0 && Number(ss) === 0 ? (
-                            ''
-                        ) : (
+                        {userData?.deletionRequestRemaining && (
                             <div className="da flex items-center gap-2 pt-2 text-sm font-medium text-amber-900">
                                 <Clock className="h-4 w-4" aria-hidden />
                                 <span className="font-semibold text-warning-600">
@@ -144,7 +162,15 @@ export default function DeleteAccountPage() {
                                     aria-atomic="true"
                                     className="tabular-nums"
                                 >
-                                    {mm}:{ss}
+                                    <CountdownTimer
+                                        timeLeft={secondsLeft}
+                                        showSlider={false}
+                                        seconds={
+                                            userData?.deletionRequestRemaining ||
+                                            0
+                                        }
+                                        className="mx-auto"
+                                    />
                                 </span>
                             </div>
                         )}
@@ -248,11 +274,11 @@ export default function DeleteAccountPage() {
                         {/* =========================
                             Confirm Modal
                         ========================== */}
-                        <Modal2
-                            open={isModalOpen}
-                            onClose={() => setIsModalOpen(false)}
-                            trigger={
-                                <div className="p-5 max-md:fixed max-md:bottom-0 max-md:left-0 max-md:right-0 max-md:bg-white">
+                        <div className="p-5 max-md:fixed max-md:bottom-0 max-md:left-0 max-md:right-0 max-md:bg-white">
+                            <Modal2
+                                open={isModalOpen}
+                                onClose={() => setIsModalOpen(false)}
+                                trigger={
                                     <Button
                                         variant="destructive"
                                         className="bg-error-600 max-md:w-full"
@@ -260,20 +286,20 @@ export default function DeleteAccountPage() {
                                     >
                                         {t('account-delete-request')}
                                     </Button>
-                                </div>
-                            }
-                            className="md:max-w-[400px]"
-                            component={
-                                <ModalConfirmDeleteAccount
-                                    loading={isSending}
-                                    onClose={() => setIsModalOpen(false)}
-                                    onConfirm={() => {
-                                        sendOTP()
-                                        setIsModalOpen(false)
-                                    }}
-                                />
-                            }
-                        />
+                                }
+                                className="md:max-w-[400px]"
+                                component={
+                                    <ModalConfirmDeleteAccount
+                                        loading={isSending}
+                                        onClose={() => setIsModalOpen(false)}
+                                        onConfirm={() => {
+                                            sendOTP()
+                                            setIsModalOpen(false)
+                                        }}
+                                    />
+                                }
+                            />
+                        </div>
 
                         {/* =========================
                             OTP Modal

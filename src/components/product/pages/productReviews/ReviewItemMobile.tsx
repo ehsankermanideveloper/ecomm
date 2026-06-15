@@ -1,6 +1,7 @@
 import { FC } from 'react'
 import { useTranslations } from 'next-intl'
 import { User } from 'iconsax-react'
+import Image from 'next/image'
 
 import { TReviewsWithDetailResult } from '@/queries/reviews/useReviewsWithDetails'
 import LikeDislike from './LikeDislike'
@@ -9,10 +10,15 @@ import { Rating } from '@/components/ui/rating'
 
 interface IProps {
     review: TReviewsWithDetailResult
+    onImageClick: (images: string[], index: number) => void
 }
 
-const ReviewItemMobile: FC<IProps> = ({ review }) => {
+const ReviewItemMobile: FC<IProps> = ({ review, onImageClick }) => {
     const t = useTranslations()
+    const reviewImages =
+        review.galleries
+            ?.map((gallery) => gallery?.file?.link)
+            .filter((img): img is string => Boolean(img)) ?? []
 
     return (
         <div className="flex flex-col gap-4 border-b border-grayscale-200 pb-5 last:border-none md:hidden">
@@ -48,6 +54,28 @@ const ReviewItemMobile: FC<IProps> = ({ review }) => {
                     {review.content}
                 </span>
             </div>
+
+            {reviewImages.length > 0 && (
+                <div className="flex flex-col gap-1">
+                    <div className="flex items-center gap-2">
+                        {reviewImages.map((src, i) => (
+                            <div
+                                key={`${review.id}-mobile-image-${i}`}
+                                className="relative flex h-14 w-14 cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-grayscale-200 bg-grayscale-200 p-2"
+                                onClick={() => onImageClick(reviewImages, i)}
+                            >
+                                <Image
+                                    loading="lazy"
+                                    src={src}
+                                    width={48}
+                                    height={48}
+                                    alt=""
+                                />
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            )}
 
             <div className="flex items-center gap-6">
                 <span className="text-sm font-normal text-grayscale-700">

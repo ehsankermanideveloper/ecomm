@@ -6,6 +6,10 @@ import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
 import useParams, { ParamsEnum } from './hooks/useParams'
 
+import {
+    usePersonNameValidationMessages,
+    validatePersonName,
+} from '@/lib/validatePersonName'
 import { TypeOfAction, UserAgeRangeEnum } from '@/queries/auth'
 import { signupAPI } from '@/queries/auth/SignUp'
 import { Response } from '@/queries/types'
@@ -47,6 +51,7 @@ interface IFormInput {
 
 const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
     const t = useTranslations()
+    const personNameMessages = usePersonNameValidationMessages()
     const { setModal } = useShowModal()
     const dispatch = useAppDispatch()
     const { locale } = useParamsNext()
@@ -63,8 +68,10 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
         register,
         getValues,
         handleSubmit,
-        formState: { errors },
-    } = useForm<IFormInput>()
+        formState: { errors, isValid },
+    } = useForm<IFormInput>({
+        mode: 'onChange',
+    })
 
     const { setParamsFn } = useParams()
 
@@ -92,7 +99,13 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
     })
 
     const onSubmit: SubmitHandler<IFormInput> = async (data) => {
-        if (token) mutate({ ...data, token })
+        if (token)
+            mutate({
+                ...data,
+                firstName: data.firstName.trim(),
+                lastName: data.lastName.trim(),
+                token,
+            })
     }
 
     return (
@@ -121,6 +134,8 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
                         message: t('ThisFieldIsRequired'),
                         value: true,
                     },
+                    validate: (v) =>
+                        validatePersonName(v, personNameMessages),
                 })}
                 error={errors?.firstName?.message}
             />
@@ -134,6 +149,8 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
                         message: t('ThisFieldIsRequired'),
                         value: true,
                     },
+                    validate: (v) =>
+                        validatePersonName(v, personNameMessages),
                 })}
                 error={errors?.lastName?.message}
             />
@@ -146,7 +163,9 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
                     },
                 })}
                 onChangeValue={(e) =>
-                    setValue('phone', `${e.country?.phonePrefix}${e.number}`)
+                    setValue('phone', `${e.country?.phonePrefix}${e.number}`, {
+                        shouldValidate: true,
+                    })
                 }
                 error={errors?.phone?.message}
             />
@@ -212,6 +231,8 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
             <Button
                 onClick={handleSubmit(onSubmit)}
                 type="button"
+                loading={isPending}
+                disabled={!isValid || isPending}
                 className="float-right mt-4 h-10 w-full rounded-[0.75rem] bg-primary-600 px-3 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:text-lg"
             >
                 {t('sign-up')}

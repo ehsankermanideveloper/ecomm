@@ -15,6 +15,7 @@ export default function useResponsive() {
     const isMobile = useMediaQuery('(max-width: 539px)')
 
     return {
+        mounted,
         isDesktop: mounted ? isDesktop : false,
         isTablet: mounted ? isTablet : false,
         isMobile: mounted ? isMobile : false,
