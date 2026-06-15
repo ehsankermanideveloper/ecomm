@@ -11,21 +11,6 @@ type ReverseGeocodeProps = {
 
 type ReverseGeocodeResult = {
     address: string
-    location: {
-        country: {
-            name: string
-            id: string
-        }
-        state: {
-            name: string
-            id: string
-        }
-        city: {
-            name: string
-            id: string
-            zipCode: number
-        }
-    }
 }
 
 const getAddressAPI = async ({
