@@ -198,7 +198,7 @@ input[type='number'] {
 }
 
 #price-range-slider .range-slider__range {
-    background: #3C44FF;
+    background: #3c44ff;
     transition: height 0.3s;
     height: 4px;
 }
@@ -225,7 +225,8 @@ input[type='number'] {
 #fulfillmentSpeed-range-slider .range-slider__thumb {
     display: none;
 }
-.tiptap-table{
+.tableWrapper {
+    width: 100%;
     overflow-x: auto;
 }
 
@@ -233,13 +234,13 @@ table tr:nth-child(even) {
     background-color: #f9fafb; /* رنگ پس‌زمینه برای سطرهای زوج */
 }
 
- h1 {
+h1 {
     font-size: 2em;
     font-weight: bold;
     margin: 1em 0;
 }
 
- h2 {
+h2 {
     font-size: 1.5em;
     font-weight: bold;
     margin: 0.75em 0;
@@ -250,7 +251,7 @@ table tr:nth-child(even) {
     font-weight: 700;
 }
 .calendarToday {
-    background-color: #F5F5F5 !important;
+    background-color: #f5f5f5 !important;
 }
 
 .ql-container.ql-snow {
@@ -311,27 +312,27 @@ a[href^='tel:*'] {
     background: rgba(0, 0, 0, 0.5);
 }
 
-.orderDetailDescription::before{
-    content: "";
+.orderDetailDescription::before {
+    content: '';
     width: 13px;
     height: 13px;
     background-color: seagreen;
     border-radius: 50%;
     position: absolute;
     right: 3px;
-    top:0;
+    top: 0;
     z-index: 1;
 }
 
-.orderDetailDescription::after{
-    content: "";
+.orderDetailDescription::after {
+    content: '';
     width: 1px;
     height: 100%;
-    background-color: rgba(116, 123, 142,0.5);
+    background-color: rgba(116, 123, 142, 0.5);
     position: absolute;
     right: 9px;
-    top:5px
+    top: 5px;
 }
 .toEnDigits {
-  font-family: Yekan, 'DM Sans', sans-serif;
+    font-family: Yekan, 'DM Sans', sans-serif;
 }
