@@ -33,7 +33,7 @@ const getAddressAPI = async ({
   cityId,
 }: ReverseGeocodeProps): Promise<Response<ReverseGeocodeResult>> => {
   const response = await fetchWithAuth(
-    `/locations/maps/lat-lng?lat=${lat}&long=${long}${cityId ? "&cityId=" + cityId : ""}`
+    `/v1/locations/maps/lat-lng?lat=${lat}&long=${long}${cityId ? "&cityId=" + cityId : ""}`
   );
 
   return response.json();
