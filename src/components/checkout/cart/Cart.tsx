@@ -361,6 +361,23 @@ export default function Cart({ step }: { step: StepKey }) {
                         )}
                     </div>
 
+                    {!isDesktop && (
+                        <div className="my-5">
+                            {currentStep === 'cart' ? (
+                                <CartPage className="w-full" />
+                            ) : (
+                                <AuthLayout>
+                                    {/* {currentStep === 'address' && <AddressStep />} */}
+                                    {currentStep === 'delivery' && (
+                                        <DeliveryShipping />
+                                    )}
+                                    {currentStep === 'payment' && (
+                                        <SelectPayment />
+                                    )}
+                                </AuthLayout>
+                            )}
+                        </div>
+                    )}
                     <OrderSummary
                         step={currentStep}
                         className="relative mt-10 w-full lg:sticky lg:top-10 lg:mt-0 lg:!max-w-[26.31rem]"
