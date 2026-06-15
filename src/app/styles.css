@@ -225,6 +225,9 @@ input[type='number'] {
 #fulfillmentSpeed-range-slider .range-slider__thumb {
     display: none;
 }
+.tiptap-table{
+    overflow-x: auto;
+}
 
 table tr:nth-child(even) {
     background-color: #f9fafb; /* رنگ پس‌زمینه برای سطرهای زوج */
