@@ -98,7 +98,7 @@ export default function ButtonAddToCart({
     useEffect(() => {
         const timer = setTimeout(() => {
             if (qty !== productOnCart?.qty && productOnCart?.productInstanceId)
-                updateCartItemQuantity?.mutate({
+                updateCartItemQuantity({
                     itemId: productOnCart?.id,
                     qty,
                 })

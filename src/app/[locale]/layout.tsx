@@ -168,6 +168,7 @@ export default async function LocaleLayout({
                             <SpinnerMainPage />
                             <ShowModalWithRedux />
                             <AddToCartSuccessModalHost />
+                           
                             {children}
                         </MainLayout>
                         <div className="hidden lg:block">

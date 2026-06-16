@@ -44,7 +44,6 @@ const pendingRevalidates = new Map()
 if (cluster.isPrimary) {
   let isShuttingDown = false
 
-  console.log(`[cluster] Starting ${workerCount} workers (pid=${process.pid})`)
 
   for (let i = 0; i < workerCount; i++) {
     cluster.fork()
@@ -114,7 +113,6 @@ if (cluster.isPrimary) {
     if (isShuttingDown) return
     isShuttingDown = true
 
-    console.log(`[cluster] Received ${signal}, shutting down workers...`)
 
     const workers = Object.values(cluster.workers || {})
     if (workers.length === 0) {

@@ -135,6 +135,7 @@ const ShowProductsOnSearchPage: FC<ProductsProps> = ({
                 </div>
             ) : (
                 <>
+                
                     <ProductGrid items={currentItems} direction={direction} />
                 </>
             )}

@@ -129,7 +129,7 @@ function OrderSummarySkeleton({ mobile = false }: { mobile?: boolean }) {
     )
 }
 
-function CheckoutStepsSkeleton() {
+export function CheckoutStepsSkeleton() {
     return (
         <div className="flex w-[360px] flex-col gap-2">
             {Array.from({ length: 4 }).map((_, index) => (

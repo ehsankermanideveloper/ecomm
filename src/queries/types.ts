@@ -37,3 +37,8 @@ export type FormattedPrice = {
         maxUsagePerUser: number
     }
 }
+
+export type PhoneNumber = {
+    phonePrefix: string
+    phoneNumber: string
+}

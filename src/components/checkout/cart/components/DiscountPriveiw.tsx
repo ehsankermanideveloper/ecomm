@@ -17,7 +17,7 @@ const DiscountPriveiw: FC<DiscountPriveiwProps> = ({
         : (summary?.discount?.fixed?.value as number)
     const symbol = total?.fixed?.currency?.symbol
 
-    console.log('discountPrice', discountPrice)
+ 
     return (
         <div className="w-full space-y-2 text-sm">
             <p className="font-semibold text-grayscale-600">
