@@ -26,6 +26,12 @@ deploy structure:
 *** Revalidate route ***
 api:POST https://your-domain.com/api/revalidate
 
+> Clustered / multi-replica note: on-demand revalidation relies on a shared
+> incremental cache. Set `REDIS_URL` (and optionally `REDIS_KEY_PREFIX`) so a
+> single revalidate request propagates to every cluster worker and pod. Without
+> `REDIS_URL` each instance falls back to its own in-memory cache and
+> revalidation only affects the instance that handled the request.
+
 ## all product
 {
   "type": "all",
