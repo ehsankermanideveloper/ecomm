@@ -12,10 +12,9 @@ import OrderSummaryView from '../cart/OrderSummaryView'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import PaymentPendingSkeleton from '../paymentPending/PaymentPendingSkeleton'
 
-
-
 import { PaymentStatusEnum } from '@/queries/order/type'
 import PaymentIssueSkeleton from './PaymentIssueSkeleton'
+import useUserData from '@/queries/user/useUserData'
 
 export default function PaymentStatus({
     orderCode,
@@ -25,6 +24,9 @@ export default function PaymentStatus({
 }) {
     const t = useTranslations()
     const router = useRouter()
+    const { userData } = useUserData()
+
+    const name = `${userData?.firstName} ${userData?.lastName}`
 
     const { loading, result, refetch } = useOrderDetails(orderCode as string)
 
@@ -84,7 +86,7 @@ export default function PaymentStatus({
                         {t(
                             'Thank-you-name-for-choosing-4Sough-Unfortunately-your-order-was-not-successful',
                             {
-                                name: result?.cart?.address?.name,
+                                name,
                             }
                         )}
                     </p>
@@ -150,7 +152,7 @@ export default function PaymentStatus({
 
                     <p>
                         {t('confirmed-thank', {
-                            name: result?.cart?.address?.name,
+                            name,
                         })}
                     </p>
                     <p>
@@ -185,7 +187,7 @@ export default function PaymentStatus({
                     </p>
                     <p>
                         {t('confirmed-thank', {
-                            name: result?.cart?.address?.name,
+                            name,
                         })}
                     </p>
                     <p>
