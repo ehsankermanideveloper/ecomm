@@ -15,9 +15,9 @@ const ShopSection: FC<IProps> = ({ store }) => {
 
     return (
         <section className="flex flex-col gap-3">
-            <span className="text-base font-semibold text-grayscale-700">
+            <h2 className="text-base font-semibold text-grayscale-700">
                 {t('seller')}
-            </span>
+            </h2>
 
             <div className="flex items-center gap-4">
                  <Image

@@ -40,11 +40,7 @@ const ProductItem: FC<ProductItemProps> = ({
     } = product
 
     return (
-        <Link
-            href={{
-                pathname: `/product/[slug]`,
-                params: { slug },
-            }}
+        <article
             className={cn(
                 'w-full overflow-hidden rounded-2xl',
                 className,
@@ -53,7 +49,11 @@ const ProductItem: FC<ProductItemProps> = ({
                     : 'grid grid-cols-12 gap-4'
             )}
         >
-            <div
+            <Link
+                href={{
+                    pathname: `/product/[slug]`,
+                    params: { slug },
+                }}
                 className={cn(
                     'relative rounded-md bg-white',
                     direction == 'horizontal'
@@ -83,7 +83,7 @@ const ProductItem: FC<ProductItemProps> = ({
                     slug={slug}
                 />
                 <ColorBullets colors={colorOptions ?? []} />
-            </div>
+            </Link>
 
             <div
                 className={cn(
@@ -131,7 +131,7 @@ const ProductItem: FC<ProductItemProps> = ({
                     />
                 </div>
             </div>
-        </Link>
+        </article>
     )
 }
 export default ProductItem

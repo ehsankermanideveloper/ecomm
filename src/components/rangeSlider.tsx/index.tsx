@@ -100,6 +100,7 @@ const RangeSlider: FC<RangeSliderProps> = ({
                     id="price-range-slider"
                     min={min}
                     max={max}
+                    step={1}
                     value={value}
                     onInput={handleInput}
                     onThumbDragEnd={commitValue}

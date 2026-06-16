@@ -2,20 +2,20 @@
 
 import { FC } from 'react'
 
-import ProductTitle from './ProductTitle'
+import ButtonAddToCart from '@/components/buttons/addToCart'
+import FeatureColors from '@/components/product/features/colors'
+import FeatureSelect from '@/components/product/features/select'
+import ShowProperties from '@/components/product/info/ShowProperties'
+import { Separator } from '@/components/ui/separator'
 import useProductData, {
     GetProductBySlugResult,
 } from '@/queries/product/useProductData'
-import { Separator } from '@/components/ui/separator'
-import FeatureSelect from '@/components/product/features/select'
-import FeatureColors from '@/components/product/features/colors'
-import ButtonAddToCart from '@/components/buttons/addToCart'
-import ShowProperties from '@/components/product/info/ShowProperties'
-import WarrantySection from './WarrantySection'
 import DeliverySection from './DeliverySection'
+import ProductTitle from './ProductTitle'
 import ShopSection from './ShopSection'
 import { u } from 'framer-motion/client';
 import { useTranslations } from 'next-intl';
+import WarrantySection from './WarrantySection';
 
 interface IProps {
     productSSR: GetProductBySlugResult
@@ -39,7 +39,7 @@ const ProductInfoClient: FC<IProps> = ({ productSSR }) => {
         productSSR?.product?.brand?.slug ?? product?.brand?.slug
 
     return (
-        <section className="flex flex-col gap-6">
+        <div className="flex flex-col gap-6">
             <ProductTitle
                 productBrandSlug={productBrandSlug}
                 brandTitle={brandTitle}
@@ -93,7 +93,7 @@ const ProductInfoClient: FC<IProps> = ({ productSSR }) => {
             <Separator />
 
             <ShopSection store={selectedInstanceSSR?.store} />
-        </section>
+        </div>
     )
 }
 

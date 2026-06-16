@@ -12,8 +12,8 @@ import Image from 'next/image'
 import useShowModal from '../ShowModalWithRedux/useShowModal'
 import ContainerPrimary from '../containers/primary'
 import Android from '../icons/android'
-import { Button } from '../ui/button'
 import useFooterData from './useFooterData'
+import { cn } from '@/lib/utils'
 
 interface FooterLinksProps {
     supportData?: SupportResult
@@ -166,29 +166,30 @@ const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
                                 href={supportData?.androidDownloadLink || '#'}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                className={cn(
+                                    'inline-flex w-[200px] items-center justify-between whitespace-nowrap rounded-md bg-[#131553] px-4 py-3 text-sm font-medium text-white ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+                                    supportData?.androidDownloadLink
+                                        ? ''
+                                        : 'pointer-events-none opacity-50'
+                                )}
                             >
-                                <Button
-                                    disabled={!supportData?.androidDownloadLink}
-                                    type="button"
-                                    className="w-[200px] justify-between rounded-lg bg-[#131553] px-4 py-3"
-                                >
-                                    {t('download-for-android')}
-                                    <Android />
-                                </Button>
+                                {t('download-for-android')}
+                                <Android />
                             </a>
+
                             <a
                                 href={supportData?.iosDownloadLink || '#'}
                                 target="_blank"
                                 rel="noopener noreferrer"
+                                className={cn(
+                                    'inline-flex w-[200px] items-center justify-between whitespace-nowrap rounded-md bg-[#131553] px-4 py-3 text-sm font-medium text-white ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2',
+                                    supportData?.iosDownloadLink
+                                        ? ''
+                                        : 'pointer-events-none opacity-50'
+                                )}
                             >
-                                <Button
-                                    disabled={!supportData?.iosDownloadLink}
-                                    type="button"
-                                    className="w-[200px] justify-between rounded-lg bg-[#131553] px-4 py-3"
-                                >
-                                    {t('download-for-iOS')}
-                                    <Apple size={20} variant="Bold" />
-                                </Button>
+                                {t('download-for-iOS')}
+                                <Apple size={20} variant="Bold" />
                             </a>
                             {/* Magazine Section */}
                             <a

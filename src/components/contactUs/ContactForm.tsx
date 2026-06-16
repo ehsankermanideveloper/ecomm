@@ -1,14 +1,12 @@
 'use client'
+import { cn } from '@/lib/utils'
+import useSendEmail from '@/queries/contact-us/useSendEmail'
 import { useLocale, useTranslations } from 'next-intl'
 import { FormEvent, useMemo, useState, type FC } from 'react'
+import { toast } from 'react-toastify'
 import { Input } from '../form/input'
 import { TextArea } from '../form/textArea'
-import { cn } from '@/lib/utils'
 import ContactUsButton from './button'
-import formatAfghanPhoneNumber from '@/lib/formatAfghanPhoneNumber'
-import useSendEmail from '@/queries/contact-us/useSendEmail'
-import { toast } from 'react-toastify'
-import Map from '@/components/icons/map'
 
 const supportPhone = process.env.NEXT_PUBLIC_SUPPORT_PHONE as string
 const supportEmail = process.env.NEXT_PUBLIC_SUPPORT_EMAIL as string
@@ -82,13 +80,13 @@ const ContactForm: FC<ContactFormProps> = ({ bg = false }) => {
     return (
         <div className="relative space-y-6" style={bgStyle}>
             <div className="relative z-10 space-y-2">
-                <p className="hidden lg:block text-2xl font-bold text-grayscale-950">
+                <p className="hidden text-2xl font-bold text-grayscale-950 lg:block">
                     {t('get-in-touch')}
                 </p>
-                <p className="block lg:hidden text-2xl font-bold text-grayscale-950">
+                <p className="block text-2xl font-bold text-grayscale-950 lg:hidden">
                     {t('get-in-touch')}
                 </p>
-                <p className="hidden lg:block text-base font-medium text-grayscale-700">
+                <p className="hidden text-base font-medium text-grayscale-700 lg:block">
                     {t('contact-us-subtitle')}
                 </p>
             </div>
@@ -98,7 +96,7 @@ const ContactForm: FC<ContactFormProps> = ({ bg = false }) => {
                     className="flex flex-col gap-6 pt-4 md:pt-0"
                     onSubmit={handleSubmit}
                 >
-                    <Input 
+                    <Input
                         type="text"
                         label={t('name')}
                         value={form.name}
@@ -146,12 +144,14 @@ const ContactForm: FC<ContactFormProps> = ({ bg = false }) => {
                                     form.phone &&
                                     form.message &&
                                     form.email
-                                    ? '' 
+                                    ? ''
                                     : 'pointer-events-none opacity-70'
                             )}
                             disabled={isPending}
                         >
-                            {isPending ? t('send-your-message') + '...' : t('send-your-message')} 
+                            {isPending
+                                ? t('send-your-message') + '...'
+                                : t('send-your-message')}
                         </button>
                     </div>
                 </form>
@@ -165,7 +165,7 @@ const ContactForm: FC<ContactFormProps> = ({ bg = false }) => {
                     <ContactUsButton
                         type="tel"
                         title={t('call')}
-                        value={formatAfghanPhoneNumber(supportPhone)}
+                        value={supportPhone}
                     />
 
                     <ContactUsButton

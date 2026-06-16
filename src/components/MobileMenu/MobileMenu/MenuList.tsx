@@ -1,25 +1,12 @@
 'use client'
 
 import useFooterData from '@/components/footer/useFooterData'
-import Logout from '@/components/logout/Logout'
-import SelectLanguage from '@/components/selectLanguage'
 import useShowModal from '@/components/ShowModalWithRedux/useShowModal'
 import { Button } from '@/components/ui/button'
-import ShowLocationMobile from '@/feature/customerCity/components/ShowLocationMobile'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
 import { selectAuth } from '@/redux/auth/authSlice'
-import {
-    Add,
-    CallCalling,
-    LanguageSquare,
-    LogoutCurve,
-    Map,
-    MessageQuestion,
-    Personalcard,
-    Profile2User,
-    TaskSquare,
-} from 'iconsax-react'
+import { Add, CallCalling, MessageQuestion, Profile2User } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { useEffect, useState, type FC, type ReactNode } from 'react'
@@ -37,7 +24,6 @@ interface MenuListProps {
 const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
     const data = useSelector(selectAuth, shallowEqual)
     const userData = data?.user?.user
-
     const { setModal } = useShowModal()
     const t = useTranslations()
     const { account, company } = useFooterData()
@@ -56,7 +42,6 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                     alt="user"
                     src="/images/icons/user.svg"
                 />
-
                 <div className="flex flex-1 flex-col items-start justify-around truncate">
                     {!mounted ? (
                         <>
@@ -69,11 +54,11 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                         </>
                     ) : userData ? (
                         <>
-                            <span className="pointer-events-none text-xl text-gray-950">
+                            <span className="pointer-events-none max-w-full truncate text-xl text-gray-950">
                                 {userData.firstName} {userData.lastName}
                             </span>
-                            <span className="pointer-events-none text-base text-grayscale-600">
-                                {userData.email ?? userData.phone}
+                            <span className="pointer-events-none max-w-full truncate text-base text-grayscale-600">
+                                {userData.email ?? userData.phone ?? '-'}
                             </span>
                         </>
                     ) : (
@@ -81,7 +66,6 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                             <span className="text-xl text-gray-950">
                                 {t('welcome')}
                             </span>
-
                             <Button
                                 onClick={() => setModal('auth')}
                                 className="flex flex-row items-center gap-2 bg-transparent ps-0 font-medium text-primary-600"
@@ -95,21 +79,22 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
         )
     }
 
+    // اگر کاربر منو را بست همه زیر منوها هم باید بسته شوند (در صورت وجود زیرمنو)
+    // MenuItemLayout را به li تغییر دادم تا ساختار ul>li رعایت شود
     const MenuItemLayout = ({ children }: { children: ReactNode }) => (
-        <span
-            className="text-lg font-medium text-grayscale-800"
-            onClick={onClose}
-        >
+        <span className="block w-full text-lg font-medium text-grayscale-800">
             {children}
         </span>
     )
 
     const MenuTitleLayout = ({ children }: { children: ReactNode }) => (
-        <span className="text-xl font-bold text-grayscale-950">{children}</span>
+        <span className="block pb-2 text-xl font-bold text-grayscale-950">
+            {children}
+        </span>
     )
 
     const MenuSectionLayout = ({ children }: { children: ReactNode }) => (
-        <span className="flex flex-col gap-4 border-b-2 pb-4">{children}</span>
+        <li className="flex flex-col gap-4 border-b-2 pb-4">{children}</li>
     )
 
     return (
@@ -127,6 +112,7 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
                     onClick={onClose}
                     className="flex h-12 w-12 flex-row items-center justify-center rounded-full bg-white shadow-sm"
                     aria-label={t('close')}
+                    type="button"
                 >
                     <Add className="rotate-45" />
                 </button>
@@ -193,83 +179,57 @@ const MenuList: FC<MenuListProps> = ({ open, onClose }) => {
 
             {mounted && userData?.status && (
                 <MenuSectionLayout>
-                    <MenuTitleLayout>{account.title}</MenuTitleLayout>
-                    <MenuItemLayout>
-                        <Link
-                            href={'/dashboard'}
-                            className="flex flex-row items-center justify-start gap-2 text-base font-semibold"
-                        >
-                            <Personalcard className="text-primary-600" />
-                            {t('your-account')}
-                        </Link>
-                    </MenuItemLayout>
-                    <MenuItemLayout>
-                        <Link
-                            href={'/dashboard/order'}
-                            className="flex flex-row items-center justify-start gap-2 text-base font-semibold"
-                        >
-                            <TaskSquare className="text-primary-600" />
-                            {t('your-orders')}
-                        </Link>
-                    </MenuItemLayout>
-
-                    {/* {account.items?.map(
-                        (item: { name: string; link: string }) => (
-                            <li key={item.name}>
-                                <MenuItemLayout>
-                                    <Link
-                                        className="flex flex-row items-center justify-start gap-2 text-base font-semibold"
-                                       
-                                        href={item.link}
+                    <MenuTitleLayout>{company.title}</MenuTitleLayout>
+                    <ul className="flex flex-col gap-1">
+                        {company.items &&
+                            Array.isArray(company.items) &&
+                            company.items
+                                .filter((item: any) => item?.name && item?.link)
+                                .map((item: { name: string; link: string }) => (
+                                    <li
+                                        key={`company-${item.link}-${item.name}`}
                                     >
-                                        {item.name}
-                                    </Link>
-                                </MenuItemLayout>
-                            </li>
-                        )
-                    )} */}
+                                        <MenuItemLayout>
+                                            <Link
+                                                // @ts-expect-error
+                                                href={item.link}
+                                                onClick={onClose}
+                                            >
+                                                {item.name}
+                                            </Link>
+                                        </MenuItemLayout>
+                                    </li>
+                                ))}
+                    </ul>
                 </MenuSectionLayout>
             )}
 
-            <MenuSectionLayout>
-                <MenuTitleLayout>{t('setting')}</MenuTitleLayout>
-                <div className="me-5 flex flex-row items-center justify-between">
-                    <span className="flex flex-row items-center justify-start gap-2 text-base font-semibold text-grayscale-800">
-                        <LanguageSquare className="text-primary-600" />
-                        {t('language')}
-                    </span>
-
-                    <SelectLanguage variant="secondary" />
-                </div>
-                <div className="me-5 flex flex-row items-center justify-between">
-                    <span className="flex flex-row items-center justify-start gap-2 text-base font-semibold text-grayscale-800">
-                        <Map className="text-primary-600" />
-                        {t('select-location')}
-                    </span>
-                    <section>
-                        <ShowLocationMobile />
-                    </section>
-                </div>
-                {mounted && userData && (
-                    <li>
-                        <MenuItemLayout>
-                            <Logout
-                                trigger={
-                                    <MenuItemLayout>
-                                        <section className="flex flex-row items-center justify-start gap-2 text-base font-semibold text-grayscale-800">
-                                            <LogoutCurve
-                                                variant="Outline"
-                                                className="rotate-180 text-primary-600 rtl:rotate-0"
-                                            />
-                                            {t('logout')}
-                                        </section>
-                                    </MenuItemLayout>
-                                }
-                            />
-                        </MenuItemLayout>
-                    </li>
-                )}
-            </MenuSectionLayout>
+            {mounted && userData?.status && account?.title && (
+                <MenuSectionLayout>
+                    <MenuTitleLayout>{account.title}</MenuTitleLayout>
+                    <ul className="flex flex-col gap-1">
+                        {account.items &&
+                            Array.isArray(account.items) &&
+                            account.items
+                                .filter((item: any) => item?.name && item?.link)
+                                .map((item: { name: string; link: string }) => (
+                                    <li
+                                        key={`account-${item.link}-${item.name}`}
+                                    >
+                                        <MenuItemLayout>
+                                            <Link
+                                                // @ts-expect-error
+                                                href={item.link}
+                                                onClick={onClose}
+                                            >
+                                                {item.name}
+                                            </Link>
+                                        </MenuItemLayout>
+                                    </li>
+                                ))}
+                    </ul>
+                </MenuSectionLayout>
+            )}
         </ul>
     )
 }

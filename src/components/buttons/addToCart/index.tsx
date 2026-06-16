@@ -1,5 +1,5 @@
 'use client'
-import { Button } from '@/components/ui/button'
+import { Button, buttonVariants } from '@/components/ui/button'
 import useLocale from '@/hooks/useLocale'
 import { cn } from '@/lib/utils'
 import { Link } from '@/navigation'
@@ -167,10 +167,14 @@ export default function ButtonAddToCart({
                     </span>
                 </Link>
 
-                <Link href={'/cart'} className="w-full lg:hidden">
-                    <Button className="h-12 w-full border-primary-50 bg-primary-50 text-sm font-semibold text-primary-600">
-                        {t('cart-view')}
-                    </Button>
+                <Link
+                    href={'/cart'}
+                    className={cn(
+                        buttonVariants(),
+                        'h-12 w-full border-primary-50 bg-primary-50 text-sm font-semibold text-primary-600 lg:hidden'
+                    )}
+                >
+                    {t('cart-view')}
                 </Link>
             </div>
         )

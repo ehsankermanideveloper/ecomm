@@ -172,9 +172,9 @@ const ShowAllDialog: FC<IProps> = ({ open, galleries,productName, onOpenChange }
                                                 className="object-cover"
                                             />
                                             {selectedIndex !== idx && (
-                                                <div className="absolute inset-0 bg-black/20" />
+                                                    <span className="absolute inset-0 bg-black/20" />
                                             )}
-                                            <div className="absolute inset-0 bg-black/15 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                                                <span className="absolute inset-0 bg-black/15 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                                         </button>
                                     ))}
                                 </div>

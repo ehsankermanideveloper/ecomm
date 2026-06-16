@@ -46,9 +46,11 @@ export default function DesktopHeader({
     }
 
     const categories = (
-        <ul className={'hidden'}>
-            <MenuItem categoryTree={categoryTree} />
-        </ul>
+        <nav className="main-nav">
+            <ul className={'hidden'}>
+                <MenuItem categoryTree={categoryTree} />
+            </ul>
+        </nav>
     )
 
     return (

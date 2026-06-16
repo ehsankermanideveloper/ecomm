@@ -8,17 +8,17 @@ import { useSearchParams } from 'next/navigation'
 import { useEffect, type FC } from 'react'
 import { useInView } from 'react-intersection-observer'
 
-import SkeletonProductList from '../productList/SkeletonProductList'
-import ProductGrid from '../productList/products/ProductGrid'
-import { Response } from '@/queries/types'
 import { ResultPLP } from '@/queries/productList/getProductList'
-import { useSelector } from 'react-redux'
-import { selectProductListCartDirection } from '@/redux/productListCartDirection/productListCartDirectionSlice'
-import type { FetchNextPageOptions, InfiniteData } from '@tanstack/react-query'
 import type { ProductListDataType } from '@/queries/search/useProductSearch'
-import ContainerPrimary from '../containers/primary'
+import { Response } from '@/queries/types'
+import { selectProductListCartDirection } from '@/redux/productListCartDirection/productListCartDirectionSlice'
+import { useAppSelector } from '@/redux/store'
+import type { FetchNextPageOptions, InfiniteData } from '@tanstack/react-query'
 import Breadcrumb from '../breadcrumb'
+import ContainerPrimary from '../containers/primary'
+import SkeletonProductList from '../productList/SkeletonProductList'
 import LoadingFilter from '../productList/filters/Loadingfilter'
+import ProductGrid from '../productList/products/ProductGrid'
 import { Skeleton } from '../ui/skeleton'
 const size = process.env.NEXT_PUBLIC_PRODUCT_LIST_SIZE
 
@@ -47,7 +47,7 @@ const ShowProductsOnSearchPage: FC<ProductsProps> = ({
     const t = useTranslations()
 
     const { ref, inView } = useInView()
-    const direction = useSelector(selectProductListCartDirection)
+    const direction = useAppSelector(selectProductListCartDirection)
 
     const activeData = searchData
 

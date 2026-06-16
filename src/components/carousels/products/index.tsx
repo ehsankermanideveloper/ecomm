@@ -65,6 +65,7 @@ export default function CarouselProducts({
                         {title}
                     </h2>
                 )}
+
                 {discountTime && (
                     <DiscountCountdown endDate={discountTime} {...dc} />
                 )}

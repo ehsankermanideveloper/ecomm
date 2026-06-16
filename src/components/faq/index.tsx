@@ -14,7 +14,7 @@ import Image from 'next/image'
 import LayoutMobile from '../mobileLayout'
 import { LocaleCode } from '@/hooks/useLocale'
 import { useSearchParams } from 'next/navigation'
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 
 export default function FAQ({ locale }: { locale: LocaleCode }) {
     const t = useTranslations()
@@ -22,11 +22,32 @@ export default function FAQ({ locale }: { locale: LocaleCode }) {
     const data = getFAQdata(locale)
     const params = useSearchParams()
     const id = params.get('id') ?? ''
+    const [openItems, setOpenItems] = useState<string[]>(
+        id ? [] : data?.faqs?.length ? [data.faqs[0].key] : []
+    )
+
     useEffect(() => {
         if (id) {
-            document
-                .getElementById(id)
-                ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+            // Find which accordion item contains this id
+            const parentItem = data?.faqs?.find((item) =>
+                item.faqs?.some((faq) => faq.key === id)
+            )
+            if (parentItem) {
+                setOpenItems((prev) =>
+                    prev.includes(parentItem.key)
+                        ? prev
+                        : [...prev, parentItem.key]
+                )
+            }
+            setTimeout(() => {
+                const element = document.getElementById(id)
+                if (element) {
+                    element.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'center',
+                    })
+                }
+            }, 100)
         }
     }, [id, data])
 
@@ -34,9 +55,9 @@ export default function FAQ({ locale }: { locale: LocaleCode }) {
         <LayoutMobile title={t('FAQ')} backUrl="/">
             <ContainerPrimary className="py-20">
                 <div className="flex flex-col items-center gap-5">
-                    <h2 className="text-5xl font-bold text-primary-600">
+                    <h1 className="text-5xl font-bold text-primary-600">
                         {data?.title}
-                    </h2>
+                    </h1>
 
                     <p className="text-xl text-grayscale-950">
                         {data?.description}
@@ -45,40 +66,36 @@ export default function FAQ({ locale }: { locale: LocaleCode }) {
                     <div className="mt-10 w-full rounded-2xl bg-[#F3F5F6] p-5 lg:p-10">
                         <Accordion
                             type="multiple"
-                            value={
-                                id.length > 0
-                                    ? data?.faqs?.map((item) => item.key)
-                                    : []
-                            }
+                            value={openItems}
+                            onValueChange={setOpenItems}
                         >
                             {data?.faqs?.map((item: any, index: number) => (
                                 <AccordionItem
                                     key={index}
                                     value={item.key}
-                                    className="mb-4 rounded-2xl bg-white px-5"
+                                    className="mb-4 rounded-2xl bg-white p-5"
                                 >
                                     <AccordionTrigger
                                         id={item?.key}
                                         className="text-start text-lg font-bold text-grayscale-950"
+                                        as="h2"
                                     >
                                         {item?.title}
                                     </AccordionTrigger>
 
                                     <AccordionContent className="relative">
-                                        <Accordion
-                                            type="single"
-                                            defaultValue={id}
-                                        >
+                                        <Accordion type="single" collapsible>
                                             {item?.faqs?.map(
                                                 (faq: FaqItem, i: number) => (
                                                     <AccordionItem
                                                         key={i}
                                                         value={faq.key}
-                                                        className="mb-4 rounded-2xl bg-white px-5"
+                                                        className="mb-4 rounded-2xl bg-white px-5 py-2"
                                                     >
                                                         <AccordionTrigger
                                                             id={faq.key}
                                                             className="text-start font-semibold text-grayscale-900"
+                                                            as="h3"
                                                         >
                                                             {faq?.title}
                                                         </AccordionTrigger>
@@ -87,24 +104,6 @@ export default function FAQ({ locale }: { locale: LocaleCode }) {
                                                         </AccordionContent>
                                                     </AccordionItem>
                                                 )
-                                            )}
-                                            {index === 0 && (
-                                                <AccordionItem
-                                                    value={'hjkhj'}
-                                                    className="mb-4 rounded-2xl bg-white px-5"
-                                                >
-                                                    <AccordionTrigger className="text-start font-semibold text-grayscale-900">
-                                                        <Link
-                                                            href={
-                                                                '/faq/account-settings-verification'
-                                                            }
-                                                        >
-                                                            {t(
-                                                                'AccountSetting&Verification'
-                                                            )}
-                                                        </Link>
-                                                    </AccordionTrigger>
-                                                </AccordionItem>
                                             )}
                                         </Accordion>
                                     </AccordionContent>
@@ -115,9 +114,9 @@ export default function FAQ({ locale }: { locale: LocaleCode }) {
                 </div>
 
                 <div className="mt-20 flex flex-col items-center gap-8">
-                    <h2 className="text-4xl font-medium">
+                    <p className="text-4xl font-medium">
                         {data?.answerQuestion}
-                    </h2>
+                    </p>
 
                     <div className="flex w-full flex-col justify-evenly gap-5 rounded-2xl bg-primary-700 p-5 lg:flex-row">
                         <div className="flex items-center gap-7">

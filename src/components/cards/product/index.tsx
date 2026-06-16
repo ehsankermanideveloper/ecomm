@@ -1,3 +1,5 @@
+'use client'
+
 import ButtonFavorite from '@/components/buttons/favorite'
 import ColorBullets from '@/components/color__bullets'
 import Star from '@/components/icons/star'
@@ -5,7 +7,7 @@ import Image from '@/components/image'
 import ProductDetailsCard from '@/components/productList/products/ProductDetailsCard'
 import ShowCities from '@/components/productList/products/ShowCities'
 import ShowPrice from '@/components/showPrice'
-import { Link } from '@/navigation'
+import { useRouter } from '@/navigation'
 import { ProductPLP } from '@/queries/productList/getProductList'
 import { FormattedPrice } from '@/queries/types'
 import { useTranslations } from 'next-intl'
@@ -30,16 +32,38 @@ export default function CardProduct({
 
     title,
 }: Props) {
+    const router = useRouter()
+    const href = {
+        pathname: '/product/[slug]' as const,
+        params: { slug },
+    }
+
+    const navigateToProduct = () => {
+        router.push(href)
+    }
+
+    const handleCardKeyDown = (event: React.KeyboardEvent<HTMLElement>) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault()
+            navigateToProduct()
+        }
+    }
+
     const t = useTranslations()
     if (version === 'v1.1') {
         return (
-            <Link
-                href={{
-                    pathname: '/product/[slug]',
-                    params: { slug },
-                }}
-                className="flex h-full flex-col gap-4"
+            <div
+                className="relative flex h-full cursor-pointer flex-col gap-4"
+                tabIndex={0}
+                onClick={navigateToProduct}
+                onKeyDown={handleCardKeyDown}
             >
+                <ButtonFavorite
+                    slug={slug}
+                    place="card"
+                    style={1}
+                    className="absolute bottom-3 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white p-0 max-lg:start-2 lg:end-3 lg:top-3 lg:h-11 lg:w-11 [&_svg]:w-5 [&_svg]:text-grayscale-950"
+                />
                 <Picture
                     src={
                         gallery?.[0]?.url
@@ -51,12 +75,6 @@ export default function CardProduct({
                     className="max-w-80 bg-[#F2F2F2]"
                 >
                     <VariantColor colors={colorOptions || []} />
-                    <ButtonFavorite
-                        slug={slug}
-                        place="card"
-                        style={1}
-                        className="absolute bottom-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white p-0 max-lg:start-2 lg:end-3 lg:top-3 lg:h-11 lg:w-11 [&_svg]:w-5 [&_svg]:text-grayscale-950"
-                    />
                 </Picture>
                 <div className="flex flex-1 flex-col gap-2">
                     <Title
@@ -88,16 +106,15 @@ export default function CardProduct({
 
                     <ShowPrice price={formattedPrice as FormattedPrice} />
                 </div>
-            </Link>
+            </div>
         )
     }
     return (
-        <Link
-            href={{
-                pathname: '/product/[slug]',
-                params: { slug },
-            }}
+        <div
             className="grid w-full grid-cols-12 gap-3 rounded-md border-[1px] border-gray-300 p-5 hover:shadow-2xl"
+            tabIndex={0}
+            onClick={navigateToProduct}
+            onKeyDown={handleCardKeyDown}
         >
             <div className="col-span-12 max-w-64 overflow-hidden rounded-2xl lg:w-full">
                 <Image
@@ -127,6 +144,6 @@ export default function CardProduct({
                 review={review}
                 title={`${productName} ${t('code')}  ${productCode}`}
             />
-        </Link>
+        </div>
     )
 }

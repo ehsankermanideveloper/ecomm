@@ -8,24 +8,27 @@ interface IProps {
 
 const SpecificationItem: FC<IProps> = ({ specification }) => {
     return (
-        <li className="flex items-center gap-2 capitalize">
-            <span className="w-56 min-w-56 text-sm font-normal text-grayscale-700 md:text-base">
+        <tr className="flex items-center gap-2 border-none capitalize">
+            <td className="w-56 min-w-56 border-none text-sm font-normal text-grayscale-700 md:text-base">
                 {specification.field?.name}:
-            </span>
+            </td>
 
             {(specification.type === 'select' ||
                 specification.type === 'text' ||
                 specification.type === 'multi_select') && (
-                <span className="text-wrap text-sm font-semibold text-grayscale-950 md:text-base">
+                <td className="text-wrap border-none text-sm font-semibold text-grayscale-950 md:text-base">
                     {specification.options
                         ?.map((item) => item?.name ?? item?.value)
                         .join(', ')}
-                </span>
+                </td>
             )}
 
             {specification.type === 'color' &&
                 specification.options?.map((item) => (
-                    <div className="flex items-center gap-2" key={item?.name}>
+                    <td
+                        className="flex items-center gap-2 border-none"
+                        key={item?.name}
+                    >
                         <span className="text-sm text-gray-950">
                             {item?.name}
                         </span>
@@ -35,9 +38,9 @@ const SpecificationItem: FC<IProps> = ({ specification }) => {
                                 backgroundColor: item?.value,
                             }}
                         />
-                    </div>
+                    </td>
                 ))}
-        </li>
+        </tr>
     )
 }
 

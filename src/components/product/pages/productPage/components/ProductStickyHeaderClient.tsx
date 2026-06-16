@@ -29,7 +29,7 @@ const ProductStickyHeaderClient: FC<IProps> = ({ isVisible, productSSR }) => {
     )?.[0]
 
     return (
-        <section
+        <div
             className={`${isVisible ? 'sticky top-20 opacity-100' : 'hidden opacity-0'} left-0 right-0 top-0 z-50 flex items-center justify-center bg-primary-100 px-16 py-3 transition-opacity duration-300`}
         >
             <div className="flex w-full max-w-[82rem] items-center justify-between">
@@ -80,7 +80,7 @@ const ProductStickyHeaderClient: FC<IProps> = ({ isVisible, productSSR }) => {
                     />
                 </div>
             </div>
-        </section>
+        </div>
     )
 }
 

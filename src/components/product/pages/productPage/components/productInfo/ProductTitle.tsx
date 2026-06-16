@@ -38,7 +38,7 @@ const ProductTitle: FC<IProps> = ({
     const price = productSuggestedPrice(productInstanceId)
 
     return (
-        <section className="flex gap-4">
+        <div className="flex gap-4">
             <div className="flex flex-1 flex-col gap-4">
                 <div className="flex flex-1 flex-col gap-2">
                     <Link
@@ -68,7 +68,10 @@ const ProductTitle: FC<IProps> = ({
                 </div>
             </div>
 
-            <div className="hidden flex-col gap-4 lg:flex">
+            <aside
+                className="hidden flex-col gap-4 lg:flex"
+                aria-label="Product actions"
+            >
                 <ButtonFavorite
                     style={1}
                     place="page"
@@ -91,8 +94,8 @@ const ProductTitle: FC<IProps> = ({
                     refId={productInstanceId}
                     refType={TicketTypeEnum.PRODUCT}
                 />
-            </div>
-        </section>
+            </aside>
+        </div>
     )
 }
 
