@@ -4,7 +4,7 @@ import { useSendOTP } from '@/queries/auth'
 import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
 import { Response } from '@/queries/types'
 import { useQuery } from '@tanstack/react-query'
-import { useEffect, type FC } from 'react'
+import { useEffect, useState, type FC } from 'react'
 import { SubmitHandler, useForm } from 'react-hook-form'
 import { PhoneNumberInput } from '../form/phoneNumberInput'
 import { Button } from '../ui/button'
@@ -31,12 +31,18 @@ const AddPhoneNumber: FC<AddPhoneNumberProps> = ({ className, onClose }) => {
     const { hideModal } = useShowModal()
     const {
         setError,
+        clearErrors,
         register,
         setValue,
         getValues,
         formState: { errors },
         handleSubmit,
     } = useForm<IFormType>()
+
+    const [phoneParts, setPhoneParts] = useState<{
+        prefix?: string
+        number?: string
+    }>({})
 
     const { setParamsFn, param } = useParams()
     const needCaptcha = param(ParamsEnum.needCaptcha)
@@ -104,6 +110,8 @@ const AddPhoneNumber: FC<AddPhoneNumberProps> = ({ className, onClose }) => {
             <PhoneNumberInput
                 label={t('phone-number')}
                 style={{ direction: 'ltr' }}
+                value={phoneParts.number ?? ''}
+                defaultPhonePrefix={phoneParts.prefix}
                 {...register('phone', {
                     required: {
                         message: t('ThisFieldIsRequired'),
@@ -111,7 +119,15 @@ const AddPhoneNumber: FC<AddPhoneNumberProps> = ({ className, onClose }) => {
                     },
                 })}
                 onChangeValue={(e) => {
+                    setPhoneParts({
+                        prefix: e.country?.phonePrefix,
+                        number: e.number,
+                    })
                     setValue('phone', `${e.country?.phonePrefix}${e.number}`)
+                }}
+                onError={(err) => {
+                    if (err) setError('phone', { message: err })
+                    else clearErrors('phone')
                 }}
                 error={errors?.phone?.message}
             />

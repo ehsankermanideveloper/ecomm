@@ -5,7 +5,7 @@ import { useMutation } from '@tanstack/react-query'
 
 import { useTranslations } from 'next-intl'
 import { useParams as useParamsNext } from 'next/navigation'
-import { useEffect, type FC } from 'react'
+import { useEffect, useState, type FC } from 'react'
 import { Controller, SubmitHandler, useForm } from 'react-hook-form'
 
 import { InputWithActionButton } from '../form/inputWithActionButton'
@@ -59,11 +59,17 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
         register,
         getValues,
         setError,
+        clearErrors,
         handleSubmit,
         formState: { errors, isValid },
     } = useForm<IFormInput>({
         mode: 'onChange',
     })
+
+    const [phoneParts, setPhoneParts] = useState<{
+        prefix?: string
+        number?: string
+    }>({})
 
     const { setParamsFn } = useParams()
 
@@ -171,6 +177,8 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
             <PhoneNumberInput
                 label={t('phone-number')}
                 style={{ direction: 'ltr' }}
+                value={phoneParts.number ?? ''}
+                defaultPhonePrefix={phoneParts.prefix}
                 {...register('emailOrPhoneNumber', {
                     required: {
                         message: t('ThisFieldIsRequired'),
@@ -179,11 +187,20 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                 })}
                 onChangeValue={(e) => {
                     setError('emailOrPhoneNumber', { message: '' })
+                    setPhoneParts({
+                        prefix: e.country?.phonePrefix,
+                        number: e.number,
+                    })
                     setValue(
                         'emailOrPhoneNumber',
                         `${e.country?.phonePrefix}${e.number}`,
                         { shouldValidate: true }
                     )
+                }}
+                onError={(err) => {
+                    if (err)
+                        setError('emailOrPhoneNumber', { message: err })
+                    else clearErrors('emailOrPhoneNumber')
                 }}
                 error={errors?.emailOrPhoneNumber?.message}
             />
