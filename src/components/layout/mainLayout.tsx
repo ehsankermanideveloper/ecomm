@@ -21,13 +21,16 @@ const MainLayout: FC<MainLayoutProps> = async ({
     locale,
     className,
 }) => {
-    const supportData: Response<SupportResult> = await fetchWithAuth(
-        '/v1/settings/support',
-        {},
-        locale
-    ).then((r) => r.json())
-
-    const categoryTree = await getCategoryTree(locale)
+      const [supportData, categoryTree] = await Promise.all([
+        fetchWithAuth(
+            '/v1/settings/support',
+            {
+                next: { revalidate: 60 * 60, tags: ['support'] },
+            } as RequestInit,
+            locale
+        ).then((r) => r.json()) as Promise<Response<SupportResult>>,
+        getCategoryTree(locale),
+    ])
 
     return (
         <>

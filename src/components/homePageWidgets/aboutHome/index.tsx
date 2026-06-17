@@ -52,7 +52,13 @@ export default async function AboutHome({ params }: Props) {
         result: {},
     }
 
-    const response = await fetch(route, { method: 'GET' })
+     const response = await fetch(route, {
+        method: 'GET',
+        next: { revalidate: 60 * 60, tags: [`home-about-${locale}`] },
+    })
+
+    if (!response.ok) return null
+    
     data = await response.json()
 
     if (!data?.result?.value?.html) return null
