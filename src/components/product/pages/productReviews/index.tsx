@@ -20,7 +20,9 @@ import { cn } from '@/lib/utils'
 import useCustomersImages from '@/queries/reviews/useCustomersImages'
 import useReviewsWithDetails, {
     TReviewsWithDetail,
+    TReviewsWithDetailResult,
 } from '@/queries/reviews/useReviewsWithDetails'
+import { Response } from '@/queries/types'
 import CustomerRatings from '../../customerRatings'
 import CustomerImages from './CustomerImages'
 import CustomerImagesMobile from './CustomerImagesMobile'
@@ -33,15 +35,20 @@ interface ProductReviewsProps {
     size?: number
     className?: string
     productSSR?: GetProductBySlugResult
+    reviewsSSR?: Response<TReviewsWithDetailResult[]>
 }
+
+const DEFAULT_SORT: TReviewsWithDetail['sort'] = 10
 
 const ProductReviews: FC<ProductReviewsProps> = ({
     productInstanceSlug,
     size,
     className,
     productSSR,
+    reviewsSSR,
 }) => {
-    const [sortValue, setSortValue] = useState<TReviewsWithDetail['sort']>(10)
+    const [sortValue, setSortValue] =
+        useState<TReviewsWithDetail['sort']>(DEFAULT_SORT)
     const [showAllReviews, setShowAllReviews] = useState(false)
 
     const t = useTranslations()
@@ -52,11 +59,14 @@ const ProductReviews: FC<ProductReviewsProps> = ({
         setShowAllReviews(false)
     }, [sortValue])
 
-    const { data: reviewsData, isFetching } = useReviewsWithDetails({
-        slug: productInstanceSlug,
-        sort: sortValue,
-        size,
-    })
+    const { data: reviewsData, isLoading } = useReviewsWithDetails(
+        {
+            slug: productInstanceSlug,
+            sort: sortValue,
+            size,
+        },
+        sortValue === DEFAULT_SORT ? reviewsSSR : undefined
+    )
     const { data: customersImagesData } =
         useCustomersImages(productInstanceSlug)
 
@@ -66,7 +76,7 @@ const ProductReviews: FC<ProductReviewsProps> = ({
             ?.flat()
     }, [customersImagesData])
 
-    if (isFetching) {
+    if (isLoading) {
         return (
             <div className="flex h-96 items-center justify-center">
                 <div className="h-20 w-20 animate-spin rounded-full border-t-4 border-blue-500"></div>

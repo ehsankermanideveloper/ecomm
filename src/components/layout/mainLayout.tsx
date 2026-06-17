@@ -21,13 +21,18 @@ const MainLayout: FC<MainLayoutProps> = async ({
     locale,
     className,
 }) => {
-    const supportData: Response<SupportResult> = await fetchWithAuth(
-        '/v1/settings/support',
-        {},
-        locale
-    ).then((r) => r.json())
-
-    const categoryTree = await getCategoryTree(locale)
+    // Fetch in parallel and cache global (non per-user) settings so the
+    // document is not blocked on sequential, uncached upstream calls.
+    const [supportData, categoryTree] = await Promise.all([
+        fetchWithAuth(
+            '/v1/settings/support',
+            {
+                next: { revalidate: 60 * 60, tags: ['support'] },
+            } as RequestInit,
+            locale
+        ).then((r) => r.json()) as Promise<Response<SupportResult>>,
+        getCategoryTree(locale),
+    ])
 
     return (
         <>
@@ -36,7 +41,12 @@ const MainLayout: FC<MainLayoutProps> = async ({
                     categoryTree={categoryTree?.result ?? []}
                     locale={locale}
                 />
-                <div className="lg:min-h-[calc(100vh-400px)]">{children}</div>
+                <main
+                    id="main-content"
+                    className="lg:min-h-[calc(100vh-400px)]"
+                >
+                    {children}
+                </main>
                 <footer id="site-footer">
                     <Footer supportData={supportData?.result} />
                 </footer>

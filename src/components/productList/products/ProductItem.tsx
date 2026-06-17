@@ -20,12 +20,14 @@ interface ProductItemProps {
     locale?: string
     className?: string
     direction?: 'horizontal' | 'vertical'
+    role?: string
 }
 
 const ProductItem: FC<ProductItemProps> = ({
     product,
     className,
     direction = 'horizontal',
+    role,
 }) => {
     const t = useTranslations()
     const {
@@ -41,6 +43,7 @@ const ProductItem: FC<ProductItemProps> = ({
 
     return (
         <article
+            role={role}
             className={cn(
                 'w-full overflow-hidden rounded-2xl',
                 className,
