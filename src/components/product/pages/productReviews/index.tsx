@@ -90,6 +90,13 @@ const ProductReviews: FC<ProductReviewsProps> = ({
                 )}
             >
                 <ContainerProduct className="flex flex-col gap-6 px-0 lg:gap-8">
+                    <section
+                        aria-labelledby="reviews-title"
+                        className="flex flex-col gap-6 lg:gap-8"
+                    >
+                    <h2 id="reviews-title" className="sr-only">
+                        {t('user-reviews')}
+                    </h2>
                     <CustomerRatings
                         total={reviewsData?.pagination?.total || 0}
                     />
@@ -154,6 +161,7 @@ const ProductReviews: FC<ProductReviewsProps> = ({
                         showAllReviews={showAllReviews}
                         onShowAllReviewsChange={setShowAllReviews}
                     />
+                    </section>
                 </ContainerProduct>
             </ContainerPrimary>
         )

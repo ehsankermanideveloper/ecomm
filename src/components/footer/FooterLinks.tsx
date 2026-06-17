@@ -35,8 +35,14 @@ const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
             <ContainerPrimary>
                 <div className="grid grid-cols-1 gap-8 md:grid-cols-3 lg:grid-cols-5">
                     {/* Useful Links Section */}
-                    <div className="md:col-span-1 lg:col-span-1">
-                        <TitleList title={useful.title} />
+                    <nav
+                        aria-labelledby="footer-useful-title"
+                        className="md:col-span-1 lg:col-span-1"
+                    >
+                        <TitleList
+                            id="footer-useful-title"
+                            title={useful.title}
+                        />
                         <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
                             {useful.items?.map(
                                 (
@@ -56,11 +62,17 @@ const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
                                     )
                             )}
                         </ul>
-                    </div>
+                    </nav>
 
                     {/* Account Section */}
-                    <div className="md:col-span-1 lg:col-span-1">
-                        <TitleList title={account.title} />
+                    <nav
+                        aria-labelledby="footer-account-title"
+                        className="md:col-span-1 lg:col-span-1"
+                    >
+                        <TitleList
+                            id="footer-account-title"
+                            title={account.title}
+                        />
                         <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
                             {account.items?.map(
                                 (
@@ -87,11 +99,17 @@ const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
                                 )
                             )}
                         </ul>
-                    </div>
+                    </nav>
 
                     {/* Company Section */}
-                    <div className="md:col-span-1 lg:col-span-1">
-                        <TitleList title={company.title} />
+                    <nav
+                        aria-labelledby="footer-company-title"
+                        className="md:col-span-1 lg:col-span-1"
+                    >
+                        <TitleList
+                            id="footer-company-title"
+                            title={company.title}
+                        />
                         <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-[#515151]">
                             <li>
                                 <Link
@@ -110,11 +128,17 @@ const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
                                 </Link>
                             </li>
                         </ul>
-                    </div>
+                    </nav>
 
                     {/* Contact Section */}
-                    <div className="md:col-span-1 lg:col-span-1">
-                        <TitleList title={socialNetworks.title} />
+                    <address
+                        aria-labelledby="footer-contact-title"
+                        className="not-italic md:col-span-1 lg:col-span-1"
+                    >
+                        <TitleList
+                            id="footer-contact-title"
+                            title={socialNetworks.title}
+                        />
                         <ul className="mt-4 flex flex-col gap-4 text-sm font-normal text-grayscale-950">
                             <li className="flex items-center gap-2">
                                 <Call variant="Bold" size={18} />
@@ -156,11 +180,17 @@ const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
                                 <span>{supportData?.workTime}</span>
                             </li>
                         </ul>
-                    </div>
+                    </address>
 
                     {/* Download Apps Section */}
-                    <div className="md:col-span-1 lg:col-span-1">
-                        <TitleList title={t('download-applications')} />
+                    <nav
+                        aria-labelledby="footer-download-title"
+                        className="md:col-span-1 lg:col-span-1"
+                    >
+                        <TitleList
+                            id="footer-download-title"
+                            title={t('download-applications')}
+                        />
                         <div className="mt-4 grid grid-cols-1 gap-2">
                             <a
                                 href={supportData?.androidDownloadLink || '#'}
@@ -218,7 +248,7 @@ const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
                                 </div>
                             </a>
                         </div>
-                    </div>
+                    </nav>
                 </div>
             </ContainerPrimary>
         </div>
@@ -226,10 +256,13 @@ const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
 }
 export default FooterLinks
 
-function TitleList({ title }: { title: string }) {
+function TitleList({ id, title }: { id: string; title: string }) {
     return (
-        <span className="relative flex items-center font-bold text-primary-600 before:absolute before:-start-2 before:h-4 before:w-1 before:bg-[#0079CE]">
+        <h2
+            id={id}
+            className="relative flex items-center text-base font-bold text-primary-600 before:absolute before:-start-2 before:h-4 before:w-1 before:bg-[#0079CE]"
+        >
             {title}
-        </span>
+        </h2>
     )
 }

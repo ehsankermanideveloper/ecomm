@@ -1,4 +1,4 @@
-import { FC, Fragment, Dispatch, SetStateAction } from 'react'
+import { FC, Dispatch, SetStateAction } from 'react'
 import { useTranslations } from 'next-intl'
 import { Lightbox } from '@/components/lightbox'
 import { useLightbox } from '@/components/lightbox/useLightbox'
@@ -36,22 +36,24 @@ const ShowReviews: FC<IProps> = ({
             />
             <ul className="flex w-full flex-col gap-6">
                 {displayedReviews.map((review) => (
-                    <Fragment key={review.id}>
+                    <li key={review.id}>
                         <ReviewItem review={review} onImageClick={openLightbox} />
                         <ReviewItemMobile
                             review={review}
                             onImageClick={openLightbox}
                         />
-                    </Fragment>
+                    </li>
                 ))}
 
                 {reviews?.length > openReviewsCount && !showAllReviews && (
-                    <button
-                        onClick={() => onShowAllReviewsChange(true)}
-                        className="mx-auto flex-none gap-2 text-base font-semibold text-primary-600 hover:no-underline md:my-6"
-                    >
-                        {t('show-all-reviews')} ({reviews.length})
-                    </button>
+                    <li className="flex">
+                        <button
+                            onClick={() => onShowAllReviewsChange(true)}
+                            className="mx-auto flex-none gap-2 text-base font-semibold text-primary-600 hover:no-underline md:my-6"
+                        >
+                            {t('show-all-reviews')} ({reviews.length})
+                        </button>
+                    </li>
                 )}
             </ul>
         </>

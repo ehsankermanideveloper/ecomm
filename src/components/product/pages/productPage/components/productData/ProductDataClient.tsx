@@ -44,7 +44,10 @@ const ProductDataClient: FC<IProps> = ({
             <Services />
             <Separator />
 
-            <h2 className="text-xl font-bold text-grayscale-950 font-yakanEnNum">
+            <h2
+                id="product-details-heading"
+                className="text-xl font-bold text-grayscale-950 font-yakanEnNum"
+            >
                 {t('about-item')} ({productName})
             </h2>
 
@@ -112,35 +115,39 @@ const ProductDataClient: FC<IProps> = ({
                 </>
             )}
 
-            <Accordion
-                type="single"
-                collapsible
-                defaultValue="description"
-                onValueChange={(val) => setDescriptionOpen(Boolean(val))}
-            >
-                <AccordionItem value="description" className="border-0">
-                    <AccordionTrigger
-                        disabled
-                        className="flex w-full items-center justify-between text-base font-bold text-grayscale-950 hover:no-underline md:text-lg"
-                        aria-label="description"
-                    >
-                        <h3>{t('descriptions')}</h3>
-                    </AccordionTrigger>
+            <section aria-labelledby="product-description-heading">
+                <Accordion
+                    type="single"
+                    collapsible
+                    defaultValue="description"
+                    onValueChange={(val) => setDescriptionOpen(Boolean(val))}
+                >
+                    <AccordionItem value="description" className="border-0">
+                        <AccordionTrigger
+                            disabled
+                            className="flex w-full items-center justify-between text-base font-bold text-grayscale-950 hover:no-underline md:text-lg"
+                            aria-label="description"
+                        >
+                            <h3 id="product-description-heading">
+                                {t('descriptions')}
+                            </h3>
+                        </AccordionTrigger>
 
-                    <AccordionContent>
-                        {description?.html ? (
-                            <div
-                                className="whitespace-pre-line text-sm text-grayscale-800 md:text-base"
-                                dangerouslySetInnerHTML={{
-                                    __html: description.html,
-                                }}
-                            />
-                        ) : (
-                            <p>{t('not-descriptions')}</p>
-                        )}
-                    </AccordionContent>
-                </AccordionItem>
-            </Accordion>
+                        <AccordionContent>
+                            {description?.html ? (
+                                <div
+                                    className="whitespace-pre-line text-sm text-grayscale-800 md:text-base"
+                                    dangerouslySetInnerHTML={{
+                                        __html: description.html,
+                                    }}
+                                />
+                            ) : (
+                                <p>{t('not-descriptions')}</p>
+                            )}
+                        </AccordionContent>
+                    </AccordionItem>
+                </Accordion>
+            </section>
             <Separator />
 
             <Specifications fieldsValue={fieldsValue} />

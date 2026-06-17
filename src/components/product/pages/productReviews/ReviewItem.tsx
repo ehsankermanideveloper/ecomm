@@ -21,7 +21,7 @@ const ReviewItem: FC<IProps> = ({ review, onImageClick }) => {
             .filter((img): img is string => Boolean(img)) ?? []
 
     return (
-        <div className="hidden gap-16 border-b border-grayscale-200 pb-6 last:border-none md:flex">
+        <article className="review hidden gap-16 border-b border-grayscale-200 pb-6 last:border-none md:flex">
             <div
                 id="right-container"
                 className="flex w-[200px] min-w-[200px] flex-col gap-6"
@@ -155,7 +155,7 @@ const ReviewItem: FC<IProps> = ({ review, onImageClick }) => {
                     />
                 </div>
             </div>
-        </div>
+        </article>
     )
 }
 

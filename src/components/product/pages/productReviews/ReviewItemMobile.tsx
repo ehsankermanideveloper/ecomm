@@ -21,7 +21,7 @@ const ReviewItemMobile: FC<IProps> = ({ review, onImageClick }) => {
             .filter((img): img is string => Boolean(img)) ?? []
 
     return (
-        <div className="flex flex-col gap-4 border-b border-grayscale-200 pb-5 last:border-none md:hidden">
+        <article className="review flex flex-col gap-4 border-b border-grayscale-200 pb-5 last:border-none md:hidden">
             <div className="flex w-full items-center justify-between">
                 <div className="flex items-center gap-1">
                     <Rating
@@ -88,7 +88,7 @@ const ReviewItemMobile: FC<IProps> = ({ review, onImageClick }) => {
                     userReaction={review.userReaction}
                 />
             </div>
-        </div>
+        </article>
     )
 }
 
