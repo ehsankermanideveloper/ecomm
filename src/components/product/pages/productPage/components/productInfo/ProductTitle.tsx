@@ -11,7 +11,7 @@ import { CreateTicket } from '@/components/ticketing'
 import { Button } from '@/components/ui/button'
 import useReviewRating from '@/hooks/useReviewRating'
 import { Link } from '@/navigation'
-import useProductPrice from '@/queries/product/useProductPrice'
+import useProductBaseInfo from '@/queries/product/useProductBaseInfo'
 import { TicketTypeEnum } from '@/queries/ticketing/useTicketingData'
 import { NoteRemove } from 'iconsax-react'
 
@@ -34,7 +34,7 @@ const ProductTitle: FC<IProps> = ({
     const productInstanceId = suggestedInstance?.id
     const productInstanceSlug = suggestedInstance?.slug
     const dataReview = useReviewRating(selectedInstance?.slug)
-    const { productSuggestedPrice } = useProductPrice(productInstanceSlug)
+    const { productSuggestedPrice } = useProductBaseInfo(productInstanceSlug)
     const price = productSuggestedPrice(productInstanceId)
 
     return (
