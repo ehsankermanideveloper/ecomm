@@ -7,13 +7,14 @@ interface IPictureProps {
     className?: string
     src?: string
     alt?: string
+    caption?: string
 }
 
 export const Picture: FC<IPictureProps> = (props) => {
     return (
-        <div
+        <figure
             className={cn(
-                'relative aspect-square w-full overflow-hidden rounded-2xl',
+                'relative m-0 aspect-square w-full overflow-hidden rounded-2xl',
                 props.className
             )}
         >
@@ -30,6 +31,9 @@ export const Picture: FC<IPictureProps> = (props) => {
                 unoptimized
             />
             {props?.children}
-        </div>
+            {props?.caption && (
+                <figcaption className="sr-only">{props.caption}</figcaption>
+            )}
+        </figure>
     )
 }

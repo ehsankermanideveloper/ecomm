@@ -11,7 +11,7 @@ import useQueryParams from '@/hooks/useQueryParams'
 import useResponsive from '@/lib/useResponsive'
 import { Link, redirect } from '@/navigation'
 import { MenuTreeCategoriesItemType } from '@/queries/categories/useMegaCategories'
-import { useLocale } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useMemo } from 'react'
 
 export default function CategoryMobile({
@@ -21,6 +21,7 @@ export default function CategoryMobile({
 }) {
     const { isDesktop } = useResponsive()
     const locale = useLocale()
+    const t = useTranslations()
     const { setParam, param } = useQueryParams()
 
     const categoryId = param('categoryId')
@@ -45,43 +46,50 @@ export default function CategoryMobile({
     return (
         <div className="relative top-0 flex h-[calc(100vh-187px)] w-full items-start overflow-hidden py-3">
             {/* Sidebar */}
-            <div className="ms-3 h-full w-24 overflow-hidden rounded-b-2xl rounded-t-2xl bg-grayscale-50">
-                <div className="scrollbar-floating h-full overflow-y-auto">
+            <nav
+                aria-label={t('categories')}
+                className="ms-3 h-full w-24 overflow-hidden rounded-b-2xl rounded-t-2xl bg-grayscale-50"
+            >
+                <ul className="scrollbar-floating h-full overflow-y-auto">
                     {categories?.map((cat) => {
                         const imgSrc = cat?.icon?.link as string
+                        const isActive = cat?.id === categoryId
                         return (
-                            <button
-                                key={cat?.id}
-                                onClick={() => {
-                                    if (cat?.id)
-                                        setParam([
-                                            {
-                                                name: 'categoryId',
-                                                value: cat?.id,
-                                            },
-                                        ])
-                                }}
-                                className={`flex w-full flex-col items-center justify-center px-2 py-3 text-sm ${
-                                    cat?.id === categoryId
-                                        ? 'rounded-2xl bg-primary-600 text-white'
-                                        : ''
-                                }`}
-                            >
-                                 <Image
+                            <li key={cat?.id}>
+                                <button
+                                    type="button"
+                                    aria-current={isActive ? 'true' : undefined}
+                                    onClick={() => {
+                                        if (cat?.id)
+                                            setParam([
+                                                {
+                                                    name: 'categoryId',
+                                                    value: cat?.id,
+                                                },
+                                            ])
+                                    }}
+                                    className={`flex w-full flex-col items-center justify-center px-2 py-3 text-sm ${
+                                        isActive
+                                            ? 'rounded-2xl bg-primary-600 text-white'
+                                            : ''
+                                    }`}
+                                >
+                                     <Image
                    loading="lazy"
-                                    src={imgSrc}
-                                    alt={cat?.name as string}
-                                    className={`aspect-square w-10 ${cat?.id === categoryId && 'invert'}`}
-                                    width={200}
-                                    height={200}
-                                    unoptimized={imgSrc?.includes('.svg')}
-                                />
-                                {cat?.name}
-                            </button>
+                                        src={imgSrc}
+                                        alt={cat?.name as string}
+                                        className={`aspect-square w-10 ${isActive && 'invert'}`}
+                                        width={200}
+                                        height={200}
+                                        unoptimized={imgSrc?.includes('.svg')}
+                                    />
+                                    {cat?.name}
+                                </button>
+                            </li>
                         )
                     })}
-                </div>
-            </div>
+                </ul>
+            </nav>
 
             {/* Content */}
             <div className="h-full flex-1 overflow-y-auto px-4">
@@ -110,41 +118,42 @@ export default function CategoryMobile({
                                 {subCategory?.name}
                             </AccordionTrigger>
                             <AccordionContent>
-                                <div className="relative grid flex-1 grid-cols-3 items-start gap-6 py-3">
+                                <ul className="relative grid flex-1 grid-cols-3 items-start gap-6 py-3">
                                     {subCategory?.children?.map((item) => {
                                         const imgSrc = item?.image
                                             ?.link as string
                                         return (
-                                            <Link
-                                                href={{
-                                                    pathname: `/search/[slug]`,
-                                                    params: {
-                                                        slug: item?.slug!,
-                                                    },
-                                                }}
-                                                key={item?.id}
-                                                className="flex flex-col items-center justify-start gap-2 rounded-xl text-center text-sm text-grayscale-800 hover:text-primary-500"
-                                            >
-                                                <div className="rounded-full bg-grayscale-50 p-3">
-                                                     <Image
+                                            <li key={item?.id}>
+                                                <Link
+                                                    href={{
+                                                        pathname: `/search/[slug]`,
+                                                        params: {
+                                                            slug: item?.slug!,
+                                                        },
+                                                    }}
+                                                    className="flex flex-col items-center justify-start gap-2 rounded-xl text-center text-sm text-grayscale-800 hover:text-primary-500"
+                                                >
+                                                    <div className="rounded-full bg-grayscale-50 p-3">
+                                                         <Image
                    loading="lazy"
-                                                        src={imgSrc}
-                                                        height={40}
-                                                        width={40}
-                                                        alt={
-                                                            item?.name as string
-                                                        }
-                                                        className="aspect-square w-12"
-                                                        unoptimized={imgSrc?.includes(
-                                                            '.svg'
-                                                        )}
-                                                    />
-                                                </div>
-                                                {item?.name}
-                                            </Link>
+                                                            src={imgSrc}
+                                                            height={40}
+                                                            width={40}
+                                                            alt={
+                                                                item?.name as string
+                                                            }
+                                                            className="aspect-square w-12"
+                                                            unoptimized={imgSrc?.includes(
+                                                                '.svg'
+                                                            )}
+                                                        />
+                                                    </div>
+                                                    {item?.name}
+                                                </Link>
+                                            </li>
                                         )
                                     })}
-                                </div>
+                                </ul>
                             </AccordionContent>
                         </AccordionItem>
                     ))}

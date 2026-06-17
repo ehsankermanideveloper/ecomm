@@ -61,20 +61,27 @@ const ProductItem: FC<ProductItemProps> = ({
                         : 'col-span-6 rounded-e-none'
                 )}
             >
-                <Image
-                    loading="lazy"
-                    src={
-                        gallery?.[0]?.url
-                            ? `${gallery?.[0]?.url}&x-oss-process=image%2Fresize&h_=250&w_=250`
-                            : '/images/placeholder.webp'
-                    }
-                    width={230}
-                    height={230}
-                    alt={
-                        gallery?.[0]?.altText || productName || 'Product Image'
-                    }
-                    className="aspect-square w-full overflow-hidden rounded-2xl bg-grayscale-100"
-                />
+                <figure className="m-0">
+                    <Image
+                        loading="lazy"
+                        src={
+                            gallery?.[0]?.url
+                                ? `${gallery?.[0]?.url}&x-oss-process=image%2Fresize&h_=250&w_=250`
+                                : '/images/placeholder.webp'
+                        }
+                        width={230}
+                        height={230}
+                        alt={
+                            gallery?.[0]?.altText ||
+                            productName ||
+                            'Product Image'
+                        }
+                        className="aspect-square w-full overflow-hidden rounded-2xl bg-grayscale-100"
+                    />
+                    <figcaption className="sr-only">
+                        {productName}
+                    </figcaption>
+                </figure>
                 <ButtonFavorite
                     place="card"
                     className={cn(
