@@ -3,7 +3,7 @@ import ShowPrice from '@/components/showPrice'
 import useProductData, {
     GetProductBySlugResult,
 } from '@/queries/product/useProductData'
-import useProductPrice from '@/queries/product/useProductPrice'
+import useProductBaseInfo from '@/queries/product/useProductBaseInfo'
 type ShowPriceOnMobileProps = {
     productSSR: GetProductBySlugResult
 }
@@ -12,7 +12,7 @@ export default function ShowPriceOnMobile({
     productSSR,
 }: ShowPriceOnMobileProps) {
     const { suggestedInstance } = useProductData(productSSR)
-    const { productSuggestedPrice } = useProductPrice()
+    const { productSuggestedPrice } = useProductBaseInfo()
     const price = productSuggestedPrice(suggestedInstance?.id)
 
     return (
