@@ -38,24 +38,30 @@ export default function CategoriesPromotionalStaticBanner({
             >
                 {title && <Title title={title} />}
                 {data?.map((image, index) => (
-                    <Link
+                    <article
                         key={image?.id}
-                        //@ts-ignore
-                        href={image?.data?.href}
-                        className="relative col-span-12 overflow-hidden lg:col-span-6"
+                        className="col-span-12 lg:col-span-6"
                     >
-                        <Image
-                            width={1000}
-                            height={700}
-                            w_={1200}
-                            h_={900}
-                            sizes="(min-width: 1024px) min(calc(50vw - 2.5rem), 640px), 100vw"
-                            priority={index < 2}
-                            alt={`Categories Promotional Banner ${index}`}
-                            src={image?.data?.img?.desktop?.file?.link}
-                            className="rounded-2xl"
-                        />
-                    </Link>
+                        <Link
+                            //@ts-ignore
+                            href={image?.data?.href}
+                            className="relative block overflow-hidden"
+                        >
+                            <figure className="m-0">
+                                <Image
+                                    width={1000}
+                                    height={700}
+                                    w_={1200}
+                                    h_={900}
+                                    sizes="(min-width: 1024px) min(calc(50vw - 2.5rem), 640px), 100vw"
+                                    priority={index < 2}
+                                    alt={`Categories Promotional Banner ${index}`}
+                                    src={image?.data?.img?.desktop?.file?.link}
+                                    className="rounded-2xl"
+                                />
+                            </figure>
+                        </Link>
+                    </article>
                 ))}
             </ContainerPrimary>
         )
@@ -89,18 +95,20 @@ export default function CategoriesPromotionalStaticBanner({
                 >
                     {data?.map((s, idx) => {
                         const image = (
-                            <Image
-                                loading={idx === 0 ? 'eager' : 'lazy'}
-                                className="mx-1 my-auto flex h-auto w-full rounded-2xl"
-                                src={s?.data?.img?.mobile?.file?.link}
-                                alt={`slide-${idx + 1}`}
-                                width={1200}
-                                height={900}
-                                w_={1200}
-                                h_={900}
-                                sizes="(max-width: 1023px) 90vw, 646px"
-                                priority={idx === 0}
-                            />
+                            <figure className="m-0">
+                                <Image
+                                    loading={idx === 0 ? 'eager' : 'lazy'}
+                                    className="mx-1 my-auto flex h-auto w-full rounded-2xl"
+                                    src={s?.data?.img?.mobile?.file?.link}
+                                    alt={`slide-${idx + 1}`}
+                                    width={1200}
+                                    height={900}
+                                    w_={1200}
+                                    h_={900}
+                                    sizes="(max-width: 1023px) 90vw, 646px"
+                                    priority={idx === 0}
+                                />
+                            </figure>
                         )
 
                         return (
@@ -109,17 +117,19 @@ export default function CategoriesPromotionalStaticBanner({
                                 className="flex h-full w-full flex-col items-center justify-center"
                                 style={{ display: 'flex' }}
                             >
-                                {s?.data?.img?.desktop?.file?.link ? (
-                                    <Link
-                                        className="mx-1"
-                                        // @ts-ignore
-                                        href={s?.data?.href}
-                                    >
-                                        {image}
-                                    </Link>
-                                ) : (
-                                    image
-                                )}
+                                <article className="w-full">
+                                    {s?.data?.img?.desktop?.file?.link ? (
+                                        <Link
+                                            className="mx-1"
+                                            // @ts-ignore
+                                            href={s?.data?.href}
+                                        >
+                                            {image}
+                                        </Link>
+                                    ) : (
+                                        image
+                                    )}
+                                </article>
                             </SwiperSlide>
                         )
                     })}

@@ -25,39 +25,49 @@ export default function ShowStaticBanner({
     href,
     alt,
 }: ShowStaticBannerProps) {
+    // When a visible heading (`title`) is rendered it already labels the banner
+    // (and the surrounding link), so the responsive images must not repeat that
+    // text as their alt — otherwise the same phrase appears 3x in the DOM
+    // (heading + desktop alt + mobile alt). Only an explicit `alt` overrides this.
+    const imageAlt = alt ?? (title ? '' : '')
+
     return (
         <ContainerPrimary className={className}>
-            <Link
-                href={(href ?? '') as any}
-                className="relative inline-block h-full w-full"
-            >
-                {title && <Title title={title} />}
-                <Image
-                    loading="lazy"
-                    alt={`${alt ?? title}`}
-                    src={img as string | StaticImport}
-                    width={width || 1400}
-                    height={height || 230}
-                    sizes="(min-width: 1024px) min(1312px, 100vw), 0px"
-                    className="hidden h-full w-full rounded-xl object-cover lg:block lg:rounded-2xl"
-                    unoptimized={false}
-                    quality={70}
-                />
-                <Image
-                    loading="lazy"
-                    alt={`${alt ?? title}`}
-                    src={(imgMobile ?? img) as string | StaticImport}
-                    width={width || 1400}
-                    height={height || 230}
-                    sizes="(max-width: 1023px) 100vw, 0px"
-                    className="block rounded-xl lg:hidden lg:rounded-2xl"
-                    quality={100}
-                    unoptimized={
-                        typeof (imgMobile ?? img) === 'string' &&
-                        ((imgMobile ?? img) as string).includes('.svg')
-                    }
-                />
-            </Link>
+            <article>
+                <Link
+                    href={(href ?? '') as any}
+                    className="relative inline-block h-full w-full"
+                >
+                    {title && <Title title={title} />}
+                    <figure className="m-0">
+                        <Image
+                            loading="lazy"
+                            alt={imageAlt}
+                            src={img as string | StaticImport}
+                            width={width || 1400}
+                            height={height || 230}
+                            sizes="(min-width: 1024px) min(1312px, 100vw), 0px"
+                            className="hidden h-full w-full rounded-xl object-cover lg:block lg:rounded-2xl"
+                            unoptimized={false}
+                            quality={70}
+                        />
+                        <Image
+                            loading="lazy"
+                            alt={imageAlt}
+                            src={(imgMobile ?? img) as string | StaticImport}
+                            width={width || 1400}
+                            height={height || 230}
+                            sizes="(max-width: 1023px) 100vw, 0px"
+                            className="block rounded-xl lg:hidden lg:rounded-2xl"
+                            quality={100}
+                            unoptimized={
+                                typeof (imgMobile ?? img) === 'string' &&
+                                ((imgMobile ?? img) as string).includes('.svg')
+                            }
+                        />
+                    </figure>
+                </Link>
+            </article>
         </ContainerPrimary>
     )
 }

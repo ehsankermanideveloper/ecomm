@@ -183,7 +183,7 @@ const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
                     </address>
 
                     {/* Download Apps Section */}
-                    <nav
+                    <section
                         aria-labelledby="footer-download-title"
                         className="md:col-span-1 lg:col-span-1"
                     >
@@ -248,7 +248,7 @@ const FooterLinks: FC<FooterLinksProps> = ({ supportData }) => {
                                 </div>
                             </a>
                         </div>
-                    </nav>
+                    </section>
                 </div>
             </ContainerPrimary>
         </div>
