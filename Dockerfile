@@ -104,7 +104,11 @@ COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 
 # Cluster bootstrap script
 COPY --from=builder --chown=nextjs:nodejs /app/cluster.js ./cluster.js
-COPY --from=builder --chown=nextjs:nodejs /app/revalidate-workers.cjs ./revalidate-workers.cjs
+
+# Shared (Redis-backed) incremental cache handler referenced by next.config.mjs.
+# The standalone bundle already traces its node_modules deps; we still need the
+# handler file itself at the path baked into the build config (/app/...).
+COPY --from=builder --chown=nextjs:nodejs /app/cache-handler.mjs ./cache-handler.mjs
 
 USER nextjs
 

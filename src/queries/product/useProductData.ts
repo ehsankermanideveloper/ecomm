@@ -32,6 +32,7 @@ type GetProductBySlugClientResult = {
     attributes: AttributesProps[]
     suggestedProductInstances: Pick<
         SuggestedInstanceProps,
+        | 'store'
         | 'fieldsValue'
         | 'formattedPrice'
         | 'amount'

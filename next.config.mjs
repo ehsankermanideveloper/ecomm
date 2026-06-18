@@ -1,6 +1,10 @@
 import { withSentryConfig } from '@sentry/nextjs'
 import createNextIntlPlugin from 'next-intl/plugin'
 import withPWA from 'next-pwa'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
 
 const withNextIntl = createNextIntlPlugin()
 const withPWAConfig = withPWA({
@@ -18,6 +22,11 @@ const domains = sites ? sites.split(',') : []
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     output: 'standalone',
+    // Use a shared (Redis-backed) incremental cache so on-demand revalidation
+    // propagates across all cluster workers and replicas. `cacheMaxMemorySize: 0`
+    // disables Next's built-in in-memory cache; the handler's LRU replaces it.
+    cacheHandler: path.join(__dirname, 'cache-handler.mjs'),
+    cacheMaxMemorySize: 0,
     webpack: (config) => {
         config.module.rules.unshift({
             test: /\.(woff2?|ttf|otf|eot)$/i,
