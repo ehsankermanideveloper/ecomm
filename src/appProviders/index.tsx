@@ -30,6 +30,7 @@ import AppDownloadBanner from './ShowSuggestInstallApp'
 import store from '@/redux/store'
 import Script from 'next/script'
 import PostHogProvider from './PostHogProvider'
+import PostHogIdentify from './PostHogIdentify'
 
 type HeaderType = {
     title: string | ReactNode
@@ -86,6 +87,7 @@ export default function AppProviders({ children }: Props) {
                     )} */}
                 <dashboardCTX.Provider value={value}>
                     <QueryClientProvider client={queryClient}>
+                        <PostHogIdentify />
                         <GetInitialData />
                         <CustomerCityDetector onlyIfMissing={true} />
                         <AppDownloadBanner />
