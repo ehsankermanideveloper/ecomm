@@ -40,7 +40,7 @@ export default function ShowStaticBanner({
                     height={height || 230}
                     sizes="(min-width: 1024px) min(1312px, 100vw), 0px"
                     className="hidden h-full w-full rounded-xl object-cover lg:block lg:rounded-2xl"
-                    unoptimized={false}
+                    unoptimized
                     quality={70}
                 />
                 <Image
