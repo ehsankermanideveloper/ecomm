@@ -25,6 +25,9 @@ import FaEnDatePicker from '../form/datePicker/DariDatePicker'
 import useShowModal from '../ShowModalWithRedux/useShowModal'
 import { FormType } from './AuthModal'
 import Description from './components/Description'
+import PasswordFields, {
+    passwordValidationRules,
+} from './components/PasswordFields'
 import TitlePage from './components/TitlePage'
 import { useTokenRedirect } from './components/useTokenredirect'
 import { InputType } from './VerifyEmailOrMobile'
@@ -49,6 +52,8 @@ interface IFormInput {
     lastName: string
     birthDate?: string
     ageRange?: string
+    newPassword: string
+    confirmPassword: string
     type: TypeOfAction
 }
 
@@ -70,6 +75,7 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
         control,
         register,
         getValues,
+        watch,
         handleSubmit,
         formState: { errors, isValid },
     } = useForm<IFormInput>({
@@ -119,6 +125,7 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
         type,
         email,
         ageRange,
+        newPassword,
     }) => {
         const payload = {
             birthDate,
@@ -126,6 +133,7 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
             lastName: lastName.trim(),
             token,
             ageRange,
+            password: newPassword,
         }
         if (token && (!email || email?.length === 0)) mutate(payload)
         else if (token && email) mutate({ ...payload, email })
@@ -136,6 +144,7 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
         if (value && emailRegex.test(value)) return true
         return t('message-email-valid')
     }
+    const newPassword = watch('newPassword') ?? ''
 
     return (
         <form
@@ -250,6 +259,23 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
                         </Select>
                     </div>
                 )}
+            />
+
+            <PasswordFields
+                newPassword={newPassword}
+                newPasswordProps={register(
+                    'newPassword',
+                    passwordValidationRules(t)
+                )}
+                confirmPasswordProps={register('confirmPassword', {
+                    deps: ['newPassword'],
+                    required: t('password-required'),
+                    validate: (value) =>
+                        value === (watch('newPassword') ?? '') ||
+                        t('password-match'),
+                })}
+                newPasswordError={errors.newPassword?.message}
+                confirmPasswordError={errors.confirmPassword?.message}
             />
 
             <Button

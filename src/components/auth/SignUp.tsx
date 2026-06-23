@@ -28,6 +28,10 @@ import {
 } from '../ui/select'
 import { FormType } from './AuthModal'
 import Description from './components/Description'
+import PasswordFields, {
+    passwordValidationRules,
+} from './components/PasswordFields'
+import { useSignupPassword } from './components/SignupPasswordContext'
 import TitlePage from './components/TitlePage'
 import useParams from './hooks/useParams'
 
@@ -40,6 +44,8 @@ interface IFormInput {
     lastName: string
     birthDate: string
     ageRange: UserAgeRangeEnum
+    newPassword: string
+    confirmPassword: string
     type: TypeOfAction
 }
 
@@ -48,6 +54,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
     const personNameMessages = usePersonNameValidationMessages()
     // const { locale } = useParamsNext()
     const dir = useDir()
+    const { setPassword } = useSignupPassword()
 
     // const today = new Date()
     // const minAge = today.getFullYear() - 100
@@ -60,6 +67,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
         getValues,
         setError,
         clearErrors,
+        watch,
         handleSubmit,
         formState: { errors, isValid },
     } = useForm<IFormInput>({
@@ -129,8 +137,11 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
     }, [sendCodeResult, getValues, setParamsFn])
 
     const onSubmit: SubmitHandler<IFormInput> = async (data) => {
+        setPassword(data.newPassword)
         mutate({ emailOrPhoneNumber: data.emailOrPhoneNumber })
     }
+
+    const newPassword = watch('newPassword') ?? ''
 
     return (
         <form
@@ -261,6 +272,23 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                         </Select>
                     </div>
                 )}
+            />
+
+            <PasswordFields
+                newPassword={newPassword}
+                newPasswordProps={register(
+                    'newPassword',
+                    passwordValidationRules(t)
+                )}
+                confirmPasswordProps={register('confirmPassword', {
+                    deps: ['newPassword'],
+                    required: t('password-required'),
+                    validate: (value) =>
+                        value === (watch('newPassword') ?? '') ||
+                        t('password-match'),
+                })}
+                newPasswordError={errors.newPassword?.message}
+                confirmPasswordError={errors.confirmPassword?.message}
             />
 
             <Button

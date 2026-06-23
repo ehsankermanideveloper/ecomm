@@ -12,6 +12,10 @@ import CreatePasswordForm from '../../app/[locale]/dashboard/profile/_components
 import AddEmailAddress from './AddEmailAddress'
 import AddPhoneNumber from './AddPhoneNumber'
 import AuthMainLayout from './components/AuthMainLayout'
+import {
+    SignupPasswordProvider,
+    useSignupPassword,
+} from './components/SignupPasswordContext'
 import Congratulations from './Congratulations'
 import useParams, { ParamsEnum } from './hooks/useParams'
 import SignUp from './SignUp'
@@ -46,8 +50,27 @@ export function AuthModal({
     className?: string
     onClose?: () => void
 }) {
+    return (
+        <SignupPasswordProvider>
+            <AuthModalContent className={className} onClose={onClose} />
+        </SignupPasswordProvider>
+    )
+}
+
+function AuthModalContent({
+    className,
+    onClose,
+}: {
+    className?: string
+    onClose: () => void
+}) {
+    const { clearPassword } = useSignupPassword()
     const { param } = useParams()
     const formType = param(ParamsEnum.formType)
+    const handleClose = () => {
+        clearPassword()
+        onClose()
+    }
 
     const ShowForm = () => {
         switch (formType as FormType) {
@@ -62,11 +85,11 @@ export function AuthModal({
             case FormType.captchaCode:
                 return <CaptchaCode />
             case FormType.AddEmailAddress:
-                return <AddEmailAddress onClose={onClose} />
+                return <AddEmailAddress onClose={handleClose} />
             case FormType.AddPhoneNumber:
-                return <AddPhoneNumber onClose={onClose} />
+                return <AddPhoneNumber onClose={handleClose} />
             case FormType.setPassword:
-                return <CreatePasswordForm handleClose={onClose} />
+                return <CreatePasswordForm handleClose={handleClose} />
             case FormType.signup:
                 return <SignUp />
             case FormType.signupWithEmailField:
@@ -87,7 +110,7 @@ export function AuthModal({
     }
 
     return (
-        <AuthMainLayout className={cn('', className)} onClose={onClose}>
+        <AuthMainLayout className={cn('', className)} onClose={handleClose}>
             <ShowForm />
         </AuthMainLayout>
     )

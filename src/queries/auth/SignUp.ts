@@ -8,6 +8,7 @@ export type SignupAPIProps = {
     phone?: string
     firstName: string
     lastName: string
+    password: string
     birthDate?: string
     ageRange?: string
 }
