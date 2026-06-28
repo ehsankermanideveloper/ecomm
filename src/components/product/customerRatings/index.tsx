@@ -15,7 +15,15 @@ import { useParams } from 'next/navigation'
 import { useState } from 'react'
 import ReviewCount from '../reviewCount'
 
-export default function CustomerRatings({ total }: { total: number }) {
+type CustomerRatingsProps = {
+    total: number
+    titleId?: string
+}
+
+export default function CustomerRatings({
+    total,
+    titleId,
+}: CustomerRatingsProps) {
     const t = useTranslations()
     const router = useRouter()
     const { slug } = useParams()
@@ -46,8 +54,14 @@ export default function CustomerRatings({ total }: { total: number }) {
     }
 
     return (
-        <section className="flex max-w-[600px] flex-col gap-4 md:gap-8">
-            <h3 className="text-lg font-bold text-grayscale-950 lg:text-2xl lg:leading-tight">
+        <section
+            aria-labelledby={titleId}
+            className="flex max-w-[600px] flex-col gap-4 md:gap-8"
+        >
+            <h3
+                id={titleId}
+                className="text-lg font-bold text-grayscale-950 lg:text-2xl lg:leading-tight"
+            >
                 {t('customer-review')}
             </h3>
 

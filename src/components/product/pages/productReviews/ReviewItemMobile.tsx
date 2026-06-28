@@ -15,13 +15,17 @@ interface IProps {
 
 const ReviewItemMobile: FC<IProps> = ({ review, onImageClick }) => {
     const t = useTranslations()
+    const reviewTitleId = `mobile-review-title-${review.id ?? 'mobile'}`
     const reviewImages =
         review.galleries
             ?.map((gallery) => gallery?.file?.link)
             .filter((img): img is string => Boolean(img)) ?? []
 
     return (
-        <article className="review flex flex-col gap-4 border-b border-grayscale-200 pb-5 last:border-none md:hidden">
+        <article
+            aria-labelledby={reviewTitleId}
+            className="review flex flex-col gap-4 border-b border-grayscale-200 pb-5 last:border-none md:hidden"
+        >
             <div className="flex w-full items-center justify-between">
                 <div className="flex items-center gap-1">
                     <Rating
@@ -47,9 +51,12 @@ const ReviewItemMobile: FC<IProps> = ({ review, onImageClick }) => {
             </div>
 
             <div className="flex flex-col gap-2">
-                <span className="text-base font-semibold text-grayscale-950">
+                <h3
+                    id={reviewTitleId}
+                    className="text-base font-semibold text-grayscale-950"
+                >
                     {review.title}
-                </span>
+                </h3>
                 <span className="text-sm font-normal text-grayscale-700">
                     {review.content}
                 </span>

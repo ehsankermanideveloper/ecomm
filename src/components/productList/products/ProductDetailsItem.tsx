@@ -40,9 +40,9 @@ const ProductDetailsItem: FC<ProductItemProps> = ({
         review,
         colorOptions,
     } = product
-    const productInstanceId = !!productInstanceIds ? productInstanceIds[0] : ''
-
     const t = useTranslations()
+    const productInstanceId = !!productInstanceIds ? productInstanceIds[0] : ''
+    const productTitle = `${productName} ${t('code')}  ${productCode}`
     const { user } = useUserData()
     const { addToCart } = useCartActions()
     const router = useRouter()
@@ -59,115 +59,116 @@ const ProductDetailsItem: FC<ProductItemProps> = ({
         })
     }
     return (
-        <Link
-            href={{
-                pathname: `/product/[slug]`,
-                params: { slug },
-            }}
+        <article
             className={cn(
-                'w-full gap-4 overflow-hidden',
+                'relative w-full overflow-hidden',
                 className,
                 direction == 'horizontal'
                     ? 'flex flex-col justify-between'
                     : 'grid grid-cols-12'
             )}
+            aria-labelledby={`product-card-title-${product.productId ?? slug}`}
         >
-            <div
+            <div className="absolute bottom-2 right-2 z-10 md:left-4 md:right-auto md:top-4">
+                <ButtonFavorite
+                    className="h-9 w-9 rounded-full bg-base-white hover:bg-base-white md:h-12 md:w-12"
+                    style={1}
+                    place="page"
+                    slug={slug}
+                />
+            </div>
+
+            <Button
+                type="button"
+                variant="outline"
+                className="absolute bottom-2 left-2 z-10 h-9 w-9 rounded-lg border-gray-300 bg-base-white p-0 text-grayscale-950 md:hidden"
+                onClick={handleAddToCart}
+                aria-label="Add to cart"
+            >
+                <Add size="20" />
+            </Button>
+
+            <Link
+                href={{
+                    pathname: `/product/[slug]`,
+                    params: { slug },
+                }}
                 className={cn(
-                    'relative rounded-2xl bg-[#F2F2F2]',
+                    'w-full gap-4',
                     direction == 'horizontal'
-                        ? 'w-full'
-                        : 'col-span-6 rounded-e-none'
+                        ? 'flex flex-col justify-between'
+                        : 'grid grid-cols-12'
                 )}
             >
-                <div
-                    className="absolute bottom-2 right-2 z-10 md:left-4 md:right-auto md:top-4"
-                    onClick={(e) => {
-                        e.preventDefault()
-                    }}
+                <figure
+                    className={cn(
+                        'relative m-0 rounded-2xl bg-[#F2F2F2]',
+                        direction == 'horizontal'
+                            ? 'w-full'
+                            : 'col-span-6 rounded-e-none'
+                    )}
                 >
-                    <ButtonFavorite
-                        className="h-9 w-9 rounded-full bg-base-white hover:bg-base-white md:h-12 md:w-12"
-                        style={1}
-                        place="page"
-                        slug={slug}
+                    <Image
+                        src={
+                            (gallery?.[0]?.url as string) +
+                            '&x-oss-process=image%2Fresize&h_=250&w_=250'
+                        }
+                        width={310}
+                        height={310}
+                        h_={300}
+                        w_={300}
+                        alt={gallery?.[0]?.altText || productName || ''}
+                        className="aspect-square w-full overflow-hidden"
+                    />
+
+                    <ColorBullets colors={colorOptions ?? []} />
+                    <figcaption className="sr-only">{productTitle}</figcaption>
+                </figure>
+
+                <div
+                    className={cn(
+                        'flex flex-col gap-2',
+                        direction == 'horizontal' ? 'w-full' : 'col-span-6'
+                    )}
+                >
+                    <h3
+                        id={`product-card-title-${product.productId ?? slug}`}
+                        className="line-clamp-2 h-[2.6em] text-start text-xs font-semibold leading-tight text-grayscale-950 md:h-[3em] lg:text-base"
+                    >
+                        {productTitle}
+                    </h3>
+                    <ShowCities
+                        cities={product.cities ?? []}
+                        activeStoreCount={product?.activeStoreCount}
+                        storeName={product?.storeName}
+                    />
+
+                    <div className="flex flex-row items-center gap-2">
+                        <div className="flex items-center gap-1.5 text-xs font-normal text-grayscale-950 md:text-sm">
+                            <Star
+                                color="#F36C21"
+                                stroke="#F2581C"
+                                size="1rem"
+                                type="outline-2"
+                            />
+                            {review?.avg}
+                        </div>
+                        {Number(review?.count) > 0 && (
+                            <span className="text-xs font-normal text-grayscale-700 md:text-sm">
+                                ({review?.count} {t('review')})
+                            </span>
+                        )}
+                    </div>
+
+                    <ShowPrice
+                        price={formattedPrice as FormattedPrice}
+                        className={cn(
+                            'truncate text-base font-bold text-grayscale-950 md:text-2xl'
+                        )}
                     />
                 </div>
-
-                <div
-                    className="absolute bottom-2 left-2 z-10 md:hidden"
-                    onClick={(e) => {
-                        e.preventDefault()
-                    }}
-                >
-                    <Button
-                        variant="outline"
-                        className="h-9 w-9 rounded-lg border-gray-300 bg-base-white p-0 text-grayscale-950"
-                        onClick={(e) => {
-                            e.preventDefault()
-                            handleAddToCart()
-                        }}
-                    >
-                        <Add size="20" />
-                    </Button>
-                </div>
-
-                <Image
-                    src={
-                        (gallery?.[0]?.url as string) +
-                        '&x-oss-process=image%2Fresize&h_=250&w_=250'
-                    }
-                    width={310}
-                    height={310}
-                    h_={300}
-                    w_={300}
-                    alt={productName || ''}
-                    className="aspect-square w-full overflow-hidden"
-                />
-
-                <ColorBullets colors={colorOptions ?? []} />
-            </div>
-
-            <div
-                className={cn(
-                    'flex flex-col gap-2',
-                    direction == 'horizontal' ? 'w-full' : 'col-span-6'
-                )}
-            >
-                <span className="line-clamp-2 h-[2.6em] text-start text-xs font-semibold leading-tight text-grayscale-950 md:h-[3em] lg:text-base">
-                    {`${productName} ${t('code')}  ${productCode}`}
-                </span>
-                <ShowCities
-                    cities={product.cities ?? []}
-                    activeStoreCount={product?.activeStoreCount}
-                    storeName={product?.storeName}
-                />
-
-                <div className="flex flex-row items-center gap-2">
-                    <div className="flex items-center gap-1.5 text-xs font-normal text-grayscale-950 md:text-sm">
-                        <Star
-                            color="#F36C21"
-                            stroke="#F2581C"
-                            size="1rem"
-                            type="outline-2"
-                        />
-                        {review?.avg}
-                    </div>
-                    {Number(review?.count) > 0 && (
-                        <span className="text-xs font-normal text-grayscale-700 md:text-sm">
-                            ({review?.count} {t('review')})
-                        </span>
-                    )}
-                </div>
-
-                <ShowPrice
-                    price={formattedPrice as FormattedPrice}
-                    className={cn(
-                        'truncate text-base font-bold text-grayscale-950 md:text-2xl'
-                    )}
-                />
-            </div>
-        </Link>
+            </Link>
+        </article>
     )
 }
 export default ProductDetailsItem

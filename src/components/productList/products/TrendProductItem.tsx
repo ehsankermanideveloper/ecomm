@@ -1,5 +1,5 @@
 'use client'
-import { use, type FC } from 'react'
+import { type FC } from 'react'
 
 import ShowPrice from '@/components/showPrice'
 import { cn } from '@/lib/utils'
@@ -8,7 +8,7 @@ import Image from 'next/image'
 import { Link } from '@/navigation'
 import ColorBullets from '@/components/color__bullets'
 import { FormattedPrice } from '@/queries/types'
-import { useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl'
 
 interface ProductItemProps {
     product: ProductPLP
@@ -22,7 +22,7 @@ const TrendProductItem: FC<ProductItemProps> = ({
     className,
     direction = 'horizontal',
 }) => {
-    const t=useTranslations()
+    const t = useTranslations()
     const {
         gallery,
         formattedPrice,
@@ -31,13 +31,10 @@ const TrendProductItem: FC<ProductItemProps> = ({
         productName,
         productCode,
     } = product
+    const productTitle = `${productName} ${t('code')}  ${productCode}`
 
     return (
-        <Link
-            href={{
-                pathname: `/product/[slug]`,
-                params: { slug },
-            }}
+        <article
             className={cn(
                 'w-full overflow-hidden rounded-2xl border border-grayscale-200 bg-base-white',
                 className,
@@ -45,48 +42,66 @@ const TrendProductItem: FC<ProductItemProps> = ({
                     ? 'flex flex-col justify-between'
                     : 'grid grid-cols-12'
             )}
+            aria-labelledby={`trend-product-card-title-${product.productId ?? slug}`}
         >
-            <div
+            <Link
+                href={{
+                    pathname: `/product/[slug]`,
+                    params: { slug },
+                }}
                 className={cn(
-                    'relative rounded-2xl',
+                    'w-full',
                     direction == 'horizontal'
-                        ? 'w-full'
-                        : 'col-span-6 rounded-e-none'
+                        ? 'flex flex-col justify-between'
+                        : 'grid grid-cols-12'
                 )}
             >
-                <Image
-                    loading="lazy"
-                    src={
-                        gallery?.[0]?.url
-                            ? `${gallery?.[0]?.url}&x-oss-process=image%2Fresize&h_=300&w_=300`
-                            : '/images/placeholder.webp'
-                    }
-                    width={310}
-                    height={310}
-                    alt={productName || ''}
-                    className="w-full"
-                />
-
-                <ColorBullets colors={colorOptions ?? []} />
-            </div>
-
-            <div
-                className={cn(
-                    'flex flex-col gap-1 px-4 py-6',
-                    direction == 'horizontal' ? 'w-full' : 'col-span-6'
-                )}
-            >
-                <ShowPrice
-                    price={formattedPrice as FormattedPrice}
+                <figure
                     className={cn(
-                        'truncate text-base font-bold text-grayscale-950 md:text-xl'
+                        'relative m-0 rounded-2xl',
+                        direction == 'horizontal'
+                            ? 'w-full'
+                            : 'col-span-6 rounded-e-none'
                     )}
-                />
-                <span className="line-clamp-2 h-[2.6em] text-start text-xs font-normal text-grayscale-700 md:text-sm">
-                    {` ${productName} ${t('code')}  ${productCode}`}
-                </span>
-            </div>
-        </Link>
+                >
+                    <Image
+                        loading="lazy"
+                        src={
+                            gallery?.[0]?.url
+                                ? `${gallery?.[0]?.url}&x-oss-process=image%2Fresize&h_=300&w_=300`
+                                : '/images/placeholder.webp'
+                        }
+                        width={310}
+                        height={310}
+                        alt={gallery?.[0]?.altText || productName || ''}
+                        className="w-full"
+                    />
+
+                    <ColorBullets colors={colorOptions ?? []} />
+                    <figcaption className="sr-only">{productTitle}</figcaption>
+                </figure>
+
+                <div
+                    className={cn(
+                        'flex flex-col gap-1 px-4 py-6',
+                        direction == 'horizontal' ? 'w-full' : 'col-span-6'
+                    )}
+                >
+                    <ShowPrice
+                        price={formattedPrice as FormattedPrice}
+                        className={cn(
+                            'truncate text-base font-bold text-grayscale-950 md:text-xl'
+                        )}
+                    />
+                    <h3
+                        id={`trend-product-card-title-${product.productId ?? slug}`}
+                        className="line-clamp-2 h-[2.6em] text-start text-xs font-normal text-grayscale-700 md:text-sm"
+                    >
+                        {productTitle}
+                    </h3>
+                </div>
+            </Link>
+        </article>
     )
 }
 export default TrendProductItem

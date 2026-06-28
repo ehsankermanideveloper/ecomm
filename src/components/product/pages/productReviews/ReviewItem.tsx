@@ -15,13 +15,17 @@ interface IProps {
 
 const ReviewItem: FC<IProps> = ({ review, onImageClick }) => {
     const t = useTranslations()
+    const reviewTitleId = `review-title-${review.id ?? 'desktop'}`
     const reviewImages =
         review.galleries
             ?.map((gallery) => gallery?.file?.link)
             .filter((img): img is string => Boolean(img)) ?? []
 
     return (
-        <article className="review hidden gap-16 border-b border-grayscale-200 pb-6 last:border-none md:flex">
+        <article
+            aria-labelledby={reviewTitleId}
+            className="review hidden gap-16 border-b border-grayscale-200 pb-6 last:border-none md:flex"
+        >
             <div
                 id="right-container"
                 className="flex w-[200px] min-w-[200px] flex-col gap-6"
@@ -113,9 +117,12 @@ const ReviewItem: FC<IProps> = ({ review, onImageClick }) => {
                 </div>
 
                 <div className="flex flex-1 flex-col gap-2">
-                    <span className="text-base font-semibold text-grayscale-950">
+                    <h3
+                        id={reviewTitleId}
+                        className="text-base font-semibold text-grayscale-950"
+                    >
                         {review.title}
-                    </span>
+                    </h3>
                     <span className="text-sm font-normal text-grayscale-700">
                         {review.content}
                     </span>
