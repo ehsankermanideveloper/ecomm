@@ -22,9 +22,9 @@ const DeliverySection: FC<IProps> = ({ productInstanceId }) => {
 
     return (
         <section className="flex flex-col gap-3">
-            <span className="text-base font-semibold text-grayscale-700">
+            <h2 className="text-base font-semibold text-grayscale-700">
                 {t('delivery-types')}
-            </span>
+            </h2>
 
             {shipmentFetching ? (
                 <ul className="grid grid-cols-3 gap-4">

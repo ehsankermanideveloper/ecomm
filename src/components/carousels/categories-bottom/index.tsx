@@ -4,6 +4,7 @@ import ContainerPrimary from '@/components/containers/primary'
 import { WidgetsType } from '@/queries/widgets/getWidgetsData'
 import { SwiperSlide } from 'swiper/react'
 import Card from './card'
+import { nanoid } from 'nanoid'
 
 type CategoryType = {
     id?: string
@@ -39,11 +40,12 @@ export default function CarouselCategoriesGroup({
     title,
     data,
 }: Props) {
+    const id = nanoid()
     return (
         <ContainerPrimary className="relative">
             <Carousel
-                nextID="cats-bottom-nextID"
-                prevID="cats-bottom-prevID"
+                nextID={`nextID-${id}`}
+                prevID={`prevID-${id}`}
                 responsive={{
                     320: {
                         slidesPerView: 1.3,

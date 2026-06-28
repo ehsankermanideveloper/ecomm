@@ -34,17 +34,16 @@ export default function ReadMore({ id, text, amountOfWords = 36 }: Props) {
                     >
                         {endText}
                     </span>
-                    <span
+                    <button
                         className="ml-2 font-medium text-black"
-                        role="button"
-                        tabIndex={0}
+                        type="button"
                         aria-expanded={isExpanded}
                         aria-controls={id}
                         onKeyDown={handleKeyboard}
                         onClick={() => setIsExpanded(!isExpanded)}
                     >
                         {isExpanded ? 'show less' : 'show more'}
-                    </span>
+                    </button>
                 </>
             )}
         </p>

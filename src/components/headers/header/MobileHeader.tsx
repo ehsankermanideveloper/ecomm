@@ -10,6 +10,7 @@ import { CreateTicket } from '@/components/ticketing'
 import { Button } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import WishlistIcon from '@/components/wishListIcon/wishlistIcon'
+import useResponsive from '@/lib/useResponsive'
 import { Link, usePathname } from '@/navigation'
 import { ArrowRight, More, NoteRemove } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
@@ -22,12 +23,14 @@ export default function MobileHeader({}: { pathname: string }) {
     const [open, setOpen] = useState(false)
     const t = useTranslations()
     const refTicket = useRef<HTMLButtonElement>(null)
+    const { isDesktop } = useResponsive()
 
     const mobileMenuNotShowPages = ['dashboard', 'cart', 'checkout']
     const canShowMobileMenu = !mobileMenuNotShowPages.some((item) =>
         pathname.includes(item)
     )
 
+    if (isDesktop) return
     if (!canShowMobileMenu) return null
 
     return (

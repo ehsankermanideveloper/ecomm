@@ -1,5 +1,4 @@
 import Breadcrumb from '@/components/breadcrumb'
-import ContainerPrimary from '@/components/containers/primary'
 import {
     FieldsValueProduct,
     Product,
@@ -124,12 +123,15 @@ export default async function ProductPage({ productSSR, productSlug }: IProps) {
                 isVisible={false}
             />
 
-            <ContainerPrimary className="grid grid-cols-12 gap-6">
+            <div className="mx-auto grid w-full max-w-[82rem] grid-cols-12 gap-6 max-xl:px-4">
                 <div className="col-span-12 pt-6">
                     <Breadcrumb data={breadcrumbItems} />
                 </div>
 
-                <div className="col-span-12 lg:col-span-7">
+                <section
+                    className="col-span-12 lg:col-span-7"
+                    aria-label="Product gallery"
+                >
                     <ProductGallery
                         productSSR={productSSR}
                         productName={
@@ -142,13 +144,19 @@ export default async function ProductPage({ productSSR, productSlug }: IProps) {
                                 .gallery ?? []
                         }
                     />
-                </div>
+                </section>
 
-                <div className="col-span-12 pe-2 lg:col-span-5">
+                <section
+                    className="col-span-12 pe-2 lg:col-span-5"
+                    aria-label="Product purchase information"
+                >
                     <ProductInfoClient productSSR={productSSR} />
-                </div>
+                </section>
 
-                <div className="col-span-12 lg:col-span-7">
+                <section
+                    className="col-span-12 lg:col-span-7"
+                    aria-label="Product details"
+                >
                     <ProductData
                         productCode={product?.code}
                         productName={product?.name}
@@ -160,8 +168,8 @@ export default async function ProductPage({ productSSR, productSlug }: IProps) {
                     />
 
                     {sellers.length > 0 && <Sellers />}
-                </div>
-            </ContainerPrimary>
+                </section>
+            </div>
 
             <RelatedProduct
                 categorySlug={relatedSlug}

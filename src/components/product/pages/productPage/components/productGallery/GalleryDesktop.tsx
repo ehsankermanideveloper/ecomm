@@ -1,12 +1,10 @@
-import { FC, useRef, useState, MouseEvent, useEffect } from 'react'
-import Image from 'next/image'
-import { cn } from '@/lib/utils'
 import { Galleries } from '@/components/product/type'
+import { cn } from '@/lib/utils'
+import { GetProductBySlugResult } from '@/queries/product/useProductData'
 import { ArrowLeft2, ArrowRight2, Maximize4 } from 'iconsax-react'
+import Image from 'next/image'
+import { FC, MouseEvent, useEffect, useRef, useState } from 'react'
 import ShowAllDialog from './ShowAllDialog'
-import useProductData, {
-    GetProductBySlugResult,
-} from '@/queries/product/useProductData'
 
 interface IProps {
     galleries: Galleries[]
@@ -21,7 +19,7 @@ interface VisualRect {
     top: number
 }
 
-const GalleryDesktop: FC<IProps> = ({ galleries, productName,productSSR }) => {
+const GalleryDesktop: FC<IProps> = ({ galleries, productName, productSSR }) => {
     const mainImageRef = useRef<HTMLDivElement>(null)
     const [selectedIndex, setSelectedIndex] = useState<number>(0)
     const [isDialogOpen, setIsDialogOpen] = useState<boolean>(false)
@@ -183,7 +181,7 @@ const GalleryDesktop: FC<IProps> = ({ galleries, productName,productSSR }) => {
         )
 
     return (
-        <div className="relative z-20 hidden gap-4 md:flex">
+        <figure className="relative z-20 hidden gap-4 md:flex">
             <div className="flex flex-col gap-4">
                 {galleries.slice(0, thumbnailLimit).map((gallery, idx) => (
                     <button
@@ -209,13 +207,13 @@ const GalleryDesktop: FC<IProps> = ({ galleries, productName,productSSR }) => {
                         onClick={() => setIsDialogOpen(true)}
                         className="group relative flex h-[138px] w-[138px] items-center justify-center overflow-hidden rounded-2xl text-lg"
                     >
-                        <div
+                        <span
                             className="absolute inset-0 bg-cover bg-center"
                             style={{
                                 backgroundImage: `url(${galleries?.[thumbnailLimit]?.file?.link})`,
                             }}
                         />
-                        <div className="absolute inset-0 bg-black/50" />
+                        <span className="absolute inset-0 bg-black/50" />
                         <span className="relative z-10 text-3xl font-bold text-base-white">
                             {extraCount}+
                         </span>
@@ -306,7 +304,7 @@ const GalleryDesktop: FC<IProps> = ({ galleries, productName,productSSR }) => {
                 galleries={galleries.map((item) => item.file)}
                 onOpenChange={setIsDialogOpen}
             />
-        </div>
+        </figure>
     )
 }
 

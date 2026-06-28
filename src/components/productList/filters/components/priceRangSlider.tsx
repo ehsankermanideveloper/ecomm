@@ -65,13 +65,10 @@ const PriceRangSlider: FC<PriceRangSliderProps> = ({
     }, [])
 
     useEffect(() => {
-        const nf =
-            from != null && Number.isFinite(from) ? from : minVal
+        const nf = from != null && Number.isFinite(from) ? from : minVal
         const nt = to != null && Number.isFinite(to) ? to : maxVal
         const next = clampRange({ from: nf, to: nt }, minVal, maxVal)
-        setPrice((p) =>
-            p.from === next.from && p.to === next.to ? p : next
-        )
+        setPrice((p) => (p.from === next.from && p.to === next.to ? p : next))
     }, [from, to, minVal, maxVal])
 
     const handleSliderCommit = useCallback(
@@ -87,8 +84,7 @@ const PriceRangSlider: FC<PriceRangSliderProps> = ({
         setPrice((lastPrice) => {
             let nextTo = lastPrice.to
             if (maxPrice > maxVal) nextTo = maxVal
-            else if (maxPrice < lastPrice.from)
-                nextTo = lastPrice.from + 1
+            else if (maxPrice < lastPrice.from) nextTo = lastPrice.from + 1
             else nextTo = maxPrice
             const next = { ...lastPrice, to: nextTo }
             queueMicrotask(() => scheduleApplyFromInput(next))
@@ -100,8 +96,7 @@ const PriceRangSlider: FC<PriceRangSliderProps> = ({
         setPrice((lastPrice) => {
             let nextFrom = lastPrice.from
             if (minPrice < minVal) nextFrom = minVal
-            else if (minPrice > lastPrice.to)
-                nextFrom = lastPrice.to - 1
+            else if (minPrice > lastPrice.to) nextFrom = lastPrice.to - 1
             else nextFrom = minPrice
             const next = { ...lastPrice, from: nextFrom }
             queueMicrotask(() => scheduleApplyFromInput(next))
@@ -111,7 +106,7 @@ const PriceRangSlider: FC<PriceRangSliderProps> = ({
 
     return (
         <div className="flex flex-col gap-4">
-            <section className="flex flex-row justify-center gap-2">
+            <div className="flex flex-row justify-center gap-2">
                 <InputWithActionButton
                     type="number"
                     value={String(price?.to)}
@@ -124,7 +119,7 @@ const PriceRangSlider: FC<PriceRangSliderProps> = ({
                     icon={min?.currency?.symbol}
                     onChange={(e) => handleSetMinPrice(Number(e.target.value))}
                 />
-            </section>
+            </div>
             <RangeSlider
                 from={from}
                 to={to}

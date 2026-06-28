@@ -1,4 +1,5 @@
 'use client'
+import { useState } from 'react'
 import { Input } from '@/components/form'
 import { InputNumber } from '@/components/form/inputNumber'
 import SelectForm from '@/components/form/select'
@@ -23,6 +24,10 @@ type Props = {
 export default function RegisterForm({ onClose }: Props) {
     const t = useTranslations()
     const formMethod = useForm()
+    const [phoneParts, setPhoneParts] = useState<{
+        prefix?: string
+        number?: string
+    }>({})
 
     const sellerRegister = useMutation({
         mutationKey: ['seller-register'],
@@ -73,12 +78,24 @@ export default function RegisterForm({ onClose }: Props) {
                         label={t('seller-onboarding-phone-label')}
                         style={{ direction: 'ltr' }}
                         error={fieldState.error?.message}
+                        value={phoneParts.number ?? ''}
+                        defaultPhonePrefix={phoneParts.prefix}
                         onChangeValue={(e) => {
+                            setPhoneParts({
+                                prefix: e.country?.phonePrefix,
+                                number: e.number,
+                            })
                             field.onChange(
                                 `${e.country?.phonePrefix}${e.number}`
                             )
                         }}
-                        value={field?.value?.number}
+                        onError={(err) => {
+                            if (err)
+                                formMethod.setError('phone', {
+                                    message: err,
+                                })
+                            else formMethod.clearErrors('phone')
+                        }}
                         classNameLabel={`text-xs ${
                             fieldState.error?.message ? 'text-error-500' : ''
                         }`}

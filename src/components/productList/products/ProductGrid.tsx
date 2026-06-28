@@ -7,9 +7,16 @@ interface ProductGridProps {
     direction?: 'horizontal' | 'vertical'
 }
 
-export default function ProductGrid({ items, direction = 'horizontal' }: ProductGridProps) {
+export default function ProductGrid({
+    items,
+    direction = 'horizontal',
+}: ProductGridProps) {
     return (
-        <div className={cn('grid w-full grid-cols-12 gap-2 lg:gap-6')}>
+        <div
+            className={cn(
+                'product-list grid w-full grid-cols-12 gap-2 lg:gap-6'
+            )}
+        >
             {items.map((item) => (
                 <ProductItem
                     key={item.productId}
@@ -19,7 +26,6 @@ export default function ProductGrid({ items, direction = 'horizontal' }: Product
                             : 'col-span-12 lg:col-span-6'
                     )}
                     product={item}
-                    locale="en"
                     direction={direction}
                 />
             ))}

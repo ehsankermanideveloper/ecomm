@@ -1,8 +1,7 @@
 'use client'
-import useFilterQuery from '@/hooks/useFilterQuery'
 import { cn } from '@/lib/utils'
 import { ArrowDown2, ArrowUp2 } from 'iconsax-react'
-import { ReactNode, useEffect, useState, type FC } from 'react'
+import { ReactNode, useState, type FC } from 'react'
 
 interface CollapsibleLayoutItemProps {
     name?: string
@@ -20,22 +19,22 @@ const CollapsibleLayoutItem: FC<CollapsibleLayoutItemProps> = ({
 
     const handelClick = () => setOpen(!open)
     return (
-        <div
+        <fieldset
             className={cn(
-                'flex w-full flex-col gap-0 text-[#292D32] transition delay-150 duration-1000'
+                'flex w-full flex-col gap-0 border-b text-[#292D32] transition delay-150 duration-1000 last:border-none'
             )}
         >
-            <span
-                className="my-2 flex cursor-pointer flex-row items-center justify-between"
+            <legend
+                className="flex w-full cursor-pointer flex-row items-center justify-between py-4"
                 onClick={handelClick}
             >
                 {name}
                 {open ? <ArrowUp2 size="1rem" /> : <ArrowDown2 size="1rem" />}
-            </span>
-            <div className={cn('hidden w-full', open && 'flex')}>
+            </legend>
+            <div className={cn('w-full', open ? 'flex pb-4' : 'hidden')}>
                 {children}
             </div>
-        </div>
+        </fieldset>
     )
 }
 export default CollapsibleLayoutItem

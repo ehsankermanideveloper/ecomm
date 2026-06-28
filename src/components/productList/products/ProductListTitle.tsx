@@ -1,4 +1,5 @@
-import type { FC } from 'react'
+import { useTranslations } from 'next-intl'
+import { type FC } from 'react'
 
 interface ProductListTitleProps {
     title: string
@@ -18,6 +19,7 @@ const ProductListTitle: FC<ProductListTitleProps> = ({
     className,
     HeadingTag = 'h1',
 }) => {
+    const t = useTranslations()
     return (
         <div className={`flex flex-col justify-start gap-2 ${className}`}>
             <HeadingTag className="flex flex-row items-center justify-start gap-1 text-xl font-bold text-grayscale-950 lg:text-2xl">

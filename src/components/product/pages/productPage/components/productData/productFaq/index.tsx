@@ -57,7 +57,7 @@ const ProductFaq: FC<IProps> = ({ faqList }) => {
 
                 {faqList?.length > openFaqCount && (
                     <div className="flex flex-col gap-3">
-                        <AccordionContent aria-label="Specification">
+                        <AccordionContent>
                             <ul className="flex w-full flex-col gap-4">
                                 {faqList
                                     ?.slice(openFaqCount)

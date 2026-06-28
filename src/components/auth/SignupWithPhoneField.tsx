@@ -1,6 +1,6 @@
 import { cn } from '@/lib/utils'
 import { useTranslations } from 'next-intl'
-import { type FC } from 'react'
+import { useState, type FC } from 'react'
 import { Controller, SubmitHandler, useForm } from 'react-hook-form'
 import { InputWithActionButton } from '../form/inputWithActionButton'
 import { Button } from '../ui/button'
@@ -67,11 +67,18 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
         setValue,
         register,
         getValues,
+        setError,
+        clearErrors,
         handleSubmit,
         formState: { errors, isValid },
     } = useForm<IFormInput>({
         mode: 'onChange',
     })
+
+    const [phoneParts, setPhoneParts] = useState<{
+        prefix?: string
+        number?: string
+    }>({})
 
     const { setParamsFn } = useParams()
 
@@ -156,17 +163,27 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
             />
             <PhoneNumberInput
                 label={t('phone-number')}
+                value={phoneParts.number ?? ''}
+                defaultPhonePrefix={phoneParts.prefix}
                 {...register('phone', {
                     required: {
                         message: t('ThisFieldIsRequired'),
                         value: true,
                     },
                 })}
-                onChangeValue={(e) =>
+                onChangeValue={(e) => {
+                    setPhoneParts({
+                        prefix: e.country?.phonePrefix,
+                        number: e.number,
+                    })
                     setValue('phone', `${e.country?.phonePrefix}${e.number}`, {
                         shouldValidate: true,
                     })
-                }
+                }}
+                onError={(err) => {
+                    if (err) setError('phone', { message: err })
+                    else clearErrors('phone')
+                }}
                 error={errors?.phone?.message}
             />
             {/* <Controller

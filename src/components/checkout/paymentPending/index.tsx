@@ -19,6 +19,7 @@ import OrderSummaryView from '../cart/OrderSummaryView'
 import PaymentPendingSkeleton from './PaymentPendingSkeleton'
 import Modal2 from '@/components/modals/modal2'
 import { ResponsiveModal } from '@/components/modals/responsive-modal'
+import useUserData from '@/queries/user/useUserData'
 // import BankPaymentConfirmation from './BankPaymentConfirmation'
 
 export default function PaymentPending({
@@ -29,6 +30,7 @@ export default function PaymentPending({
 }) {
     const t = useTranslations()
     const { data } = useSupport()
+    const { userData } = useUserData()
     const router = useRouter()
 
     const { loading, result, refetch } = useOrderDetails(orderCode as string)
@@ -109,7 +111,7 @@ export default function PaymentPending({
                     </p>
                     <p>
                         {t('purchase-person-name', {
-                            name: result?.cart?.address?.name,
+                            name: `${userData?.firstName} ${userData?.lastName}`,
                         })}
                     </p>
                     <p>{t('purchase-recieve')}</p>
