@@ -9,7 +9,7 @@ tsconfig.tsbuildinfo
 /playwright/.cache/
 out
 .pnpm-store
-
+.env
 *storybook.log
 
 
