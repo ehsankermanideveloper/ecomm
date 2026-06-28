@@ -5,7 +5,6 @@ import { useLightbox } from '@/components/lightbox/useLightbox'
 import ReviewItem from './ReviewItem'
 import { openReviewsCount } from '@/const/product'
 import { TReviewsWithDetailResult } from '@/queries/reviews/useReviewsWithDetails'
-import ReviewItemMobile from './ReviewItemMobile'
 
 interface IProps {
     reviews: TReviewsWithDetailResult[]
@@ -38,10 +37,6 @@ const ShowReviews: FC<IProps> = ({
                 {displayedReviews.map((review) => (
                     <li key={review.id}>
                         <ReviewItem review={review} onImageClick={openLightbox} />
-                        <ReviewItemMobile
-                            review={review}
-                            onImageClick={openLightbox}
-                        />
                     </li>
                 ))}
 
