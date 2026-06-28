@@ -11,7 +11,7 @@ import { useEffect, useState } from 'react'
 import { toast } from 'react-toastify'
 import ButtonModal from '../modal'
 import { type ButtonAddToCart } from './type'
-import useProductPrice from '@/queries/product/useProductPrice'
+import useProductBaseInfo from '@/queries/product/useProductBaseInfo'
 import { useParams } from 'next/navigation'
 
 export default function ButtonAddToCart({
@@ -29,7 +29,7 @@ export default function ButtonAddToCart({
     const { addToCart, cart, updateCartItemQuantity } = useCartActions()
     const { suggestedInstance, canAddToCart } = useProductData()
 
-    const { productSuggestedQuantity, isLoading } = useProductPrice(
+    const { productSuggestedQuantity, isLoading } = useProductBaseInfo(
         slug as string
     )
 

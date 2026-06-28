@@ -41,30 +41,30 @@ export default function ShowStaticBanner({
                     {title && <Title title={title} />}
                     <figure className="m-0">
                         <Image
-                            loading="lazy"
-                            alt={imageAlt}
-                            src={img as string | StaticImport}
-                            width={width || 1400}
-                            height={height || 230}
-                            sizes="(min-width: 1024px) min(1312px, 100vw), 0px"
-                            className="hidden h-full w-full rounded-xl object-cover lg:block lg:rounded-2xl"
-                            unoptimized={false}
-                            quality={70}
-                        />
-                        <Image
-                            loading="lazy"
-                            alt={imageAlt}
-                            src={(imgMobile ?? img) as string | StaticImport}
-                            width={width || 1400}
-                            height={height || 230}
-                            sizes="(max-width: 1023px) 100vw, 0px"
-                            className="block rounded-xl lg:hidden lg:rounded-2xl"
-                            quality={100}
-                            unoptimized={
-                                typeof (imgMobile ?? img) === 'string' &&
-                                ((imgMobile ?? img) as string).includes('.svg')
-                            }
-                        />
+                    loading="lazy"
+                    alt={`${alt ?? title}`}
+                    src={img as string | StaticImport}
+                    width={width || 1400}
+                    height={height || 230}
+                    sizes="(min-width: 1024px) min(1312px, 100vw), 0px"
+                    className="hidden h-full w-full rounded-xl object-cover lg:block lg:rounded-2xl"
+                    unoptimized
+                    quality={70}
+                />
+                <Image
+                    loading="lazy"
+                    alt={`${alt ?? title}`}
+                    src={(imgMobile ?? img) as string | StaticImport}
+                    width={width || 1400}
+                    height={height || 230}
+                    sizes="(max-width: 1023px) 100vw, 0px"
+                    className="block rounded-xl lg:hidden lg:rounded-2xl"
+                    quality={100}
+                    unoptimized={
+                        typeof (imgMobile ?? img) === 'string' &&
+                        ((imgMobile ?? img) as string).includes('.svg')
+                    }
+                />
                     </figure>
                 </Link>
             </article>

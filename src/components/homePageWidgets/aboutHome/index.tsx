@@ -58,7 +58,6 @@ export default async function AboutHome({ params }: Props) {
     })
 
     if (!response.ok) return null
-
     data = await response.json()
 
     if (!data?.result?.value?.html) return null

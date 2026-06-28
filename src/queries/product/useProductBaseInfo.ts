@@ -2,14 +2,15 @@ import { useQuery } from '@tanstack/react-query'
 import { useParams } from 'next/navigation'
 import { getProductBySlugClient } from './useProductData'
 
-const useProductPrice = (slug?: string) => {
+const useProductBaseInfo = (slug?: string) => {
     const { slug: slugParams } = useParams()
 
     const productSlug = slug ?? slugParams
 
     const { data, isLoading, isError } = useQuery({
-        queryKey: ['', productSlug],
+        queryKey: ['useProductBaseInfo', productSlug],
         refetchOnMount: false,
+
         enabled: !!productSlug,
         queryFn: async () =>
             await getProductBySlugClient(productSlug as string),
@@ -19,6 +20,12 @@ const useProductPrice = (slug?: string) => {
         data?.result?.suggestedProductInstances?.filter(
             (item) => item.id === id
         )?.[0]?.formattedPrice
+    const store = (id?: string) =>
+        (id
+            ? data?.result?.suggestedProductInstances?.filter(
+                  (item) => item.id === id
+              )
+            : data?.result?.suggestedProductInstances)?.[0]?.store
 
     const productSuggestedQuantity = (id?: string) => {
         if (!id) return 0
@@ -33,6 +40,7 @@ const useProductPrice = (slug?: string) => {
         isError,
         productSuggestedQuantity,
         productSuggestedPrice,
+        store,
     }
 }
-export default useProductPrice
+export default useProductBaseInfo

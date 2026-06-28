@@ -58,6 +58,7 @@ export default function CategoriesPromotionalStaticBanner({
                                     alt={`Categories Promotional Banner ${index}`}
                                     src={image?.data?.img?.desktop?.file?.link}
                                     className="rounded-2xl"
+                                    unoptimized
                                 />
                             </figure>
                         </Link>

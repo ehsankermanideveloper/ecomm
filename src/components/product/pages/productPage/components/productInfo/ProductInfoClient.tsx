@@ -10,19 +10,19 @@ import { Separator } from '@/components/ui/separator'
 import useProductData, {
     GetProductBySlugResult,
 } from '@/queries/product/useProductData'
+import { useTranslations } from 'next-intl'
 import DeliverySection from './DeliverySection'
 import ProductTitle from './ProductTitle'
 import ShopSection from './ShopSection'
-import { u } from 'framer-motion/client';
-import { useTranslations } from 'next-intl';
-import WarrantySection from './WarrantySection';
+import WarrantySection from './WarrantySection'
 
 interface IProps {
     productSSR: GetProductBySlugResult
 }
 
 const ProductInfoClient: FC<IProps> = ({ productSSR }) => {
-    const t=useTranslations() 
+    const t = useTranslations()
+
     const { attributes, selectedInstance } = useProductData(productSSR)
     const product = productSSR?.product
 
@@ -39,7 +39,7 @@ const ProductInfoClient: FC<IProps> = ({ productSSR }) => {
         productSSR?.product?.brand?.slug ?? product?.brand?.slug
 
     return (
-        <div className="flex flex-col gap-6">
+        <section className="flex flex-col gap-6">
             <ProductTitle
                 productBrandSlug={productBrandSlug}
                 brandTitle={brandTitle}
@@ -92,8 +92,11 @@ const ProductInfoClient: FC<IProps> = ({ productSSR }) => {
             <DeliverySection productInstanceId={selectedInstance?.id} />
             <Separator />
 
-            <ShopSection store={selectedInstanceSSR?.store} />
-        </div>
+            <ShopSection
+                selectedInstanceId={selectedInstance?.id}
+                store={selectedInstanceSSR?.store}
+            />
+        </section>
     )
 }
 
