@@ -184,8 +184,7 @@ export default function HeroCarousel({
                                         fetchPriority={
                                             idx === 0 ? 'high' : undefined
                                         }
-                                        w_={1920}
-                                        h_={512}
+                                        unoptimized
                                     />
                                 </picture>
                                 <div className="overlay-gradient" />

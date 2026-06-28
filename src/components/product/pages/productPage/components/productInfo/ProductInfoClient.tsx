@@ -39,7 +39,7 @@ const ProductInfoClient: FC<IProps> = ({ productSSR }) => {
         productSSR?.product?.brand?.slug ?? product?.brand?.slug
 
     return (
-        <div className="flex flex-col gap-6">
+        <section className="flex flex-col gap-6">
             <ProductTitle
                 productBrandSlug={productBrandSlug}
                 brandTitle={brandTitle}
@@ -96,7 +96,7 @@ const ProductInfoClient: FC<IProps> = ({ productSSR }) => {
                 selectedInstanceId={selectedInstance?.id}
                 store={selectedInstanceSSR?.store}
             />
-        </div>
+        </section>
     )
 }
 
