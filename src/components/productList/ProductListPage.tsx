@@ -4,17 +4,20 @@ import { Response } from '@/queries/types'
 import ProductsList from '.'
 import ContainerPrimary from '../containers/primary'
 import ExpandableContent from '../homePageWidgets/aboutHome/ExpandableContent'
+import { ICategoryData } from '@/app/[locale]/search/[slug]/page'
 
 interface ProductListPageProps {
     title?: string
     initialData?: Response<ResultPLP>
     breadcrumbData?: BreadcrumbItem[]
+    categoryData?: ICategoryData
 }
 
 export default function ProductListPage({
     title,
     initialData,
     breadcrumbData = [],
+    categoryData,
 }: ProductListPageProps) {
     const initialFilters = initialData?.result?.filters
     const categoryDescription = initialData?.result?.category?.description
@@ -35,9 +38,9 @@ export default function ProductListPage({
                 />
             </ContainerPrimary>
 
-            {categoryDescription ? (
+            {categoryData?.description ? (
                 <ExpandableContent
-                    html={categoryDescription}
+                    html={categoryData?.description}
                     className="bg-none!"
                 />
             ) : null}
