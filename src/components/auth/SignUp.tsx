@@ -150,7 +150,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                 className
             )}
         >
-            <TitlePage title={t('create-an-account')} />
+            <TitlePage title={t('create-an-account')} className='m-0' />
             <Description
                 description={t('fill-in-your-details-to-set-up-your-account')}
             />
@@ -187,6 +187,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
             />
             <PhoneNumberInput
                 label={t('phone-number')}
+                selectIconClassName="text-black opacity-100"
                 style={{ direction: 'ltr' }}
                 value={phoneParts.number ?? ''}
                 defaultPhonePrefix={phoneParts.prefix}
@@ -251,7 +252,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                             onValueChange={onChange}
                             dir={dir}
                         >
-                            <SelectTrigger className="w-full">
+                            <SelectTrigger className="w-full" iconClassName="text-black opacity-100">
                                 <SelectValue placeholder={t('select-range')} />
                             </SelectTrigger>
                             <SelectContent className="!z-[100]">

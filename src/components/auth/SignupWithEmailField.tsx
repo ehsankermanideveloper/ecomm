@@ -153,8 +153,8 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
                 className
             )}
         >
-            <div className="flex flex-col justify-start gap-1">
-                <TitlePage title={t('create-an-account')} />
+            <div className="flex flex-col justify-start gap-2">
+                <TitlePage title={t('create-an-account')} className='m-0' />
                 <Description
                     description={t(
                         'fill-in-your-details-to-set-up-your-account'
@@ -194,8 +194,8 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
             />
             <InputWithActionButton
                 label={t('EmailAddress-(Optional)')}
-                placeholder={t('EmailAddress-(Optional)')}
-                style={{ direction: 'ltr' }}
+                placeholder={t('emailAddress')}
+                style={watch('email') ? { direction: 'ltr' } : undefined}
                 {...register('email', {
                     validate: validateInput,
                 })}
@@ -238,7 +238,7 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
                             onValueChange={onChange}
                             dir={dir}
                         >
-                            <SelectTrigger className="w-full">
+                            <SelectTrigger className="w-full" iconClassName="text-black opacity-100">
                                 <SelectValue placeholder={t('select-range')} />
                             </SelectTrigger>
                             <SelectContent className="!z-[100]">

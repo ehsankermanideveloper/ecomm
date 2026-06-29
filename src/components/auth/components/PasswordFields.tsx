@@ -93,33 +93,35 @@ const PasswordFields = ({
         <>
             <InputPassword
                 disableAutocomplete
-                placeholder={t('password-placeholder')}
+                placeholder={t('password-title')}
                 label={
                     <>
-                        {t('password-create')}
+                        {t('password')}
                         {requiredSign}
                     </>
                 }
                 {...newPasswordProps}
             />
-            <section>
-                <PasswordRule isValid={passwordLengthValid}>
-                    8-100 {t('characters')}
-                </PasswordRule>
-                <PasswordRule isValid={passwordUpperLowerValid}>
-                    {t('letter-upper-lower')}
-                </PasswordRule>
-                <PasswordRule isValid={passwordNumberSpecialValid}>
-                    {t('character-special')}
-                </PasswordRule>
-            </section>
+            {newPassword && (
+                <section>
+                    <PasswordRule isValid={passwordLengthValid}>
+                        8-100 {t('characters')}
+                    </PasswordRule>
+                    <PasswordRule isValid={passwordUpperLowerValid}>
+                        {t('letter-upper-lower')}
+                    </PasswordRule>
+                    <PasswordRule isValid={passwordNumberSpecialValid}>
+                        {t('character-special')}
+                    </PasswordRule>
+                </section>
+            )}
 
             <InputPassword
                 disableAutocomplete
-                placeholder={t('password-placeholder')}
+                placeholder={t('password-repeat-placeholder')}
                 label={
                     <>
-                        {t('password-repeat')}
+                        {t('password-repeat-label')}
                         {requiredSign}
                     </>
                 }
