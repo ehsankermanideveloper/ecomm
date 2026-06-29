@@ -84,53 +84,67 @@ const ProductItem: FC<ProductItemProps> = ({
                 />
                 <ColorBullets colors={colorOptions ?? []} />
             </Link>
-
-            <div
+            <Link
+                href={{
+                    pathname: `/product/[slug]`,
+                    params: { slug },
+                }}
                 className={cn(
-                    'flex flex-col justify-around gap-2 p-3',
-                    direction == 'horizontal' ? 'w-full' : 'col-span-6'
+                    'relative rounded-md bg-white',
+                    direction == 'horizontal'
+                        ? 'w-full rounded-b-none'
+                        : 'col-span-6 rounded-e-none'
                 )}
             >
-                <div className="flex flex-col justify-start gap-2">
-                    <h2 className="truncate text-start text-sm font-semibold text-grayscale-950 lg:text-base">
-                        {`${productName} ${t('code')}  ${productCode}`}
-                    </h2>
-                    <p className="w-full truncate text-sm font-semibold text-grayscale-950 md:text-sm">
-                        {title}
-                    </p>
+                <div
+                    className={cn(
+                        'flex flex-col justify-around gap-2 p-3',
+                        direction == 'horizontal' ? 'w-full' : 'col-span-6'
+                    )}
+                >
+                    <div className="flex flex-col justify-start gap-2">
+                        <h2 className="truncate text-start text-sm font-semibold text-grayscale-950 lg:text-base">
+                            {`${productName} ${t('code')}  ${productCode}`}
+                        </h2>
+                        <p className="w-full truncate text-sm font-semibold text-grayscale-950 md:text-sm">
+                            {title}
+                        </p>
 
-                    <ShowCities
-                        cities={product.cities ?? []}
-                        activeStoreCount={product?.activeStoreCount}
-                        storeName={product?.storeName}
-                    />
+                        <ShowCities
+                            cities={product.cities ?? []}
+                            activeStoreCount={product?.activeStoreCount}
+                            storeName={product?.storeName}
+                        />
 
-                    <div className="flex flex-row items-center gap-2">
-                        <div className="flex items-center gap-1.5 text-xs font-normal text-grayscale-950 md:text-sm">
-                            <Star
-                                color="#F36C21"
-                                stroke="#F2581C"
-                                size="1rem"
-                                type="outline-2"
-                            />
-                            {review?.avg}
+                        <div className="flex flex-row items-center gap-2">
+                            <div className="flex items-center gap-1.5 text-xs font-normal text-grayscale-950 md:text-sm">
+                                <Star
+                                    color="#F36C21"
+                                    stroke="#F2581C"
+                                    size="1rem"
+                                    type="outline-2"
+                                />
+                                {review?.avg}
+                            </div>
+                            {Number(review?.count) > 0 && (
+                                <span className="text-xs font-normal text-grayscale-700 md:text-sm">
+                                    ({review?.count} {t('review')})
+                                </span>
+                            )}
                         </div>
-                        {Number(review?.count) > 0 && (
-                            <span className="text-xs font-normal text-grayscale-700 md:text-sm">
-                                ({review?.count} {t('review')})
-                            </span>
-                        )}
-                    </div>
 
-                    <ShowPrice
-                        price={formattedPrice as FormattedPrice}
-                        className={cn(
-                            'truncate text-start font-bold text-grayscale-950',
-                            formattedPrice?.max?.value ? 'text-xl' : 'text-sm'
-                        )}
-                    />
+                        <ShowPrice
+                            price={formattedPrice as FormattedPrice}
+                            className={cn(
+                                'truncate text-start font-bold text-grayscale-950',
+                                formattedPrice?.max?.value
+                                    ? 'text-xl'
+                                    : 'text-sm'
+                            )}
+                        />
+                    </div>
                 </div>
-            </div>
+            </Link>
         </article>
     )
 }
