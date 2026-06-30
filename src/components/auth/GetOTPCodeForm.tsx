@@ -27,6 +27,7 @@ import { Button } from '../ui/button'
 
 import { FormType } from './AuthModal'
 import Description from './components/Description'
+import { useSignupPassword } from './components/SignupPasswordContext'
 import TitlePage from './components/TitlePage'
 
 import useParams, { ParamsEnum } from './hooks/useParams'
@@ -54,6 +55,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = () => {
     const { hideModal } = useShowModal()
     const { setLoading } = useLoading()
     const { userData } = useUserData()
+    const { password: signupPassword, clearPassword } = useSignupPassword()
 
     const dispatch = useAppDispatch()
 
@@ -142,6 +144,10 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = () => {
             const { type, inputType, token } = result as OTPResponse
 
             if (token?.available) {
+                if (signupPassword) {
+                    clearPassword()
+                }
+
                 setTimeout(() => {
                     dispatch(login(token))
 
@@ -258,6 +264,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = () => {
             lastName,
             firstName,
             email,
+            password: signupPassword,
             ageRange,
         })
     }

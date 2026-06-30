@@ -70,6 +70,7 @@ const ShowModalWithRedux: FC<ShowModalWithReduxProps> = ({}) => {
                 open={isVisible}
                 component={<ShowModalComponent component={component} />}
                 onClose={handleClose}
+                hideDialogCloseButton
             />
         )
     return null

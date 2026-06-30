@@ -24,6 +24,9 @@ import { PhoneNumberInput } from '../form/phoneNumberInput'
 import useShowModal from '../ShowModalWithRedux/useShowModal'
 import { FormType } from './AuthModal'
 import Description from './components/Description'
+import PasswordFields, {
+    passwordValidationRules,
+} from './components/PasswordFields'
 import TitlePage from './components/TitlePage'
 import { InputType } from './VerifyEmailOrMobile'
 import { Label } from '../ui/label'
@@ -45,6 +48,8 @@ interface IFormInput {
     firstName: string
     lastName: string
     birthDate?: string
+    newPassword: string
+    confirmPassword: string
     type: TypeOfAction
     ageRange?: string
 }
@@ -69,6 +74,7 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
         getValues,
         setError,
         clearErrors,
+        watch,
         handleSubmit,
         formState: { errors, isValid },
     } = useForm<IFormInput>({
@@ -105,15 +111,27 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
         },
     })
 
-    const onSubmit: SubmitHandler<IFormInput> = async (data) => {
+    const onSubmit: SubmitHandler<IFormInput> = async ({
+        phone,
+        firstName,
+        lastName,
+        birthDate,
+        ageRange,
+        newPassword,
+    }) => {
         if (token)
             mutate({
-                ...data,
-                firstName: data.firstName.trim(),
-                lastName: data.lastName.trim(),
+                phone,
+                birthDate,
+                ageRange,
+                firstName: firstName.trim(),
+                lastName: lastName.trim(),
+                password: newPassword,
                 token,
             })
     }
+
+    const newPassword = watch('newPassword') ?? ''
 
     return (
         <form
@@ -123,7 +141,7 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
             )}
         >
             <div className="flex flex-col justify-start">
-                <TitlePage title={t('create-an-account')} />
+                <TitlePage title={t('create-an-account')} className='m-0' />
                 <Description
                     description={t(
                         'fill-in-your-details-to-set-up-your-account'
@@ -163,6 +181,7 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
             />
             <PhoneNumberInput
                 label={t('phone-number')}
+                selectIconClassName="text-black opacity-100"
                 value={phoneParts.number ?? ''}
                 defaultPhonePrefix={phoneParts.prefix}
                 {...register('phone', {
@@ -222,7 +241,7 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
                             onValueChange={onChange}
                             dir={dir}
                         >
-                            <SelectTrigger className="w-full">
+                            <SelectTrigger className="w-full" iconClassName="text-black opacity-100">
                                 <SelectValue placeholder={t('select-range')} />
                             </SelectTrigger>
                             <SelectContent className="!z-[100]">
@@ -243,6 +262,23 @@ const SignupWithPhoneField: FC<SignupWithPhoneFieldProps> = ({ className }) => {
                         </Select>
                     </div>
                 )}
+            />
+
+            <PasswordFields
+                newPassword={newPassword}
+                newPasswordProps={register(
+                    'newPassword',
+                    passwordValidationRules(t)
+                )}
+                confirmPasswordProps={register('confirmPassword', {
+                    deps: ['newPassword'],
+                    required: t('password-required'),
+                    validate: (value) =>
+                        value === (watch('newPassword') ?? '') ||
+                        t('password-match'),
+                })}
+                newPasswordError={errors.newPassword?.message}
+                confirmPasswordError={errors.confirmPassword?.message}
             />
 
             <Button

@@ -41,6 +41,7 @@ export type PhoneNumberInputProps = {
     classNameInput?: string
     value?: string
     defaultPhonePrefix?: string
+    selectIconClassName?: string
 } & Omit<InputHTMLAttributes<HTMLInputElement>, 'onError'>
 
 const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
@@ -59,6 +60,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
             classNameError,
             defaultPhonePrefix = '+93',
             classNameInput,
+            selectIconClassName,
         },
         ref
     ) => {
@@ -150,7 +152,7 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                         dir={dir}
                         name="phonePrefix"
                     >
-                        <SelectTrigger className="w-40 border-none text-base text-grayscale-700">
+                        <SelectTrigger className="w-40 border-none text-base text-grayscale-700" iconClassName={selectIconClassName}>
                             <SelectValue placeholder="...." />
                         </SelectTrigger>
                         <SelectContent className="!z-[100]">

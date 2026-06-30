@@ -79,6 +79,7 @@ const MobileMenu: FC<MobileMenuProps> = ({ className }) => {
                         onClose={clearParams}
                         modalName=""
                         className="h-full w-full p-0 lg:h-fit lg:w-fit"
+                        hideDialogCloseButton
                     />
                 )}
             </div>

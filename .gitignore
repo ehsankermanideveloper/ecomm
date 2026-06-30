@@ -8,7 +8,8 @@ tsconfig.tsbuildinfo
 /playwright-report/
 /playwright/.cache/
 out
-
+.pnpm-store
+.env
 *storybook.log
 
 
