@@ -85,7 +85,7 @@ export default async function Page({
                     <ScrollSpyTOC sections={sections} className="w-full" />
                 </aside>
 
-                <main
+                <section
                     id="content-root"
                     className="col-span-12 flex flex-col justify-start gap-8 lg:col-span-9"
                 >
@@ -94,7 +94,7 @@ export default async function Page({
                     <ModifyProfile id="ModifyProfile" locale={locale} />
                     <Divider />
                     <DeleteAccount id="DeleteAccount" locale={locale} />
-                </main>
+                </section>
             </ContainerPrimary>
         </>
     )

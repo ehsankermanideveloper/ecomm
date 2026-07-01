@@ -22,7 +22,7 @@ export default function GalleryMobile({
     const galleriesNew = galleries
 
     return (
-        <div className="relative md:hidden">
+        <figure className="relative m-0 md:hidden">
             <Swiper
                 slidesPerView={1}
                 modules={[Pagination]}
@@ -66,6 +66,8 @@ export default function GalleryMobile({
                     <Button3dImage className="absolute end-4 top-4 z-10" />
                 </>
             )}
-        </div>
+
+            <figcaption className="sr-only">{productName}</figcaption>
+        </figure>
     )
 }

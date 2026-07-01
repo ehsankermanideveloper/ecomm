@@ -304,6 +304,8 @@ const GalleryDesktop: FC<IProps> = ({ galleries, productName, productSSR }) => {
                 galleries={galleries.map((item) => item.file)}
                 onOpenChange={setIsDialogOpen}
             />
+
+            <figcaption className="sr-only">{productName}</figcaption>
         </figure>
     )
 }

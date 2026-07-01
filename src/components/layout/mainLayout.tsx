@@ -21,7 +21,9 @@ const MainLayout: FC<MainLayoutProps> = async ({
     locale,
     className,
 }) => {
-      const [supportData, categoryTree] = await Promise.all([
+    // Fetch in parallel and cache global (non per-user) settings so the
+    // document is not blocked on sequential, uncached upstream calls.
+    const [supportData, categoryTree] = await Promise.all([
         fetchWithAuth(
             '/v1/settings/support',
             {
@@ -39,8 +41,13 @@ const MainLayout: FC<MainLayoutProps> = async ({
                     categoryTree={categoryTree?.result ?? []}
                     locale={locale}
                 />
-                <div className="lg:min-h-[calc(100vh-400px)]">{children}</div>
-                <footer>
+                <main
+                    id="main-content"
+                    className="lg:min-h-[calc(100vh-400px)]"
+                >
+                    {children}
+                </main>
+                <footer id="site-footer">
                     <Footer supportData={supportData?.result} />
                 </footer>
             </div>

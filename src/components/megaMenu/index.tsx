@@ -63,7 +63,10 @@ export default function MegaMenu({
     return (
         <div className="z-[20] w-full bg-[#F5F5F5]">
             <ContainerPrimary className="flex flex-row items-center justify-between gap-4 text-base">
-                <NavigationMenu className="bg-transparent">
+                <NavigationMenu
+                    aria-label={t('categories')}
+                    className="bg-transparent"
+                >
                     <NavigationMenuList
                         dir={dir}
                         className="flex flex-row justify-start gap-6"
@@ -98,7 +101,7 @@ export default function MegaMenu({
                     </NavigationMenuList>
                 </NavigationMenu>
 
-                <NavigationMenu>
+                <NavigationMenu aria-label={t('secondary-navigation')}>
                     <NavigationMenuList>
                         {/* {['Sell', 'Gift Cards'].map((item) => (
                                 <NavigationMenuItem key={item}>

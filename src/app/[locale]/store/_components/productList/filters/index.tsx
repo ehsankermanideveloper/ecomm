@@ -105,7 +105,8 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
     }, [selectedFilters.attributes, filters?.attributes])
 
     return (
-        <ul
+        <aside
+            aria-label={t('filters')}
             className={cn(
                 'flex h-[80vh] w-full flex-col overflow-y-auto overflow-x-hidden rounded-2xl p-3 lg:h-max lg:p-0',
                 className
@@ -116,6 +117,11 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
                     {title}
                 </p>
             )}
+            <form
+                className="flex w-full flex-col"
+                onSubmit={(e) => e.preventDefault()}
+            >
+                <ul className="flex w-full list-none flex-col">
             {/* ACTIVE FILTERS */}
             {isFilter && (
                 <li className="flex w-full flex-row flex-wrap items-center gap-2 py-3">
@@ -277,7 +283,9 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
                     )
                 }
             )}
-        </ul>
+                </ul>
+            </form>
+        </aside>
     )
 }
 

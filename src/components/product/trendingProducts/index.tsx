@@ -1,47 +1,40 @@
-'use client'
-
-import ContainerPrimary from '@/components/containers/primary'
-import useProductTrending from '@/queries/product/useProductTrending'
-import { useTranslations } from 'next-intl'
-import dynamic from 'next/dynamic'
-import { useParams } from 'next/navigation'
-import { type FC, memo, useMemo } from 'react'
+import TrendCarouselProducts from '@/components/carousels/products/TrendProductsCarousel'
+import { getTrendingProductSSR } from '@/queries/product/getTrendingProductSSR'
+import { getLocale } from 'next-intl/server'
 
 interface ITrendingProductProps {
     categorySlug?: string
     categoryId?: string
 }
 
-const TrendCarouselProducts = dynamic(
-    () => import('@/components/carousels/products/TrendProductsCarousel'),
-    { ssr: false }
-)
-
-const TrendingProducts: FC<ITrendingProductProps> = ({
+export default async function TrendingProducts({
     categorySlug,
     categoryId,
-}) => {
-    const { locale } = useParams()
-    const translateProduct = useTranslations()
+}: ITrendingProductProps) {
+    const locale = await getLocale()
+    const titleId = 'trending-products-title'
 
-    const { data } = useProductTrending({
-        locale: locale as string,
+    const data = await getTrendingProductSSR({
+        locale,
         categoryId,
     })
-
-    const title = useMemo(
-        () => translateProduct('products-trending'),
-        [translateProduct]
-    )
 
     if ((data?.result?.data?.length ?? 0) === 0) {
         return null
     }
 
+    const title = data?.result?.title
+
     return (
-        <ContainerPrimary className="px-0">
+        <section aria-labelledby={titleId}>
+            {!title && (
+                <h2 id={titleId} className="sr-only">
+                    Trending products
+                </h2>
+            )}
             <TrendCarouselProducts
-                title={data?.result?.title}
+                title={title}
+                titleId={titleId}
                 subTitle={data?.result?.description}
                 data={data?.result?.data}
                 viewAll={{
@@ -50,13 +43,6 @@ const TrendingProducts: FC<ITrendingProductProps> = ({
                         data?.result?.viewAll?.url || `/search/${categorySlug}`,
                 }}
             />
-        </ContainerPrimary>
+        </section>
     )
 }
-
-export default memo(
-    TrendingProducts,
-    (prev, next) =>
-        prev.categorySlug === next.categorySlug &&
-        prev.categoryId === next.categoryId
-)

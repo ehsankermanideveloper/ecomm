@@ -52,7 +52,7 @@ export default function CardProduct({
     const t = useTranslations()
     if (version === 'v1.1') {
         return (
-            <div
+            <article
                 className="relative flex h-full cursor-pointer flex-col gap-4"
                 tabIndex={0}
                 onClick={navigateToProduct}
@@ -72,6 +72,7 @@ export default function CardProduct({
                             : ''
                     }
                     alt=""
+                    caption={productName}
                     className="max-w-80 bg-[#F2F2F2]"
                 >
                     <VariantColor colors={colorOptions || []} />
@@ -106,17 +107,17 @@ export default function CardProduct({
 
                     <ShowPrice price={formattedPrice as FormattedPrice} />
                 </div>
-            </div>
+            </article>
         )
     }
     return (
-        <div
+        <article
             className="grid w-full grid-cols-12 gap-3 rounded-md border-[1px] border-gray-300 p-5 hover:shadow-2xl"
             tabIndex={0}
             onClick={navigateToProduct}
             onKeyDown={handleCardKeyDown}
         >
-            <div className="col-span-12 max-w-64 overflow-hidden rounded-2xl lg:w-full">
+            <figure className="col-span-12 m-0 max-w-64 overflow-hidden rounded-2xl lg:w-full">
                 <Image
                     src={
                         gallery?.[0]?.url
@@ -133,7 +134,8 @@ export default function CardProduct({
                     className="w-ful aspect-square object-cover"
                 />
                 <ColorBullets colors={colorOptions || []} />
-            </div>
+                <figcaption className="sr-only">{productName}</figcaption>
+            </figure>
 
             <ProductDetailsCard
                 activeStoreCount={activeStoreCount ?? 0}
@@ -144,6 +146,6 @@ export default function CardProduct({
                 review={review}
                 title={`${productName} ${t('code')}  ${productCode}`}
             />
-        </div>
+        </article>
     )
 }

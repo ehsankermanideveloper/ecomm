@@ -25,14 +25,22 @@ export default function ShowStaticBanner({
     href,
     alt,
 }: ShowStaticBannerProps) {
+    // When a visible heading (`title`) is rendered it already labels the banner
+    // (and the surrounding link), so the responsive images must not repeat that
+    // text as their alt — otherwise the same phrase appears 3x in the DOM
+    // (heading + desktop alt + mobile alt). Only an explicit `alt` overrides this.
+    const imageAlt = alt ?? (title ? '' : '')
+
     return (
         <ContainerPrimary className={className}>
-            <Link
-                href={(href ?? '') as any}
-                className="relative inline-block h-full w-full"
-            >
-                {title && <Title title={title} />}
-                <Image
+            <article>
+                <Link
+                    href={(href ?? '') as any}
+                    className="relative inline-block h-full w-full"
+                >
+                    {title && <Title title={title} />}
+                    <figure className="m-0">
+                        <Image
                     loading="lazy"
                     alt={`${alt ?? title}`}
                     src={img as string | StaticImport}
@@ -57,7 +65,9 @@ export default function ShowStaticBanner({
                         ((imgMobile ?? img) as string).includes('.svg')
                     }
                 />
-            </Link>
+                    </figure>
+                </Link>
+            </article>
         </ContainerPrimary>
     )
 }

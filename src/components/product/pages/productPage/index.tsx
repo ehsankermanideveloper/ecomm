@@ -19,7 +19,8 @@ import ProductInfoClient from './components/productInfo/ProductInfoClient'
 import ProductStickyHeaderClient from './components/ProductStickyHeaderClient'
 import Sellers from './components/sellers'
 import ShowPriceOnMobile from './components/ShowPriceOnMobile'
-import { getTranslations } from 'next-intl/server';
+import { getReviewsWithDetailSSR } from '@/queries/reviews/useReviewsWithDetails'
+import { getLocale, getTranslations } from 'next-intl/server';
 
 const ButtonAddToCart = dynamic(
     () => import('@/components/buttons/addToCart'),
@@ -100,6 +101,14 @@ export default async function ProductPage({ productSSR, productSlug }: IProps) {
             ? `${product.name}`
             : product.name
         : decodeURIComponent(productSlug)
+
+    const locale = await getLocale()
+    const reviewsSSR = await getReviewsWithDetailSSR({
+        slug: suggestedInstance?.slug ?? '',
+        size: openReviewsCount,
+        sort: 10,
+        locale,
+    })
 
     const breadcrumbItems = [
         ...(product?.category?.hierarchyCategories?.map((category) => ({
@@ -185,6 +194,7 @@ export default async function ProductPage({ productSSR, productSlug }: IProps) {
                 productSSR={productSSR}
                 productInstanceSlug={suggestedInstance?.slug ?? ''}
                 size={openReviewsCount}
+                reviewsSSR={reviewsSSR}
             />
 
             <SimilarProduct

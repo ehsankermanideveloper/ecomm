@@ -18,7 +18,7 @@ export default function Header({
     }
 
     return (
-        <header>
+        <header id="site-header">
             <DesktopHeader locale={locale} categoryTree={categoryTree} />
             <MobileHeader pathname={pathname} />
         </header>

@@ -21,6 +21,7 @@ const Specifications: FC<IProps> = ({ fieldsValue }) => {
     const [isOpen, setIsOpen] = useState<boolean>(false)
 
     return (
+        <section aria-labelledby="technical-specifications-heading">
         <Accordion
             type="single"
             collapsible
@@ -32,7 +33,9 @@ const Specifications: FC<IProps> = ({ fieldsValue }) => {
                     hasIcon={fieldsValue?.length > openSpecificationsCount}
                     className="text-base font-bold text-grayscale-950 hover:no-underline lg:text-lg"
                 >
-                    <h2>{t('specification')}</h2>
+                    <h3 id="technical-specifications-heading">
+                        {t('technical-specifications')}
+                    </h3>
                 </AccordionTrigger>
 
                 {(fieldsValue ?? [])?.length > 0 ? (
@@ -79,6 +82,7 @@ const Specifications: FC<IProps> = ({ fieldsValue }) => {
                 )}
             </AccordionItem>
         </Accordion>
+        </section>
     )
 }
 

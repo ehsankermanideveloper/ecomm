@@ -28,6 +28,7 @@ type Props = WidgetsType<ProductPLP> & {
         Omit<ComponentProps<typeof DiscountCountdown>, 'endDate'>
     >
     style?: '1' | '2'
+    titleId?: string
 }
 
 export default function CarouselProducts({
@@ -44,6 +45,7 @@ export default function CarouselProducts({
     banner,
     countdownProps,
     style = '1',
+    titleId,
 }: Props) {
     const id = useId().replaceAll(':', '')
     const { isDesktop } = useResponsive()
@@ -61,7 +63,10 @@ export default function CarouselProducts({
         return (
             <div className="flex items-center gap-4">
                 {title && (
-                    <h2 className="text-base font-bold capitalize leading-tight lg:text-2xl">
+                    <h2
+                        id={titleId}
+                        className="text-base font-bold capitalize leading-tight lg:text-2xl"
+                    >
                         {title}
                     </h2>
                 )}
@@ -71,7 +76,7 @@ export default function CarouselProducts({
                 )}
             </div>
         )
-    }, [discountTime, title, countdownProps])
+    }, [discountTime, title, countdownProps, titleId])
 
     const defaultResponsive: NonNullable<SwiperOptions['breakpoints']> = banner
         ? {

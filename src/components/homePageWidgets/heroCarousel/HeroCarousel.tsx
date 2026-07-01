@@ -101,6 +101,7 @@ export default function HeroCarousel({
                         position: relative;
                         height: 100%;
                         width: 100%;
+                        margin: 0;
                     }
                     .hero-carousel .slide-link {
                         display: block;
@@ -161,12 +162,16 @@ export default function HeroCarousel({
                     {slides?.map((s, idx) => {
                         const desktopSrc = s?.data?.img?.desktop?.file?.link
                         const mobileSrc = s?.data?.img?.mobile?.file?.link
+                        const caption =
+                            s?.data?.img?.desktop?.caption ||
+                            s?.data?.img?.mobile?.caption ||
+                            ''
                         const link = s?.data?.href?.split('?')
                         const href = link?.[0]
                         const query = link?.[1]
 
                         const content = (
-                            <div className="swiper-slide-content">
+                            <figure className="swiper-slide-content">
                                 <picture>
                                     <source
                                         media="(min-width: 1024px)"
@@ -177,7 +182,7 @@ export default function HeroCarousel({
                                         loading={idx === 0 ? 'eager' : 'lazy'}
                                         className="slide-img"
                                         src={mobileSrc}
-                                        alt={`slide-${idx + 1}`}
+                                        alt={caption || `slide-${idx + 1}`}
                                         fill
                                         sizes="(min-width: 1024px) 1312px, 100vw"
                                         priority={idx === 0}
@@ -188,7 +193,10 @@ export default function HeroCarousel({
                                     />
                                 </picture>
                                 <div className="overlay-gradient" />
-                            </div>
+                                <figcaption className="sr-only">
+                                    {caption || `Slide ${idx + 1}`}
+                                </figcaption>
+                            </figure>
                         )
 
                         return (
