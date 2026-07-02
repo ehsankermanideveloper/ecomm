@@ -1,10 +1,12 @@
+'use client'
+
 import { cn } from '@/lib/utils'
 import { checkUser, TypeOfAction, UserAgeRangeEnum } from '@/queries/auth'
 import { useSendOTP } from '@/queries/auth/sendOTP'
 import { useMutation } from '@tanstack/react-query'
 
 import { useTranslations } from 'next-intl'
-import { useEffect, useRef, useState, type FC } from 'react'
+import { useState, type FC } from 'react'
 import { Controller, SubmitHandler, useForm } from 'react-hook-form'
 
 import { InputWithActionButton } from '../form/inputWithActionButton'
@@ -53,7 +55,6 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
     const personNameMessages = usePersonNameValidationMessages()
     const dir = useDir()
     const { setPassword } = useSignupPassword()
-    const submittedDataRef = useRef<IFormInput | null>(null)
 
     // const today = new Date()
     // const minAge = today.getFullYear() - 100
@@ -80,14 +81,14 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
     const { setParamsFn } = useParams()
 
     const {
-        data: sendCodeResult,
         isPending: sendingCode,
-        mutate: sendCode,
+        mutateAsync: sendCode,
     } = useSendOTP()
 
     const { isPending, mutate } = useMutation({
-        mutationFn: checkUser,
-        onSuccess: async ({ result, success, snackbar }) => {
+        mutationFn: ({ emailOrPhoneNumber }: IFormInput) =>
+            checkUser({ emailOrPhoneNumber }),
+        onSuccess: async ({ result, success, snackbar }, submittedData) => {
             if (!success) {
                 setError('emailOrPhoneNumber', {
                     type: 'manual',
@@ -99,10 +100,6 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                     message: t('user-exist'),
                 })
             } else if (result?.needCaptcha) {
-                const submittedData = submittedDataRef.current
-
-                if (!submittedData) return
-
                 setParamsFn({
                     ...result,
                     lastName: submittedData.lastName,
@@ -114,13 +111,41 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                     type: TypeOfAction.SIGNUP,
                 })
             } else {
-                const submittedData = submittedDataRef.current
+                try {
+                    const sendCodeResult = await sendCode({
+                        emailOrPhoneNumber: submittedData.emailOrPhoneNumber,
+                    })
 
-                if (!submittedData) return
+                    if (sendCodeResult?.success === true) {
+                        setParamsFn({
+                            type: TypeOfAction.SIGNUP,
+                            lastName: submittedData.lastName,
+                            firstName: submittedData.firstName,
+                            // birthDate: format(getValues('birthDate'), 'yyyy-MM-dd'),
+                            emailOrPhoneNumber:
+                                submittedData.emailOrPhoneNumber,
+                            ageRange: submittedData.ageRange,
+                            formType: FormType.getVerificationCode,
+                            codeTime: sendCodeResult?.result?.ts,
+                            ttl: sendCodeResult?.result?.ttl,
+                            message: sendCodeResult?.result?.message,
+                        })
 
-                sendCode({
-                    emailOrPhoneNumber: submittedData.emailOrPhoneNumber,
-                })
+                        return
+                    }
+
+                    setError('emailOrPhoneNumber', {
+                        type: 'manual',
+                        message:
+                            sendCodeResult?.snackbar?.message ||
+                            t('message-wrong'),
+                    })
+                } catch (err: any) {
+                    setError('emailOrPhoneNumber', {
+                        type: 'manual',
+                        message: err?.message || t('message-wrong'),
+                    })
+                }
             }
         },
         onError: (err: any) => {
@@ -131,40 +156,9 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
         },
     })
 
-    useEffect(() => {
-        if (!sendCodeResult) return
-
-        const submittedData = submittedDataRef.current
-
-        if (sendCodeResult?.success === true) {
-            if (!submittedData) return
-
-            setParamsFn({
-                type: TypeOfAction.SIGNUP,
-                lastName: submittedData.lastName,
-                firstName: submittedData.firstName,
-                // birthDate: format(getValues('birthDate'), 'yyyy-MM-dd'),
-                emailOrPhoneNumber: submittedData.emailOrPhoneNumber,
-                ageRange: submittedData.ageRange,
-                formType: FormType.getVerificationCode,
-                codeTime: sendCodeResult?.result?.ts,
-                ttl: sendCodeResult?.result?.ttl,
-                message: sendCodeResult?.result?.message,
-            })
-
-            return
-        }
-
-        setError('emailOrPhoneNumber', {
-            type: 'manual',
-            message: sendCodeResult?.snackbar?.message || t('message-wrong'),
-        })
-    }, [sendCodeResult, setError, setParamsFn, t])
-
     const onSubmit: SubmitHandler<IFormInput> = async (data) => {
-        submittedDataRef.current = data
         setPassword(data.newPassword)
-        mutate({ emailOrPhoneNumber: data.emailOrPhoneNumber })
+        mutate(data)
     }
 
     const newPassword = watch('newPassword') ?? ''
