@@ -4,8 +4,7 @@ import { useSendOTP } from '@/queries/auth/sendOTP'
 import { useMutation } from '@tanstack/react-query'
 
 import { useTranslations } from 'next-intl'
-import { useParams as useParamsNext } from 'next/navigation'
-import { useEffect, useState, type FC } from 'react'
+import { useEffect, useRef, useState, type FC } from 'react'
 import { Controller, SubmitHandler, useForm } from 'react-hook-form'
 
 import { InputWithActionButton } from '../form/inputWithActionButton'
@@ -52,9 +51,9 @@ interface IFormInput {
 const SignUp: FC<SignUpProps> = ({ className }) => {
     const t = useTranslations()
     const personNameMessages = usePersonNameValidationMessages()
-    // const { locale } = useParamsNext()
     const dir = useDir()
     const { setPassword } = useSignupPassword()
+    const submittedDataRef = useRef<IFormInput | null>(null)
 
     // const today = new Date()
     // const minAge = today.getFullYear() - 100
@@ -64,7 +63,6 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
         control,
         setValue,
         register,
-        getValues,
         setError,
         clearErrors,
         watch,
@@ -101,42 +99,70 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                     message: t('user-exist'),
                 })
             } else if (result?.needCaptcha) {
+                const submittedData = submittedDataRef.current
+
+                if (!submittedData) return
+
                 setParamsFn({
                     ...result,
-                    lastName: getValues('lastName'),
-                    firstName: getValues('firstName'),
+                    lastName: submittedData.lastName,
+                    firstName: submittedData.firstName,
                     // birthDate: format(getValues('birthDate'), 'yyyy-MM-dd'),
-                    emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
-                    ageRange: getValues('ageRange'),
+                    emailOrPhoneNumber: submittedData.emailOrPhoneNumber,
+                    ageRange: submittedData.ageRange,
                     formType: FormType.captchaCode,
                     type: TypeOfAction.SIGNUP,
                 })
             } else {
+                const submittedData = submittedDataRef.current
+
+                if (!submittedData) return
+
                 sendCode({
-                    emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
+                    emailOrPhoneNumber: submittedData.emailOrPhoneNumber,
                 })
             }
+        },
+        onError: (err: any) => {
+            setError('emailOrPhoneNumber', {
+                type: 'manual',
+                message: err?.message || t('message-wrong'),
+            })
         },
     })
 
     useEffect(() => {
+        if (!sendCodeResult) return
+
+        const submittedData = submittedDataRef.current
+
         if (sendCodeResult?.success === true) {
+            if (!submittedData) return
+
             setParamsFn({
                 type: TypeOfAction.SIGNUP,
-                lastName: getValues('lastName'),
-                firstName: getValues('firstName'),
+                lastName: submittedData.lastName,
+                firstName: submittedData.firstName,
                 // birthDate: format(getValues('birthDate'), 'yyyy-MM-dd'),
-                emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
-                ageRange: getValues('ageRange'),
+                emailOrPhoneNumber: submittedData.emailOrPhoneNumber,
+                ageRange: submittedData.ageRange,
                 formType: FormType.getVerificationCode,
                 codeTime: sendCodeResult?.result?.ts,
                 ttl: sendCodeResult?.result?.ttl,
                 message: sendCodeResult?.result?.message,
             })
+
+            return
         }
-    }, [sendCodeResult, getValues, setParamsFn])
+
+        setError('emailOrPhoneNumber', {
+            type: 'manual',
+            message: sendCodeResult?.snackbar?.message || t('message-wrong'),
+        })
+    }, [sendCodeResult, setError, setParamsFn, t])
 
     const onSubmit: SubmitHandler<IFormInput> = async (data) => {
+        submittedDataRef.current = data
         setPassword(data.newPassword)
         mutate({ emailOrPhoneNumber: data.emailOrPhoneNumber })
     }
@@ -240,7 +266,6 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                 )}
                 name="birthDate"
             /> */}
-
             <Controller
                 name="ageRange"
                 control={control}
