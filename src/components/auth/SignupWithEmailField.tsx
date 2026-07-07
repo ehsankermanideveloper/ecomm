@@ -65,11 +65,6 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
     const dispatch = useAppDispatch()
     const { param, setParamsFn, clearParams } = useParams()
     const token = param(ParamsEnum.token) as string
-    const requestTime = param(ParamsEnum.requestTime) as string
-
-    const today = new Date()
-    const minAge = today.getFullYear() - 100
-    const maxAge = today.getFullYear() - 13
 
     const {
         control,
@@ -154,7 +149,7 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
             )}
         >
             <div className="flex flex-col justify-start gap-2">
-                <TitlePage title={t('create-an-account')} className='m-0' />
+                <TitlePage title={t('create-an-account')} className="m-0" />
                 <Description
                     description={t(
                         'fill-in-your-details-to-set-up-your-account'
@@ -172,8 +167,7 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
                         message: t('ThisFieldIsRequired'),
                         value: true,
                     },
-                    validate: (v) =>
-                        validatePersonName(v, personNameMessages),
+                    validate: (v) => validatePersonName(v, personNameMessages),
                 })}
                 error={errors?.firstName?.message}
             />
@@ -187,8 +181,7 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
                         message: t('ThisFieldIsRequired'),
                         value: true,
                     },
-                    validate: (v) =>
-                        validatePersonName(v, personNameMessages),
+                    validate: (v) => validatePersonName(v, personNameMessages),
                 })}
                 error={errors?.lastName?.message}
             />
@@ -238,7 +231,10 @@ const SignupWithEmailField: FC<SignupWithEmailFieldProps> = ({ className }) => {
                             onValueChange={onChange}
                             dir={dir}
                         >
-                            <SelectTrigger className="w-full" iconClassName="text-black opacity-100">
+                            <SelectTrigger
+                                className="w-full"
+                                iconClassName="text-black opacity-100"
+                            >
                                 <SelectValue placeholder={t('select-range')} />
                             </SelectTrigger>
                             <SelectContent className="!z-[100]">

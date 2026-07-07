@@ -11,7 +11,7 @@ const SignIn: FC<SignInProps> = ({}) => {
     
     return (
         <div className="fixed bottom-0 left-0 right-0 top-0 z-[100] flex flex-row bg-[#E8F2FD] p-0 lg:p-9">
-            <AuthModal className="flex h-[100vh] w-full flex-col justify-between overflow-hidden rounded-3xl bg-white p-4 pb-7 pt-9 lg:h-full lg:max-w-[26.875rem]" />
+            <AuthModal  className="flex h-[100vh] w-full flex-col justify-between overflow-hidden rounded-3xl bg-white p-4 pb-7 pt-9 lg:h-full lg:max-w-[26.875rem]" />
 
             <div className="relative hidden h-full w-full grid-cols-3 grid-rows-3 divide-x-[0.0625rem] divide-y-[0.0625rem] divide-[#C0DAFD] p-4 lg:grid">
                 <div className="absolute bottom-0 start-5 z-[100] h-fit w-fit max-w-[37.5rem]">

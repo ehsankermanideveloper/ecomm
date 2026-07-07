@@ -52,7 +52,7 @@ export function AuthModal({
 }) {
     return (
         <SignupPasswordProvider>
-            <AuthModalContent className={className} onClose={onClose} />
+            <AuthModalContent  className={className} onClose={onClose} />
         </SignupPasswordProvider>
     )
 }
