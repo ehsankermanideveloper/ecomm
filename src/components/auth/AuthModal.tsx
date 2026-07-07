@@ -12,10 +12,6 @@ import CreatePasswordForm from '../../app/[locale]/dashboard/profile/_components
 import AddEmailAddress from './AddEmailAddress'
 import AddPhoneNumber from './AddPhoneNumber'
 import AuthMainLayout from './components/AuthMainLayout'
-import {
-    SignupPasswordProvider,
-    useSignupPassword,
-} from './components/SignupPasswordContext'
 import Congratulations from './Congratulations'
 import useParams, { ParamsEnum } from './hooks/useParams'
 import SignUp from './SignUp'
@@ -50,11 +46,7 @@ export function AuthModal({
     className?: string
     onClose?: () => void
 }) {
-    return (
-        <SignupPasswordProvider>
-            <AuthModalContent  className={className} onClose={onClose} />
-        </SignupPasswordProvider>
-    )
+    return <AuthModalContent className={className} onClose={onClose} />
 }
 
 function AuthModalContent({
@@ -64,11 +56,10 @@ function AuthModalContent({
     className?: string
     onClose: () => void
 }) {
-    const { clearPassword } = useSignupPassword()
-    const { param } = useParams()
+    const { param, clearParams } = useParams()
     const formType = param(ParamsEnum.formType)
     const handleClose = () => {
-        clearPassword()
+        clearParams()
         onClose()
     }
 

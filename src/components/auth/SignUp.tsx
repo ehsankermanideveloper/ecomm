@@ -32,7 +32,6 @@ import Description from './components/Description'
 import PasswordFields, {
     passwordValidationRules,
 } from './components/PasswordFields'
-import { useSignupPassword } from './components/SignupPasswordContext'
 import TitlePage from './components/TitlePage'
 import useParams from './hooks/useParams'
 
@@ -54,7 +53,6 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
     const t = useTranslations()
     const personNameMessages = usePersonNameValidationMessages()
     const dir = useDir()
-    const { setPassword } = useSignupPassword()
 
     // const today = new Date()
     // const minAge = today.getFullYear() - 100
@@ -80,10 +78,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
 
     const { setParamsFn } = useParams()
 
-    const {
-        isPending: sendingCode,
-        mutateAsync: sendCode,
-    } = useSendOTP()
+    const { isPending: sendingCode, mutateAsync: sendCode } = useSendOTP()
 
     const { isPending, mutate } = useMutation({
         mutationFn: ({ emailOrPhoneNumber }: IFormInput) =>
@@ -106,6 +101,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                     firstName: submittedData.firstName,
                     // birthDate: format(getValues('birthDate'), 'yyyy-MM-dd'),
                     emailOrPhoneNumber: submittedData.emailOrPhoneNumber,
+                    password: submittedData?.newPassword,
                     ageRange: submittedData.ageRange,
                     formType: FormType.captchaCode,
                     type: TypeOfAction.SIGNUP,
@@ -121,6 +117,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                             type: TypeOfAction.SIGNUP,
                             lastName: submittedData.lastName,
                             firstName: submittedData.firstName,
+                            password: submittedData?.newPassword,
                             // birthDate: format(getValues('birthDate'), 'yyyy-MM-dd'),
                             emailOrPhoneNumber:
                                 submittedData.emailOrPhoneNumber,
@@ -157,7 +154,6 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
     })
 
     const onSubmit: SubmitHandler<IFormInput> = async (data) => {
-        setPassword(data.newPassword)
         mutate(data)
     }
 
@@ -170,7 +166,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                 className
             )}
         >
-            <TitlePage title={t('create-an-account')} className='m-0' />
+            <TitlePage title={t('create-an-account')} className="m-0" />
             <Description
                 description={t('fill-in-your-details-to-set-up-your-account')}
             />
@@ -185,8 +181,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                         message: t('ThisFieldIsRequired'),
                         value: true,
                     },
-                    validate: (v) =>
-                        validatePersonName(v, personNameMessages),
+                    validate: (v) => validatePersonName(v, personNameMessages),
                 })}
                 error={errors?.firstName?.message}
             />
@@ -200,8 +195,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                         message: t('ThisFieldIsRequired'),
                         value: true,
                     },
-                    validate: (v) =>
-                        validatePersonName(v, personNameMessages),
+                    validate: (v) => validatePersonName(v, personNameMessages),
                 })}
                 error={errors?.lastName?.message}
             />
@@ -230,8 +224,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                     )
                 }}
                 onError={(err) => {
-                    if (err)
-                        setError('emailOrPhoneNumber', { message: err })
+                    if (err) setError('emailOrPhoneNumber', { message: err })
                     else clearErrors('emailOrPhoneNumber')
                 }}
                 error={errors?.emailOrPhoneNumber?.message}
@@ -271,7 +264,10 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                             onValueChange={onChange}
                             dir={dir}
                         >
-                            <SelectTrigger className="w-full" iconClassName="text-black opacity-100">
+                            <SelectTrigger
+                                className="w-full"
+                                iconClassName="text-black opacity-100"
+                            >
                                 <SelectValue placeholder={t('select-range')} />
                             </SelectTrigger>
                             <SelectContent className="!z-[100]">

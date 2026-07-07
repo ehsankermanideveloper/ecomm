@@ -24,6 +24,7 @@ export type AuthParamsType = {
     message?: string
     email?: string
     ageRange: UserAgeRangeEnum
+    password?: string
 }
 
 export enum ParamsEnum {
@@ -46,6 +47,7 @@ export enum ParamsEnum {
     email = 'email',
     ageRange = 'ageRange',
     requestTime = 'requestTime',
+    password = 'password',
 }
 
 type AuthParamsState = Partial<Record<ParamsEnum, string>>
