@@ -134,12 +134,19 @@ export default function CustomModal({
                     className
                 )}
             >
-                <div className="my-2 flex flex-row justify-between">
-                    <span className="text-2xl font-bold">{modalName}</span>
-                    <Button variant="ghost" onClick={handleClose}>
-                        <Add className="rotate-45 text-black" size={'2rem'} />
-                    </Button>
-                </div>
+                {(modalName || !hideDialogCloseButton) && (
+                    <div className="my-2 flex flex-row justify-between">
+                        <span className="text-2xl font-bold">{modalName}</span>
+                        {!hideDialogCloseButton && (
+                            <Button variant="ghost" onClick={handleClose}>
+                                <Add
+                                    className="rotate-45 text-black"
+                                    size={'2rem'}
+                                />
+                            </Button>
+                        )}
+                    </div>
+                )}
                 {isAuth && user === null ? (
                     <AuthModal />
                 ) : (

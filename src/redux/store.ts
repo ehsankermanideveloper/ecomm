@@ -5,6 +5,7 @@ import { combineReducers } from 'redux'
 import { persistReducer, persistStore } from 'redux-persist'
 import storage from 'redux-persist/lib/storage'
 import authReducer from './auth/authSlice'
+import authParamsReducer from './auth/authParamsSlice'
 import cartReducer from './cart/cartSlice'
 import loadingReducer from './loading/loadingSlice'
 import orderReducer from './order/orderSlice'
@@ -18,6 +19,7 @@ const rootReducer = combineReducers({
     theme: themeSlice,
     ticket: ticketSlice,
     auth: authReducer,
+    authParams: authParamsReducer,
     cart: cartReducer,
     loading: loadingReducer,
     order: orderReducer,
@@ -29,7 +31,7 @@ const rootReducer = combineReducers({
 const persistConfig = {
     key: 'root',
     storage,
-    blacklist: ['cart','modal', 'ticket', 'loading', 'productOption'],
+    blacklist: ['cart', 'modal', 'ticket', 'loading', 'productOption', 'authParams'],
 }
 
 const persistedRootReducer = persistReducer(persistConfig, rootReducer)
