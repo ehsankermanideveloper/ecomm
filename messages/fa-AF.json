@@ -1235,6 +1235,7 @@
     "store-meta-title": "محصولات فروشگاه {storeName} در {city} - چهارسوق",
     "store-meta-description": "خرید آنلاین از {storeName} در {city}; مشاهده محصولات، قیمت‌ها و ثبت سفارش آسان و مطمئن در چهارسوق.",
     "active-products": "کالای فعال",
+    "with-varieties": "(با <count></count> تنوع)",
     "sold-products": "کالای فروخته شده",
     "search-placeholder-store": "جستجو در تمام آیتم های فروشگاه ...",
     "code": "کد",
