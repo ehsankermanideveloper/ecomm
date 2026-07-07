@@ -65,6 +65,7 @@ export interface IStoreAbout {
     registeredAt: string
     storeSalesCount: number
     storeActiveProducts: number
+    storeActiveProductsInstances:number
 }
 
 export interface IRating {

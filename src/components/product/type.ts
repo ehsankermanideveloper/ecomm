@@ -145,6 +145,7 @@ export type SuggestedInstanceProps = {
         }
         storeSalesCount: number
         storeActiveProducts: number
+        storeActiveProductsInstances:number
         address: {
             isActive: boolean
             id: string
