@@ -32,6 +32,7 @@ export function mapReviewContextToSuggestedInstance(
             description: { html: '' },
             storeSalesCount: 0,
             storeActiveProducts: 0,
+            storeActiveProductsInstances: 0,
             address: {
                 isActive: false,
                 id: '',
