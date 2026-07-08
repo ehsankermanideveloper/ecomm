@@ -21,9 +21,10 @@ const isRadixSelectTarget = (target: EventTarget | null) => {
     )
 }
 
-const preventSelectOutsideDismiss = (
-    event: CustomEvent<{ originalEvent: PointerEvent }>
-) => {
+const preventSelectOutsideDismiss = (event: {
+    target: EventTarget | null
+    preventDefault: () => void
+}) => {
     if (isRadixSelectTarget(event.target)) {
         event.preventDefault()
     }
