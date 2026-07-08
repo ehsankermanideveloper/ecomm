@@ -68,14 +68,14 @@ export default function CategoryMobile({
                                                 },
                                             ])
                                     }}
-                                    className={`flex w-full flex-col items-center justify-center px-2 py-3 text-sm ${
+                                    className={`flex w-[95%] flex-col items-center justify-center px-2 py-3 text-sm  ${
                                         isActive
-                                            ? 'rounded-2xl bg-primary-600 text-white'
+                                            ? 'rounded-2xl bg-primary-600 text-white '
                                             : ''
                                     }`}
                                 >
-                                     <Image
-                   loading="lazy"
+                                    <Image
+                                        loading="lazy"
                                         src={imgSrc}
                                         alt={cat?.name as string}
                                         className={`aspect-square w-10 ${isActive && 'invert'}`}
@@ -98,6 +98,28 @@ export default function CategoryMobile({
                     collapsible
                     value={param('subCategoryId') as string}
                 >
+                    {category?.name && (
+                        <AccordionItem
+                            key={category?.name}
+                            value={category?.id as string}
+                            className="border-none"
+                        >
+                            <AccordionTrigger className="py-1 text-sm text-primary-600 underline data-[state=open]:text-primary-600 data-[state=open]:no-underline">
+                                <Link
+                                    href={{
+                                        pathname: `/search/[slug]`,
+                                        params: {
+                                            slug: category?.slug!,
+                                        },
+                                    }}
+                                >
+                                    {t('all-products', {
+                                        name: category?.name ?? '',
+                                    })}
+                                </Link>
+                            </AccordionTrigger>
+                        </AccordionItem>
+                    )}
                     {category?.children?.map((subCategory) => (
                         <AccordionItem
                             key={subCategory?.id}
@@ -119,6 +141,39 @@ export default function CategoryMobile({
                             </AccordionTrigger>
                             <AccordionContent>
                                 <ul className="relative grid flex-1 grid-cols-3 items-start gap-6 py-3">
+                                    <li key={subCategory?.id}>
+                                        <Link
+                                            href={{
+                                                pathname: `/search/[slug]`,
+                                                params: {
+                                                    slug: subCategory?.slug!,
+                                                },
+                                            }}
+                                            className="flex flex-col items-center justify-start gap-2 rounded-xl text-center text-sm text-grayscale-800 hover:text-primary-500"
+                                        >
+                                            <div className="rounded-full bg-grayscale-50 p-3">
+                                                <Image
+                                                    loading="lazy"
+                                                    src={
+                                                        subCategory?.image
+                                                            ?.link ?? ''
+                                                    }
+                                                    height={40}
+                                                    width={40}
+                                                    alt={
+                                                        subCategory?.name as string
+                                                    }
+                                                    className="aspect-square w-12"
+                                                    unoptimized={subCategory?.image?.link?.includes(
+                                                        '.svg'
+                                                    )}
+                                                />
+                                            </div>
+                                            {t('all-products', {
+                                                name: subCategory?.name ?? '',
+                                            })}
+                                        </Link>
+                                    </li>
                                     {subCategory?.children?.map((item) => {
                                         const imgSrc = item?.image
                                             ?.link as string
@@ -134,8 +189,8 @@ export default function CategoryMobile({
                                                     className="flex flex-col items-center justify-start gap-2 rounded-xl text-center text-sm text-grayscale-800 hover:text-primary-500"
                                                 >
                                                     <div className="rounded-full bg-grayscale-50 p-3">
-                                                         <Image
-                   loading="lazy"
+                                                        <Image
+                                                            loading="lazy"
                                                             src={imgSrc}
                                                             height={40}
                                                             width={40}
