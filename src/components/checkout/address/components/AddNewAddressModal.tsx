@@ -21,6 +21,7 @@ import {
 import useDir from '@/hooks/useDir'
 import useResponsive from '@/lib/useResponsive'
 import { cn } from '@/lib/utils'
+import { isSelectInteractionGuardActive } from '@/lib/selectInteractionGuard'
 import { AddressType, useAddresses } from '@/queries/addresses/addresses'
 import { useCartActions } from '@/queries/cart/useCart'
 import { LocationAdd, Map } from 'iconsax-react'
@@ -200,6 +201,11 @@ const AddNewAddressModal = ({
         e.currentTarget.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
     }
 
+    const handleCancel = () => {
+        if (isSelectInteractionGuardActive()) return
+        onClose?.()
+    }
+
     const isEditMode = Boolean(address?.id)
     const desktopTitle = isEditMode ? t('address-update') : t('address-add-new')
 
@@ -290,7 +296,7 @@ const AddNewAddressModal = ({
                                                     )}
                                                 />
                                             </SelectTrigger>
-                                            <SelectContent className="z-[101]">
+                                            <SelectContent>
                                                 {countries?.map((country) => (
                                                     <SelectItem
                                                         key={country.id}
@@ -336,7 +342,7 @@ const AddNewAddressModal = ({
                                                     )}
                                                 />
                                             </SelectTrigger>
-                                            <SelectContent className="z-[101]">
+                                            <SelectContent>
                                                 {states?.result?.map(
                                                     (state) => (
                                                         <SelectItem
@@ -383,7 +389,7 @@ const AddNewAddressModal = ({
                                                     )}
                                                 />
                                             </SelectTrigger>
-                                            <SelectContent className="z-[101]">
+                                            <SelectContent>
                                                 {cities?.result?.map((city) => (
                                                     <SelectItem
                                                         key={city.id}
@@ -557,7 +563,13 @@ const AddNewAddressModal = ({
                     <Button
                         variant="outline"
                         type="button"
-                        onClick={onClose}
+                        onClick={handleCancel}
+                        onPointerUp={(e) => {
+                            if (isSelectInteractionGuardActive()) {
+                                e.preventDefault()
+                                e.stopPropagation()
+                            }
+                        }}
                         className={cn(isDesktop ? 'flex-none px-6' : 'flex-1')}
                     >
                         {t('cancel')}
