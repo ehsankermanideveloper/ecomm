@@ -13,6 +13,26 @@ import { cn } from '@/lib/utils'
 import useResponsive from '@/lib/useResponsive'
 import useDir from '@/hooks/useDir'
 
+<<<<<<< HEAD
+=======
+const isRadixSelectTarget = (target: EventTarget | null) => {
+    if (!(target instanceof HTMLElement)) return false
+    return Boolean(
+        target.closest('[data-radix-select-content]') ||
+            target.closest('[role="listbox"]')
+    )
+}
+
+const preventSelectOutsideDismiss = (event: {
+    target: EventTarget | null
+    preventDefault: () => void
+}) => {
+    if (isRadixSelectTarget(event.target)) {
+        event.preventDefault()
+    }
+}
+
+>>>>>>> 9910c0ce (fix build error)
 interface ResponsiveModalProps {
     open?: boolean
     onClose?: () => void
