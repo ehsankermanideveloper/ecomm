@@ -13,8 +13,7 @@ import { cn } from '@/lib/utils'
 import useResponsive from '@/lib/useResponsive'
 import useDir from '@/hooks/useDir'
 
-<<<<<<< HEAD
-=======
+
 const isRadixSelectTarget = (target: EventTarget | null) => {
     if (!(target instanceof HTMLElement)) return false
     return Boolean(
@@ -32,7 +31,6 @@ const preventSelectOutsideDismiss = (event: {
     }
 }
 
->>>>>>> 9910c0ce (fix build error)
 interface ResponsiveModalProps {
     open?: boolean
     onClose?: () => void
