@@ -108,6 +108,8 @@ export function ResponsiveModal({
                     <DialogPrimitive.Overlay className="fixed inset-0 z-50 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
                     <DialogContent
                         dir={dir}
+                        onPointerDownOutside={preventSelectOutsideDismiss}
+                        onInteractOutside={preventSelectOutsideDismiss}
                         className={cn(
                             'fixed left-[50%] top-[50%] z-50 grid w-full translate-x-[-50%] translate-y-[-50%] gap-4 overflow-y-auto rounded-2xl border bg-white p-6 shadow-lg duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
                             desktopWidth,
@@ -147,6 +149,8 @@ export function ResponsiveModal({
                 />
                 <DialogContent
                     dir={dir}
+                    onPointerDownOutside={preventSelectOutsideDismiss}
+                    onInteractOutside={preventSelectOutsideDismiss}
                     className={cn(
                         'fixed inset-0 z-50 flex flex-col rounded-none bg-white p-0',
                         mobileBodyScroll ? 'overflow-hidden' : 'overflow-y-auto',

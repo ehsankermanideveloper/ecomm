@@ -219,7 +219,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                         placeholder={t('country')}
                     />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="z-[200]">
                     {countries?.map((country) => (
                         <SelectItem key={country?.id} value={country?.id}>
                             {country?.name}
@@ -240,7 +240,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 >
                     <SelectValue placeholder={t('state')} />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="z-[200]">
                     <SelectGroup>
                         {states?.result?.map((state) => (
                             <SelectItem key={state?.id} value={state?.id}>
@@ -263,7 +263,7 @@ const NewAddressForm: FC<NewAddressFormProps> = ({
                 >
                     <SelectValue placeholder={t('city')} />
                 </SelectTrigger>
-                <SelectContent>
+                <SelectContent className="z-[200]">
                     <SelectGroup>
                         {cities?.result?.map((city) => (
                             <SelectItem key={city?.id} value={city?.id}>
