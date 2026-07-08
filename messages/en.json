@@ -103,6 +103,7 @@
     "search": "Search",
     "total": "Total",
     "categories": "Categories",
+    "all-products": "All {name} products",
     "main-navigation": "Main navigation",
     "secondary-navigation": "Secondary navigation",
     "in-category": "In Category",
