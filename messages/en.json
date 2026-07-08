@@ -1236,7 +1236,7 @@
     "about-store": "About Store",
     "store-meta-title": "Products from store {storeName} in {city} - 4Sough",
     "store-meta-description": "Buy online from {storeName} in {city}; view products, prices, and easy and secure ordering in 4Sough.",
-    "active-products": "Active products",
+    "active-products": "products",
     "with-varieties": "(with <count></count> varieties)",
     "sold-products": "Sold products",
     "search-placeholder-store": "Search for all items in the store ...",

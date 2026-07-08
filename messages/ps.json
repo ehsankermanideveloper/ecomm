@@ -1226,7 +1226,7 @@
     "about-store": "د پلورنځي په اړه",
     "store-meta-title": "په {city} کې د {storeName} پلورنځي څخه محصولات - چهار سوق",
     "store-meta-description": "په {city} کې د {storeName} پلورنځي سره آنلاین پېرود وکړئ؛ محصولات، قیمت‌ها او ساده او مطمئن فرمایش د چهار سوق کې.",
-    "active-products": "فعاله توکي",
+    "active-products": "توکي",
     "with-varieties": "(له <count></count> توپیرونو سره)",
     "sold-products": "پلورل شوي توکي",
     "search-placeholder-store": "په فروشگاه کې د هرڅه توکي  لټون وکړئ ...",
