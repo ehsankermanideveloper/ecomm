@@ -13,6 +13,7 @@ import { cn } from '@/lib/utils'
 import useResponsive from '@/lib/useResponsive'
 import useDir from '@/hooks/useDir'
 
+
 const isRadixSelectTarget = (target: EventTarget | null) => {
     if (!(target instanceof HTMLElement)) return false
     return Boolean(
@@ -21,9 +22,10 @@ const isRadixSelectTarget = (target: EventTarget | null) => {
     )
 }
 
-const preventSelectOutsideDismiss = (
-    event: CustomEvent<{ originalEvent: PointerEvent }>
-) => {
+const preventSelectOutsideDismiss = (event: {
+    target: EventTarget | null
+    preventDefault: () => void
+}) => {
     if (isRadixSelectTarget(event.target)) {
         event.preventDefault()
     }
