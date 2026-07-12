@@ -138,8 +138,8 @@ export default async function ProductPage({ productSSR, productSlug }: IProps) {
                 </div>
 
                 <section
-                    className="col-span-12 lg:col-span-7"
-                    aria-label="Product gallery"
+                    className="col-span-12 flex flex-col gap-6 lg:col-span-7 lg:gap-12"
+                    aria-label="Product gallery and details"
                 >
                     <ProductGallery
                         productSSR={productSSR}
@@ -153,19 +153,11 @@ export default async function ProductPage({ productSSR, productSlug }: IProps) {
                                 .gallery ?? []
                         }
                     />
-                </section>
 
-                <section
-                    className="col-span-12 pe-2 lg:col-span-5"
-                    aria-label="Product purchase information"
-                >
-                    <ProductInfoClient productSSR={productSSR} />
-                </section>
+                    <div className="lg:hidden">
+                        <ProductInfoClient productSSR={productSSR} />
+                    </div>
 
-                <section
-                    className="col-span-12 lg:col-span-7"
-                    aria-label="Product details"
-                >
                     <ProductData
                         productCode={product?.code}
                         productName={product?.name}
@@ -177,6 +169,13 @@ export default async function ProductPage({ productSSR, productSlug }: IProps) {
                     />
 
                     {sellers.length > 0 && <Sellers />}
+                </section>
+
+                <section
+                    className="col-span-5 hidden pe-2 lg:sticky lg:top-24 lg:block lg:self-start"
+                    aria-label="Product purchase information"
+                >
+                    <ProductInfoClient productSSR={productSSR} />
                 </section>
             </div>
 
