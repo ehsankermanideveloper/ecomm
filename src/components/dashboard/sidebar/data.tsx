@@ -15,11 +15,6 @@ import { Menu } from './type'
 
 export const menuData = [
     {
-        icon: <Home size="1.5rem" variant="Outline" />,
-        name: 'Dashboard',
-        link: '/dashboard/overview',
-    },
-    {
         icon: <Personalcard size="1.5rem" variant="Outline" />,
         name: 'Profile',
         link: '/dashboard/profile',
@@ -63,11 +58,6 @@ export const menuData = [
 
 export const menuData_ps = [
     {
-        icon: <Home size="1.5rem" variant="Outline" />,
-        name: 'ډشبورډ',
-        link: '/dashboard/overview',
-    },
-    {
         icon: <Personalcard size="1.5rem" variant="Outline" />,
         name: 'پروفایل',
         link: '/dashboard/profile',
@@ -109,11 +99,6 @@ export const menuData_ps = [
     },
 ] satisfies Menu[]
 export const menuData_fa = [
-    {
-        icon: <Home size="1.5rem" variant="Outline" />,
-        name: 'داشبورد',
-        link: '/dashboard/overview',
-    },
     {
         icon: <Personalcard size="1.5rem" variant="Outline" />,
         name: 'پروفایل',
