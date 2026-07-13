@@ -218,7 +218,8 @@ const CategoryMenu: FC<CategoryMenuProps> = ({ categoryTree }) => {
                                             <Link
                                                 //@ts-expect-error
                                                 href={`/search/${activeCategory?.categorySlug}`}
-                                                className="text-primary-600 underline flex flex-row justify-between items-center pe-4"
+                                                className="flex flex-row items-center justify-between pe-4 text-primary-600 underline"
+                                                onClick={() => setIsOpen(false)}
                                             >
                                                 {t('all-products', {
                                                     name:
@@ -226,8 +227,7 @@ const CategoryMenu: FC<CategoryMenuProps> = ({ categoryTree }) => {
                                                         '',
                                                 })}
 
-                                                 <ArrowLeft2 size={20}  />
-                                                
+                                                <ArrowLeft2 size={20} />
                                             </Link>
                                         </li>
                                         {subCategories?.map((item) => {
@@ -308,6 +308,9 @@ const CategoryMenu: FC<CategoryMenuProps> = ({ categoryTree }) => {
                                                                 ?.slug!,
                                                         },
                                                     }}
+                                                    onClick={() =>
+                                                        setIsOpen(false)
+                                                    }
                                                     className="flex flex-col items-center justify-start gap-2 rounded-xl text-center text-sm text-grayscale-800 hover:text-primary-500"
                                                 >
                                                     <div className="rounded-full bg-grayscale-50 p-6 text-grayscale-950">
