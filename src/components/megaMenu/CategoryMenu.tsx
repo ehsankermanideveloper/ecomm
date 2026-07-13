@@ -1,9 +1,9 @@
 'use client'
 import useDir from '@/hooks/useDir'
 import { cn } from '@/lib/utils'
-import { useRouter } from '@/navigation'
+import { Link, useRouter } from '@/navigation'
 import { MenuTreeCategoriesItemType } from '@/queries/categories/useMegaCategories'
-import { ArrowLeft2, ArrowRight2, HambergerMenu } from 'iconsax-react'
+import { ArrowLeft2, ArrowRight2, Category, HambergerMenu } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { useEffect, useRef, useState, type FC } from 'react'
 import { useOnClickOutside } from 'usehooks-ts'
@@ -44,7 +44,9 @@ const CategoryMenu: FC<CategoryMenuProps> = ({ categoryTree }) => {
     const categories = categoryTree
     const [activeCategory, setActiveCategory] = useState<{
         category: string
-        subcategory: { name: string; id: string } | undefined
+        categorySlug: string
+        categoryName: string
+        subcategory: { name: string; id: string; slug: string } | undefined
     }>()
 
     const subCategories = categories?.find(
@@ -58,9 +60,12 @@ const CategoryMenu: FC<CategoryMenuProps> = ({ categoryTree }) => {
     const defaultSelect = () => {
         setActiveCategory({
             category: categories?.[0]?.id as string,
+            categorySlug: categories?.[0]?.slug as string,
+            categoryName: categories?.[0]?.name as string,
             subcategory: {
                 id: categories?.[0]?.children?.[0]?.id as string,
                 name: categories?.[0]?.children?.[0]?.name as string,
+                slug: categories?.[0]?.children?.[0]?.slug as string,
             },
         })
     }
@@ -87,9 +92,12 @@ const CategoryMenu: FC<CategoryMenuProps> = ({ categoryTree }) => {
     const handleCategory = (item: MenuTreeCategoriesItemType) => {
         setActiveCategory({
             category: item?.id as string,
+            categorySlug: item?.slug as string,
+            categoryName: item?.name as string,
             subcategory: {
                 id: item?.children?.[0]?.id as string,
                 name: item?.children?.[0]?.name as string,
+                slug: item?.children?.[0]?.slug as string,
             },
         })
     }
@@ -101,6 +109,7 @@ const CategoryMenu: FC<CategoryMenuProps> = ({ categoryTree }) => {
                     subcategory: {
                         id: item?.id as string,
                         name: item?.name as string,
+                        slug: item?.slug as string,
                     },
                 }
         )
@@ -174,8 +183,8 @@ const CategoryMenu: FC<CategoryMenuProps> = ({ categoryTree }) => {
                                                         handleCategory(item)
                                                     }}
                                                 >
-                                                     <Image
-                   loading="lazy"
+                                                    <Image
+                                                        loading="lazy"
                                                         className={
                                                             activeCategory?.category ===
                                                             item?.id
@@ -205,6 +214,22 @@ const CategoryMenu: FC<CategoryMenuProps> = ({ categoryTree }) => {
 
                                 {subCategories?.length ? (
                                     <ul className="h-full w-[300px] overflow-y-auto border-e px-6 pb-6 lg:w-[300px] xl:w-[380px]">
+                                        <li className="w-full">
+                                            <Link
+                                                //@ts-expect-error
+                                                href={`/search/${activeCategory?.categorySlug}`}
+                                                className="text-primary-600 underline flex flex-row justify-between items-center pe-4"
+                                            >
+                                                {t('all-products', {
+                                                    name:
+                                                        activeCategory?.categoryName ??
+                                                        '',
+                                                })}
+
+                                                 <ArrowLeft2 size={20}  />
+                                                
+                                            </Link>
+                                        </li>
                                         {subCategories?.map((item) => {
                                             const name = decodeHtmlEntities(
                                                 item?.name ?? ''
@@ -268,6 +293,34 @@ const CategoryMenu: FC<CategoryMenuProps> = ({ categoryTree }) => {
                                             )}
                                         </p>
                                         <ul className="grid grid-cols-4 items-start gap-4">
+                                            <li
+                                                key={
+                                                    activeCategory?.subcategory
+                                                        ?.id + 'main'
+                                                }
+                                            >
+                                                <Link
+                                                    href={{
+                                                        pathname: `/search/[slug]`,
+                                                        params: {
+                                                            slug: activeCategory
+                                                                ?.subcategory
+                                                                ?.slug!,
+                                                        },
+                                                    }}
+                                                    className="flex flex-col items-center justify-start gap-2 rounded-xl text-center text-sm text-grayscale-800 hover:text-primary-500"
+                                                >
+                                                    <div className="rounded-full bg-grayscale-50 p-6 text-grayscale-950">
+                                                        <Category size="32" />
+                                                    </div>
+                                                    {t('all-products', {
+                                                        name:
+                                                            activeCategory
+                                                                ?.subcategory
+                                                                ?.name ?? '',
+                                                    })}
+                                                </Link>
+                                            </li>
                                             {subSubCategories?.map((item) => {
                                                 const name = decodeHtmlEntities(
                                                     item?.name ?? ''
@@ -284,8 +337,8 @@ const CategoryMenu: FC<CategoryMenuProps> = ({ categoryTree }) => {
                                                                 )
                                                             }
                                                         >
-                                                             <Image
-                   loading="lazy"
+                                                            <Image
+                                                                loading="lazy"
                                                                 unoptimized
                                                                 src={
                                                                     item?.image
