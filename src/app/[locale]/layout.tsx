@@ -1,12 +1,12 @@
 import { Children } from '@/_types'
-import { Suspense } from 'react'
 import Providers from '@/appProviders/Providers'
+import AddToCartSuccessModalHost from '@/components/checkout/addTocartModal/AddToCartSuccessModalHost'
 import CopyRight from '@/components/footer/copyRight'
-import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google'
 import RouteTransitionLoading from '@/components/loading/RouteTransitionLoading'
 import SpinnerMainPage from '@/components/loading/SpinnerMainPage'
-import AddToCartSuccessModalHost from '@/components/checkout/addTocartModal/AddToCartSuccessModalHost'
 import ShowModalWithRedux from '@/components/ShowModalWithRedux/ShowModalWithRedux'
+import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google'
+import { Suspense } from 'react'
 
 import { Locale, routing } from '@/i18n/routing'
 import { Viewport } from 'next'
@@ -20,7 +20,6 @@ import {
 import MainLayout from '@/components/layout/mainLayout'
 import CreateTicketWithRedux from '@/components/ticketing/components/CreateTicketWithRedux'
 import { altLang } from '@/lib/altLang'
-import { getCategoryTree } from '@/queries/categories/useMegaCategories'
 import { notFound } from 'next/navigation'
 import { DM_Sans, Vazirmatn, Yekan, YekanEnNum } from '../fonts'
 
@@ -132,10 +131,9 @@ export default async function LocaleLayout({
     // Providing all messages to the client
     // side is the easiest way to get started
     const messages = await getMessages()
-  
 
     const isRTL = ['fa-AF', 'fa', 'ps'].includes(locale)
-    
+
     return (
         <html
             lang={locale}
@@ -157,10 +155,7 @@ export default async function LocaleLayout({
 
                 <NextIntlClientProvider messages={messages}>
                     <Providers>
-                        <MainLayout
-                           
-                            locale={locale}
-                        >
+                        <MainLayout locale={locale}>
                             <CreateTicketWithRedux />
                             <Suspense fallback={null}>
                                 <RouteTransitionLoading />
@@ -168,7 +163,7 @@ export default async function LocaleLayout({
                             <SpinnerMainPage />
                             <ShowModalWithRedux />
                             <AddToCartSuccessModalHost />
-                           
+
                             {children}
                         </MainLayout>
                         <div className="hidden lg:block">
