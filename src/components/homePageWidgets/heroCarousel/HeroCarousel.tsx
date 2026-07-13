@@ -1,6 +1,5 @@
 'use client'
 import ContainerPrimary from '@/components/containers/primary'
-import useResponsive from '@/lib/useResponsive'
 import { Link } from '@/navigation'
 import { BannerData } from '@/queries/widgets/getWidgetsData'
 import Image from '@/components/image'
@@ -38,7 +37,6 @@ export default function HeroCarousel({
     breakpoints,
     showNav,
 }: HeroCarouselProps) {
-    const { isDesktop } = useResponsive()
     const swiperProps = {
         modules: [Pagination, Autoplay, Keyboard, A11y, EffectFade, Navigation],
         loop,
@@ -83,20 +81,20 @@ export default function HeroCarousel({
                         }
                     }
 
-                    /* make swiper fill the reserved box */
-                    .hero-carousel .swiper,
-                    .hero-carousel .swiper-wrapper,
-                    .hero-carousel .swiper-slide {
+                    /* Swiper nodes are outside styled-jsx scope */
+                    .hero-carousel :global(.swiper),
+                    .hero-carousel :global(.swiper-wrapper),
+                    .hero-carousel :global(.swiper-slide) {
                         height: 100%;
                     }
-                    .hero-carousel .swiper {
+                    .hero-carousel :global(.swiper) {
                         border-radius: 16px;
                         overflow: hidden;
                     }
-
-                    .hero-carousel .swiper-slide {
+                    .hero-carousel :global(.swiper-slide) {
                         position: relative;
                     }
+
                     .hero-carousel .swiper-slide-content {
                         position: relative;
                         height: 100%;
@@ -104,6 +102,14 @@ export default function HeroCarousel({
                         margin: 0;
                     }
                     .hero-carousel .slide-link {
+                        display: block;
+                        height: 100%;
+                        width: 100%;
+                    }
+
+                    /* fill Image's parent must be positioned + sized */
+                    .hero-carousel .slide-picture {
+                        position: relative;
                         display: block;
                         height: 100%;
                         width: 100%;
@@ -120,8 +126,8 @@ export default function HeroCarousel({
                         pointer-events: none;
                     }
 
-                    .hero-carousel .swiper-button-prev,
-                    .hero-carousel .swiper-button-next {
+                    .hero-carousel :global(.swiper-button-prev),
+                    .hero-carousel :global(.swiper-button-next) {
                         color: #4b5563;
                         background: rgba(255, 255, 255, 0.85);
                         width: 40px;
@@ -129,24 +135,24 @@ export default function HeroCarousel({
                         border-radius: 9999px;
                         box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
                     }
-                    .hero-carousel .swiper-button-prev:after,
-                    .hero-carousel .swiper-button-next:after {
+                    .hero-carousel :global(.swiper-button-prev):after,
+                    .hero-carousel :global(.swiper-button-next):after {
                         font-size: 16px;
                     }
 
-                    .hero-carousel .swiper-pagination-bullet {
+                    .hero-carousel :global(.swiper-pagination-bullet) {
                         background: #9ca3af;
                         opacity: 1;
                         width: 8px;
                         height: 8px;
                         transition-duration: 200ms;
                     }
-                    .hero-carousel .swiper-pagination-bullet-active {
+                    .hero-carousel :global(.swiper-pagination-bullet-active) {
                         background: #f59e0b;
                         width: 32px;
                         border-radius: 4px;
                     }
-                    .hero-carousel .swiper-pagination {
+                    .hero-carousel :global(.swiper-pagination) {
                         bottom: 10px !important;
                     }
                 `}</style>
@@ -172,7 +178,7 @@ export default function HeroCarousel({
 
                         const content = (
                             <figure className="swiper-slide-content">
-                                <picture>
+                                <picture className="slide-picture">
                                     <source
                                         media="(min-width: 1024px)"
                                         srcSet={desktopSrc}
