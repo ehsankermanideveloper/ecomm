@@ -1,16 +1,10 @@
 'use client'
 
+import CustomModal from '@/components/modals/CustomModal'
 import { Button } from '@/components/ui/button'
-import {
-    Drawer,
-    DrawerClose,
-    DrawerContent,
-    DrawerFooter,
-    DrawerTrigger,
-} from '@/components/ui/drawer'
 import useFilterQuery from '@/hooks/useFilterQuery'
+
 import { cn } from '@/lib/utils'
-import { Add } from 'iconsax-react'
 import { useTranslations } from 'next-intl'
 import { ReactNode } from 'react'
 
@@ -23,14 +17,13 @@ export interface MobileFilterLayoutProps {
 
 export function MobileFilterLayout({
     className,
-
     children,
-
     icon,
 }: MobileFilterLayoutProps) {
     const t = useTranslations()
     const title = t('filters')
     const { filters: selectedFilters } = useFilterQuery()
+  
 
     const { attributes, brands, cityIds } = selectedFilters
     const selectedNumber =
@@ -40,11 +33,17 @@ export function MobileFilterLayout({
     const text = `${t('filters')} (${selectedNumber})`
 
     return (
-        <Drawer>
-            <DrawerTrigger asChild className={cn(className)}>
+        <CustomModal
+            modalName={title}
+            triggerClassName="w-fit"
+            className="overflow-y-auto pb-28"
+            trigger={
                 <Button
                     variant="outline"
-                    className="flex w-fit flex-row items-center justify-between gap-1 bg-white px-2 py-1 font-normal"
+                    className={cn(
+                        'flex w-fit flex-row items-center justify-between gap-1 bg-white px-2 py-1 font-normal',
+                        className
+                    )}
                     style={
                         selected
                             ? { backgroundColor: '#0B0B0B', color: '#fff' }
@@ -54,38 +53,22 @@ export function MobileFilterLayout({
                     {icon && icon}
                     {text}
                 </Button>
-            </DrawerTrigger>
-            <DrawerContent className="max-h-[90vh] rounded-t-3xl">
-                <div className="mx-auto h-full w-full max-w-lg overflow-y-auto px-4">
-                    <div className="flex w-full flex-row items-center justify-between">
-                        <span className="flex flex-row items-center justify-center gap-4 text-xl font-bold text-[#212121]">
-                            {title}
-                            {/* <button
-                                className="cursor-pointer text-base font-medium text-error-500 underline"
-                                onClick={clear}
-                            >
-                                {t('clear-all')}
-                            </button> */}
-                        </span>
-                        <DrawerClose asChild>
-                            <Add
-                                size="2rem"
-                                className="rotate-45 cursor-pointer"
-                            />
-                        </DrawerClose>
-                    </div>
-                    <div className="my-4 h-[0.0625rem] w-full bg-[#E0E0E0]" />
+            }
+            component={({ handleClose }) => (
+                <div className="flex flex-col">
                     {children}
-
-                    <DrawerFooter className="fixed bottom-0 left-0 right-0 w-full bg-white">
-                        <DrawerClose asChild>
-                            <Button className="w-full rounded-[0.75rem] bg-primary-600 text-white">
-                                {t('view-results')}
-                            </Button>
-                        </DrawerClose>
-                    </DrawerFooter>
+                    <div
+                      className="fixed bottom-0 left-0 right-0 z-[101] w-full bg-white p-4"
+                    >
+                        <Button
+                            className="w-full rounded-[0.75rem] bg-primary-600 text-white"
+                            onClick={handleClose}
+                        >
+                            {t('view-results')}
+                        </Button>
+                    </div>
                 </div>
-            </DrawerContent>
-        </Drawer>
+            )}
+        />
     )
 }

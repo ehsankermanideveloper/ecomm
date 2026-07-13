@@ -25,6 +25,7 @@ type Props = {
     open?: boolean
     onClose?: () => void
     trigger?: React.ReactNode
+    triggerClassName?: string
     modalName: React.ReactNode
     className?: string
     onCloseUrl?: string | null
@@ -44,6 +45,7 @@ export default function CustomModal({
     className,
     modalName,
     trigger,
+    triggerClassName,
     componentProps,
     isAuth,
     onCloseUrl,
@@ -84,7 +86,8 @@ export default function CustomModal({
 
         if (!!open && !onCloseUrl) clearParams()
     }
-    if (!mounted && trigger) return <p className="w-full p-0">{trigger}</p>
+    if (!mounted && trigger)
+        return <p className={cn('w-full p-0', triggerClassName)}>{trigger}</p>
 
     if (isDesktop) {
         return (
@@ -159,7 +162,10 @@ export default function CustomModal({
         )
     else if (trigger)
         return (
-            <div className="w-full p-0" onClick={() => setOpen(!open)}>
+            <div
+                className={cn('w-full p-0', triggerClassName)}
+                onClick={() => setOpen(!open)}
+            >
                 {trigger}
             </div>
         )
