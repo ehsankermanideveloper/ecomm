@@ -46,6 +46,7 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
         watch,
         setValue,
         setError,
+        clearErrors,
         formState: { errors },
     } = useForm<IFormInput>()
 
@@ -65,7 +66,10 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
             if (success === true && snackbar?.message)
                 setParamsFn({ formType: FormType.welcome })
             else {
-                setError('code', { message: snackbar?.message })
+                setError('code', {
+                    type: 'manual',
+                    message: snackbar?.message,
+                })
             }
         },
     })
@@ -93,7 +97,10 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
     }, [code])
 
     return (
-        <form className="flex flex-col items-start justify-center gap-4">
+        <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="flex flex-col items-start justify-center gap-4"
+        >
             <TitlePage
                 title={
                     inputType === InputType.VerifyEmail
@@ -127,7 +134,10 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
                 <div style={{ direction: 'ltr' }}>
                     <OtpInput
                         value={watch('code')}
-                        onChange={(code) => setValue('code', code)}
+                        onChange={(code) => {
+                            clearErrors('code')
+                            setValue('code', code, { shouldValidate: true })
+                        }}
                         shouldAutoFocus
                         numInputs={6}
                         renderSeparator={<span className="w-2"></span>}
@@ -136,7 +146,9 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
                             <input
                                 {...props}
                                 className={`border border-[#ACC6CD] text-xl text-[#000] placeholder:font-bold placeholder:text-[#3E5D66] focus-within:outline-none ${
-                                    isError ? '!border-error !text-error' : ''
+                                    errors.code
+                                        ? '!border-error !text-error'
+                                        : ''
                                 }`}
                                 placeholder="-"
                                 onInput={(e) => {
@@ -199,8 +211,7 @@ const VerifyEmailOrMobile: FC<VerifyEmailOrMobileProps> = ({ inputType }) => {
             }
 
             <Button
-                onClick={handleSubmit(onSubmit)}
-                disabled={code?.length !== 6}
+                disabled={code?.length !== 6 || isPending}
                 loading={isPending}
                 type="submit"
                 className="float-right h-10 w-full rounded-[0.75rem] px-3 text-base font-semibold text-[#fff] lg:h-fit lg:px-7 lg:text-lg"

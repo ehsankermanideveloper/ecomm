@@ -52,7 +52,7 @@ const ProductsList: FC<ProductsListProps> = ({
                 title={titleFilter}
             />
 
-            <div className="col-span-12 lg:col-span-9">
+            <section className="col-span-12 lg:col-span-9">
                 <div className="flex w-full flex-row items-center justify-between gap-3 pb-4">
                     <ProductListTitle
                         productModel={''}
@@ -75,7 +75,7 @@ const ProductsList: FC<ProductsListProps> = ({
                     description={description}
                     initialData={initialData}
                 />
-            </div>
+            </section>
         </div>
     )
 }

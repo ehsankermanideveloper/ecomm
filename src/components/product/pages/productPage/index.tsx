@@ -1,5 +1,4 @@
 import Breadcrumb from '@/components/breadcrumb'
-import ContainerPrimary from '@/components/containers/primary'
 import {
     FieldsValueProduct,
     Product,
@@ -20,7 +19,8 @@ import ProductInfoClient from './components/productInfo/ProductInfoClient'
 import ProductStickyHeaderClient from './components/ProductStickyHeaderClient'
 import Sellers from './components/sellers'
 import ShowPriceOnMobile from './components/ShowPriceOnMobile'
-import { getTranslations } from 'next-intl/server';
+import { getReviewsWithDetailSSR } from '@/queries/reviews/useReviewsWithDetails'
+import { getLocale, getTranslations } from 'next-intl/server';
 
 const ButtonAddToCart = dynamic(
     () => import('@/components/buttons/addToCart'),
@@ -102,6 +102,14 @@ export default async function ProductPage({ productSSR, productSlug }: IProps) {
             : product.name
         : decodeURIComponent(productSlug)
 
+    const locale = await getLocale()
+    const reviewsSSR = await getReviewsWithDetailSSR({
+        slug: suggestedInstance?.slug ?? '',
+        size: openReviewsCount,
+        sort: 10,
+        locale,
+    })
+
     const breadcrumbItems = [
         ...(product?.category?.hierarchyCategories?.map((category) => ({
             title: category.name,
@@ -124,12 +132,15 @@ export default async function ProductPage({ productSSR, productSlug }: IProps) {
                 isVisible={false}
             />
 
-            <ContainerPrimary className="grid grid-cols-12 gap-6">
+            <div className="mx-auto grid w-full max-w-[82rem] grid-cols-12 gap-6 max-xl:px-4">
                 <div className="col-span-12 pt-6">
                     <Breadcrumb data={breadcrumbItems} />
                 </div>
 
-                <div className="col-span-12 lg:col-span-7">
+                <section
+                    className="col-span-12 flex flex-col gap-6 lg:col-span-7 lg:gap-12"
+                    aria-label="Product gallery and details"
+                >
                     <ProductGallery
                         productSSR={productSSR}
                         productName={
@@ -142,13 +153,11 @@ export default async function ProductPage({ productSSR, productSlug }: IProps) {
                                 .gallery ?? []
                         }
                     />
-                </div>
 
-                <div className="col-span-12 pe-2 lg:col-span-5">
-                    <ProductInfoClient productSSR={productSSR} />
-                </div>
+                    <div className="lg:hidden">
+                        <ProductInfoClient productSSR={productSSR} />
+                    </div>
 
-                <div className="col-span-12 lg:col-span-7">
                     <ProductData
                         productCode={product?.code}
                         productName={product?.name}
@@ -160,8 +169,15 @@ export default async function ProductPage({ productSSR, productSlug }: IProps) {
                     />
 
                     {sellers.length > 0 && <Sellers />}
-                </div>
-            </ContainerPrimary>
+                </section>
+
+                <section
+                    className="col-span-5 hidden pe-2 lg:sticky lg:top-24 lg:block lg:self-start"
+                    aria-label="Product purchase information"
+                >
+                    <ProductInfoClient productSSR={productSSR} />
+                </section>
+            </div>
 
             <RelatedProduct
                 categorySlug={relatedSlug}
@@ -177,6 +193,7 @@ export default async function ProductPage({ productSSR, productSlug }: IProps) {
                 productSSR={productSSR}
                 productInstanceSlug={suggestedInstance?.slug ?? ''}
                 size={openReviewsCount}
+                reviewsSSR={reviewsSSR}
             />
 
             <SimilarProduct

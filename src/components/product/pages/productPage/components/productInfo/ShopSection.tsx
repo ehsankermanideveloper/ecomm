@@ -16,11 +16,21 @@ const ShopSection: FC<IProps> = ({ store, selectedInstanceId }) => {
     const t = useTranslations()
     const { store: storeClient } = useProductBaseInfo()
 
+    const activeProducts =
+        storeClient(selectedInstanceId)?.storeActiveProducts ??
+        store?.storeActiveProducts ??
+        0
+
+    const activeProductsInstances =
+        storeClient(selectedInstanceId)?.storeActiveProductsInstances ??
+        store?.storeActiveProductsInstances ??
+        0
+
     return (
         <section className="flex flex-col gap-3">
-            <span className="text-base font-semibold text-grayscale-700">
+            <h2 className="text-base font-semibold text-grayscale-700">
                 {t('seller')}
-            </span>
+            </h2>
 
             <div className="flex items-center gap-4">
                 <Image
@@ -49,7 +59,7 @@ const ShopSection: FC<IProps> = ({ store, selectedInstanceId }) => {
                             {store?.address?.city?.name}
                         </span>
 
-                        {store?.storeActiveProducts > 0 && (
+                        {activeProducts > 0 && (
                             <>
                                 <Separator
                                     orientation="vertical"
@@ -58,11 +68,17 @@ const ShopSection: FC<IProps> = ({ store, selectedInstanceId }) => {
 
                                 <span className="text-xs font-normal text-grayscale-700 md:text-base">
                                     <span className="font-semibold text-grayscale-950">
-                                        {storeClient(selectedInstanceId)
-                                            ?.storeActiveProducts ??
-                                            store?.storeActiveProducts}{' '}
-                                    </span>
+                                        {activeProducts}
+                                    </span>{' '}
                                     {t('active-products')}
+                                    {activeProductsInstances > 0 &&
+                                        t.rich('with-varieties', {
+                                            count: () => (
+                                                <span className="font-semibold text-grayscale-950">
+                                                    {activeProductsInstances}
+                                                </span>
+                                            ),
+                                        })}
                                 </span>
                             </>
                         )}

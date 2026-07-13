@@ -93,23 +93,19 @@ const MobileNavigation: FC<MobileNavigationProps> = ({}) => {
             }}
         >
             {items.map((item) => (
-                <Link
-                    key={item.title}
-                    // @ts-expect-error
-                    href={item.url}
-                    onClick={() => setSelected(item.title)}
-                >
-                    <li
+                <li key={item.title} onClick={() => setSelected(item.title)}>
+                    <Link
+                        // @ts-expect-error
+                        href={item.url}
                         className={cn(
                             'flex flex-col items-center justify-center gap-2',
-                            // selected === item.title && 'text-primary-600',
                             pathname === item?.url && 'text-primary-600'
                         )}
                     >
                         {item.icon}
                         <span className="text-sm">{item.title}</span>
-                    </li>
-                </Link>
+                    </Link>
+                </li>
             ))}
         </ul>
     )

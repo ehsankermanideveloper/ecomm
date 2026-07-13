@@ -69,19 +69,21 @@ export default function CarouselCategories({
                                 </div>
                             )}
                             {slug && (
-                                <Link
-                                    href={{
-                                        pathname: `/search/[slug]`,
-                                        params: { slug },
-                                        query,
-                                    }}
-                                    className="flex flex-col items-center gap-4"
-                                >
-                                    <Card
-                                        {...{ image, title }}
-                                        TagTitle={TagTitleCart}
-                                    />
-                                </Link>
+                                <article>
+                                    <Link
+                                        href={{
+                                            pathname: `/search/[slug]`,
+                                            params: { slug },
+                                            query,
+                                        }}
+                                        className="flex flex-col items-center gap-4"
+                                    >
+                                        <Card
+                                            {...{ image, title }}
+                                            TagTitle={TagTitleCart}
+                                        />
+                                    </Link>
+                                </article>
                             )}
                         </SwiperSlide>
                     )

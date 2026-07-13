@@ -67,11 +67,55 @@ export const getReviewsWithDetailApi = async ({
     ).then((r) => r.json())
 }
 
-export default function useReviewsWithDetails(data: TReviewsWithDetail) {
+// Server-side fetch used to seed the reviews query so the semantic
+// reviews markup is present in the initial server-rendered HTML.
+export const getReviewsWithDetailSSR = async ({
+    slug,
+    offset = 0,
+    size = 100,
+    sort = 10,
+    locale,
+}: TReviewsWithDetail & {
+    locale?: string
+}): Promise<Response<TReviewsWithDetailResult[]> | undefined> => {
+    if (!slug) return undefined
+
+    const apiBase = process.env.NEXT_PUBLIC_API_URL
+    const headers = new Headers()
+    if (locale) headers.set('Accept-Language', locale)
+
+    try {
+        const res = await fetch(
+            `${apiBase}/v1/reviews/with-details/by-product/${slug}?offset=${offset}&size=${size}&sort=${sort}`,
+            {
+                headers,
+                next: {
+                    revalidate: 60 * 60 * 12,
+                    tags: [`reviews:${slug}`],
+                },
+            }
+        )
+
+        if (!res.ok) return undefined
+
+        const contentType = res.headers.get('content-type')
+        if (!contentType?.includes('application/json')) return undefined
+
+        return res.json()
+    } catch {
+        return undefined
+    }
+}
+
+export default function useReviewsWithDetails(
+    data: TReviewsWithDetail,
+    initialData?: Response<TReviewsWithDetailResult[]>
+) {
     return useQuery({
         enabled: !!data.slug,
         queryKey: ['reviews-with-detail', data.slug, data.sort, data.size],
         queryFn: async (): Promise<Response<TReviewsWithDetailResult[]>> =>
             await getReviewsWithDetailApi(data),
+        initialData,
     })
 }

@@ -54,6 +54,9 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = () => {
     const { hideModal } = useShowModal()
     const { setLoading } = useLoading()
     const { userData } = useUserData()
+    const { param, clearParams, setParamsFn } = useParams()
+    const signupPassword = param(ParamsEnum.password) ?? undefined
+    const isNetworkErrorRef = useRef(false)
 
     const dispatch = useAppDispatch()
 
@@ -63,9 +66,6 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = () => {
      * جلوگیری از submit چندباره
      */
     const submittedRef = useRef(false)
-
-    const { param, clearParams, setParamsFn } = useParams()
-    const isNetworkErrorRef = useRef(false)
 
     const type =
         (param(ParamsEnum.type) as TypeOfAction) ?? TypeOfAction.SIGNUP_V2
@@ -142,6 +142,10 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = () => {
             const { type, inputType, token } = result as OTPResponse
 
             if (token?.available) {
+                if (signupPassword) {
+                    setParamsFn({ password: undefined })
+                }
+
                 setTimeout(() => {
                     dispatch(login(token))
 
@@ -258,6 +262,7 @@ const GetVerificationCodeForm: FC<GetVerificationCodeFormProps> = () => {
             lastName,
             firstName,
             email,
+            password: signupPassword,
             ageRange,
         })
     }

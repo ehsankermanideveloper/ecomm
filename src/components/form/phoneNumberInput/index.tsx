@@ -14,68 +14,59 @@ import { CountryType } from '@/queries/addresses/addresses'
 import fetchWithAuth from '@/queries/fetchWithAuth/fetchWithAuth'
 import { Response } from '@/queries/types'
 import { useQuery } from '@tanstack/react-query'
-import { set } from 'date-fns'
 import { useTranslations } from 'next-intl'
 import {
     forwardRef,
     InputHTMLAttributes,
     ReactNode,
     useEffect,
-    useState,
+    useMemo,
 } from 'react'
+
+export type PhoneNumberChange = {
+    number: string
+    country: CountryType
+}
 
 export type PhoneNumberInputProps = {
     label?: string
     classNameLabel?: string
     button?: ReactNode
-    onChangeValue?: ({
-        country,
-        number,
-    }: {
-        number: string
-        country: CountryType
-    }) => void
+    onChangeValue?: (value: PhoneNumberChange) => void
+    onError?: (error?: string) => void
     icon?: ReactNode
     error?: string
     className?: string
     classNameError?: string
     classNameInput?: string
     value?: string
-    defaultValue?: string
     defaultPhonePrefix?: string
-} & InputHTMLAttributes<HTMLInputElement>
+    selectIconClassName?: string
+} & Omit<InputHTMLAttributes<HTMLInputElement>, 'onError'>
 
 const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
     (
         {
             disabled,
-            icon,
             required,
             label,
-            onChangeValue = () => {},
+            onChangeValue,
+            onError,
             button,
             error,
             value,
             className,
             classNameLabel,
             classNameError,
-            defaultValue,
             defaultPhonePrefix = '+93',
             classNameInput,
-            ...rest
+            selectIconClassName,
         },
         ref
     ) => {
         const t = useTranslations()
-        const [country, setCountry] = useState<CountryType>()
-        const [internalNumber, setInternalNumber] = useState('')
-        const [errorState, setErrorState] = useState<string | false>(false)
-        const errorMessage = t('phone-valid')
         const dir = useDir()
-        const isControlled = value !== undefined
-        // const displayValue = isControlled
-        //     ? (value ?? '')
-        //     : internalNumber || defaultValue || ''
+        const invalidMessage = t('phone-valid')
 
         const { data: countries } = useQuery({
             queryKey: ['countries'],
@@ -85,52 +76,46 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
             },
         })
 
-        useEffect(() => {
-            if (!isControlled && defaultValue) {
-                setInternalNumber(defaultValue.trim())
-            } else if (value) {
-                setInternalNumber(value)
-            }
-        }, [defaultValue, isControlled, value])
+        const numberValue = value ?? ''
 
-        useEffect(() => {
-            if (!countries?.result?.length) return
+        const selectedCountry = useMemo(() => {
+            const list = countries?.result
+            if (!list?.length) return undefined
 
-            if (defaultPhonePrefix) {
-                const matchedCountry = countries.result.find(
-                    (item) => item.phonePrefix === defaultPhonePrefix
-                )
+            const matchedByPrefix = list.find(
+                (item) => item.phonePrefix === defaultPhonePrefix
+            )
+            if (matchedByPrefix) return matchedByPrefix
 
-                if (matchedCountry) {
-                    setCountry(matchedCountry)
-                    return
-                }
-            }
-
-            const defaultCountry = countries.result.find(
+            return list.find(
                 (item) =>
                     item.countryCode === 'AF' || item.countryCode === 'AFN'
             )
+        }, [countries?.result, defaultPhonePrefix])
 
-            if (defaultCountry) setCountry(defaultCountry)
-        }, [defaultPhonePrefix, countries?.result])
+        const getValidationError = (
+            phoneNumber: string,
+            country?: CountryType
+        ): string | undefined => {
+            if (!country?.phoneValidation?.regex) return undefined
 
-        const propagateChange = (next: string) => {
-            if (!country) return
-
-            if (
-                country.phoneValidation?.regex &&
-                !RegExp(country.phoneValidation.regex).test(
-                    country.phonePrefix + next
-                )
-            ) {
-                setErrorState(errorMessage)
-                return
-            }
-
-            setErrorState(false)
-            onChangeValue?.({ country, number: next })
+            const isValid = RegExp(country.phoneValidation.regex).test(
+                country.phonePrefix + phoneNumber
+            )
+            return isValid ? undefined : invalidMessage
         }
+
+        const propagate = (phoneNumber: string, country?: CountryType) => {
+            const activeCountry = country ?? selectedCountry
+            if (!activeCountry) return
+
+            onError?.(getValidationError(phoneNumber, activeCountry))
+            onChangeValue?.({ country: activeCountry, number: phoneNumber })
+        }
+
+        useEffect(() => {
+            propagate(numberValue)
+        }, [value])
 
         return (
             <div
@@ -156,18 +141,18 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                 >
                     <Select
                         disabled={disabled}
-                        value={country?.id}
-                        onValueChange={(e) => {
-                            const selected = countries?.result?.filter(
-                                (cu) => cu.id === e
-                            )?.[0]
+                        value={selectedCountry?.id}
+                        onValueChange={(id) => {
+                            const selected = countries?.result?.find(
+                                (item) => item.id === id
+                            )
 
-                            if (selected) setCountry(selected)
+                            if (selected) propagate(numberValue, selected)
                         }}
                         dir={dir}
                         name="phonePrefix"
                     >
-                        <SelectTrigger className="w-40 border-none text-base text-grayscale-700">
+                        <SelectTrigger className="w-40 border-none text-base text-grayscale-700" iconClassName={selectIconClassName}>
                             <SelectValue placeholder="...." />
                         </SelectTrigger>
                         <SelectContent className="!z-[100]">
@@ -184,19 +169,16 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                     </Select>
 
                     <input
+                        ref={ref}
                         disabled={disabled}
                         name="phoneNumber"
-                        value={internalNumber}
-                        onChange={(e) => {
-                            const next = e.target.value
-                            setInternalNumber(next)
-                            propagateChange(next)
-                        }}
+                        value={numberValue}
+                        onChange={(e) => propagate(e.target.value)}
                         className="h-10 w-full font-normal text-grayscale-950 placeholder:text-[#5F8D98] focus-within:outline-none"
                         type="tel"
-                        placeholder={country?.phoneValidation?.placeHolder}
-                        // ref={ref}
-                        // {...rest}
+                        placeholder={
+                            selectedCountry?.phoneValidation?.placeHolder
+                        }
                     />
                     {button}
                 </div>
@@ -204,9 +186,6 @@ const PhoneNumberInput = forwardRef<HTMLInputElement, PhoneNumberInputProps>(
                     <span className={cn('text-red-500', classNameError)}>
                         {error}
                     </span>
-                )}
-                {errorState && (
-                    <span className="text-red-500">{errorState}</span>
                 )}
             </div>
         )

@@ -19,9 +19,9 @@ const Sellers: FC = () => {
     return (
         <Accordion type="single" collapsible>
             <AccordionItem value="sellers" className="border-0">
-                <span className="text-base font-bold text-grayscale-950 lg:text-2xl">
+                <h2 className="text-base font-bold text-grayscale-950 lg:text-2xl">
                     {t('seller-list-title')}
-                </span>
+                </h2>
 
                 <ul className="flex w-full flex-col gap-4">
                     {sellers?.slice(0, openSellersCount)?.map((seller) => (
@@ -31,7 +31,7 @@ const Sellers: FC = () => {
 
                 {sellers?.length > openSellersCount && (
                     <div className="flex flex-col gap-4">
-                        <AccordionContent aria-label="sellers">
+                        <AccordionContent>
                             <ul className="flex w-full flex-col gap-4">
                                 {sellers
                                     ?.slice(openSellersCount)

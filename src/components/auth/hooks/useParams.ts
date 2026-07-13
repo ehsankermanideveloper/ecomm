@@ -1,106 +1,65 @@
 'use client'
 
-import { withRouteLoadingSuppressed } from '@/lib/routeTransitionLoadingGuard'
-import { TypeOfAction, UserAgeRangeEnum } from '@/queries/auth'
-import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import { useCallback, useMemo } from 'react'
-import { FormType } from '../AuthModal'
-import { InputType } from '../VerifyEmailOrMobile'
+import {
+    AuthParamsType,
+    clearAuthParams,
+    ParamsEnum,
+    selectAuthParams,
+    setAuthParams,
+} from '@/redux/auth/authParamsSlice'
+import { useAppDispatch, useAppSelector } from '@/redux/store'
+import { useCallback, useEffect } from 'react'
 
-type ParamsType = {
-    available?: boolean
-    hasPassword?: boolean
-    needCaptcha?: boolean
-    type: TypeOfAction
-    formType: FormType
-    emailOrPhoneNumber: string
-    codeTime?: string | number
-    backUrl?: string
-    token?: string
-    firstName?: string
-    lastName?: string
-    birthDate?: string
-    typeOfUserName?: InputType
-    ttl?: number
-    message?: string
-    email?: string
-    ageRange: UserAgeRangeEnum
-}
+export { ParamsEnum }
+export type ParamsType = AuthParamsType
 
-export enum ParamsEnum {
-    available = 'available',
-    hasPassword = 'hasPassword',
-    needCaptcha = 'needCaptcha',
-    type = 'type',
-    formType = 'formType',
-    form = 'form',
-    emailOrPhoneNumber = 'emailOrPhoneNumber',
-    codeTime = 'codeTime',
-    backUrl = 'backUrl',
-    token = 'token',
-    firstName = 'firstName',
-    lastName = 'lastName',
-    birthDate = 'birthDate',
-    typeOfUserName = 'typeOfUserName',
-    ttl = 'ttl',
-    message = 'message',
-    email = 'email',
-    ageRange = 'ageRange',
-    requestTime = 'requestTime',
-}
+const SIGNUP_PASSWORD_STORAGE_KEY = 'signup-password'
 
-function removeAuthQueryParams(searchParams: URLSearchParams): URLSearchParams {
-    const next = new URLSearchParams(searchParams.toString())
-
-    for (const key of Object.values(ParamsEnum)) {
-        next.delete(key)
-    }
-
-    return next
-}
+let isPasswordHydrated = false
 
 const useParams = () => {
-    const pathname = usePathname()
-    const router = useRouter()
-    const searchParams = useSearchParams()
+    const dispatch = useAppDispatch()
+    const authParams = useAppSelector(selectAuthParams)
+
+    useEffect(() => {
+        if (isPasswordHydrated || typeof window === 'undefined') return
+
+        isPasswordHydrated = true
+
+        const storedPassword = sessionStorage.getItem(SIGNUP_PASSWORD_STORAGE_KEY)
+        if (storedPassword) {
+            dispatch(setAuthParams({ password: storedPassword }))
+        }
+    }, [dispatch])
 
     const setParamsFn = useCallback(
         (params: Partial<ParamsType>) => {
-            const urlParams = new URLSearchParams(searchParams.toString())
+            if (typeof window !== 'undefined' && 'password' in params) {
+                const password = params.password
+                if (password) {
+                    sessionStorage.setItem(SIGNUP_PASSWORD_STORAGE_KEY, password)
+                } else {
+                    sessionStorage.removeItem(SIGNUP_PASSWORD_STORAGE_KEY)
+                }
+            }
 
-            Object.entries(params).forEach(([key, value]) => {
-                if (value === undefined || value === null) return
-
-                urlParams.set(key, String(value))
-            })
-
-            const qs = urlParams.toString()
-            const href = qs ? `${pathname}?${qs}` : pathname
-
-            withRouteLoadingSuppressed(() => {
-                router.replace(href, { scroll: false })
-            })
+            dispatch(setAuthParams(params))
         },
-        [pathname, router, searchParams],
+        [dispatch],
     )
 
-    const param = useMemo(
-        () => (key: ParamsEnum) => searchParams.get(key),
-        [searchParams],
+    const param = useCallback(
+        (key: ParamsEnum) => authParams[key] ?? null,
+        [authParams],
     )
 
     const clearParams = useCallback(() => {
-        const urlParams = removeAuthQueryParams(
-            new URLSearchParams(searchParams.toString()),
-        )
+        if (typeof window !== 'undefined') {
+            sessionStorage.removeItem(SIGNUP_PASSWORD_STORAGE_KEY)
+        }
 
-        const qs = urlParams.toString()
-        const href = qs ? `${pathname}?${qs}` : pathname
-
-        withRouteLoadingSuppressed(() => {
-            router.replace(href, { scroll: false })
-        })
-    }, [pathname, router, searchParams])
+        dispatch(clearAuthParams())
+    }, [dispatch])
 
     return {
         param,

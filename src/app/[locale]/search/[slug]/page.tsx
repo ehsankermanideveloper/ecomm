@@ -14,7 +14,7 @@ import { notFound } from 'next/navigation'
 
 export const revalidate = 24 * 60 * 60 // ISR فعال برای کل صفحه
 
-interface ICategoryData {
+export interface ICategoryData {
     name: string
     slug: string
     description: string
@@ -265,6 +265,7 @@ export default async function Page({
             />
 
             <ProductListPage
+                categoryData={categoryData?.result}
                 title={categoryData.result.name}
                 initialData={initialProducts}
                 breadcrumbData={breadcrumbData}

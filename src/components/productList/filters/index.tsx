@@ -124,7 +124,8 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
     }, [selectedFilters.attributes, filters?.attributes])
 
     return (
-        <ul
+        <aside
+            aria-label={t('filters')}
             className={cn(
                 'flex h-[80vh] w-full flex-col overflow-y-auto overflow-x-hidden rounded-2xl p-3 lg:h-max lg:p-6',
                 className
@@ -135,9 +136,13 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
                     {title}
                 </p>
             )}
+            <form
+                className="flex w-full flex-col"
+                onSubmit={(e) => e.preventDefault()}
+            >
             {/* ACTIVE FILTERS */}
             {isFilter && (
-                <li className="flex w-full flex-row flex-wrap items-center gap-2 py-3">
+                <div className="flex w-full flex-row flex-wrap items-center gap-2 py-3">
                     {/* ATTRIBUTES GROUPS */}
                     {uniqueNames?.map(({ name, selected }) => (
                         <div
@@ -184,13 +189,13 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
                             {t('price')}
                         </div>
                     )}
-                </li>
+                </div>
             )}
 
             {/* PRICE FILTER */}
             {priceRangeData && (
                 <>
-                    <li className="w-full">
+                    <div className="w-full">
                         <CollapsibleLayoutItem name={t('price')} open>
                             <PriceRangSlider
                                 from={price?.min}
@@ -201,7 +206,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
                                 min={priceRangeData?.min}
                             />
                         </CollapsibleLayoutItem>
-                    </li>
+                    </div>
 
                     <div className="h-px w-full bg-[#E0E0E0] md:my-4" />
                 </>
@@ -210,14 +215,14 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
             {/* BRANDS */}
             {brandsData?.length > 0 && (
                 <>
-                    <li className="w-full">
+                    <div className="w-full">
                         <CollapsibleLayoutItem
                             name={t('brand')}
                             open={selectedFilters?.brands?.length > 0}
                         >
                             <BrandFilters brands={brandsData} />
                         </CollapsibleLayoutItem>
-                    </li>
+                    </div>
 
                     <div className="h-px w-full bg-[#E0E0E0] md:my-4" />
                 </>
@@ -226,14 +231,14 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
             {/* CITIES */}
             {citiesData?.length > 0 && (
                 <>
-                    <li className="w-full">
+                    <div className="w-full">
                         <CollapsibleLayoutItem
                             name={t('city')}
                             open={selectedFilters?.cityIds?.length > 0}
                         >
                             <CityFilters cities={citiesData} />
                         </CollapsibleLayoutItem>
-                    </li>
+                    </div>
 
                     <div className="h-px w-full bg-[#E0E0E0] md:my-4" />
                 </>
@@ -252,7 +257,7 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
                                 <div className="h-px w-full bg-[#E0E0E0] md:my-4" />
                             )}
 
-                            <li>
+                            <div>
                                 <CollapsibleLayoutItem
                                     open={isOpen}
                                     name={attribute.name}
@@ -262,12 +267,13 @@ const FilterSidebar: FC<FilterSidebarProps> = ({
                                         data={attribute}
                                     />
                                 </CollapsibleLayoutItem>
-                            </li>
+                            </div>
                         </Fragment>
                     )
                 }
             )}
-        </ul>
+            </form>
+        </aside>
     )
 }
 

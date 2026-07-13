@@ -64,40 +64,48 @@ export const ProductGrid: FC<IProductGridProps> = (props) => {
             >
                 {data?.map((products, index) => (
                     <SwiperSlide key={'products-' + id + index}>
-                        {products?.map((product, i) => (
-                            <Link
-                                href={{
-                                    pathname: '/product/[slug]',
-                                    params: { slug: product?.slug },
-                                }}
-                                key={'product-' + id + i}
-                                className={cn(
-                                    'relative mb-3 flex items-center rounded-lg bg-[#F7F7F7] px-2.5 py-3'
-                                )}
-                            >
-                                <div className="flex items-start gap-3 lg:items-center lg:gap-4">
-                                    <Image
-                                        loading="lazy"
-                                        src={
-                                            (product?.gallery?.[0]
-                                                ?.url as string) +
-                                            '&x-oss-process=image%2Fresize&h_=250&w_=250'
-                                        }
-                                        className="inline-block h-[72px] w-[72px] rounded-xl"
-                                        width={72}
-                                        height={72}
-                                        h_={72}
-                                        w_={72}
-                                        sizes="72px"
-                                        alt=""
-                                        unoptimized
-                                    />
-                                    <h3 className="line-clamp-2 block text-sm text-grayscale-950">
-                                        {`${product?.productName} ${t('code')}  ${product?.productCode}`}
-                                    </h3>
-                                </div>
-                            </Link>
-                        ))}
+                        {products?.map((product, i) => {
+                            const productLabel = `${product?.productName} ${t('code')}  ${product?.productCode}`
+
+                            return (
+                                <article
+                                    key={'product-' + id + i}
+                                    className="mb-3"
+                                >
+                                    <Link
+                                        href={{
+                                            pathname: '/product/[slug]',
+                                            params: { slug: product?.slug },
+                                        }}
+                                        className={cn(
+                                            'relative flex items-center rounded-lg bg-[#F7F7F7] px-2.5 py-3'
+                                        )}
+                                    >
+                                        <figure className="m-0 flex items-start gap-3 lg:items-center lg:gap-4">
+                                            <Image
+                                                loading="lazy"
+                                                src={
+                                                    (product?.gallery?.[0]
+                                                        ?.url as string) +
+                                                    '&x-oss-process=image%2Fresize&h_=250&w_=250'
+                                                }
+                                                className="inline-block h-[72px] w-[72px] rounded-xl"
+                                                width={72}
+                                                height={72}
+                                                h_={72}
+                                                w_={72}
+                                                sizes="72px"
+                                                alt={product?.productName ?? ''}
+                                                unoptimized
+                                            />
+                                            <figcaption className="line-clamp-2 block text-sm text-grayscale-950">
+                                                {productLabel}
+                                            </figcaption>
+                                        </figure>
+                                    </Link>
+                                </article>
+                            )
+                        })}
                     </SwiperSlide>
                 ))}
             </CarouselProducts>

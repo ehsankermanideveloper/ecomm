@@ -35,7 +35,7 @@ export default function ShopByBrand({
     subTitle,
 }: ShopByBrandProps) {
     return (
-        <div className="pb-8 pt-4">
+        <section className="pb-8 pt-4" aria-label={title}>
             <CarouselProducts
                 title={title}
                 subTitle={subTitle}
@@ -53,28 +53,35 @@ export default function ShopByBrand({
                             key={s?.id ?? idx}
                             className="my-2 !flex aspect-square !h-auto items-center overflow-hidden rounded-full border-2 border-white bg-grayscale-100 ring-2 ring-grayscale-100"
                         >
-                            <Link
-                                //@ts-ignore
-                                href={`/brand/${s.slug}`}
-                                aria-label={s?.title || `Slide ${idx + 1}`}
-                                className="cursor-pointer"
-                            >
-                                <Image
-                                    loading={idx < 4 ? 'eager' : 'lazy'}
-                                    width={200}
-                                    height={200}
-                                    w_={200}
-                                    h_={200}
-                                    sizes="(min-width: 1024px) 120px, (min-width: 768px) 18vw, 22vw"
-                                    src={s?.logo?.link}
-                                    alt={s?.title || `slide-${idx + 1}`}
-                                    priority={idx < 4}
-                                />
-                            </Link>
+                            <article className="flex h-full w-full items-center justify-center">
+                                <Link
+                                    //@ts-ignore
+                                    href={`/brand/${s.slug}`}
+                                    aria-label={s?.title || `Slide ${idx + 1}`}
+                                    className="cursor-pointer"
+                                >
+                                    <figure className="m-0">
+                                        <Image
+                                            loading={idx < 4 ? 'eager' : 'lazy'}
+                                            width={200}
+                                            height={200}
+                                            w_={200}
+                                            h_={200}
+                                            sizes="(min-width: 1024px) 120px, (min-width: 768px) 18vw, 22vw"
+                                            src={s?.logo?.link}
+                                            alt={s?.title || `slide-${idx + 1}`}
+                                            priority={idx < 4}
+                                        />
+                                        <figcaption className="sr-only">
+                                            {s?.title || s?.name}
+                                        </figcaption>
+                                    </figure>
+                                </Link>
+                            </article>
                         </SwiperSlide>
                     )
                 })}
             </CarouselProducts>
-        </div>
+        </section>
     )
 }

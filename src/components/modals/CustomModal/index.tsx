@@ -25,6 +25,7 @@ type Props = {
     open?: boolean
     onClose?: () => void
     trigger?: React.ReactNode
+    triggerClassName?: string
     modalName: React.ReactNode
     className?: string
     onCloseUrl?: string | null
@@ -33,6 +34,8 @@ type Props = {
         | (({ handleClose }: { handleClose: () => void }) => React.ReactNode)
     componentProps?: any
     isAuth?: boolean
+    /** Pass true when the rendered component owns its own close button (e.g. AuthModal) */
+    hideDialogCloseButton?: boolean
 }
 
 export default function CustomModal({
@@ -42,9 +45,11 @@ export default function CustomModal({
     className,
     modalName,
     trigger,
+    triggerClassName,
     componentProps,
     isAuth,
     onCloseUrl,
+    hideDialogCloseButton = false,
 }: Props) {
     const mounted = useMounted()
 
@@ -81,7 +86,8 @@ export default function CustomModal({
 
         if (!!open && !onCloseUrl) clearParams()
     }
-    if (!mounted && trigger) return <p className="w-full p-0">{trigger}</p>
+    if (!mounted && trigger)
+        return <p className={cn('w-full p-0', triggerClassName)}>{trigger}</p>
 
     if (isDesktop) {
         return (
@@ -94,19 +100,22 @@ export default function CustomModal({
                 <DialogContent
                     aria-describedby="show modal"
                     dir={dir}
+                    showCloseButton={!hideDialogCloseButton}
                     className={cn(
                         'flex h-[70vh] w-[70vw] max-w-[70vw] flex-col justify-start overflow-y-auto !rounded-2xl bg-white',
                         className
                     )}
                 >
-                    <DialogHeader dir={dir}>
-                        <DialogTitle
-                            className="text-start text-2xl font-bold text-black"
-                            dir={dir}
-                        >
-                            {modalName}
-                        </DialogTitle>
-                    </DialogHeader>
+                    {modalName && (
+                        <DialogHeader dir={dir}>
+                            <DialogTitle
+                                className="text-start text-2xl font-bold text-black"
+                                dir={dir}
+                            >
+                                {modalName}
+                            </DialogTitle>
+                        </DialogHeader>
+                    )}
                     {isAuth && user === null ? (
                         <AuthModal />
                     ) : (
@@ -128,12 +137,19 @@ export default function CustomModal({
                     className
                 )}
             >
-                <div className="my-2 flex flex-row justify-between">
-                    <span className="text-2xl font-bold">{modalName}</span>
-                    <Button variant="ghost" onClick={handleClose}>
-                        <Add className="rotate-45 text-black" size={'2rem'} />
-                    </Button>
-                </div>
+                {(modalName || !hideDialogCloseButton) && (
+                    <div className="my-2 flex flex-row justify-between">
+                        <span className="text-2xl font-bold">{modalName}</span>
+                        {!hideDialogCloseButton && (
+                            <Button variant="ghost" onClick={handleClose}>
+                                <Add
+                                    className="rotate-45 text-black"
+                                    size={'2rem'}
+                                />
+                            </Button>
+                        )}
+                    </div>
+                )}
                 {isAuth && user === null ? (
                     <AuthModal />
                 ) : (
@@ -146,7 +162,10 @@ export default function CustomModal({
         )
     else if (trigger)
         return (
-            <div className="w-full p-0" onClick={() => setOpen(!open)}>
+            <div
+                className={cn('w-full p-0', triggerClassName)}
+                onClick={() => setOpen(!open)}
+            >
                 {trigger}
             </div>
         )

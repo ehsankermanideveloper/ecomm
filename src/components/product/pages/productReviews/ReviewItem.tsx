@@ -15,17 +15,36 @@ interface IProps {
 
 const ReviewItem: FC<IProps> = ({ review, onImageClick }) => {
     const t = useTranslations()
+    const reviewTitleId = `review-title-${review.id}`
     const reviewImages =
         review.galleries
             ?.map((gallery) => gallery?.file?.link)
             .filter((img): img is string => Boolean(img)) ?? []
 
     return (
-        <div className="hidden gap-16 border-b border-grayscale-200 pb-6 last:border-none md:flex">
-            <div
-                id="right-container"
-                className="flex w-[200px] min-w-[200px] flex-col gap-6"
-            >
+        <article
+            aria-labelledby={reviewTitleId}
+            className="review flex flex-col gap-4 border-b border-grayscale-200 pb-5 last:border-none md:flex-row md:gap-16 md:pb-6"
+        >
+            {/* Mobile: rating + date row */}
+            <div className="flex w-full items-center justify-between md:hidden">
+                <div className="flex items-center gap-1">
+                    <Rating
+                        value={Number(review?.rating ?? 0)}
+                        max={5}
+                        readOnly
+                    />
+                    <span className="pt-0.5 text-sm text-grayscale-950">
+                        {review?.rating}
+                    </span>
+                </div>
+                <span className="text-xs font-semibold text-grayscale-700">
+                    <ShowDateAndTime date={review.createdDate} showDate />
+                </span>
+            </div>
+
+            {/* Desktop: left sidebar */}
+            <div className="hidden w-[200px] min-w-[200px] flex-col gap-6 md:flex">
                 <span className="text-xs font-semibold text-grayscale-700">
                     <ShowDateAndTime date={review.createdDate} showDate />
                 </span>
@@ -100,8 +119,18 @@ const ReviewItem: FC<IProps> = ({ review, onImageClick }) => {
                 </div>
             </div>
 
-            <div id="left-container" className="flex flex-1 flex-col gap-4">
-                <div className="flex items-center gap-1">
+            {/* Mobile: user row */}
+            <div className="flex items-center gap-2 text-grayscale-950 md:hidden">
+                <User size="20" />
+                <span className="text-sm font-semibold">
+                    {review?.user?.firstName} {review?.user?.lastName}
+                </span>
+            </div>
+
+            {/* Main content */}
+            <div className="flex flex-1 flex-col gap-4">
+                {/* Desktop: rating */}
+                <div className="hidden items-center gap-1 md:flex">
                     <Rating
                         value={Number(review?.rating ?? 0)}
                         max={5}
@@ -113,9 +142,12 @@ const ReviewItem: FC<IProps> = ({ review, onImageClick }) => {
                 </div>
 
                 <div className="flex flex-1 flex-col gap-2">
-                    <span className="text-base font-semibold text-grayscale-950">
+                    <h3
+                        id={reviewTitleId}
+                        className="text-base font-semibold text-grayscale-950"
+                    >
                         {review.title}
-                    </span>
+                    </h3>
                     <span className="text-sm font-normal text-grayscale-700">
                         {review.content}
                     </span>
@@ -155,7 +187,7 @@ const ReviewItem: FC<IProps> = ({ review, onImageClick }) => {
                     />
                 </div>
             </div>
-        </div>
+        </article>
     )
 }
 

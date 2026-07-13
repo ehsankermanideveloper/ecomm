@@ -23,59 +23,62 @@ const Breadcrumb: FC<BreadcrumbProps> = ({ data = [], className }) => {
     const isLast = (index: number) => data.length === index + 1
 
     return (
-        <div
-            className={cn(
-                'scroll-0 flex flex-row items-center justify-start gap-2 overflow-x-auto whitespace-nowrap text-sm font-normal text-grayscale-600',
-                className
-            )}
-        >
-            <Link href="/" className="underline-offset-4 hover:underline">
-                {t('home-title')}
-            </Link>
-
-            {data.map((item, index) => {
-                const last = isLast(index)
-
-                return (
-                    <div
-                        className="flex items-center gap-2"
-                        key={`${item.title}-${index}`}
+        <nav aria-label="Breadcrumb" className={className}>
+            <ol className="scroll-0 flex list-none flex-row items-center justify-start gap-2 overflow-x-auto whitespace-nowrap text-sm font-normal text-grayscale-600">
+                <li>
+                    <Link
+                        href="/"
+                        className="underline-offset-4 hover:underline"
                     >
-                        <svg
-                            xmlns="http://www.w3.org/2000/svg"
-                            width="16"
-                            height="16"
-                            viewBox="0 0 16 16"
-                            fill="none"
-                            className="rtl:rotate-180"
-                        >
-                            <path
-                                d="M2.99994 8.00181L12.9981 7.99989M12.9981 7.99989L10.3063 5.30712M12.9981 7.99989L10.3063 10.6927"
-                                stroke="#4B737E"
-                                strokeLinecap="round"
-                                strokeLinejoin="round"
-                            />
-                        </svg>
+                        {t('home-title')}
+                    </Link>
+                </li>
 
-                        {last || !item.href ? (
-                            <span
-                                aria-current={last ? 'page' : undefined}
-                                className="text-grayscale-950"
+                {data.map((item, index) => {
+                    const last = isLast(index)
+
+                    return (
+                        <li
+                            className="flex items-center gap-2"
+                            key={`${item.title}-${index}`}
+                        >
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="16"
+                                height="16"
+                                viewBox="0 0 16 16"
+                                fill="none"
+                                aria-hidden="true"
+                                className="rtl:rotate-180"
                             >
-                                {item.title}
-                            </span>
-                        ) : (
-                            <Link
-                                href={item.href}
-                                className="underline-offset-4 hover:underline"
-                            >
-                                {item.title}
-                            </Link>
-                        )}
-                    </div>
-                )
-            })}
-        </div>
+                                <path
+                                    d="M2.99994 8.00181L12.9981 7.99989M12.9981 7.99989L10.3063 5.30712M12.9981 7.99989L10.3063 10.6927"
+                                    stroke="#4B737E"
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                />
+                            </svg>
+
+                            {last || !item.href ? (
+                                <span
+                                    aria-current={last ? 'page' : undefined}
+                                    className="text-grayscale-950"
+                                >
+                                    {item.title}
+                                </span>
+                            ) : (
+                                <Link
+                                    href={item.href}
+                                    className="underline-offset-4 hover:underline"
+                                >
+                                    {item.title}
+                                </Link>
+                            )}
+                        </li>
+                    )
+                })}
+            </ol>
+        </nav>
     )
 }
 

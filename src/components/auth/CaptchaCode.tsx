@@ -72,6 +72,10 @@ const CaptchaCode: FC<CaptchaCodeProps> = ({
                 codeTime: sendOtp?.data?.result?.ts,
                 ttl: sendOtp?.data?.result?.ttl ?? 120,
                 emailOrPhoneNumber,
+                formType:
+                    param(ParamsEnum.type) === TypeOfAction.FORGOTPASSWORD
+                        ? FormType.verifyUserForChangePassword
+                        : FormType.getVerificationCode,
                 needCaptcha: false,
                 message: sendOtp?.data?.result?.message,
             })

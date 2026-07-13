@@ -17,6 +17,7 @@ export default async function Header({ data }: IHeader) {
         storeSalesCount,
         address,
         storeLogoFile,
+        storeActiveProductsInstances,
         slug,
     } = data!
 
@@ -51,6 +52,14 @@ export default async function Header({ data }: IHeader) {
                                 {storeActiveProducts}
                             </data>{' '}
                             {t('active-products')}
+                            {(storeActiveProductsInstances ?? 0) > 0 &&
+                                t.rich('with-varieties', {
+                                    count: () => (
+                                        <data className="font-semibold text-grayscale-950">
+                                            {storeActiveProductsInstances}
+                                        </data>
+                                    ),
+                                })}
                         </span>
                         |
                         <span>

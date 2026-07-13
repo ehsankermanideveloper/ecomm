@@ -64,6 +64,7 @@ const MobileMenu: FC<MobileMenuProps> = ({ className }) => {
                     </span>
                 ) : (
                     <CustomModal
+                    
                         trigger={
                             <span className="text-grayscale-9500 flex max-w-[9ch] flex-row items-center gap-2 truncate bg-transparent ps-0 font-medium">
                                 <ProfileCircle size="1.5rem" />
@@ -79,6 +80,7 @@ const MobileMenu: FC<MobileMenuProps> = ({ className }) => {
                         onClose={clearParams}
                         modalName=""
                         className="h-full w-full p-0 lg:h-fit lg:w-fit"
+                        hideDialogCloseButton
                     />
                 )}
             </div>

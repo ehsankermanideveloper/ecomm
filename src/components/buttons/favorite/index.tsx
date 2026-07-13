@@ -72,6 +72,7 @@ export default function ButtonFavorite({
 
     const handleFavoriteClick = (e: React.MouseEvent<HTMLButtonElement>) => {
         e.preventDefault()
+        e.stopPropagation()
         if (authStatus === 'succeeded' && user !== null && slug) {
             status
                 ? deleteFav.mutateAsync({ slug })

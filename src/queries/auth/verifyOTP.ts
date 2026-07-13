@@ -26,6 +26,7 @@ type Props = {
     lastName?: string
     birthDate?: string
     email?: string
+    password?: string
     ageRange?: UserAgeRangeEnum | string
 }
 export enum AuthUserNameInputType {

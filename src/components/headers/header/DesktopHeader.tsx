@@ -6,13 +6,15 @@ import { MenuTreeCategoriesItemType } from '@/queries/categories/useMegaCategori
 import { ArrowLeft2 } from 'iconsax-react'
 import Image from '@/components/image'
 import Link from 'next/link'
-export default function DesktopHeader({
+import { getTranslations } from 'next-intl/server'
+export default async function DesktopHeader({
     locale,
     categoryTree,
 }: {
     locale: Locale
     categoryTree: MenuTreeCategoriesItemType[]
 }) {
+    const t = await getTranslations({ locale })
     const MenuItem = ({
         categoryTree,
     }: {
@@ -46,9 +48,11 @@ export default function DesktopHeader({
     }
 
     const categories = (
-        <ul className={'hidden'}>
-            <MenuItem categoryTree={categoryTree} />
-        </ul>
+        <nav className="main-nav" aria-label={t('main-navigation')}>
+            <ul className={'hidden'}>
+                <MenuItem categoryTree={categoryTree} />
+            </ul>
+        </nav>
     )
 
     return (

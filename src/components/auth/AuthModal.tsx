@@ -46,8 +46,22 @@ export function AuthModal({
     className?: string
     onClose?: () => void
 }) {
-    const { param } = useParams()
+    return <AuthModalContent className={className} onClose={onClose} />
+}
+
+function AuthModalContent({
+    className,
+    onClose,
+}: {
+    className?: string
+    onClose: () => void
+}) {
+    const { param, clearParams } = useParams()
     const formType = param(ParamsEnum.formType)
+    const handleClose = () => {
+        clearParams()
+        onClose()
+    }
 
     const ShowForm = () => {
         switch (formType as FormType) {
@@ -62,11 +76,11 @@ export function AuthModal({
             case FormType.captchaCode:
                 return <CaptchaCode />
             case FormType.AddEmailAddress:
-                return <AddEmailAddress onClose={onClose} />
+                return <AddEmailAddress onClose={handleClose} />
             case FormType.AddPhoneNumber:
-                return <AddPhoneNumber onClose={onClose} />
+                return <AddPhoneNumber onClose={handleClose} />
             case FormType.setPassword:
-                return <CreatePasswordForm handleClose={onClose} />
+                return <CreatePasswordForm handleClose={handleClose} />
             case FormType.signup:
                 return <SignUp />
             case FormType.signupWithEmailField:
@@ -87,7 +101,7 @@ export function AuthModal({
     }
 
     return (
-        <AuthMainLayout className={cn('', className)} onClose={onClose}>
+        <AuthMainLayout className={cn('', className)} onClose={handleClose}>
             <ShowForm />
         </AuthMainLayout>
     )

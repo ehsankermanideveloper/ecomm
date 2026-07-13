@@ -4,7 +4,6 @@ import ButtonChangeModel from '@/components/buttons/change-model'
 import CarouselPagination from '@/components/carousels/carousel/Pagination'
 import Image from '@/components/image'
 import { Galleries } from '@/components/product/type'
-import useProductData from '@/queries/product/useProductData'
 import { useLocale } from 'next-intl'
 import { Pagination } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/react'
@@ -23,7 +22,7 @@ export default function GalleryMobile({
     const galleriesNew = galleries
 
     return (
-        <div className="relative md:hidden">
+        <figure className="relative m-0 md:hidden">
             <Swiper
                 slidesPerView={1}
                 modules={[Pagination]}
@@ -67,6 +66,8 @@ export default function GalleryMobile({
                     <Button3dImage className="absolute end-4 top-4 z-10" />
                 </>
             )}
-        </div>
+
+            <figcaption className="sr-only">{productName}</figcaption>
+        </figure>
     )
 }

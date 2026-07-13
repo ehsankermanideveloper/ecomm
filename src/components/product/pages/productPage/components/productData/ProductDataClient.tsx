@@ -8,7 +8,12 @@ import Services from './Services'
 import { Separator } from '@/components/ui/separator'
 import { openHighlightsCount } from '@/const/product'
 import { TFaqItem } from '@/types/product'
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion'
+import {
+    Accordion,
+    AccordionContent,
+    AccordionItem,
+    AccordionTrigger,
+} from '@/components/ui/accordion'
 import Specifications from './specifications'
 import EmbedVideo from './EmbedVideo'
 import ReturnPolicy from './ReturnPolicy'
@@ -35,11 +40,14 @@ const ProductDataClient: FC<IProps> = ({
     const [descriptionOpen, setDescriptionOpen] = useState<boolean>(true)
 
     return (
-        <section className="flex flex-col gap-5">
+        <section className="flex flex-col gap-5" aria-labelledby="product-details-heading">
             <Services />
             <Separator />
 
-            <h2 className="text-xl font-bold text-grayscale-950 font-yakanEnNum">
+            <h2
+                id="product-details-heading"
+                className="text-xl font-bold text-grayscale-950 font-yakanEnNum"
+            >
                 {t('about-item')} ({productName})
             </h2>
 
@@ -53,21 +61,25 @@ const ProductDataClient: FC<IProps> = ({
                         <AccordionItem value="highlights" className="border-0">
                             <AccordionTrigger
                                 disabled
-                                hasIcon={highlights?.length > openHighlightsCount}
+                                hasIcon={
+                                    highlights?.length > openHighlightsCount
+                                }
                                 className="text-base font-bold text-grayscale-950 hover:no-underline md:text-lg"
                             >
                                 {t('highlights')}
                             </AccordionTrigger>
 
                             <ul className="list-disc space-y-3 ps-5">
-                                {highlights.slice(0, openHighlightsCount).map((item) => (
-                                    <li
-                                        key={item}
-                                        className="text-sm text-grayscale-800 md:text-base"
-                                    >
-                                        {item}
-                                    </li>
-                                ))}
+                                {highlights
+                                    .slice(0, openHighlightsCount)
+                                    .map((item) => (
+                                        <li
+                                            key={item}
+                                            className="text-sm text-grayscale-800 md:text-base"
+                                        >
+                                            {item}
+                                        </li>
+                                    ))}
                             </ul>
 
                             {highlights.length > openHighlightsCount && (
@@ -91,7 +103,9 @@ const ProductDataClient: FC<IProps> = ({
                                         hasIcon={false}
                                         className="text-sm font-semibold text-primary-600 hover:no-underline md:text-base"
                                     >
-                                        {highlightsOpen ? t('close') : t('view-more-products')}
+                                        {highlightsOpen
+                                            ? t('close')
+                                            : t('view-more-products')}
                                     </AccordionTrigger>
                                 </div>
                             )}
@@ -101,35 +115,39 @@ const ProductDataClient: FC<IProps> = ({
                 </>
             )}
 
-            <Accordion
-                type="single"
-                collapsible
-                defaultValue="description"
-                onValueChange={(val) => setDescriptionOpen(Boolean(val))}
-            >
-                <AccordionItem value="description" className="border-0">
-                    <AccordionTrigger
-                        disabled
-                        className="flex w-full items-center justify-between text-base font-bold text-grayscale-950 hover:no-underline md:text-lg"
-                        aria-label="description"
-                    >
-                        <h3>{t('descriptions')}</h3>
-                    </AccordionTrigger>
+            <section aria-labelledby="product-description-heading">
+                <Accordion
+                    type="single"
+                    collapsible
+                    defaultValue="description"
+                    onValueChange={(val) => setDescriptionOpen(Boolean(val))}
+                >
+                    <AccordionItem value="description" className="border-0">
+                        <AccordionTrigger
+                            disabled
+                            className="flex w-full items-center justify-between text-base font-bold text-grayscale-950 hover:no-underline md:text-lg"
+                            aria-label="description"
+                        >
+                            <h3 id="product-description-heading">
+                                {t('descriptions')}
+                            </h3>
+                        </AccordionTrigger>
 
-                    <AccordionContent>
-                        {description?.html ? (
-                            <div
-                                className="whitespace-pre-line text-sm text-grayscale-800 md:text-base"
-                                dangerouslySetInnerHTML={{
-                                    __html: description.html,
-                                }}
-                            />
-                        ) : (
-                            <p>{t('not-descriptions')}</p>
-                        )}
-                    </AccordionContent>
-                </AccordionItem>
-            </Accordion>
+                        <AccordionContent>
+                            {description?.html ? (
+                                <div
+                                    className="whitespace-pre-line text-sm text-grayscale-800 md:text-base"
+                                    dangerouslySetInnerHTML={{
+                                        __html: description.html,
+                                    }}
+                                />
+                            ) : (
+                                <p>{t('not-descriptions')}</p>
+                            )}
+                        </AccordionContent>
+                    </AccordionItem>
+                </Accordion>
+            </section>
             <Separator />
 
             <Specifications fieldsValue={fieldsValue} />

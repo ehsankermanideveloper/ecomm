@@ -56,8 +56,8 @@ export default function ModalAddToCart({
                             className="w-full border-grayscale-300 text-sm font-semibold text-grayscale-700"
                         >
                             {t('cart-view')}
-                        </Button>
-                    </Link>
+                    </Button>
+                        </Link>
 
                     <Button
                         className="w-full text-sm font-semibold"
@@ -74,8 +74,8 @@ export default function ModalAddToCart({
                             onClick={() => setOpen(false)}
                         >
                             {t('checkout')} ({cartItems?.length})
-                        </Button>
-                    </Link>
+                    </Button>
+                        </Link>
 
                     <Link href={'/cart'}>
                         <Button
@@ -84,8 +84,8 @@ export default function ModalAddToCart({
                             className="w-full border-grayscale-300 text-sm font-semibold text-grayscale-700"
                         >
                             {t('cart-view')}
-                        </Button>
-                    </Link>
+                    </Button>
+                        </Link>
                 </div>
             </div>
             <Separator />

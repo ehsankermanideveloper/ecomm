@@ -11,6 +11,7 @@ import { SwiperSlide } from 'swiper/react'
 type Props = WidgetsType<ProductPLP> & {
     className?: string
     subTitle?: string
+    titleId?: string
 }
 
 export default function TrendProductsCarousel({
@@ -19,6 +20,7 @@ export default function TrendProductsCarousel({
     data,
     viewAll,
     className,
+    titleId,
 }: Props) {
     if (data?.length === 0) return null
 
@@ -32,7 +34,16 @@ export default function TrendProductsCarousel({
     return (
         <ContainerPrimary className={cn('', className)}>
             <Carousel
-                title={title}
+                title={
+                    title ? (
+                        <h2
+                            id={titleId}
+                            className="text-base font-bold capitalize leading-tight lg:text-2xl"
+                        >
+                            {title}
+                        </h2>
+                    ) : undefined
+                }
                 subTitle={subTitle}
                 nextID={nextID}
                 prevID={prevID}

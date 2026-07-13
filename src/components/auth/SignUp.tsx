@@ -1,11 +1,12 @@
+'use client'
+
 import { cn } from '@/lib/utils'
 import { checkUser, TypeOfAction, UserAgeRangeEnum } from '@/queries/auth'
 import { useSendOTP } from '@/queries/auth/sendOTP'
 import { useMutation } from '@tanstack/react-query'
 
 import { useTranslations } from 'next-intl'
-import { useParams as useParamsNext } from 'next/navigation'
-import { useEffect, type FC } from 'react'
+import { useState, type FC } from 'react'
 import { Controller, SubmitHandler, useForm } from 'react-hook-form'
 
 import { InputWithActionButton } from '../form/inputWithActionButton'
@@ -28,6 +29,9 @@ import {
 } from '../ui/select'
 import { FormType } from './AuthModal'
 import Description from './components/Description'
+import PasswordFields, {
+    passwordValidationRules,
+} from './components/PasswordFields'
 import TitlePage from './components/TitlePage'
 import useParams from './hooks/useParams'
 
@@ -40,13 +44,14 @@ interface IFormInput {
     lastName: string
     birthDate: string
     ageRange: UserAgeRangeEnum
+    newPassword: string
+    confirmPassword: string
     type: TypeOfAction
 }
 
 const SignUp: FC<SignUpProps> = ({ className }) => {
     const t = useTranslations()
     const personNameMessages = usePersonNameValidationMessages()
-    // const { locale } = useParamsNext()
     const dir = useDir()
 
     // const today = new Date()
@@ -57,25 +62,28 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
         control,
         setValue,
         register,
-        getValues,
         setError,
+        clearErrors,
+        watch,
         handleSubmit,
         formState: { errors, isValid },
     } = useForm<IFormInput>({
         mode: 'onChange',
     })
 
+    const [phoneParts, setPhoneParts] = useState<{
+        prefix?: string
+        number?: string
+    }>({})
+
     const { setParamsFn } = useParams()
 
-    const {
-        data: sendCodeResult,
-        isPending: sendingCode,
-        mutate: sendCode,
-    } = useSendOTP()
+    const { isPending: sendingCode, mutateAsync: sendCode } = useSendOTP()
 
     const { isPending, mutate } = useMutation({
-        mutationFn: checkUser,
-        onSuccess: async ({ result, success, snackbar }) => {
+        mutationFn: ({ emailOrPhoneNumber }: IFormInput) =>
+            checkUser({ emailOrPhoneNumber }),
+        onSuccess: async ({ result, success, snackbar }, submittedData) => {
             if (!success) {
                 setError('emailOrPhoneNumber', {
                     type: 'manual',
@@ -89,42 +97,67 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
             } else if (result?.needCaptcha) {
                 setParamsFn({
                     ...result,
-                    lastName: getValues('lastName'),
-                    firstName: getValues('firstName'),
+                    lastName: submittedData.lastName,
+                    firstName: submittedData.firstName,
                     // birthDate: format(getValues('birthDate'), 'yyyy-MM-dd'),
-                    emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
-                    ageRange: getValues('ageRange'),
+                    emailOrPhoneNumber: submittedData.emailOrPhoneNumber,
+                    password: submittedData?.newPassword,
+                    ageRange: submittedData.ageRange,
                     formType: FormType.captchaCode,
                     type: TypeOfAction.SIGNUP,
                 })
             } else {
-                sendCode({
-                    emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
-                })
+                try {
+                    const sendCodeResult = await sendCode({
+                        emailOrPhoneNumber: submittedData.emailOrPhoneNumber,
+                    })
+
+                    if (sendCodeResult?.success === true) {
+                        setParamsFn({
+                            type: TypeOfAction.SIGNUP,
+                            lastName: submittedData.lastName,
+                            firstName: submittedData.firstName,
+                            password: submittedData?.newPassword,
+                            // birthDate: format(getValues('birthDate'), 'yyyy-MM-dd'),
+                            emailOrPhoneNumber:
+                                submittedData.emailOrPhoneNumber,
+                            ageRange: submittedData.ageRange,
+                            formType: FormType.getVerificationCode,
+                            codeTime: sendCodeResult?.result?.ts,
+                            ttl: sendCodeResult?.result?.ttl,
+                            message: sendCodeResult?.result?.message,
+                        })
+
+                        return
+                    }
+
+                    setError('emailOrPhoneNumber', {
+                        type: 'manual',
+                        message:
+                            sendCodeResult?.snackbar?.message ||
+                            t('message-wrong'),
+                    })
+                } catch (err: any) {
+                    setError('emailOrPhoneNumber', {
+                        type: 'manual',
+                        message: err?.message || t('message-wrong'),
+                    })
+                }
             }
+        },
+        onError: (err: any) => {
+            setError('emailOrPhoneNumber', {
+                type: 'manual',
+                message: err?.message || t('message-wrong'),
+            })
         },
     })
 
-    useEffect(() => {
-        if (sendCodeResult?.success === true) {
-            setParamsFn({
-                type: TypeOfAction.SIGNUP,
-                lastName: getValues('lastName'),
-                firstName: getValues('firstName'),
-                // birthDate: format(getValues('birthDate'), 'yyyy-MM-dd'),
-                emailOrPhoneNumber: getValues('emailOrPhoneNumber'),
-                ageRange: getValues('ageRange'),
-                formType: FormType.getVerificationCode,
-                codeTime: sendCodeResult?.result?.ts,
-                ttl: sendCodeResult?.result?.ttl,
-                message: sendCodeResult?.result?.message,
-            })
-        }
-    }, [sendCodeResult, getValues, setParamsFn])
-
     const onSubmit: SubmitHandler<IFormInput> = async (data) => {
-        mutate({ emailOrPhoneNumber: data.emailOrPhoneNumber })
+        mutate(data)
     }
+
+    const newPassword = watch('newPassword') ?? ''
 
     return (
         <form
@@ -133,7 +166,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                 className
             )}
         >
-            <TitlePage title={t('create-an-account')} />
+            <TitlePage title={t('create-an-account')} className="m-0" />
             <Description
                 description={t('fill-in-your-details-to-set-up-your-account')}
             />
@@ -148,8 +181,7 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                         message: t('ThisFieldIsRequired'),
                         value: true,
                     },
-                    validate: (v) =>
-                        validatePersonName(v, personNameMessages),
+                    validate: (v) => validatePersonName(v, personNameMessages),
                 })}
                 error={errors?.firstName?.message}
             />
@@ -163,14 +195,16 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                         message: t('ThisFieldIsRequired'),
                         value: true,
                     },
-                    validate: (v) =>
-                        validatePersonName(v, personNameMessages),
+                    validate: (v) => validatePersonName(v, personNameMessages),
                 })}
                 error={errors?.lastName?.message}
             />
             <PhoneNumberInput
                 label={t('phone-number')}
+                selectIconClassName="text-black opacity-100"
                 style={{ direction: 'ltr' }}
+                value={phoneParts.number ?? ''}
+                defaultPhonePrefix={phoneParts.prefix}
                 {...register('emailOrPhoneNumber', {
                     required: {
                         message: t('ThisFieldIsRequired'),
@@ -179,11 +213,19 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                 })}
                 onChangeValue={(e) => {
                     setError('emailOrPhoneNumber', { message: '' })
+                    setPhoneParts({
+                        prefix: e.country?.phonePrefix,
+                        number: e.number,
+                    })
                     setValue(
                         'emailOrPhoneNumber',
                         `${e.country?.phonePrefix}${e.number}`,
                         { shouldValidate: true }
                     )
+                }}
+                onError={(err) => {
+                    if (err) setError('emailOrPhoneNumber', { message: err })
+                    else clearErrors('emailOrPhoneNumber')
                 }}
                 error={errors?.emailOrPhoneNumber?.message}
             />
@@ -211,7 +253,6 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                 )}
                 name="birthDate"
             /> */}
-
             <Controller
                 name="ageRange"
                 control={control}
@@ -223,7 +264,10 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                             onValueChange={onChange}
                             dir={dir}
                         >
-                            <SelectTrigger className="w-full">
+                            <SelectTrigger
+                                className="w-full"
+                                iconClassName="text-black opacity-100"
+                            >
                                 <SelectValue placeholder={t('select-range')} />
                             </SelectTrigger>
                             <SelectContent className="!z-[100]">
@@ -244,6 +288,23 @@ const SignUp: FC<SignUpProps> = ({ className }) => {
                         </Select>
                     </div>
                 )}
+            />
+
+            <PasswordFields
+                newPassword={newPassword}
+                newPasswordProps={register(
+                    'newPassword',
+                    passwordValidationRules(t)
+                )}
+                confirmPasswordProps={register('confirmPassword', {
+                    deps: ['newPassword'],
+                    required: t('password-required'),
+                    validate: (value) =>
+                        value === (watch('newPassword') ?? '') ||
+                        t('password-match'),
+                })}
+                newPasswordError={errors.newPassword?.message}
+                confirmPasswordError={errors.confirmPassword?.message}
             />
 
             <Button
