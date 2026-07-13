@@ -11,6 +11,7 @@ import useQueryParams from '@/hooks/useQueryParams'
 import useResponsive from '@/lib/useResponsive'
 import { Link, redirect } from '@/navigation'
 import { MenuTreeCategoriesItemType } from '@/queries/categories/useMegaCategories'
+import { Category } from 'iconsax-react'
 import { useLocale, useTranslations } from 'next-intl'
 import { useEffect, useMemo } from 'react'
 
@@ -68,9 +69,9 @@ export default function CategoryMobile({
                                                 },
                                             ])
                                     }}
-                                    className={`flex w-[95%] flex-col items-center justify-center px-2 py-3 text-sm  ${
+                                    className={`flex w-[95%] flex-col items-center justify-center px-2 py-3 text-sm ${
                                         isActive
-                                            ? 'rounded-2xl bg-primary-600 text-white '
+                                            ? 'rounded-2xl bg-primary-600 text-white'
                                             : ''
                                     }`}
                                 >
@@ -151,23 +152,8 @@ export default function CategoryMobile({
                                             }}
                                             className="flex flex-col items-center justify-start gap-2 rounded-xl text-center text-sm text-grayscale-800 hover:text-primary-500"
                                         >
-                                            <div className="rounded-full bg-grayscale-50 p-3">
-                                                <Image
-                                                    loading="lazy"
-                                                    src={
-                                                        subCategory?.image
-                                                            ?.link ?? ''
-                                                    }
-                                                    height={40}
-                                                    width={40}
-                                                    alt={
-                                                        subCategory?.name as string
-                                                    }
-                                                    className="aspect-square w-12"
-                                                    unoptimized={subCategory?.image?.link?.includes(
-                                                        '.svg'
-                                                    )}
-                                                />
+                                            <div className="rounded-full bg-grayscale-50 p-3 text-grayscale-950">
+                                                <Category size="24" />
                                             </div>
                                             {t('all-products', {
                                                 name: subCategory?.name ?? '',
