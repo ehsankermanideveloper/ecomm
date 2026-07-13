@@ -69,14 +69,7 @@ const ProductDetailsItem: FC<ProductItemProps> = ({
             )}
             aria-labelledby={`product-card-title-${product.productId ?? slug}`}
         >
-            <div className="absolute bottom-2 right-2 z-10 md:left-4 md:right-auto md:top-4">
-                <ButtonFavorite
-                    className="h-9 w-9 rounded-full bg-base-white hover:bg-base-white md:h-12 md:w-12"
-                    style={1}
-                    place="page"
-                    slug={slug}
-                />
-            </div>
+           
 
             <Button
                 type="button"
@@ -123,6 +116,14 @@ const ProductDetailsItem: FC<ProductItemProps> = ({
 
                     <ColorBullets colors={colorOptions ?? []} />
                     <figcaption className="sr-only">{productTitle}</figcaption>
+                     <div className="absolute bottom-2 right-2 z-10 md:left-4 md:right-auto md:top-4">
+                <ButtonFavorite
+                    className="h-9 w-9 rounded-full bg-base-white hover:bg-base-white md:h-12 md:w-12"
+                    style={1}
+                    place="page"
+                    slug={slug}
+                />
+            </div>
                 </figure>
 
                 <div
