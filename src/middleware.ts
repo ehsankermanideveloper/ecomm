@@ -1,8 +1,6 @@
 import createMiddleware from 'next-intl/middleware'
 import { NextRequest, NextResponse, userAgent } from 'next/server'
-import enMessages from '../messages/en.json'
-import faAFMessages from '../messages/fa-AF.json'
-import psMessages from '../messages/ps.json'
+import { middlewareMessages } from './middlewareMessages'
 import { defaultLocale, locales, protectedRoutes } from './config'
 import type { Locale } from './i18n/routing'
 import { routing } from './i18n/routing'
@@ -10,6 +8,42 @@ import { routing } from './i18n/routing'
 const intlMiddleware = createMiddleware(routing)
 const apiBase = process.env.NEXT_PUBLIC_API_URL
 const site = 'https://4sough.com'
+
+// Per-isolate, short-lived cache for the product existence check below, so
+// repeated requests/navigations for the same slug within a few minutes
+// don't each pay for a blocking round-trip to the backend. Cleared
+// naturally whenever the edge isolate recycles.
+const PRODUCT_STATUS_TTL_MS = 5 * 60 * 1000
+const productStatusCache = new Map<
+    string,
+    { status: number; expiresAt: number }
+>()
+
+async function getProductStatus(slug: string): Promise<number | null> {
+    const cached = productStatusCache.get(slug)
+    if (cached && cached.expiresAt > Date.now()) {
+        return cached.status
+    }
+
+    try {
+        const res = await fetch(
+            `${apiBase}/v1/market/product/by-slug/${encodeURIComponent(slug)}`,
+            {
+                method: 'GET',
+                headers: { 'content-type': 'application/json' },
+                cache: 'no-store',
+            }
+        )
+        productStatusCache.set(slug, {
+            status: res.status,
+            expiresAt: Date.now() + PRODUCT_STATUS_TTL_MS,
+        })
+        return res.status
+    } catch (error) {
+        console.error('Middleware fetch error:', error)
+        return null
+    }
+}
 
 function stripLocalePrefix(pathname: string) {
     const parts = pathname.split('/').filter(Boolean)
@@ -47,20 +81,7 @@ export default async function middleware(req: NextRequest) {
     const lang = (req.cookies.get('NEXT_LOCALE')?.value ||
         defaultLocale) as Locale
 
-    let messages
-    switch (lang) {
-        case 'en':
-            messages = enMessages
-            break
-        case 'fa-AF':
-            messages = faAFMessages
-            break
-        case 'ps':
-            messages = psMessages
-            break
-        default:
-            messages = enMessages
-    }
+    const messages = middlewareMessages[lang] ?? middlewareMessages.en
 
     const isRTL = lang !== 'en'
     const htmlLang = lang === 'en' ? 'en' : lang === 'ps' ? 'ps' : 'fa'
@@ -70,32 +91,20 @@ export default async function middleware(req: NextRequest) {
     const productMatch = nakedPath.match(/^\/product\/([^/]+)$/)
 
     if (productMatch) {
-        const rawSlug = productMatch[1]
-        try {
-            const slug = decodeURIComponent(rawSlug)
-            const res = await fetch(
-                `${apiBase}/v1/market/product/by-slug/${encodeURIComponent(slug)}`,
-                {
-                    method: 'GET',
-                    headers: {
-                        // 'accept-language': 'fa-AF',
-                        'content-type': 'application/json',
-                    },
-                    cache: 'no-store',
-                }
-            )
+        const slug = decodeURIComponent(productMatch[1])
+        const status = await getProductStatus(slug)
 
-            if (res.status === 410 || res.status === 404) {
-                const is410 = res.status === 410
-                const prefix = is410 ? 'product-deleted' : 'product-not-found'
-                const color = is410 ? '#F25046' : '#3C44FF'
+        if (status === 410 || status === 404) {
+            const is410 = status === 410
+            const prefix = is410 ? 'product-deleted' : 'product-not-found'
+            const color = is410 ? '#F25046' : '#3C44FF'
 
-                return new NextResponse(
-                    `<!DOCTYPE html>
+            return new NextResponse(
+                `<!DOCTYPE html>
                     <html lang="${htmlLang}" dir="${dir}">
                     <head>
                         <meta charset="UTF-8">
-                        <title>${(messages as any)[`${prefix}-title`]}</title>
+                        <title>${messages[`${prefix}-title`]}</title>
                         <meta name="robots" content="noindex">
                         <style>
                             body { font-family: system-ui, -apple-system, sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background: #f9fafb; color: #1f2937; }
@@ -107,20 +116,17 @@ export default async function middleware(req: NextRequest) {
                         </style>
                     </head>
                     <body>
-                        <h1>${(messages as any)[`${prefix}-h1`]}</h1>
-                        <h2>${(messages as any)[`${prefix}-h2`]}</h2>
-                        <p>${(messages as any)[`${prefix}-p`]}</p>
-                        <a href="${homeHref}">${(messages as any)[`${prefix}-a`]}</a>
+                        <h1>${messages[`${prefix}-h1`]}</h1>
+                        <h2>${messages[`${prefix}-h2`]}</h2>
+                        <p>${messages[`${prefix}-p`]}</p>
+                        <a href="${homeHref}">${messages[`${prefix}-a`]}</a>
                     </body>
                     </html>`,
-                    {
-                        status: res.status,
-                        headers: { 'Content-Type': 'text/html; charset=utf-8' },
-                    }
-                )
-            }
-        } catch (error) {
-            console.error('Middleware fetch error:', error)
+                {
+                    status,
+                    headers: { 'Content-Type': 'text/html; charset=utf-8' },
+                }
+            )
         }
     }
 

@@ -27,9 +27,6 @@ type Props = {
     params: { locale: Locale }
 } & Children
 
-// Avoid static generation at build time so build does not depend on API availability
-export const dynamic = 'force-dynamic'
-
 export function generateStaticParams() {
     return routing.locales.map((locale) => ({ locale }))
 }
